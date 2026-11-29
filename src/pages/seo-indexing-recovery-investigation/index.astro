@@ -14,7 +14,9 @@ import EditorialLayout from '../../layouts/EditorialLayout.astro';
     { href: 'timeline', label: 'The timeline and its limits' },
     { href: 'live-checks', label: 'What the live checks proved' },
     { href: 'decision-log', label: 'The decision log' },
-    { href: 'recovery-sequence', label: 'The recovery sequence' }
+    { href: 'url-triage', label: 'Triage individual URLs' },
+    { href: 'recovery-sequence', label: 'The recovery sequence' },
+    { href: 'verification', label: 'Verify the outcome' }
   ]}
   related={[
     { href: '/the-seo-audit-checklist-australian-businesses-actually-need/', label: 'The SEO Audit Checklist Australian Businesses Need' },
@@ -28,10 +30,18 @@ import EditorialLayout from '../../layouts/EditorialLayout.astro';
   <h2 id="timeline">The timeline, with its limits</h2>
   <p>The owner’s Search Console snapshots showed 140 indexed URLs on 17 October, 111 on 27 October and 86 on 16 November: a net fall of 54. In the same intervals, “Crawled – currently not indexed” rose from 55 to 91, then to 135. The timing makes reclassification a strong lead. It is not a one-for-one reconciliation: reports can overlap, pages can enter and leave categories, and aggregate totals do not identify the exact URLs that dropped.</p>
   <p>Eight priority URLs were inspected by the owner. All eight showed “URL is not on Google.” Seven showed no referring sitemap; the eighth returned a Search Console processing error. Those results established the URLs’ reported status on that date. They did not prove why Google excluded them or that all eight had been indexed before the drop.</p>
+  <p>Before interpreting any chart like this, I mark the reporting window, property and URL scope. A domain property can include subdomains; a URL-prefix property does not. I also check whether the chart is showing a recent crawl or a delayed classification. If someone changed the site on Monday and the last crawl was Friday, Monday’s fix cannot yet explain the inspection result. Google’s <a href="https://developers.google.com/search/help/debug">debugging guidance</a> notes that Search Console can continue to show an error until Google crawls a fixed page again.</p>
+  <h3>What the 54-page fall does and does not mean</h3>
+  <p>The arithmetic is clear: 140 minus 86 equals 54 fewer indexed URLs in the snapshots. It does not follow that a known list of 54 valuable pages was removed. Some URLs may have been replaced by canonicals, some may have been retired intentionally, and new pages may have entered the count during the same period. The rise in “Crawled – currently not indexed” is a useful cohort to inspect, but it cannot be subtracted from the indexed total as if the reports were a ledger of individual moves.</p>
+  <p>To reconstruct the change, I would save the October and November Page indexing exports, compare normalized URLs, then group the differences by template, language, publication date and commercial importance. If historic URL-level exports are unavailable, I would say so in the report and work from the current excluded sample. The difference between those two levels of certainty matters when recommending code changes.</p>
 
   <h2 id="live-checks">The live checks narrowed the problem</h2>
   <p>The 21 November HTTP checks found a 200 robots file allowing crawling, a working <code>/sitemap-index.xml</code> and child sitemap, and 200 responses with self-canonicals and no accidental noindex on sampled commercial and bilingual pages. The child sitemap contained 144 main-domain URLs. A local Astro build reproduced the sitemap files. No broad robots, canonical or server-availability regression was demonstrated by those checks.</p>
   <p>There was one specific configuration issue: Search Console still had an obsolete <code>/sitemap.xml</code> submission, which returned 404, while the generated and robots-declared entry point was <code>/sitemap-index.xml</code>. The owner’s historical result for the correct index was stale, so a fresh Search Console fetch was needed before judging current processing. Google describes a sitemap as a discovery aid, not an indexing guarantee; correcting a submission cannot compel inclusion. See <a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview">Google’s sitemap guidance</a>.</p>
+  <p>That distinction prevents a common misdiagnosis. A browser loading a sitemap proves that the file is available to the browser at that moment. It does not prove that Search Console fetched the same file, accepted every child sitemap, or discovered and indexed every listed URL. I would check the submitted path, last read time, fetch status, child sitemap status and listed URL count inside the relevant property. Then I would compare a few sitemap URLs with the canonical URLs returned by the live pages.</p>
+  <h3>Technical eligibility is a sequence of gates</h3>
+  <p>For each sampled page I follow the request from discovery to rendered content: an internal link or sitemap points to it; the URL returns a stable 200; robots allows crawling; the HTML and response headers do not apply <code>noindex</code>; the canonical points to the intended indexable page; and the rendered page contains the substantive content a visitor expects. Passing these checks makes a page eligible for consideration. It does not guarantee selection. Google may choose a different canonical or decide that a crawled page adds too little distinct value to index.</p>
+  <p>A single green HTTP check also misses intermittent faults. If a template or CDN occasionally serves 5xx responses, investigate server logs and Search Console’s Crawl Stats report for the affected dates. If a page relies on client-side rendering, compare the raw response with Google’s rendered view in URL Inspection. If a “200” page is effectively an error message, consider a soft 404. Google documents these failure modes in its <a href="https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors">crawl troubleshooting guidance</a>.</p>
 
   <h2 id="decision-log">The decision log</h2>
   <div class="table-scroll"><table class="table-ctm">
@@ -44,6 +54,22 @@ import EditorialLayout from '../../layouts/EditorialLayout.astro';
     </tbody>
   </table></div>
 
+  <h2 id="url-triage">Triage individual URLs before changing templates</h2>
+  <p>I use a worksheet with one row per priority URL. The columns are URL, business role, intended canonical, current HTTP status, robots result, meta or header robots rule, sitemap inclusion, internal links, last crawl, Google-selected canonical, Search Console reason and proposed action. I record the check date because these fields can change. This gives an engineer and editor the same evidence to review.</p>
+  <div class="table-scroll"><table class="table-ctm">
+    <thead><tr><th>Observed pattern</th><th>Next check</th><th>Likely action</th></tr></thead>
+    <tbody>
+      <tr><td>Blocked, noindexed or failing response</td><td>Compare live headers, robots rules, rendered page and last crawl.</td><td>Repair the confirmed delivery rule, then request validation or recrawl where appropriate.</td></tr>
+      <tr><td>Alternate canonical selected</td><td>Compare the two pages’ purpose, content, internal links and canonical hints.</td><td>Consolidate genuinely duplicate pages or strengthen distinct pages; do not force two near copies into the index.</td></tr>
+      <tr><td>Crawled, currently not indexed</td><td>Review page value, duplication, navigation and whether the intended audience can reach it.</td><td>Improve a priority page only when there is a specific gap; retire or consolidate pages without a distinct purpose.</td></tr>
+      <tr><td>Discovered, currently not indexed</td><td>Inspect internal link path, sitemap freshness, crawl demand and server reliability.</td><td>Improve discovery and delivery first; a content rewrite may not address the immediate problem.</td></tr>
+      <tr><td>Intentional 404 or 410</td><td>Confirm whether the old URL has a close replacement and whether links still point to it.</td><td>Keep the retirement, update internal links, and redirect only when the replacement actually serves the old intent.</td></tr>
+    </tbody>
+  </table></div>
+  <p>This is why a blanket redirect project is risky. Redirecting every excluded URL to the homepage can erase useful context and create irrelevant destinations. A redirect is appropriate when an old page moved or a close replacement exists. A deliberately retired page can remain 404 or 410; Google says it treats those responses similarly for indexing. See its <a href="https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors">response-code guidance</a>.</p>
+  <h3>Choose the sample for decisions, not convenience</h3>
+  <p>I would start with high-value service pages, pages that previously received non-brand impressions, and a few examples from each excluded template. I would also include known intentional removals as controls. If ten sampled pages share a defect in the same template, inspect the template. If the defects differ, the solution should differ too. I would not let one inspected article stand in for a bilingual service page, product page and archived route.</p>
+
   <h2 id="recovery-sequence">The recovery sequence I would use</h2>
   <ol>
     <li><strong>Freeze the baseline.</strong> Export the Page indexing chart and affected URL lists with dates. Keep domains and subdomains separate.</li>
@@ -52,5 +78,11 @@ import EditorialLayout from '../../layouts/EditorialLayout.astro';
     <li><strong>Correct confirmed defects.</strong> In this case, the stale sitemap submission is the concrete Search Console action. Content changes should follow page-level evidence, not the total count alone.</li>
     <li><strong>Measure outcomes separately.</strong> Track indexed status for the sampled URLs, impressions and clicks by page and query, and qualified enquiries. A recovered count without useful visibility is not the whole outcome.</li>
   </ol>
-  <p>At publication, the supplied evidence did not verify that the sitemap submission had been replaced or that any excluded URL had returned to Google’s index. That is the honest stopping point. For a broader technical review, see <a href="/the-seo-audit-checklist-australian-businesses-actually-need/">the Australian SEO audit checklist</a>.</p>
+  <p>In the dated site investigation, the first owner action was to remove the obsolete sitemap submission and submit the current sitemap index in the correct property. A successful fetch would confirm that Google can process that file. It would not, by itself, explain the earlier decline. The next action depends on the URL Inspection evidence: repair a technical blocker, consolidate duplicates, or improve a page with a clear user need and weak coverage.</p>
+  <p>I would keep a change log with the exact URL or template, change date, deployment identifier, expected effect and check date. This prevents a later count change from being attributed to whichever edit was most recent. If the page has not been recrawled, wait for a new crawl before judging an indexing fix. If the page is recrawled but still excluded, revisit the diagnosis rather than repeatedly requesting indexing.</p>
+
+  <h2 id="verification">Verify the outcome at page and business level</h2>
+  <p>For a fixed set of priority URLs, compare the initial and follow-up inspection status, last crawl, Google-selected canonical and exact exclusion reason. Track ordinary Search performance for those pages over comparable periods, including impressions, clicks and queries. Search Console data can lag and demand can change, so a short-term click dip or rise does not prove that the indexing work caused it.</p>
+  <p>Here is the decision rule I use: if a formerly excluded commercial page is indexed and begins earning relevant impressions, the technical recovery is supported. If the indexed count rises because low-value archive pages return but commercial pages remain absent, the business problem is still open. If the sitemap fetch succeeds while exclusions persist, discovery was only one part of the issue. Record each result separately.</p>
+  <p>At publication, the supplied evidence did not verify that the sitemap submission had been replaced or that any excluded URL had returned to Google’s index. That is the honest stopping point for the 21 November case. For a broader technical review, see <a href="/the-seo-audit-checklist-australian-businesses-actually-need/">the Australian SEO audit checklist</a>.</p>
 </EditorialLayout>

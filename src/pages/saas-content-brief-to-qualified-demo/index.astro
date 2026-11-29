@@ -14,7 +14,9 @@ import EditorialLayout from '../../layouts/EditorialLayout.astro';
     { href: 'scenario', label: 'The scenario' },
     { href: 'brief', label: 'The one-page brief' },
     { href: 'page', label: 'Turn the brief into a page' },
+    { href: 'proof', label: 'Collect the proof' },
     { href: 'measurement', label: 'Measure useful conversations' },
+    { href: 'review-cycle', label: 'Review after launch' },
     { href: 'case-study', label: 'What a future case study could say' }
   ]}
   related={[
@@ -28,6 +30,8 @@ import EditorialLayout from '../../layouts/EditorialLayout.astro';
 
   <h2 id="scenario">The scenario</h2>
   <p>Imagine an Australian B2B SaaS company selling maintenance scheduling software to facilities teams with 20–200 sites. Sales hears the same question: “How do we stop preventive maintenance being managed across spreadsheets and email?” The product has a work-order workflow, mobile technician updates and an audit trail. The desired action is a qualified demo request from an operations owner, not a newsletter signup from anyone researching maintenance.</p>
+  <p>The buyer is already comparing ways to run a real operation. They may search for a selection checklist, compare software against spreadsheets, or ask how to roll out a system across sites. A generic “what is preventive maintenance?” article could attract students and single-site owners, yet miss the operational buyer. The brief therefore needs to define the buying task before it selects a keyword or title.</p>
+  <p>The product details in this example are assumptions, not claims about a live vendor. Before publication, the product team would confirm the workflow, mobile behaviour, integrations, permissions and reporting. If a proposed feature does not exist, the page must not imply it does. The writer’s job is to expose those gaps early enough to change the page angle.</p>
 
   <h2 id="brief">The one-page content brief</h2>
   <div class="table-scroll"><table class="table-ctm">
@@ -42,17 +46,56 @@ import EditorialLayout from '../../layouts/EditorialLayout.astro';
       <tr><td>Conversion</td><td>“See the multi-site workflow” demo, with company/site count and current process collected in the form.</td></tr>
     </tbody>
   </table></div>
+  <h3>What the brief should decide before writing starts</h3>
+  <p>I add a search intent note with examples of the questions the buyer asks at each stage. Early research may ask why spreadsheet schedules fail across sites. Evaluation asks which requirements to test in a demo. Decision asks how migration, training, permissions and pricing work. The primary page should serve the evaluation task; the earlier and later questions can become supporting sections or separate pages when they deserve a full answer.</p>
+  <p>I also define the disqualifiers. A student learning maintenance terminology, a homeowner managing household repairs and a business with one occasional task are not the intended demo audience. The page can still help them, but it should state “for teams managing multiple sites” near the top, show site-level reporting and use examples from facilities operations. Those cues qualify readers before they fill out a form.</p>
+  <p>Finally, the brief names an owner for every uncertain claim. Product confirms capability and screenshots. A solutions engineer confirms the implementation path. A customer success lead explains onboarding friction. Sales defines what qualifies a useful demo. A customer or case-study owner approves any result. If no owner can verify a sentence, it stays a question in the draft instead of becoming marketing copy.</p>
 
   <h2 id="page">Turn the brief into a useful page</h2>
   <p>The H1 should answer the buyer’s task, such as “How to choose preventive maintenance software for multi-site teams.” The introduction names the operational problem and who the guide is for. Then build the page around the five evaluation criteria. For each criterion, provide a practical test the buyer can run in a demo. “Ask a technician to close a task offline and sync it later” is more useful than “look for a mobile-friendly platform.”</p>
   <p>After the criteria, include a comparison worksheet the buyer can reuse, a short implementation section, and a clearly labelled product example. A feature screenshot should carry a caption explaining the exact workflow, not a generic claim. Put limitations and integration requirements near the relevant feature. If the product cannot do something, do not hide it behind copy.</p>
   <p>The demo invitation belongs after the reader understands the criteria and again at the end. It should promise a concrete walkthrough: “Bring your site list and one current work-order example; we’ll map the scheduling, completion and reporting flow.” The form should ask only what sales needs to prepare and qualify. A long form can filter leads, but it can also suppress them; test it against actual qualified conversations.</p>
+  <h3>A page outline the team could actually build</h3>
+  <ol>
+    <li><strong>Answer the task in the first screen.</strong> State who the guide is for, the five selection tests and what the reader will be able to compare.</li>
+    <li><strong>Explain the current process cost.</strong> Show where spreadsheet ownership, overdue tasks and evidence collection break across sites, without inventing a universal cost figure.</li>
+    <li><strong>Give a test for each requirement.</strong> For scheduling, ask a vendor to create recurring work across two sites and show how exceptions are handled. For mobile completion, ask how a technician records a task with weak connectivity. For audit history, ask who can edit a record and what is preserved.</li>
+    <li><strong>Show a comparison worksheet.</strong> Include requirement, current process, vendor demonstration, limitation and owner. A downloadable version can help, but the key criteria should remain readable on the page.</li>
+    <li><strong>Describe rollout.</strong> Cover asset imports, task templates, role permissions, pilot site, staff training, data retention and support. Name the questions the vendor needs to answer.</li>
+    <li><strong>Show the product in context.</strong> Use an approved, annotated workflow example and make it clear which screens are actual product behaviour.</li>
+    <li><strong>Offer a specific demo.</strong> Invite the buyer to bring one workflow and state what the team will show and what information is needed to prepare.</li>
+  </ol>
+  <p>Each criterion deserves more than a feature list. Under “exceptions,” for example, show the case where a technician cannot complete an inspection because a part is missing. Who sees the exception? Does the task remain open? Can a manager reassign it? What appears in the site report? A buyer can use those questions during a vendor demonstration. That is the substance a broad SEO article often omits.</p>
+  <p>The page should link naturally to product documentation, an implementation page and an honest comparison or pricing explanation if those assets exist. Internal links help a buyer continue the evaluation; they should not funnel every question straight to a form. Use descriptive anchor text and make sure linked pages answer the promise in the anchor.</p>
+
+  <h2 id="proof">Collect the proof before polishing the copy</h2>
+  <p>I would run a 45-minute interview with product and solutions staff using the page outline as the agenda. Ask them to walk through a real but sanitised work order from creation to completion. Capture where the process depends on configuration, integration or human review. Then ask sales which buyer objections recur and which have honest answers. This turns a generic comparison guide into a page grounded in the product’s actual behaviour.</p>
+  <div class="table-scroll"><table class="table-ctm">
+    <thead><tr><th>Proposed claim</th><th>Evidence required</th><th>If evidence is unavailable</th></tr></thead>
+    <tbody>
+      <tr><td>Technicians can update work offline</td><td>Product test showing the exact offline and sync behaviour, including limits.</td><td>Describe the current mobile workflow without an offline promise.</td></tr>
+      <tr><td>Managers see overdue work by site</td><td>Approved screen, permissions and definition of “overdue.”</td><td>Show the reporting question buyers should ask, without claiming this product passes it.</td></tr>
+      <tr><td>Implementation takes two weeks</td><td>Defined start and end points plus a representative sample of completed implementations.</td><td>Describe the implementation steps and variables affecting timing.</td></tr>
+      <tr><td>A customer cut missed tasks</td><td>Customer approval, baseline, calculation, observation period and other changes.</td><td>Publish the workflow and testimonial without a quantified outcome.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Screenshots should be captured from an approved environment with customer and employee data removed. Captions should say what is shown and what the reader should notice. A product image without a caption can look like decoration; a caption that claims a feature the image does not show weakens trust. If customer evidence is confidential, ask permission for a redacted workflow or use a clearly labelled demonstration environment.</p>
 
   <h2 id="measurement">Measurement: from page visit to useful conversation</h2>
   <p>Before launch, agree on the primary outcome: a demo request from an organisation within the serviceable segment that confirms a relevant maintenance workflow. Track the page’s Search Console queries and clicks, GA4 engaged landing-page sessions, CTA clicks, form starts, submissions, qualified demos, held demos and opportunities. Keep those stages separate; “demo requests” are not held meetings, and held meetings are not revenue.</p>
   <p>Use a shared campaign or page identifier in analytics and the CRM where possible. At monthly review, inspect actual enquiries with sales: which questions did prospects ask, did they reference the guide, and did the demo address the problem? If the page gets impressions for student or residential DIY queries, improve audience cues before celebrating reach. If qualified visits arrive but few demos are held, inspect the offer, scheduling and handoff.</p>
+  <h3>Define the funnel and its denominators</h3>
+  <p>I would define the events before launch: page view, relevant CTA click, form start, form submission, sales qualification, meeting booked, meeting held and opportunity created. The CRM should record disqualification reasons such as wrong segment, no relevant workflow or unavailable geography. The headline outcome is qualified held demos from the intended segment, with the observation period stated. Form submissions are an earlier signal, not a synonym for that outcome.</p>
+  <p>Report each stage as a count with its own denominator: form submissions per relevant landing-page session, qualified requests per form submission, held demos per qualified request, and opportunities per held demo. If attribution data is missing, say how many records could be linked back to the page and how many could not. A very small sample should be shown as counts rather than a dramatic percentage. Sales cycle length may mean the opportunity measure lags the content launch by months.</p>
+  <p>Search Console can show which queries brought the page visibility, but it will not identify which individual query led to a specific CRM opportunity. GA4 can show landing sessions and events, but consent, devices and referral changes limit the join to sales records. A “How did you find us?” answer and a note that the buyer used the worksheet can strengthen the narrative. They do not turn every organic visitor into a sourced demo.</p>
+
+  <h2 id="review-cycle">Review the page at 30, 60 and 90 days</h2>
+  <p><strong>At 30 days,</strong> verify that the page is crawlable and indexed, the canonical is correct, key links work, screenshots match the current product and all form events reach analytics and the CRM. Review the first query and enquiry examples for audience fit. If the page has little search data yet, focus on technical and editorial quality rather than declaring failure.</p>
+  <p><strong>At 60 days,</strong> compare search queries with the brief. If the page is showing for broad definitions but not evaluation questions, improve the decision criteria, title and internal links from related product pages. If relevant visitors click the CTA but do not submit, inspect the form, scheduling experience and offer. Ask sales whether the submitted context is enough to prepare a useful demo.</p>
+  <p><strong>At 90 days,</strong> look at qualified and held demos, not only traffic. Review whether prospects reference the criteria, bring a workflow to the call and fit the multi-site segment. Update the page where recurring objections reveal missing information. If there are no qualified results, document what is known: query mismatch, weak product fit, form friction, low volume or insufficient observation time. Each calls for a different change.</p>
 
   <h2 id="case-study">What the case study could say later</h2>
   <p>Once there is evidence, publish the baseline period, changes made, observation window, traffic source, lead qualification rule and outcome with a denominator. For example, a future report might state “X qualified demos from Y organic landing-page sessions over Z weeks,” but only after the CRM and analytics records support it. Until then, the deliverable is a sound brief and measurement plan, not a success story.</p>
+  <p>A later case study should also explain what else changed during the window: paid campaigns, pricing, sales staffing, product releases or a redesigned form. If the page received a small number of demos, show the count rather than a percentage lift from a tiny baseline. If the team can verify only that the guide helped sales conversations, publish that narrower finding with a customer or sales quote and its context.</p>
   <p>For the wider funnel, read <a href="/from-traffic-to-demos-a-practical-funnel-for-b2b-saas/">From traffic to demos</a>. For landing-page context, see <a href="/b2b-saas-demo-request-landing-page-benchmarks/">the demo request page guide</a>.</p>
 </EditorialLayout>

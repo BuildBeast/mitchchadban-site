@@ -46,7 +46,7 @@ const pageContent = `
           "name": "What can Google Search Console show for AI search?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Google Search Console can show impressions, clicks and queries for pages benefiting from Google search demand, including some AI-influenced behaviour, but it does not provide a clean report that isolates all AI answer exposure."
+            "text": "Search Console now has dedicated generative AI performance reports for supported Google Search and Discover features. They show impressions, but they do not measure every assistant citation or all AI-influenced visits."
           }
         },
         {
@@ -173,7 +173,7 @@ const pageContent = `
 
     <h2 id="what-gsc-can-show">What GSC can and cannot show</h2>
 
-    <p>Google Search Console adds the demand layer. It helps you see whether the pages and topics influenced by AI visibility are also gaining impressions, clicks and query breadth in Google search.</p>
+    <p>Google Search Console adds the demand layer. Its dedicated generative AI performance reports now show impressions for supported Google Search and Discover features. The standard Search performance report remains useful for page, query and branded-demand trends. See <a href="https://support.google.com/webmasters/answer/16984139">Google’s Search report guidance</a> and <a href="/measuring-ai-search-visibility-with-incomplete-data/">the updated measurement workflow</a>.</p>
 
     <h3>GSC can help you see:</h3>
     <ul>
@@ -181,13 +181,14 @@ const pageContent = `
       <li>whether branded queries are rising over time,</li>
       <li>whether non-branded informational and comparison queries are expanding,</li>
       <li>whether CTR or impressions change as your content cluster improves.</li>
+      <li>which pages earn reported impressions in supported Google AI features.</li>
     </ul>
 
     <h3>GSC cannot cleanly show:</h3>
     <ul>
-      <li>all AI Overview or AI Mode exposure as a standalone performance channel,</li>
       <li>whether ChatGPT or Perplexity cited you,</li>
       <li>which exact AI answer caused a later branded search.</li>
+      <li>every AI-influenced journey across devices and assistants.</li>
     </ul>
 
     <p>That is why GSC should be treated as supporting evidence, not as a complete AI citation report.</p>
@@ -350,7 +351,7 @@ const pageContent = `
     <p>Partly. GA4 can measure identifiable AI-related referrals and what those visits do on your site, but it cannot capture every AI answer impression or every delayed influence on branded search and direct traffic.</p>
 
     <h3>What can Google Search Console show for AI search?</h3>
-    <p>GSC can show page-level search visibility, query growth and branded demand trends. It cannot act as a full AI citation report or cleanly isolate every AI search surface.</p>
+    <p>GSC now reports impressions for supported Google generative AI features, alongside standard page and query trends. It does not provide a complete citation report across ChatGPT, Perplexity and every other assistant.</p>
 
     <h3>What is the best way to measure whether AI answers are helping?</h3>
     <p>Use a mixed model: GA4 for measurable visits and outcomes, GSC for visibility and branded lift, and manual citation checks for proof that your pages are actually being referenced.</p>

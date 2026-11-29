@@ -13,8 +13,10 @@ import EditorialLayout from '../../layouts/EditorialLayout.astro';
   sections={[
     { href: 'four-signals', label: 'Four separate signals' },
     { href: 'repeatable-baseline', label: 'Build a repeatable baseline' },
+    { href: 'report-boundaries', label: 'Read each report correctly' },
     { href: 'evidence-ledger', label: 'A weekly evidence ledger' },
-    { href: 'ninety-day-report', label: 'What to report after 90 days' }
+    { href: 'ninety-day-report', label: 'What to report after 90 days' },
+    { href: 'decisions', label: 'Decisions from imperfect data' }
   ]}
   related={[
     { href: '/how-to-measure-ai-search-traffic-in-ga4/', label: 'How to Measure AI Search Traffic in GA4' },
@@ -35,6 +37,8 @@ import EditorialLayout from '../../layouts/EditorialLayout.astro';
     </tbody>
   </table></div>
   <p>Google introduced dedicated generative AI performance reports in Search Console in 2026 and said the rollout reached all websites by 31 August. The reports cover Google Search and Discover AI features; they do not measure ChatGPT or every exposure inside other assistants. See <a href="https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports">Google’s announcement</a> and its <a href="https://support.google.com/webmasters/answer/16984139">Search report documentation</a>. Google says a missing report usually means the site has not received enough qualifying impressions. Record that limitation rather than estimating impressions from ordinary web search clicks.</p>
+  <p>The four signals answer different questions and have different denominators. A Search Console impression means a link to your site appeared in a supported Google AI feature under Google’s counting rules. A manual citation check means the page appeared for one prompt in one test environment. A GA4 session requires an identifiable visit to your site. A qualified lead requires a defined commercial fit. None is a conversion rate denominator for the others unless you can actually connect the observations.</p>
+  <p>Before building a dashboard, write the decision it should support. A content team may need to know which pages are cited for buyer questions. A sales lead may care whether useful enquiries mention an assistant. The owner may need to decide whether to invest another quarter. The same data can support those decisions, but only when the report states which question each measure answers.</p>
 
   <h2 id="repeatable-baseline">Build a baseline you can repeat</h2>
   <ol>
@@ -45,12 +49,48 @@ import EditorialLayout from '../../layouts/EditorialLayout.astro';
     <li><strong>Close the loop on enquiries.</strong> Add a lightweight “How did you find us?” field or ask during qualification. Record “AI answer” only when the prospect says so; preserve their wording.</li>
   </ol>
   <p>For GA4 setup details, see <a href="https://support.google.com/analytics/answer/11242841">Google’s traffic-source guidance</a>. GA4’s Direct channel is not a safe proxy for AI influence: it also covers visits without usable referral or campaign information. <a href="https://support.google.com/analytics/answer/15258820">Google’s direct traffic explanation</a> is a useful check when numbers look surprisingly large.</p>
+  <h3>Build the prompt set around buying tasks</h3>
+  <p>I write prompts in three groups. Discovery prompts describe a problem without naming a solution, such as “How should a multi-site business prioritise an SEO indexing investigation?” Comparison prompts ask how to choose between approaches or providers. Decision prompts ask what evidence to request before hiring. I keep the wording natural and save it unchanged for the quarter. A prompt written to force the brand name into the answer tells me little about genuine visibility.</p>
+  <p>For each prompt I record the assistant and version or interface when visible, country or location setting, whether a fresh conversation was used, date, cited URLs, named brands and a screenshot or exported answer. I mark whether the assistant linked a primary source, a directory, a competitor or our own page. When a prompt produces no citations, I record that too. The result is a repeatable observation set, not a universal ranking.</p>
+  <p>Suppose 4 of 20 fixed prompts cite a page in week one and 7 of 20 cite it a month later. I would report “4/20 and 7/20 in this fixed test set,” with the prompt list and dates. I would not report “AI visibility grew 75%” without that context. The numerator can change because of answer variation, model changes or a new source the assistant prefers. A second test run helps show how variable the results are.</p>
+
+  <h2 id="report-boundaries">Read each report within its boundary</h2>
+  <h3>Search Console: supported Google AI features</h3>
+  <p>Google’s <a href="https://support.google.com/webmasters/answer/16984139">Search generative AI performance report</a> currently covers AI Overviews and AI Mode and reports impressions by page, country, date and device. Google also has a separate Discover report. I would export both if the site uses both surfaces, and keep them separate from the standard Search performance report. The page dimension is generally assigned to a canonical URL, so I check canonical changes before concluding a page vanished. A site with no report may simply lack enough qualifying impressions.</p>
+  <p>Reporting changes can imitate performance changes. Google’s <a href="https://support.google.com/webmasters/answer/6211453">Search Console data anomalies page</a> records a logging issue affecting generative AI Search impressions on 9–11 November 2026. I would annotate those dates before drawing a line through November and calling the dip a content failure. For any apparent break, also check property scope, filters, date granularity, page canonical and whether a newly published page had enough time to appear.</p>
+  <h3>GA4: identifiable visits, with source hygiene</h3>
+  <p>In GA4, I review landing page alongside session source / medium, then inspect the raw source values behind any custom “AI referrals” grouping. Referral domains, app browsers and redirects can alter what arrives. UTM tags on your own links can also overwrite the original source if used carelessly. I retain a mapping table with each included referrer, the reason it is included and the date it was added. When the mapping changes, I annotate the trend or restate the prior period using the same rules.</p>
+  <p>Direct traffic and unassigned traffic are unknown, not automatically “dark AI.” Someone may read an AI answer, search the brand later and submit a form from another device. The journey is plausible, but GA4 does not prove it. Ask the prospect how they found the business and preserve their exact answer in the CRM. “Saw you in ChatGPT” is stronger evidence of influence than a modelled guess based on Direct traffic, though it still may not identify the exact cited page.</p>
+  <h3>Sales records: define qualified before reviewing results</h3>
+  <p>For a service business, I would define a qualified enquiry as a person in the target market with a relevant project, decision role and feasible timing or budget. For SaaS, the rule may include company size, use case and technical fit. Agree on the rule before looking at the leads. Otherwise a spike of low-fit form submissions can be presented as a win. Keep request, qualified lead, held meeting and won work as separate stages.</p>
 
   <h2 id="evidence-ledger">A weekly evidence ledger</h2>
   <p>My minimum sheet has these columns: date, prompt or source, target URL, observation, screenshot or report link, geography, lead ID where consent and policy allow, and confidence. A line might read: “29 Nov, AU, prompt ‘SEO consultant for Australian SaaS’, ChatGPT cited /seo-for-saas-startups/, screenshot saved, no visit attribution, observed once.” Another might read: “GA4, chatgpt.com referral, /pricing/, one enquiry, discovery source unconfirmed.” Those are different findings.</p>
   <p>Summarise in three tiers: <strong>observed visibility</strong> (report impressions and citations), <strong>measured traffic</strong> (sessions with known sources), and <strong>confirmed business impact</strong> (qualified leads with a supported source). Never add the tiers into one “AI traffic” total. A change in prompts, assistant model, Search Console reporting or landing-page URLs should be noted beside the trend.</p>
+  <div class="table-scroll"><table class="table-ctm">
+    <thead><tr><th>Example record</th><th>Safe conclusion</th><th>Unsupported leap</th></tr></thead>
+    <tbody>
+      <tr><td>Google AI report: 240 impressions for a canonical page in a month</td><td>That page was linked in supported Google AI features under the report’s rules.</td><td>240 people read the page or 240 leads saw the business.</td></tr>
+      <tr><td>Five of twenty fixed assistant prompts cite the guide</td><td>The guide appeared in five observations in that test set.</td><td>The brand has 25% share of all AI answers.</td></tr>
+      <tr><td>GA4 records three identifiable assistant referrals and one form submission</td><td>Three sessions carried that referral source; one submitted a form.</td><td>The referral caused a qualified opportunity without checking the lead.</td></tr>
+      <tr><td>A prospect says an AI answer introduced the business</td><td>Self-reported AI influence on that journey.</td><td>The exact assistant, prompt and page are known unless they were recorded.</td></tr>
+    </tbody>
+  </table></div>
+  <p>The numbers in this table are illustrations of how to interpret records; they are not results from this site or a client. Where privacy rules or consent limit CRM linkage, keep aggregate counts and avoid joining person-level records. A useful report does not need to identify every visitor to be honest.</p>
 
   <h2 id="ninety-day-report">What I would report after 90 days</h2>
   <p>I would show the fixed prompt set’s citation frequency, Google AI report trend for the chosen pages, identifiable referral sessions, and qualified conversations. Then I would name the gaps. If citations rose but enquiries did not, I would examine the cited pages’ next step and audience fit. If enquiries rose with no AI referrer, I would treat AI influence as a hypothesis until a prospect confirms it. This makes the report useful for content decisions without selling false precision.</p>
+  <p>The report needs a baseline, a comparison period and a change log. I would show the page set at the start and end, the prompts used, assistant test dates, Search Console filters, GA4 source mapping and lead qualification rule. A chart without those details makes a trend hard to reproduce. I would also show the actual pages and queries or prompts that drove the decision, not just a sitewide total.</p>
+  <p>A monthly review can be compact: one table of observed visibility, one table of attributable visits and enquiries, and a short note on what changed. If an assistant cites an outdated guide, updating that guide may be more valuable than publishing a new “AI SEO” article. If Google AI impressions rise on pages aimed at students while commercial pages remain absent, I would change the page and topic priorities rather than celebrate the total.</p>
+
+  <h2 id="decisions">Turn imperfect data into a defensible content decision</h2>
+  <ul>
+    <li><strong>Citations without visits:</strong> inspect whether the answer already resolves the question, whether the citation is relevant, and whether the page offers a useful next step for the intended buyer.</li>
+    <li><strong>Visits without qualified enquiries:</strong> inspect audience fit, page promise, evidence, form friction and the sales handoff. Do not assume the referral source is the problem.</li>
+    <li><strong>Qualified enquiries without identifiable AI referrals:</strong> ask the prospect about discovery. Record confirmed influence and leave the remaining source unknown.</li>
+    <li><strong>No Google AI report:</strong> check feature eligibility and reporting thresholds, then use standard Search Console, fixed prompt checks and lead notes without inventing missing impression data.</li>
+    <li><strong>Sudden impression drop:</strong> check Google’s data anomalies, property and filter changes, canonical shifts and indexing before rewriting a page.</li>
+  </ul>
+  <p>The purpose of measurement is to decide which questions deserve better answers, which pages need clearer evidence and whether those changes reach the right people. I would rather make one supported update to a page used in buyer research than claim an exact “AI share of voice” that the available data cannot establish.</p>
   <p>For the GA4 mechanics, read <a href="/how-to-measure-ai-search-traffic-in-ga4/">the GA4 setup guide</a>. For a separate question about pages excluded from Google altogether, use <a href="/seo-indexing-recovery-investigation/">the indexing recovery investigation</a>.</p>
 </EditorialLayout>

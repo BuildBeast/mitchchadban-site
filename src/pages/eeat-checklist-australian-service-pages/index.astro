@@ -16,6 +16,7 @@ import EditorialLayout from '../../layouts/EditorialLayout.astro';
     { href: 'case-study', label: 'Case study: auditable evidence' },
     { href: 'article', label: 'Article: method and sources' },
     { href: 'about-contact', label: 'About, contact and policy pages' },
+    { href: 'claim-audit', label: 'Audit every claim' },
     { href: 'review', label: 'A 30-minute page review' }
   ]}
   related={[
@@ -26,6 +27,8 @@ import EditorialLayout from '../../layouts/EditorialLayout.astro';
 >
   <p slot="intro">EEAT stands for experience, expertise, authoritativeness and trustworthiness. It is a useful editorial test, not a score you can switch on with schema. Google says trust is central and that EEAT itself is not a specific ranking factor. The practical question is whether a buyer can see who does the work, how it is done, and what evidence supports the claims. See <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google’s people-first content guidance</a>.</p>
   <p>Use this checklist on actual page templates. One strong About page cannot carry every vague claim on a service page, and a testimonial cannot explain a project if the scope or permission is unclear.</p>
+  <p>For an Australian service business, I treat EEAT as a reader’s verification task. Can the visitor identify who is responsible, understand the scope of work, examine relevant examples and see the limits of each claim? A page can answer those questions without a long list of credentials. A page can also display an impressive logo wall and still leave the buyer unable to tell what the business actually did.</p>
+  <p>Google’s guidance distinguishes content that shows direct experience from content that explains expertise, and says the weight of trust is especially high for topics that can affect health, finances or safety. That makes the standard of review depend on the subject. A design portfolio needs clear attribution for the work shown. Medical, financial or legal advice needs appropriately qualified review and much more careful sourcing. A marketing site should not borrow the authority of a regulated profession it does not hold.</p>
 
   <h2 id="homepage">Homepage: make accountability visible</h2>
   <ul>
@@ -35,6 +38,9 @@ import EditorialLayout from '../../layouts/EditorialLayout.astro';
     <li>Explain how an enquiry becomes a scoped project, including who the client will speak to.</li>
   </ul>
   <p>On this site, the <a href="/">homepage</a> now links its design, SEO and marketing offers to selected projects and an enquiry path. That structure helps visitors check the claims instead of relying on a slogan.</p>
+  <h3>A homepage proof test</h3>
+  <p>Take a statement such as “We help Australian businesses grow with SEO.” The reader still needs to know what “help” means. A more useful homepage points to the service scope, an example of the work and the person responsible. If a result is highlighted, the link should lead to a case record with timeframe, baseline and role. If the business worked on a brand as a subcontractor, say so; the brand logo alone can imply an engagement that never happened directly.</p>
+  <p>Do the same for badges and numbers. “Google Partner,” “20 years of experience,” “100+ projects” and “#1 agency” are different kinds of claims. Each needs a current source or a clear counting rule. If the underlying evidence is unavailable, narrow the claim to something demonstrable, such as the actual services and selected work.</p>
 
   <h2 id="service-page">Service page: show the actual work</h2>
   <ul>
@@ -44,10 +50,23 @@ import EditorialLayout from '../../layouts/EditorialLayout.astro';
     <li>Keep credentials, partner labels and guarantees exact. If you are not licensed for a regulated activity, do not imply you are.</li>
   </ul>
   <p>For example, an Australian SEO service page should distinguish an audit from ongoing implementation, say which data access is needed, and link to a dated method or investigation. The <a href="/design-seo-and-marketing-services-australia/">Australian services page</a> is the entry point here; the <a href="/seo-indexing-recovery-investigation/">indexing investigation</a> demonstrates how a technical claim can be bounded by evidence.</p>
+  <h3>Write the offer as a buyer can evaluate it</h3>
+  <p>A strong service page answers six questions before the sales call: who the work suits, what is included, what is excluded, what the client must supply, how decisions are made, and what the next step costs in time or money. For an SEO audit, that could mean naming the access required for Search Console and analytics, the technical and content checks performed, the format of the findings and whether implementation is a separate engagement. A vague “full SEO solution” hides the most important buying questions.</p>
+  <p>Make the evidence local to the claim. Place an example of an indexing investigation next to a claim about technical diagnosis. Place a sample deliverable next to a claim about strategy. Place a client quote near the service it describes, with permission and context. A generic carousel of testimonials at the bottom of every page asks the reader to infer the relationship between the quote and the offer.</p>
+  <p>Include practical boundaries. If access is unavailable, say what can be assessed publicly and what remains uncertain. If the service involves a third-party platform, state where the provider’s control ends. If the work requires licensing or professional registration in an Australian jurisdiction, publish the accurate details and check the applicable rules before making the claim. This is especially relevant for health, finance, law, construction and regulated trades.</p>
 
   <h2 id="case-study">Case study: make the evidence auditable</h2>
   <p>A useful case study identifies the client or states why it is anonymous, your role, the initial constraint, what changed, when it changed, and what was measured. Separate client-approved outcomes from your own observations. If there is no baseline or reliable attribution, describe the work and what is known without inventing a percentage lift.</p>
   <p>A good evidence bundle may contain a redacted brief, before/after page captures, a product or design artifact, a dated analytics export, and a client-approved quote. If a quote is edited for length, retain the original approval. The <a href="/portfolio-1/">portfolio archive</a> is where these records should be attached to the relevant projects over time.</p>
+  <h3>A case study structure that survives scrutiny</h3>
+  <ol>
+    <li><strong>Context:</strong> describe the client’s market, site or product and the constraint that mattered. If anonymity is required, say which details were changed.</li>
+    <li><strong>Role:</strong> state what the author or business actually did, which collaborators were involved, and whether the work was direct or subcontracted.</li>
+    <li><strong>Method:</strong> show the diagnosis, choices rejected, work shipped and review process. Include a useful artifact where permission allows.</li>
+    <li><strong>Outcome:</strong> give the metric definition, baseline, end period and relevant caveats. Separate observation from attribution.</li>
+    <li><strong>Next steps:</strong> explain what remains unresolved and whether the result persisted long enough to assess.</li>
+  </ol>
+  <p>Suppose a page receives more organic enquiries after a redesign. The case study should show the date of the redesign, how enquiries were counted, whether tracking or paid activity changed, and the period compared. It may be fair to say the redesign coincided with an increase. It is not automatically fair to say the redesign caused every additional lead. If only the delivered page and a client testimonial are available, publish those as work evidence and leave the performance claim out.</p>
 
   <h2 id="article">Article: show method, sources and limits</h2>
   <ul>
@@ -58,9 +77,29 @@ import EditorialLayout from '../../layouts/EditorialLayout.astro';
     <li>Record what is unknown or outside the data. A Search Console count alone does not establish why a page was excluded.</li>
   </ul>
   <p>This is especially important for advice that can change. For example, Google introduced dedicated AI-feature visibility reports in Search Console in 2026. An older article saying no such report exists needs a substantive update, not just a new date. See <a href="https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports">Google’s 2026 report announcement</a> and the <a href="/measuring-ai-search-visibility-with-incomplete-data/">measurement workflow</a>.</p>
+  <h3>Show what the author knows and how</h3>
+  <p>For a technical guide, put the method near the finding. State whether the example came from an actual project, a public test or an illustration. Give the date and tool or report used when platform behaviour may change. Link to primary documentation for what the platform says, then explain which part is your own interpretation. That allows readers to disagree with the conclusion without guessing where it came from.</p>
+  <p>For a how-to article, a working example should carry the hard part of the explanation. A checklist that says “check canonicals” is less helpful than one that shows the intended canonical, the Google-selected canonical and what a mismatch would change. Screenshots should show the relevant screen and a date where the interface changes often. Alt text should describe the useful content of the image, not repeat the keyword.</p>
+  <p>Authorship is an accountability cue. A byline should lead to a real biography with relevant work and a contact path. A reviewer should be named when specialist review matters. Structured data can describe those facts, but it cannot create experience or replace visible evidence. Google’s <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">people-first guidance</a> asks who created the content, how it was made and why it exists; those questions are more useful editorially than a schema checklist alone.</p>
 
   <h2 id="about-contact">About, contact and policy pages: remove uncertainty</h2>
   <p>The About page should explain relevant experience with dates and concrete work, not a string of unsupported superlatives. Contact details should make it clear how to reach the business and what happens after an enquiry. If you collect personal information through forms or analytics, keep your privacy information accessible and accurate for your actual setup. Do not copy a generic legal template and assume it fits Australian requirements.</p>
+  <p>On About, connect the person’s experience to the services offered. Name prior roles accurately and distinguish employment from client work. On Contact, provide a working form or other current method, explain expected response times only if they are reliable, and test the submission flow. On policy pages, describe actual data collection, cookies and service terms rather than pasting a template. If a business changes its analytics, forms or payment process, review these pages as part of the release.</p>
+  <p>For local services, location claims need the same care. “Serving Sydney” can mean an office there, a mobile team that visits, or remote work for Sydney clients. State the actual arrangement. A list of suburb pages with the same generic copy and no local delivery evidence gives visitors little reason to trust the claim. A clear service-area statement and relevant examples are more useful.</p>
+
+  <h2 id="claim-audit">Audit every claim before publishing</h2>
+  <p>I make a claim inventory for each commercial template. The editor copies each claim into a sheet, records what evidence supports it, who owns the evidence, when it was last checked and what wording is safe. The outcome is one of four decisions: publish with proof, publish with narrower wording, hold pending verification, or remove. This is especially valuable when a designer, writer and business owner touch the same page at different times.</p>
+  <div class="table-scroll"><table class="table-ctm">
+    <thead><tr><th>Claim</th><th>Evidence to request</th><th>Safer page treatment</th></tr></thead>
+    <tbody>
+      <tr><td>“We doubled leads”</td><td>Definition, baseline, end period, source and tracking changes.</td><td>Show the dated method and measured result, or describe the work without a numerical outcome.</td></tr>
+      <tr><td>“Trusted by Brand X”</td><td>Permission, nature of the relationship and work performed.</td><td>Name the role precisely; do not imply an endorsement from a logo alone.</td></tr>
+      <tr><td>“Certified specialist”</td><td>Current issuing body, credential and scope.</td><td>Link to the credential and avoid extending it to unrelated services.</td></tr>
+      <tr><td>“Best” or “guaranteed”</td><td>Objective basis and terms a buyer can inspect.</td><td>Use a specific, supportable promise about process or deliverables.</td></tr>
+      <tr><td>Customer testimonial</td><td>Authenticity, approval and relevant context.</td><td>Keep the wording faithful and identify what the quote actually addresses.</td></tr>
+    </tbody>
+  </table></div>
+  <p>This is also an Australian advertising issue, not only an SEO preference. The <a href="https://www.accc.gov.au/business/advertising-and-promotions/false-or-misleading-claims">ACCC’s guidance on false or misleading claims</a> says businesses need reasonable grounds for product and service claims and calls out testimonials and qualifications. An SEO checklist cannot replace legal advice for a particular claim, but it can make the evidence review routine before a claim goes live.</p>
 
   <h2 id="review">A 30-minute page review</h2>
   <ol>
@@ -70,5 +109,6 @@ import EditorialLayout from '../../layouts/EditorialLayout.astro';
     <li>Check that citations, bylines, dates, links and structured data match the visible page.</li>
     <li>Schedule a review when the offer, product, platform guidance or evidence changes. Record the substantive change in the article or internal editorial log.</li>
   </ol>
+  <p>To make that half hour count, I start with the most commercially important service page and assign each issue an owner. The writer can clarify scope, the subject expert can verify the method, the business owner can approve evidence and the developer can fix broken links or mismatched schema. I then check the live page after publication. A draft that passed review but deployed with missing proof links has not passed the buyer’s test.</p>
   <p>The goal is a site that a buyer can verify. For broader SEO checks beyond EEAT, use <a href="/the-seo-audit-checklist-australian-businesses-actually-need/">the Australian SEO audit checklist</a>.</p>
 </EditorialLayout>
