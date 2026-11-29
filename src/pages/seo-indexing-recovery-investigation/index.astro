@@ -6,21 +6,35 @@ import EditorialLayout from '../../layouts/EditorialLayout.astro';
   title="An indexing drop is a diagnosis, not a redirect project"
   description="A dated, first-hand investigation of a Search Console indexing decline: what the counts showed, what the live site checks proved, and which questions remained open."
   slug="seo-indexing-recovery-investigation"
-  category="SEO · Field notes"
+  image="/images/The-Indexing-Crime-Scene.jpg"
+  imageAlt="Investigators reviewing noindex, canonical and 404 evidence on an indexing case board"
+  imageWidth={800}
+  imageHeight={600}
+  sections={[
+    { href: 'timeline', label: 'The timeline and its limits' },
+    { href: 'live-checks', label: 'What the live checks proved' },
+    { href: 'decision-log', label: 'The decision log' },
+    { href: 'recovery-sequence', label: 'The recovery sequence' }
+  ]}
+  related={[
+    { href: '/the-seo-audit-checklist-australian-businesses-actually-need/', label: 'The SEO Audit Checklist Australian Businesses Need' },
+    { href: '/technical-seo-checklist-plain-english/', label: 'Technical SEO Checklist in Plain English' },
+    { href: '/measuring-ai-search-visibility-with-incomplete-data/', label: 'Measuring AI Search Visibility with Incomplete Data' }
+  ]}
 >
-  <p>When Search Console’s indexed count falls, it is tempting to change redirects, canonicals or every page at once. I investigated a decline on this site in November 2026. The useful lesson was less dramatic: separate aggregate charts from URL-level evidence, check the live delivery path, then fix only what the evidence supports.</p>
-  <div class="editorial-note"><strong>Scope of this case:</strong> The Search Console counts and URL Inspection findings below were supplied by the site owner on 21 November 2026. HTTP checks, sitemap validation and a local build were recorded in the site’s dated investigation. This article reports that snapshot; it does not claim a later recovery or a verified production deployment.</div>
+  <p slot="intro">When Search Console’s indexed count falls, it is tempting to change redirects, canonicals or every page at once. I investigated a decline on this site in November 2026. The useful lesson was less dramatic: separate aggregate charts from URL-level evidence, check the live delivery path, then fix only what the evidence supports.</p>
+  <blockquote><p><strong>Scope of this case:</strong> The Search Console counts and URL Inspection findings below were supplied by the site owner on 21 November 2026. HTTP checks, sitemap validation and a local build were recorded in the site’s dated investigation. This article reports that snapshot; it does not claim a later recovery or a verified production deployment.</p></blockquote>
 
-  <h2>The timeline, with its limits</h2>
+  <h2 id="timeline">The timeline, with its limits</h2>
   <p>The owner’s Search Console snapshots showed 140 indexed URLs on 17 October, 111 on 27 October and 86 on 16 November: a net fall of 54. In the same intervals, “Crawled – currently not indexed” rose from 55 to 91, then to 135. The timing makes reclassification a strong lead. It is not a one-for-one reconciliation: reports can overlap, pages can enter and leave categories, and aggregate totals do not identify the exact URLs that dropped.</p>
   <p>Eight priority URLs were inspected by the owner. All eight showed “URL is not on Google.” Seven showed no referring sitemap; the eighth returned a Search Console processing error. Those results established the URLs’ reported status on that date. They did not prove why Google excluded them or that all eight had been indexed before the drop.</p>
 
-  <h2>The live checks narrowed the problem</h2>
+  <h2 id="live-checks">The live checks narrowed the problem</h2>
   <p>The 21 November HTTP checks found a 200 robots file allowing crawling, a working <code>/sitemap-index.xml</code> and child sitemap, and 200 responses with self-canonicals and no accidental noindex on sampled commercial and bilingual pages. The child sitemap contained 144 main-domain URLs. A local Astro build reproduced the sitemap files. No broad robots, canonical or server-availability regression was demonstrated by those checks.</p>
   <p>There was one specific configuration issue: Search Console still had an obsolete <code>/sitemap.xml</code> submission, which returned 404, while the generated and robots-declared entry point was <code>/sitemap-index.xml</code>. The owner’s historical result for the correct index was stale, so a fresh Search Console fetch was needed before judging current processing. Google describes a sitemap as a discovery aid, not an indexing guarantee; correcting a submission cannot compel inclusion. See <a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview">Google’s sitemap guidance</a>.</p>
 
-  <h2>The decision log</h2>
-  <div class="table-scroll"><table>
+  <h2 id="decision-log">The decision log</h2>
+  <div class="table-scroll"><table class="table-ctm">
     <thead><tr><th>Question</th><th>Evidence on 21 November</th><th>Decision</th></tr></thead>
     <tbody>
       <tr><td>Was the whole site blocked?</td><td>Sampled pages and robots were accessible; no broad noindex found.</td><td>Do not make a sitewide emergency code change.</td></tr>
@@ -30,7 +44,7 @@ import EditorialLayout from '../../layouts/EditorialLayout.astro';
     </tbody>
   </table></div>
 
-  <h2>The recovery sequence I would use</h2>
+  <h2 id="recovery-sequence">The recovery sequence I would use</h2>
   <ol>
     <li><strong>Freeze the baseline.</strong> Export the Page indexing chart and affected URL lists with dates. Keep domains and subdomains separate.</li>
     <li><strong>Inspect a small priority sample.</strong> For each important URL, record Google-selected canonical, last crawl, referring sitemap and exact indexing reason. Repeat after any change.</li>

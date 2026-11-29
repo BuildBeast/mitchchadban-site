@@ -6,12 +6,26 @@ import EditorialLayout from '../../layouts/EditorialLayout.astro';
   title="How I measure AI search visibility when the data is incomplete"
   description="A practical measurement workflow that combines Search Console, GA4, citation checks and lead quality without pretending any one report shows the whole picture."
   slug="measuring-ai-search-visibility-with-incomplete-data"
-  category="AI search · Measurement"
+  image="/images/The-Analytics-Blindfold-mentions-citations-rankings.jpg"
+  imageAlt="An analyst with an Analytics blindfold beside dashboard data and AI citation examples"
+  imageWidth={1535}
+  imageHeight={1024}
+  sections={[
+    { href: 'four-signals', label: 'Four separate signals' },
+    { href: 'repeatable-baseline', label: 'Build a repeatable baseline' },
+    { href: 'evidence-ledger', label: 'A weekly evidence ledger' },
+    { href: 'ninety-day-report', label: 'What to report after 90 days' }
+  ]}
+  related={[
+    { href: '/how-to-measure-ai-search-traffic-in-ga4/', label: 'How to Measure AI Search Traffic in GA4' },
+    { href: '/ai-citation-tracking-for-small-businesses-how-to-measure-ai-search-visibility/', label: 'AI Citation Tracking for Small Businesses' },
+    { href: '/seo-indexing-recovery-investigation/', label: 'An Indexing Drop: The Dated Investigation' }
+  ]}
 >
-  <p>“Are we showing up in AI answers?” sounds like a dashboard question. It is actually four questions: are our pages visible, are they cited, do people visit, and do those visits lead to useful conversations? Each needs a different observation. I use a small evidence ledger so a citation screenshot never gets reported as pipeline, and a referral click never becomes a claim about total AI exposure.</p>
+  <p slot="intro">“Are we showing up in AI answers?” sounds like a dashboard question. It is actually four questions: are our pages visible, are they cited, do people visit, and do those visits lead to useful conversations? Each needs a different observation. I use a small evidence ledger so a citation screenshot never gets reported as pipeline, and a referral click never becomes a claim about total AI exposure.</p>
 
-  <h2>Start with four separate signals</h2>
-  <div class="table-scroll"><table>
+  <h2 id="four-signals">Start with four separate signals</h2>
+  <div class="table-scroll"><table class="table-ctm">
     <thead><tr><th>Signal</th><th>Where I look</th><th>What it can establish</th></tr></thead>
     <tbody>
       <tr><td>Google AI visibility</td><td>Search Console’s generative AI performance reports</td><td>Reported impressions and the pages, countries and dates shown in Google’s AI features. It is not a complete count of all AI systems.</td></tr>
@@ -22,7 +36,7 @@ import EditorialLayout from '../../layouts/EditorialLayout.astro';
   </table></div>
   <p>Google introduced dedicated generative AI performance reports in Search Console in 2026 and said the rollout reached all websites by 31 August. The reports cover Google Search and Discover AI features; they do not measure ChatGPT or every exposure inside other assistants. See <a href="https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports">Google’s announcement</a> and its <a href="https://support.google.com/webmasters/answer/16984139">Search report documentation</a>. Google says a missing report usually means the site has not received enough qualifying impressions. Record that limitation rather than estimating impressions from ordinary web search clicks.</p>
 
-  <h2>Build a baseline you can repeat</h2>
+  <h2 id="repeatable-baseline">Build a baseline you can repeat</h2>
   <ol>
     <li><strong>Choose a fixed page set.</strong> Include the commercial pages and a few supporting articles that answer the same buyer problem. Keep the URL list stable for a quarter.</li>
     <li><strong>Choose a fixed prompt set.</strong> Write 10–20 real buyer questions across discovery, comparison and decision stages. Record the exact wording, location, assistant, date and whether your domain was linked, named without a link, or absent.</li>
@@ -32,11 +46,11 @@ import EditorialLayout from '../../layouts/EditorialLayout.astro';
   </ol>
   <p>For GA4 setup details, see <a href="https://support.google.com/analytics/answer/11242841">Google’s traffic-source guidance</a>. GA4’s Direct channel is not a safe proxy for AI influence: it also covers visits without usable referral or campaign information. <a href="https://support.google.com/analytics/answer/15258820">Google’s direct traffic explanation</a> is a useful check when numbers look surprisingly large.</p>
 
-  <h2>A weekly evidence ledger</h2>
+  <h2 id="evidence-ledger">A weekly evidence ledger</h2>
   <p>My minimum sheet has these columns: date, prompt or source, target URL, observation, screenshot or report link, geography, lead ID where consent and policy allow, and confidence. A line might read: “29 Nov, AU, prompt ‘SEO consultant for Australian SaaS’, ChatGPT cited /seo-for-saas-startups/, screenshot saved, no visit attribution, observed once.” Another might read: “GA4, chatgpt.com referral, /pricing/, one enquiry, discovery source unconfirmed.” Those are different findings.</p>
   <p>Summarise in three tiers: <strong>observed visibility</strong> (report impressions and citations), <strong>measured traffic</strong> (sessions with known sources), and <strong>confirmed business impact</strong> (qualified leads with a supported source). Never add the tiers into one “AI traffic” total. A change in prompts, assistant model, Search Console reporting or landing-page URLs should be noted beside the trend.</p>
 
-  <h2>What I would report after 90 days</h2>
+  <h2 id="ninety-day-report">What I would report after 90 days</h2>
   <p>I would show the fixed prompt set’s citation frequency, Google AI report trend for the chosen pages, identifiable referral sessions, and qualified conversations. Then I would name the gaps. If citations rose but enquiries did not, I would examine the cited pages’ next step and audience fit. If enquiries rose with no AI referrer, I would treat AI influence as a hypothesis until a prospect confirms it. This makes the report useful for content decisions without selling false precision.</p>
   <p>For the GA4 mechanics, read <a href="/how-to-measure-ai-search-traffic-in-ga4/">the GA4 setup guide</a>. For a separate question about pages excluded from Google altogether, use <a href="/seo-indexing-recovery-investigation/">the indexing recovery investigation</a>.</p>
 </EditorialLayout>

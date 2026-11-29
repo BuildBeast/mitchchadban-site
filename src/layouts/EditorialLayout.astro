@@ -1,8 +1,20 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 
-type Props = { title: string; description: string; slug: string; category: string; updated?: string };
-const { title, description, slug, category, updated = '2026-11-29' } = Astro.props;
+type Link = { href: string; label: string };
+type Props = {
+  title: string;
+  description: string;
+  slug: string;
+  image: string;
+  imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
+  sections: Link[];
+  related: Link[];
+  updated?: string;
+};
+const { title, description, slug, image, imageAlt, imageWidth, imageHeight, sections, related, updated = '2026-11-29' } = Astro.props;
 const url = `https://mitchchadban.com/${slug}/`;
 const schema = {
   '@context': 'https://schema.org',
@@ -21,20 +33,38 @@ const schema = {
 
 <BaseLayout title={`${title} | Mitch Chadban`} description={description} canonical={url} ogType="article">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
-  <article class="editorial-article">
-    <div class="editorial-article__inner">
-      <nav class="editorial-article__crumb" aria-label="Breadcrumb"><a href="/blogs-resources/">Blog archive</a> / {category}</nav>
-      <header class="editorial-article__header">
-        <p class="editorial-article__eyebrow">{category}</p>
-        <h1>{title}</h1>
-        <p class="editorial-article__dek">{description}</p>
-        <p class="editorial-article__meta">By <a href="/about/">Mitch Chadban</a> · Published <time datetime="2026-11-29">29 November 2026</time>{updated !== '2026-11-29' && <> · Updated <time datetime={updated}>{updated}</time></>}</p>
-      </header>
-      <div class="editorial-article__content"><slot /></div>
-      <footer class="editorial-article__footer">
-        <p>Need help applying this to your site? <a href="/contact-form/">Tell me what you are working on</a>.</p>
-        <a href="/blogs-resources/">← Back to the blog archive</a>
-      </footer>
+  <article class="service-ctm blog-ctm">
+    <div class="service-ctm__body">
+      <p style="font-size: 13px; color: #888; margin: 0 0 12px; letter-spacing: 0.02em;">
+        By <strong><a href="/about/">Mitch Chadban</a></strong> — SEO &amp; Marketing Strategist, Australia | Published <time datetime="2026-11-29">29 November 2026</time>{updated !== '2026-11-29' && <> | Updated <time datetime={updated}>{updated}</time></>}
+      </p>
+      <h1>{title}</h1>
+      <blockquote><p><strong>{description}</strong></p></blockquote>
+      <slot name="intro" />
+      <div class="img-full-ctm">
+        <img src={image} alt={imageAlt} loading="lazy" decoding="async" width={imageWidth} height={imageHeight} />
+      </div>
+      <details class="blog-menu" open>
+        <summary class="blog-menu__header">
+          <span class="blog-menu__title">On this page</span>
+          <span aria-hidden="true" class="blog-menu__toggle"></span>
+        </summary>
+        <div class="blog-menu__body">
+          {sections.map((section) => <a class="blog-menu__item" href={`#${section.href}`}>{section.label}</a>)}
+        </div>
+      </details>
+      <slot />
+      <p>Need help applying this to your site? Tell me what you are working on.</p>
+      <a href="/contact-form/"><div class="custom-btn"><b>Discuss your project</b></div></a>
+      <div class="further-reading-ctm">
+        <h4 class="further-reading-ctm__title">Further Reading</h4>
+        <ul class="further-reading-ctm__list">
+          {related.map((link) => <li class="further-reading-ctm__item"><a class="further-reading-ctm__link" href={link.href}>{link.label}</a></li>)}
+          <li class="further-reading-ctm__item"><a class="further-reading-ctm__link" href="/blogs-resources/">Browse the blog archive</a></li>
+        </ul>
+      </div>
     </div>
+    <br />
+    <br />
   </article>
 </BaseLayout>

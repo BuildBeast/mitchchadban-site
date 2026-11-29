@@ -6,12 +6,28 @@ import EditorialLayout from '../../layouts/EditorialLayout.astro';
   title="An EEAT checklist for Australian service pages"
   description="A page-by-page implementation guide for showing real experience, clear accountability and verifiable proof on an Australian service business website."
   slug="eeat-checklist-australian-service-pages"
-  category="SEO · Australian businesses"
+  image="/images/The-Trust-Blueprint.jpg"
+  imageAlt="Two advisers reviewing a blueprint of experience, credentials, content and trust"
+  imageWidth={1672}
+  imageHeight={941}
+  sections={[
+    { href: 'homepage', label: 'Homepage: accountability' },
+    { href: 'service-page', label: 'Service page: the actual work' },
+    { href: 'case-study', label: 'Case study: auditable evidence' },
+    { href: 'article', label: 'Article: method and sources' },
+    { href: 'about-contact', label: 'About, contact and policy pages' },
+    { href: 'review', label: 'A 30-minute page review' }
+  ]}
+  related={[
+    { href: '/best-ways-to-build-e-e-a-t-in-2026/', label: 'Best Ways to Build E-E-A-T in 2026' },
+    { href: '/the-seo-audit-checklist-australian-businesses-actually-need/', label: 'The SEO Audit Checklist Australian Businesses Need' },
+    { href: '/seo-indexing-recovery-investigation/', label: 'An Indexing Drop: The Dated Investigation' }
+  ]}
 >
-  <p>EEAT stands for experience, expertise, authoritativeness and trustworthiness. It is a useful editorial test, not a score you can switch on with schema. Google says trust is central and that EEAT itself is not a specific ranking factor. The practical question is whether a buyer can see who does the work, how it is done, and what evidence supports the claims. See <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google’s people-first content guidance</a>.</p>
+  <p slot="intro">EEAT stands for experience, expertise, authoritativeness and trustworthiness. It is a useful editorial test, not a score you can switch on with schema. Google says trust is central and that EEAT itself is not a specific ranking factor. The practical question is whether a buyer can see who does the work, how it is done, and what evidence supports the claims. See <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google’s people-first content guidance</a>.</p>
   <p>Use this checklist on actual page templates. One strong About page cannot carry every vague claim on a service page, and a testimonial cannot explain a project if the scope or permission is unclear.</p>
 
-  <h2>Homepage: make accountability visible</h2>
+  <h2 id="homepage">Homepage: make accountability visible</h2>
   <ul>
     <li>Name the person or business, the services and the Australian audience in plain language.</li>
     <li>Link to an About page, service details, selected work and a real contact method.</li>
@@ -20,7 +36,7 @@ import EditorialLayout from '../../layouts/EditorialLayout.astro';
   </ul>
   <p>On this site, the <a href="/">homepage</a> now links its design, SEO and marketing offers to selected projects and an enquiry path. That structure helps visitors check the claims instead of relying on a slogan.</p>
 
-  <h2>Service page: show the actual work</h2>
+  <h2 id="service-page">Service page: show the actual work</h2>
   <ul>
     <li>State who the service is for, the problem it solves, the deliverables and what affects scope or price.</li>
     <li>Describe the sequence of discovery, work, review and handover. Name any client inputs needed.</li>
@@ -29,11 +45,11 @@ import EditorialLayout from '../../layouts/EditorialLayout.astro';
   </ul>
   <p>For example, an Australian SEO service page should distinguish an audit from ongoing implementation, say which data access is needed, and link to a dated method or investigation. The <a href="/design-seo-and-marketing-services-australia/">Australian services page</a> is the entry point here; the <a href="/seo-indexing-recovery-investigation/">indexing investigation</a> demonstrates how a technical claim can be bounded by evidence.</p>
 
-  <h2>Case study: make the evidence auditable</h2>
+  <h2 id="case-study">Case study: make the evidence auditable</h2>
   <p>A useful case study identifies the client or states why it is anonymous, your role, the initial constraint, what changed, when it changed, and what was measured. Separate client-approved outcomes from your own observations. If there is no baseline or reliable attribution, describe the work and what is known without inventing a percentage lift.</p>
   <p>A good evidence bundle may contain a redacted brief, before/after page captures, a product or design artifact, a dated analytics export, and a client-approved quote. If a quote is edited for length, retain the original approval. The <a href="/portfolio-1/">portfolio archive</a> is where these records should be attached to the relevant projects over time.</p>
 
-  <h2>Article: show method, sources and limits</h2>
+  <h2 id="article">Article: show method, sources and limits</h2>
   <ul>
     <li>Give the author’s name and a working biography relevant to the topic.</li>
     <li>Date the article accurately and change the “updated” date only when the substance changes.</li>
@@ -43,10 +59,10 @@ import EditorialLayout from '../../layouts/EditorialLayout.astro';
   </ul>
   <p>This is especially important for advice that can change. For example, Google introduced dedicated AI-feature visibility reports in Search Console in 2026. An older article saying no such report exists needs a substantive update, not just a new date. See <a href="https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports">Google’s 2026 report announcement</a> and the <a href="/measuring-ai-search-visibility-with-incomplete-data/">measurement workflow</a>.</p>
 
-  <h2>About, contact and policy pages: remove uncertainty</h2>
+  <h2 id="about-contact">About, contact and policy pages: remove uncertainty</h2>
   <p>The About page should explain relevant experience with dates and concrete work, not a string of unsupported superlatives. Contact details should make it clear how to reach the business and what happens after an enquiry. If you collect personal information through forms or analytics, keep your privacy information accessible and accurate for your actual setup. Do not copy a generic legal template and assume it fits Australian requirements.</p>
 
-  <h2>A 30-minute page review</h2>
+  <h2 id="review">A 30-minute page review</h2>
   <ol>
     <li>Choose one money page and highlight every claim about experience, outcomes, speed, price or expertise.</li>
     <li>For each claim, add a proof link, narrow the wording, or remove it.</li>
