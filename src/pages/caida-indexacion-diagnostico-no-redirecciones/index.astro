@@ -1,0 +1,89 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+---
+
+<EditorialLayout
+  locale="es"
+  title="Una caída de indexación exige un diagnóstico, no redirecciones masivas"
+  description="Investigación documentada de una caída de indexación: cómo leer los datos de Search Console, comprobar las URL y decidir qué corregir sin atribuir causas que no están demostradas."
+  slug="caida-indexacion-diagnostico-no-redirecciones"
+  alternateSlug="seo-indexing-recovery-investigation"
+  image="/images/The-Indexing-Crime-Scene.jpg"
+  imageAlt="Investigadores revisando indicios de noindex, canonicals y errores 404 en un caso de indexación"
+  imageWidth={800}
+  imageHeight={600}
+  sections={[
+    { href: 'cronologia', label: 'Cronología y límites' },
+    { href: 'comprobaciones', label: 'Qué demostraron las comprobaciones' },
+    { href: 'decisiones', label: 'Registro de decisiones' },
+    { href: 'url', label: 'Diagnóstico por URL' },
+    { href: 'recuperacion', label: 'Secuencia de recuperación' },
+    { href: 'verificacion', label: 'Cómo verificar el resultado' }
+  ]}
+  related={[
+    { href: '/checklist-de-auditoria-seo-para-empresas-en-espana/', label: 'Checklist de auditoría SEO para empresas en España' },
+    { href: '/checklist-de-seo-tecnico-en-lenguaje-claro/', label: 'Checklist de SEO técnico en lenguaje claro' },
+    { href: '/como-medir-visibilidad-busqueda-ia-datos-incompletos/', label: 'Medir la visibilidad en búsquedas con IA' }
+  ]}
+>
+  <p slot="intro">Cuando baja el número de páginas indexadas en Search Console, una reacción habitual es cambiar redirecciones, canonicals y contenido a la vez. Eso complica el diagnóstico. En noviembre de 2026 investigué una caída en esta misma web. El caso muestra cómo separar una señal agregada de las pruebas por URL, comprobar la entrega real de las páginas y limitar cada cambio a un problema demostrado.</p>
+
+  <blockquote><p><strong>Alcance del caso:</strong> los recuentos de Search Console y las inspecciones de URL los facilitó el propietario del sitio el 21 de noviembre de 2026. Las respuestas HTTP, los sitemaps y la compilación local se comprobaron en una investigación fechada. Es un caso australiano, presentado en español como método de diagnóstico; las cifras no describen una web española ni acreditan una recuperación posterior.</p></blockquote>
+
+  <h2 id="cronologia">La cronología y lo que no permite concluir</h2>
+  <p>Las capturas de Search Console mostraban 140 URL indexadas el 17 de octubre, 111 el 27 de octubre y 86 el 16 de noviembre: 54 menos entre la primera y la última fecha. En esos periodos, la categoría «Rastreada: actualmente sin indexar» pasó de 55 a 91 y después a 135. La coincidencia temporal hace razonable investigar esa categoría. No permite afirmar que sean exactamente las 54 URL que desaparecieron del recuento: los conjuntos pueden variar, unas páginas entran mientras otras salen y la gráfica no identifica movimientos individuales.</p>
+  <p>El propietario inspeccionó ocho URL prioritarias. Search Console indicó «La URL no está en Google» para las ocho. En siete no detectó un sitemap de referencia; la octava devolvió un error de procesamiento en la herramienta. La inspección confirma el estado comunicado en esa fecha, pero no demuestra que las ocho estuvieran indexadas antes ni explica por sí sola el motivo de exclusión.</p>
+  <p>Antes de analizar una gráfica como esta, anoto la propiedad, el intervalo y el alcance de URL. Una propiedad de dominio puede incluir subdominios; una propiedad de prefijo tiene un alcance distinto. También comparo la fecha del último rastreo con la del cambio realizado. Si el arreglo se publicó después de la última visita de Googlebot, la inspección aún no evalúa ese arreglo. Google explica en su <a href="https://developers.google.com/search/help/debug?hl=es">guía de depuración</a> que los informes pueden seguir mostrando un problema hasta que vuelva a rastrear la página.</p>
+  <h3>El descenso de 54 URL no equivale a 54 páginas comerciales perdidas</h3>
+  <p>La resta es correcta; la interpretación necesita más trabajo. Podría haber URL retiradas a propósito, variantes consolidadas bajo otra canonical, páginas nuevas que se incorporaron durante el mismo periodo o páginas sin valor comercial. Para reconstruir el cambio, guardaría exportaciones fechadas de las páginas indexadas y excluidas, normalizaría las URL y compararía los conjuntos. Después agruparía las diferencias por plantilla, idioma, fecha de publicación e importancia para el negocio.</p>
+  <p>Si no existe una exportación histórica por URL, lo dejaría escrito y trabajaría con una muestra actual. No presentaría la lista de URL hoy excluidas como si fuera una lista demostrada de URL desindexadas en octubre. Esa precisión afecta a la solución: una causa de plantilla justifica una corrección común; problemas distintos requieren decisiones distintas.</p>
+
+  <h2 id="comprobaciones">Qué demostraron las comprobaciones del sitio</h2>
+  <p>El 21 de noviembre, <code>robots.txt</code> respondía con 200 y permitía el rastreo; <code>/sitemap-index.xml</code> y su sitemap hijo funcionaban; las páginas comerciales y bilingües muestreadas respondían con 200, canonical propia y sin un <code>noindex</code> accidental. El sitemap hijo contenía 144 URL del dominio principal. La compilación local de Astro reprodujo esos archivos. En la muestra no se demostró un bloqueo general por robots, canonical o disponibilidad del servidor.</p>
+  <p>Sí apareció un problema concreto de configuración: Search Console conservaba una antigua solicitud de <code>/sitemap.xml</code>, que respondía con 404. El punto de entrada generado y declarado en robots era <code>/sitemap-index.xml</code>. El resultado histórico de este último en Search Console estaba desactualizado, por lo que hacía falta comprobar una lectura nueva antes de juzgar su procesamiento actual. Google recuerda que <a href="https://developers.google.com/search/help/crawling-index-faq?hl=es">un sitemap ayuda a descubrir páginas, pero no garantiza su indexación</a>.</p>
+  <p>Que el sitemap abra en el navegador prueba su disponibilidad en ese momento. No demuestra que Search Console lo haya leído recientemente, aceptado todos los sitemaps hijos o indexado todas las URL. Revisaría en la propiedad correcta la dirección enviada, última lectura, estado de obtención, sitemaps secundarios y número de URL descubiertas. Después compararía algunas URL del XML con las canonical que emiten las páginas.</p>
+  <h3>La elegibilidad se comprueba paso a paso</h3>
+  <p>Para cada página muestreada sigo la cadena completa: un enlace interno o sitemap permite descubrirla; la respuesta HTTP es estable y adecuada; robots permite rastrearla; ni cabeceras ni HTML aplican <code>noindex</code>; la canonical apunta a la URL que realmente debe indexarse; y el contenido renderizado resuelve la intención del visitante. Superar estas comprobaciones permite considerar la página para el índice. No obliga a Google a seleccionarla.</p>
+  <p>Una respuesta 200 puntual tampoco descarta fallos intermitentes. Si una plantilla o CDN devuelve errores 5xx en algunos momentos, consultaría los registros del servidor y las estadísticas de rastreo. Si el contenido depende de JavaScript, compararía el HTML inicial con la vista renderizada de Inspección de URL. Si una página devuelve 200 pero en realidad muestra un error, investigaría un «soft 404». La <a href="https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors?hl=es">documentación de problemas de rastreo</a> explica estos casos.</p>
+
+  <h2 id="decisiones">Un registro de decisiones evita arreglos improvisados</h2>
+  <div class="table-scroll"><table class="table-ctm">
+    <thead><tr><th>Pregunta</th><th>Prueba disponible el 21 de noviembre</th><th>Decisión prudente</th></tr></thead>
+    <tbody>
+      <tr><td>¿Está bloqueado todo el sitio?</td><td>Robots y páginas muestreadas accesibles; sin noindex general.</td><td>No lanzar un cambio de código de emergencia para todo el sitio.</td></tr>
+      <tr><td>¿Está limpia la señal del sitemap?</td><td>XML actual correcto; antigua URL enviada devuelve 404.</td><td>Enviar el índice vigente en la propiedad correcta y verificar una lectura nueva.</td></tr>
+      <tr><td>¿Qué páginas perdieron indexación?</td><td>Recuentos agregados y exclusiones actuales; falta un estado histórico por URL.</td><td>Pedir inspecciones y exportaciones fechadas antes de asignar una causa.</td></tr>
+      <tr><td>¿Explica la limpieza anterior la caída?</td><td>Dos rutas de Tribal Habits se retiraron deliberadamente en agosto.</td><td>Mantener la retirada; se desconoce su estado en octubre y no explican por sí solas 54 URL netas.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="url">Diagnosticar cada URL antes de tocar una plantilla</h2>
+  <p>Uso una hoja con una fila por URL prioritaria: dirección, función comercial, canonical deseada, código HTTP, robots, meta robots o cabecera, presencia en sitemap, enlaces internos, último rastreo, canonical elegida por Google, motivo de Search Console, fecha de comprobación y acción propuesta. Compartir esa tabla con desarrollo y contenido evita que cada equipo actúe sobre una interpretación distinta.</p>
+  <div class="table-scroll"><table class="table-ctm">
+    <thead><tr><th>Patrón observado</th><th>Siguiente comprobación</th><th>Posible actuación</th></tr></thead>
+    <tbody>
+      <tr><td>Bloqueo, noindex o fallo HTTP</td><td>Comparar respuesta real, reglas, renderizado y último rastreo.</td><td>Reparar el defecto confirmado y solicitar una nueva validación cuando proceda.</td></tr>
+      <tr><td>Otra canonical seleccionada</td><td>Comparar propósito, contenido, enlaces y señales canonical de ambas URL.</td><td>Consolidar duplicados o diferenciar páginas que sí tienen una función propia.</td></tr>
+      <tr><td>Rastreada sin indexar</td><td>Revisar valor, duplicación, navegación y cobertura de la necesidad del usuario.</td><td>Mejorar una página prioritaria con una carencia concreta; retirar o unir las que no aportan una función distinta.</td></tr>
+      <tr><td>Descubierta sin indexar</td><td>Revisar enlazado, frescura del sitemap, fiabilidad del servidor y demanda de rastreo.</td><td>Corregir descubrimiento y entrega antes de ordenar una reescritura de contenido.</td></tr>
+      <tr><td>404 o 410 intencional</td><td>Confirmar si existe un sustituto cercano y qué enlaces siguen apuntando a la URL.</td><td>Actualizar enlaces; redirigir solo si el destino satisface la misma intención.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Por eso no convertiría todas las URL excluidas en redirecciones hacia la portada. Una redirección tiene sentido si una página se movió o existe un reemplazo realmente equivalente. Una página retirada puede permanecer como 404 o 410. Google explica que para la indexación trata ambas respuestas de forma similar en su <a href="https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors?hl=es">guía de errores</a>.</p>
+  <p>La muestra debe servir para tomar decisiones: páginas de servicio valiosas, páginas que antes recibían impresiones de búsquedas relevantes y ejemplos de cada plantilla excluida. Incluiría también retiradas intencionales como grupo de control. Si diez URL muestran el mismo fallo de plantilla, investigaría la plantilla. Si los motivos difieren, evitaría una solución única.</p>
+
+  <h2 id="recuperacion">La secuencia de recuperación que seguiría</h2>
+  <ol>
+    <li><strong>Congelar la línea base:</strong> exportar gráficas y listados con fecha, propiedad y alcance. Separar dominio principal y subdominios.</li>
+    <li><strong>Inspeccionar una muestra prioritaria:</strong> anotar estado exacto, último rastreo, canonical elegida por Google y sitemap de referencia.</li>
+    <li><strong>Comprobar elegibilidad en directo:</strong> código, robots, noindex, canonical, contenido renderizado, enlaces y ruta real del XML.</li>
+    <li><strong>Corregir fallos demostrados:</strong> en este caso, la solicitud obsoleta del sitemap era una acción concreta dentro de Search Console; el contenido requería pruebas por página.</li>
+    <li><strong>Separar resultados:</strong> revisar indexación de la muestra, impresiones y clics relevantes, y consultas comerciales. Un recuento mayor no es automáticamente un mejor resultado.</li>
+  </ol>
+  <p>Registraría cada cambio con URL o plantilla afectada, fecha, identificador de despliegue, efecto esperado y fecha de revisión. Si Google aún no ha vuelto a rastrear la página, esperaría antes de evaluar el arreglo. Si ya la rastreó y sigue excluida, revisaría la hipótesis en lugar de pulsar repetidamente «Solicitar indexación».</p>
+
+  <h2 id="verificacion">Verificar la recuperación por página y por negocio</h2>
+  <p>Para un conjunto fijo de URL importantes, compararía estado inicial y posterior, fecha de rastreo, canonical elegida y motivo de exclusión. Después miraría impresiones, clics y consultas en periodos comparables. Las tendencias pueden cambiar por demanda o retrasos de datos; una subida o bajada a corto plazo no prueba que la corrección haya sido la causa.</p>
+  <p>Mi regla práctica: si una página comercial antes excluida pasa a estar indexada y recibe impresiones pertinentes, hay evidencia de recuperación técnica para esa página. Si aumenta el recuento por páginas de archivo mientras las comerciales siguen ausentes, el problema importante continúa. Si el sitemap se procesa pero las exclusiones persisten, el descubrimiento era solo una parte del diagnóstico.</p>
+  <p>En el momento de publicación del caso no había pruebas aportadas de que se hubiera sustituido la solicitud antigua del sitemap ni de que alguna URL excluida hubiera vuelto al índice. Ese es el límite honesto de la investigación del 21 de noviembre. Para ampliar la revisión, consulta la <a href="/checklist-de-auditoria-seo-para-empresas-en-espana/">checklist de auditoría SEO</a>.</p>
+</EditorialLayout>

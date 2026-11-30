@@ -13,30 +13,43 @@ type Props = {
   sections: Link[];
   related: Link[];
   updated?: string;
+  locale?: 'en-AU' | 'es';
+  alternateSlug?: string;
 };
-const { title, description, slug, image, imageAlt, imageWidth, imageHeight, sections, related, updated = '2026-11-29' } = Astro.props;
+const { title, description, slug, image, imageAlt, imageWidth, imageHeight, sections, related, locale = 'en-AU', alternateSlug } = Astro.props;
+const spanish = locale === 'es';
+const published = spanish ? '2026-11-30' : '2026-11-29';
+const updated = Astro.props.updated ?? published;
 const url = `https://mitchchadban.com/${slug}/`;
+const alternateUrl = alternateSlug ? `https://mitchchadban.com/${alternateSlug}/` : null;
+const englishUrl = spanish ? alternateUrl : url;
+const spanishUrl = spanish ? url : alternateUrl;
+const alternates = englishUrl && spanishUrl ? [
+  { lang: 'en-AU', href: englishUrl },
+  { lang: 'es', href: spanishUrl },
+  { lang: 'x-default', href: englishUrl }
+] : [];
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   '@id': `${url}#article`,
   headline: title,
   description,
-  datePublished: '2026-11-29',
+  datePublished: published,
   dateModified: updated,
-  inLanguage: 'en-AU',
+  inLanguage: spanish ? 'es-ES' : 'en-AU',
   author: { '@id': 'https://mitchchadban.com/#person' },
   publisher: { '@id': 'https://mitchchadban.com/#person' },
   mainEntityOfPage: { '@id': url }
 };
 ---
 
-<BaseLayout title={`${title} | Mitch Chadban`} description={description} canonical={url} ogType="article">
+<BaseLayout title={`${title} | Mitch Chadban`} description={description} canonical={url} ogType="article" lang={locale} alternates={alternates}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
   <article class="service-ctm blog-ctm">
     <div class="service-ctm__body">
       <p style="font-size: 13px; color: #888; margin: 0 0 12px; letter-spacing: 0.02em;">
-        By <strong><a href="/about/">Mitch Chadban</a></strong> — SEO &amp; Marketing Strategist, Australia | Published <time datetime="2026-11-29">29 November 2026</time>{updated !== '2026-11-29' && <> | Updated <time datetime={updated}>{updated}</time></>}
+        {spanish ? <>Por <strong><a href="/acerca-de/">Mitch Chadban</a></strong> — Estrategia SEO y marketing | Publicado <time datetime={published}>30 de noviembre de 2026</time>{updated !== published && <> | Actualizado <time datetime={updated}>{updated}</time></>}</> : <>By <strong><a href="/about/">Mitch Chadban</a></strong> — SEO &amp; Marketing Strategist, Australia | Published <time datetime={published}>29 November 2026</time>{updated !== published && <> | Updated <time datetime={updated}>{updated}</time></>}</>}
       </p>
       <h1>{title}</h1>
       <blockquote><p><strong>{description}</strong></p></blockquote>
@@ -46,7 +59,7 @@ const schema = {
       </div>
       <details class="blog-menu" open>
         <summary class="blog-menu__header">
-          <span class="blog-menu__title">On this page</span>
+          <span class="blog-menu__title">{spanish ? 'En esta página' : 'On this page'}</span>
           <span aria-hidden="true" class="blog-menu__toggle"></span>
         </summary>
         <div class="blog-menu__body">
@@ -54,13 +67,13 @@ const schema = {
         </div>
       </details>
       <slot />
-      <p>Need help applying this to your site? Tell me what you are working on.</p>
-      <a href="/contact-form/"><div class="custom-btn"><b>Discuss your project</b></div></a>
+      <p>{spanish ? '¿Quieres aplicar estas ideas a tu web? Cuéntame en qué estás trabajando.' : 'Need help applying this to your site? Tell me what you are working on.'}</p>
+      <a href={spanish ? '/contacto/' : '/contact-form/'}><div class="custom-btn"><b>{spanish ? 'Hablemos de tu proyecto' : 'Discuss your project'}</b></div></a>
       <div class="further-reading-ctm">
-        <h4 class="further-reading-ctm__title">Further Reading</h4>
+        <h4 class="further-reading-ctm__title">{spanish ? 'Más lecturas' : 'Further Reading'}</h4>
         <ul class="further-reading-ctm__list">
           {related.map((link) => <li class="further-reading-ctm__item"><a class="further-reading-ctm__link" href={link.href}>{link.label}</a></li>)}
-          <li class="further-reading-ctm__item"><a class="further-reading-ctm__link" href="/blogs-resources/">Browse the blog archive</a></li>
+          <li class="further-reading-ctm__item"><a class="further-reading-ctm__link" href={spanish ? '/es/blog/' : '/blogs-resources/'}>{spanish ? 'Ver el archivo del blog' : 'Browse the blog archive'}</a></li>
         </ul>
       </div>
     </div>

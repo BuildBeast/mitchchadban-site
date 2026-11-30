@@ -1,0 +1,95 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+---
+
+<EditorialLayout
+  locale="es"
+  title="Cómo medir la visibilidad en búsquedas con IA cuando faltan datos"
+  description="Un método para combinar los informes de IA de Search Console, comprobaciones de citas, referencias en GA4 y oportunidades comerciales sin fingir una precisión inexistente."
+  slug="como-medir-visibilidad-busqueda-ia-datos-incompletos"
+  alternateSlug="measuring-ai-search-visibility-with-incomplete-data"
+  image="/images/The-Analytics-Blindfold-mentions-citations-rankings.jpg"
+  imageAlt="Analista ante un panel que separa menciones, citas, visitas y resultados de negocio en búsquedas con IA"
+  imageWidth={1535}
+  imageHeight={1024}
+  sections={[
+    { href: 'senales', label: 'Cuatro señales distintas' },
+    { href: 'base', label: 'Crear una línea base' },
+    { href: 'limites', label: 'Leer bien cada informe' },
+    { href: 'registro', label: 'Registro semanal de pruebas' },
+    { href: 'noventa-dias', label: 'Informe de 90 días' },
+    { href: 'decisiones', label: 'Decisiones con datos incompletos' }
+  ]}
+  related={[
+    { href: '/como-medir-el-trafico-de-busqueda-con-ia-en-ga4/', label: 'Cómo medir el tráfico de búsqueda con IA en GA4' },
+    { href: '/seguimiento-de-citas-de-ia-para-pequenas-empresas/', label: 'Seguimiento de citas de IA para pequeñas empresas' },
+    { href: '/caida-indexacion-diagnostico-no-redirecciones/', label: 'Una caída de indexación exige un diagnóstico' }
+  ]}
+>
+  <p slot="intro">«¿Aparecemos en las respuestas de IA?» parece una pregunta para un dashboard. En realidad encierra cuatro preguntas: ¿se muestran nuestras páginas?, ¿las citan los asistentes?, ¿llegan visitas reconocibles?, ¿esas visitas se convierten en conversaciones útiles? Cada respuesta necesita una observación diferente. Uso un registro de pruebas pequeño para que una captura de pantalla no acabe presentada como pipeline y una visita referida no se convierta en una cifra inventada de exposición total.</p>
+
+  <h2 id="senales">Empezar por cuatro señales que no son intercambiables</h2>
+  <div class="table-scroll"><table class="table-ctm">
+    <thead><tr><th>Señal</th><th>Dónde observarla</th><th>Qué puede demostrar</th></tr></thead>
+    <tbody>
+      <tr><td>Visibilidad en IA de Google</td><td>Informes de rendimiento de IA generativa en Search Console</td><td>Impresiones de funciones compatibles, páginas, países y fechas; no la exposición en todos los asistentes.</td></tr>
+      <tr><td>Citas en asistentes</td><td>Pruebas manuales repetibles con preguntas fijas</td><td>Que una URL apareció para una pregunta, plataforma y momento concretos.</td></tr>
+      <tr><td>Visitas referidas</td><td>Fuente/medio de sesión y página de destino en GA4</td><td>Sesiones que conservaron información de referencia identificable.</td></tr>
+      <tr><td>Valor comercial</td><td>Formulario, CRM y notas de ventas</td><td>Si hubo una necesidad real, encaje con la oferta y avance comercial.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Google introdujo informes específicos de IA generativa en Search Console en 2026 y comunicó que el despliegue mundial estaba completo el 31 de agosto. El <a href="https://support.google.com/webmasters/answer/16984139?hl=es">informe de Búsqueda</a> cubre funciones compatibles de Google, como AI Overviews y AI Mode; Discover dispone de un informe aparte. No mide las menciones en ChatGPT, Perplexity o todos los asistentes. Si el informe no aparece, Google indica que normalmente faltan impresiones suficientes para mostrarlo. No estimaría esas impresiones a partir de clics de búsqueda convencional.</p>
+  <p>Los denominadores también difieren. Una impresión del informe significa que se mostró un enlace bajo sus reglas. Una cita manual es una observación en un entorno de prueba. Una sesión de GA4 requiere que la persona llegue al sitio con datos identificables. Un lead cualificado exige una definición comercial. No calcularía una tasa de conversión entre esas capas si no puedo conectar de forma legítima las observaciones.</p>
+  <p>Antes de construir un cuadro de mando, escribo la decisión que debe facilitar. Contenido necesita saber qué páginas responden a preguntas de compradores. Ventas quiere saber si llegan consultas con buen encaje. Dirección necesita decidir si merece la pena invertir otro trimestre. Un mismo informe puede servir a todos, siempre que cada cifra conserve su significado.</p>
+
+  <h2 id="base">Crear una línea base que se pueda repetir</h2>
+  <ol>
+    <li><strong>Fijar un conjunto de páginas:</strong> incluir páginas comerciales y artículos que responden a los mismos problemas de compra. Mantener las URL estables durante un trimestre.</li>
+    <li><strong>Fijar preguntas:</strong> redactar entre 10 y 20 preguntas reales de descubrimiento, comparación y decisión. Guardar la redacción exacta.</li>
+    <li><strong>Exportar los informes de Google:</strong> registrar impresiones y páginas por mes; separar Búsqueda y Discover, países y dispositivos cuando sean relevantes.</li>
+    <li><strong>Revisar GA4:</strong> cruzar fuente/medio de sesión con página de destino y conservar los valores originales de referencia.</li>
+    <li><strong>Cerrar el ciclo de consultas:</strong> preguntar «¿Cómo nos conociste?» o anotar la respuesta durante la cualificación, sin sustituir las palabras del cliente por una etiqueta conveniente.</li>
+  </ol>
+  <h3>Diseñar preguntas alrededor del trabajo del comprador</h3>
+  <p>Divido las preguntas en tres grupos. Las de descubrimiento describen un problema sin nombrar solución: «¿Cómo investigar una caída de indexación en una web de servicios?». Las de comparación piden criterios para elegir entre enfoques o proveedores. Las de decisión preguntan qué pruebas solicitar antes de contratar. Mantengo una conversación nueva para cada prueba cuando sea posible y anoto plataforma, fecha, configuración geográfica, URL citadas y captura o exportación. Una pregunta escrita para forzar el nombre de la marca apenas aporta información sobre descubrimiento real.</p>
+  <p>También registro las respuestas sin enlaces, las menciones de marca sin cita y las páginas de terceros citadas. Si un asistente responde cinco de veinte preguntas con enlaces a una guía nuestra, el dato es «5/20 en esta batería de pruebas», con fechas y preguntas disponibles. No es «25 % de cuota en todas las respuestas de IA». Una segunda ejecución puede mostrar cuánto varían las respuestas incluso sin cambiar la web.</p>
+  <p>Para GA4, la <a href="https://support.google.com/analytics/answer/11242841?hl=es">documentación de fuentes de tráfico</a> ayuda a interpretar fuente y medio. El tráfico «Direct» no equivale a influencia de IA: también incluye visitas sin información de campaña o referencia utilizable. La <a href="https://support.google.com/analytics/answer/15258820?hl=es">explicación de Google sobre tráfico directo</a> ayuda a evitar esa atribución automática.</p>
+
+  <h2 id="limites">Leer cada informe dentro de sus límites</h2>
+  <h3>Search Console: funciones compatibles de Google</h3>
+  <p>El informe de IA generativa de Búsqueda permite examinar impresiones por página, país, fecha y dispositivo. Sus datos de página se asignan normalmente a la URL canónica. Antes de decir que una página «desapareció», revisaría si cambió la canonical, la propiedad o un filtro. Mantendría separados los datos de IA generativa, el rendimiento de búsqueda convencional y el informe de Discover.</p>
+  <p>Los cambios de registro pueden parecer cambios de rendimiento. La <a href="https://support.google.com/webmasters/answer/6211453?hl=es">página de anomalías de Search Console</a> documenta una incidencia que redujo las impresiones registradas de IA generativa del 9 al 11 de noviembre de 2026. Si analizo noviembre, anoto ese intervalo antes de atribuir el descenso a una actualización editorial.</p>
+  <h3>GA4: sesiones que conservaron una fuente reconocible</h3>
+  <p>Reviso los valores brutos detrás de cualquier agrupación llamada «referencias de IA». Los dominios pueden cambiar, un navegador integrado puede modificar la referencia y una redirección puede perderla. Mantengo una tabla con cada dominio incluido, motivo y fecha de incorporación. Si cambia la regla de agrupación, recalculo periodos anteriores con el mismo criterio o marco la discontinuidad.</p>
+  <p>Un visitante puede leer una respuesta de IA, buscar la marca después y enviar un formulario desde otro dispositivo. Ese recorrido es plausible, pero GA4 no lo demuestra. Preguntar a la persona cómo encontró el negocio aporta una señal más fuerte de influencia; aun así, quizás no identifique el asistente, la pregunta o la página exacta. Conservo «origen desconocido» como categoría válida.</p>
+  <h3>CRM: definir «cualificado» antes de mirar los resultados</h3>
+  <p>En servicios, definiría una consulta cualificada por mercado objetivo, proyecto relevante, papel de la persona y plazo o presupuesto viable. En SaaS podrían importar tamaño de empresa, caso de uso y encaje técnico. Pactaría esa regla antes de revisar los contactos. Separaría solicitud, lead cualificado, reunión celebrada y oportunidad creada. Un aumento de formularios sin encaje no prueba que la visibilidad esté atrayendo compradores.</p>
+
+  <h2 id="registro">Un registro semanal de pruebas</h2>
+  <p>Mi hoja mínima tiene fecha, pregunta o fuente, URL objetivo, observación, captura o informe, país, plataforma, identificador de lead cuando se permite, y grado de confianza. Un ejemplo ilustrativo sería: «30 nov.; España; pregunta sobre consultoría SEO para SaaS; ChatGPT citó una guía; captura guardada; visita no atribuible». Otro: «GA4 registró una referencia desde chatgpt.com a la página de servicios; llegó un formulario; origen declarado por la persona pendiente». Son hallazgos distintos.</p>
+  <p>Resumo en tres niveles: <strong>visibilidad observada</strong> (impresiones y citas), <strong>tráfico medido</strong> (sesiones con fuente identificada) e <strong>impacto comercial confirmado</strong> (leads con encaje y origen sustentado). No sumo las tres capas para crear un total de «tráfico de IA».</p>
+  <div class="table-scroll"><table class="table-ctm">
+    <thead><tr><th>Registro ilustrativo</th><th>Conclusión admisible</th><th>Salto injustificado</th></tr></thead>
+    <tbody>
+      <tr><td>240 impresiones mensuales en un informe de IA de Google</td><td>Se mostró el enlace de esa URL bajo las reglas del informe.</td><td>240 personas leyeron la página o solicitaron información.</td></tr>
+      <tr><td>Citas en 5 de 20 preguntas fijas</td><td>La guía apareció en cinco observaciones de esa prueba.</td><td>La marca domina el 25 % de todas las respuestas de IA.</td></tr>
+      <tr><td>Tres referencias identificadas y un formulario</td><td>Hubo tres sesiones con esa referencia; una terminó en envío.</td><td>Se generó una oportunidad cualificada sin comprobar el contacto.</td></tr>
+      <tr><td>Una persona dice que conoció la empresa en un asistente</td><td>Influencia declarada por la persona en ese recorrido.</td><td>Se conocen la pregunta y URL exactas si no se registraron.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Las cifras de la tabla son ejemplos para interpretar registros, no resultados de este sitio ni de un cliente. Cuando las reglas de privacidad o el consentimiento impiden unir datos personales, mantengo recuentos agregados. Un informe honesto no necesita identificar a cada visitante.</p>
+
+  <h2 id="noventa-dias">Qué incluiría en un informe de 90 días</h2>
+  <p>Mostraría la frecuencia de citas en el conjunto fijo de preguntas, la tendencia del informe de Google para las páginas elegidas, las sesiones referidas identificables y las conversaciones cualificadas. Añadiría la línea base, periodo comparado, lista de páginas, filtros de Search Console, reglas de GA4 y definición del lead. Sin esos detalles, un gráfico bonito es difícil de reproducir.</p>
+  <p>Si crecen las citas pero no las consultas, revisaría el siguiente paso y el encaje de las páginas citadas. Si aumentan las consultas sin referencias de IA, trataría la influencia de asistentes como hipótesis hasta que alguna persona la confirmara. Si la IA cita una guía obsoleta, actualizar esa guía puede ser más útil que publicar otro artículo genérico. Y si las impresiones crecen solo en páginas dirigidas a estudiantes mientras las comerciales siguen ausentes, cambiaría prioridades antes de celebrar el total.</p>
+
+  <h2 id="decisiones">Tomar decisiones defendibles con datos imperfectos</h2>
+  <ul>
+    <li><strong>Citas sin visitas:</strong> comprobar si la respuesta ya resuelve la pregunta, si la cita es pertinente y si la página ofrece un siguiente paso útil.</li>
+    <li><strong>Visitas sin consultas cualificadas:</strong> revisar audiencia, promesa, pruebas, formulario y traspaso a ventas.</li>
+    <li><strong>Consultas sin referencia identificable:</strong> preguntar por el descubrimiento y dejar el resto como origen desconocido.</li>
+    <li><strong>Informe de Google ausente:</strong> comprobar elegibilidad y umbrales; trabajar con las señales disponibles sin inventar impresiones.</li>
+    <li><strong>Descenso brusco:</strong> revisar anomalías del producto, filtros, canonical e indexación antes de reescribir páginas.</li>
+  </ul>
+  <p>La medición sirve para decidir qué preguntas merecen una respuesta mejor, qué páginas necesitan pruebas más claras y si esos cambios llegan a las personas adecuadas. Prefiero una mejora sustentada de una página útil a una cifra exacta de «cuota de IA» que los datos disponibles no pueden demostrar. Para configurar el análisis de visitas, consulta la <a href="/como-medir-el-trafico-de-busqueda-con-ia-en-ga4/">guía de GA4</a>.</p>
+</EditorialLayout>
