@@ -5,7 +5,7 @@
    ========================================= */
 
 :root {
-  --mc-green: #00c853;
+  --mc-green: #14a44d;
 }
 
 /* Skip-to-content link: visible only on keyboard focus */
@@ -46,6 +46,22 @@ main {
   padding-top: 72px;
 }
 
+/* Homepage only: swap the body's own green "overscroll floor" for white so
+   it doesn't show through once main/.mc-home-brief go transparent below. */
+body:has(#c2Hero) {
+  background: #fff !important;
+}
+
+/* Let the homepage's ambient green glow (fixed, behind header) show through
+   continuously from the hero down to the footer — no opaque white panels
+   anywhere in between, so there's no seam at any section boundary. */
+body:has(#c2Hero) main,
+body:has(#c2Hero) .mc-home-brief {
+  background: transparent;
+  position: relative;
+  z-index: 1;
+}
+
 /* Fixed glass header */
 .header-web,
 .header-mob {
@@ -61,8 +77,8 @@ main {
   background: rgba(255,255,255,.52) !important;
   backdrop-filter: blur(18px) saturate(160%) !important;
   -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
-  border-bottom: 1px solid rgba(0,200,83,.22) !important;
-  box-shadow: 0 8px 32px rgba(0,0,0,.045) !important;
+  border-bottom: 1px solid rgba(20, 164, 77,.22) !important;
+  box-shadow: 0 8px 32px rgba(20, 164, 77,.045) !important;
 }
 
 .header-web::before {
@@ -118,18 +134,19 @@ footer {
    pages. Matches the case-study/site aesthetic.
    ========================================= */
 .mc-proof {
-  max-width: 800px;
-  margin: 2rem auto;
-  padding: 1.5rem 1.75rem;
-  background: #fff;
-  border: 1px solid rgba(0, 200, 83, .22);
+  width: 100%;
+  margin: 2rem 0;
+  padding: 2.25rem 2rem;
+  box-sizing: border-box;
+  background: var(--mc-cream, #f8faf7);
+  border: 1px solid rgba(20, 164, 77, .22);
   border-left: 4px solid var(--mc-green);
-  border-radius: 10px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, .045);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(20, 164, 77, .06);
 }
 
 .mc-proof__label {
-  margin: 0 0 1rem;
+  margin: 0 0 1.5rem;
   font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -141,36 +158,51 @@ footer {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.75rem;
 }
 
 .mc-proof__stat {
   display: flex;
   flex-direction: column;
+  padding: 1.25rem 1.1rem;
+  background: rgba(20, 164, 77, .06);
+  border: 1px solid rgba(20, 164, 77, .16);
+  border-radius: 14px;
+  transition: transform .18s ease, background .18s ease, border-color .18s ease;
+}
+
+.mc-proof__stat:hover {
+  transform: translateY(-2px);
+  background: rgba(20, 164, 77, .10);
+  border-color: rgba(20, 164, 77, .35);
 }
 
 .mc-proof__num {
-  font-size: 1.6rem;
+  font-size: 1.7rem;
   font-weight: 800;
   line-height: 1.1;
-  color: #111;
+  color: var(--mc-green);
 }
 
 .mc-proof__lbl {
-  margin-top: 0.25rem;
+  margin-top: 0.4rem;
   font-size: 0.82rem;
   line-height: 1.35;
-  color: #555;
+  color: var(--mc-ink, #14a44d);
 }
 
 .mc-proof__link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
   font-weight: 700;
   color: var(--mc-green);
   text-decoration: none;
+  transition: gap .18s ease;
 }
 
 .mc-proof__link:hover {
+  gap: .65rem;
   text-decoration: underline;
 }
 
@@ -194,7 +226,7 @@ footer {
 .mc-home-brief,
 .mc-commercial-page {
   background: #fff;
-  color: #111;
+  color: #14a44d;
   padding: 5rem 1.5rem 6rem;
 }
 
@@ -279,31 +311,96 @@ footer {
 .mc-home-brief .custom-btn,
 .mc-commercial-page .custom-btn {
   display: inline-block;
-  padding: .85rem 1.15rem;
-  background: var(--mc-green);
-  color: #111;
+  padding: .85rem 1.3rem;
+  background: linear-gradient(180deg, var(--mc-green) 0%, var(--mc-green-strong, #14a44d) 100%);
+  color: #fff;
   font-weight: 800;
   text-decoration: none;
   border-radius: 999px;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.mc-home-brief .custom-btn:hover,
+.mc-commercial-page .custom-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(20, 164, 77, .28);
 }
 
 .mc-text-link {
-  color: #111;
+  color: var(--mc-ink, #14a44d);
   font-weight: 800;
   text-underline-offset: 3px;
+}
+
+/* Outlined-pill variant: matches the hero's "Español" / "Email me" treatment */
+.mc-text-link--pill {
+  display: inline-flex;
+  align-items: center;
+  padding: .85rem 1.3rem;
+  border: 1px solid var(--mc-green);
+  border-radius: 999px;
+  color: var(--mc-green);
+  text-decoration: none;
+  transition: background .18s ease, transform .18s ease;
+}
+
+.mc-text-link--pill:hover {
+  background: rgba(20, 164, 77, .08);
+  transform: translateY(-2px);
 }
 
 .mc-home-brief__grid,
 .mc-commercial-page__cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  margin: 0 0 3rem;
-  background: rgba(0, 0, 0, .16);
-  border: 1px solid rgba(0, 0, 0, .16);
+  gap: 1.25rem;
+  margin: 0 0 3.5rem;
 }
 
-.mc-home-brief__grid article,
+.mc-commercial-page__cards {
+  gap: 1px;
+  background: rgba(20, 164, 77, .16);
+  border: 1px solid rgba(20, 164, 77, .16);
+}
+
+.mc-home-brief__grid article {
+  min-height: 220px;
+  padding: 2rem 1.75rem;
+  background: linear-gradient(160deg, var(--mc-green) 0%, var(--mc-green-strong, #14a44d) 100%);
+  color: #fff;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  border: 1px solid transparent;
+}
+
+.mc-home-brief__grid article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(20, 164, 77, .28);
+}
+
+.mc-home-brief__grid article h2 {
+  color: #fff !important;
+}
+
+.mc-home-brief__grid article p {
+  color: rgba(255, 255, 255, .92);
+  flex: 1;
+}
+
+.mc-home-brief__grid article .mc-text-link {
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  transition: gap .18s ease;
+}
+
+.mc-home-brief__grid article .mc-text-link:hover {
+  gap: .65rem;
+}
+
 .mc-commercial-page__cards article {
   min-height: 220px;
   padding: 1.5rem;
@@ -329,19 +426,45 @@ footer {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 3rem;
-  padding: 3rem 0 0;
-  border-top: 1px solid rgba(0, 0, 0, .16);
+  padding: 3.5rem 0 0;
+  border-top: 1px solid rgba(20, 164, 77, .16);
 }
 
 .mc-home-brief__bottom ol,
 .mc-commercial-page__split ol {
   margin: 0;
-  padding-left: 1.25rem;
+  padding-left: 0;
+  list-style: none;
+  counter-reset: mc-step;
+  display: grid;
+  gap: 1.25rem;
 }
 
 .mc-home-brief__bottom li,
 .mc-commercial-page__split li {
-  margin-bottom: 1rem;
+  position: relative;
+  margin-bottom: 0;
+  padding-left: 2.75rem;
+  counter-increment: mc-step;
+}
+
+.mc-home-brief__bottom li::before,
+.mc-commercial-page__split li::before {
+  content: counter(mc-step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 164, 77, .10);
+  border: 1px solid rgba(20, 164, 77, .35);
+  border-radius: 999px;
+  color: var(--mc-green);
+  font-weight: 800;
+  font-size: .85rem;
 }
 
 .mc-commercial-page {
@@ -371,8 +494,8 @@ footer {
   display: grid;
   gap: 1px;
   margin-top: 1.5rem;
-  background: rgba(0, 0, 0, .16);
-  border: 1px solid rgba(0, 0, 0, .16);
+  background: rgba(20, 164, 77, .16);
+  border: 1px solid rgba(20, 164, 77, .16);
 }
 
 .mc-commercial-page__evidence a {
@@ -380,7 +503,7 @@ footer {
   gap: .35rem;
   padding: 1.25rem 1.5rem;
   background: #fff;
-  color: #111;
+  color: #14a44d;
   text-decoration: none;
 }
 
@@ -389,13 +512,13 @@ footer {
 }
 
 .mc-commercial-page__evidence span {
-  color: #555;
+  color: rgba(20, 164, 77, .72);
   line-height: 1.5;
 }
 
 .mc-commercial-page__cta {
   padding: 2rem;
-  background: #f4f4f4;
+  background: var(--mc-soft, rgba(20,164,77,.08));
 }
 
 .mc-commercial-page__cta p:not(.mc-eyebrow) {

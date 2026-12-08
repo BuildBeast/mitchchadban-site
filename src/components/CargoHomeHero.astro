@@ -1,13 +1,15 @@
 ---
 ---
 
+<!--  Lava lamp canvas (single) — spans the full page height, not just
+      the hero, so the ambient blobs float behind every section down to
+      the footer instead of stopping at the bottom of #c2Hero.  -->
+<canvas aria-hidden="true" id="mcLava"></canvas>
+
+<!--  Optional: extra "mouse halo" layer (driven by CSS vars)  -->
+<div aria-hidden="true" class="lava-follow" style="--mx: 644.1328125000003px; --my: 220.92187500000009px;"></div>
+
 <div class="c2-hero" id="c2Hero">
-  <!--  Lava lamp canvas (single)  -->
-  <canvas aria-hidden="true" height="1464" id="mcLava" style="width: 1339px; height: 732px;" width="2678"></canvas>
-
-  <!--  Optional: extra “mouse halo” layer (driven by CSS vars)  -->
-  <div aria-hidden="true" class="lava-follow" style="--mx: 644.1328125000003px; --my: 220.92187500000009px;">    </div>
-
   <div class="c2-hero__inner">
     <div class="c2-hero__top">
       <h1 class="c2-hero__pill">Mitch Chadban</h1>
@@ -60,176 +62,189 @@
   </div>
 
   <script>
-    (() => {
-      // Remove any legacy full-page wrapper you no longer use
-      const oldBg = document.getElementById("mc-bg");
-      if (oldBg) oldBg.remove();
+    (() => {
+      // Remove any legacy full-page wrapper you no longer use
+      const oldBg = document.getElementById("mc-bg");
+      if (oldBg) oldBg.remove();
 
-      const hero = document.getElementById("c2Hero");
-      const c = document.getElementById("mcLava");
-      if (!hero || !c) return;
+      const c = document.getElementById("mcLava");
+      if (!c) return;
 
-      // Respect reduced motion
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      // Respect reduced motion
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-      const ctx = c.getContext("2d", { alpha: true });
-      let w = 0, h = 0, dpr = 1;
+      const ctx = c.getContext("2d", { alpha: true });
+      let w = 0, h = 0, dpr = 1;
 
-      function resize(){
-        dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
-        w = hero.clientWidth;
-        h = hero.clientHeight;
+      // Sized to the full document height (not just the hero), so the
+      // blobs float behind every section down to the footer.
+      function resize(){
+        dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+        w = document.documentElement.clientWidth;
+        h = document.documentElement.scrollHeight;
 
-        c.width  = Math.floor(w * dpr);
-        c.height = Math.floor(h * dpr);
-        c.style.width = w + "px";
-        c.style.height = h + "px";
+        // Safari caps a single canvas dimension around 16384px — on a very
+        // long page at dpr 2 that's reachable, so back off dpr rather than
+        // silently fail to render.
+        while (h * dpr > 15000 && dpr > 1) dpr -= 0.5;
 
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
+        c.width  = Math.floor(w * dpr);
+        c.height = Math.floor(h * dpr);
+        c.style.width = w + "px";
+        c.style.height = h + "px";
 
-      const ro = new ResizeObserver(resize);
-      ro.observe(hero);
-      window.addEventListener("resize", resize, { passive:true });
-      resize();
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
 
-      // Mouse tracking relative to hero
-      const mouse = { x: w*0.5, y: h*0.5, tx: w*0.5, ty: h*0.5, active:false };
+      const ro = new ResizeObserver(resize);
+      ro.observe(document.body);
+      window.addEventListener("resize", resize, { passive:true });
+      resize();
 
-      function setMouse(e){
-        const r = hero.getBoundingClientRect();
-        mouse.tx = e.clientX - r.left;
-        mouse.ty = e.clientY - r.top;
-        mouse.active = true;
-      }
+      // Mouse tracking in full-document (page) coordinates
+      const mouse = { x: w*0.5, y: h*0.5, tx: w*0.5, ty: h*0.5, active:false };
 
-      hero.addEventListener("pointermove", setMouse, { passive:true });
-      hero.addEventListener("pointerenter", setMouse, { passive:true });
-      hero.addEventListener("pointerleave", () => { mouse.active = false; }, { passive:true });
+      function setMouse(e){
+        mouse.tx = e.pageX;
+        mouse.ty = e.pageY;
+        mouse.active = true;
+      }
 
-      // Blobs
-      const GREEN = "rgba(0,200,83,";
-      const blobCount = 10;
+      window.addEventListener("pointermove", setMouse, { passive:true });
+      window.addEventListener("pointerleave", () => { mouse.active = false; }, { passive:true });
 
-      function rand(min,max){ return min + Math.random()*(max-min); }
+      // Blobs — count scales with page height so a long page gets blobs
+      // spread the whole way down, not just a handful clustered near the top.
+      const GREEN = "rgba(20,164,77,";
+      const blobCount = Math.max(16, Math.min(28, Math.round(h / 220)));
 
-      const blobs = Array.from({length: blobCount}, () => {
-        const r = rand(Math.min(w,h)*0.10, Math.min(w,h)*0.20);
-        return {
-          x: rand(0,w), y: rand(0,h),
-          vx: rand(-0.35,0.35), vy: rand(-0.35,0.35),
-          r,
-          seed: Math.random()*1000
-        };
-      });
+      function rand(min,max){ return min + Math.random()*(max-min); }
 
-      function drawBlob(x,y,r,alpha){
-        const g = ctx.createRadialGradient(x,y, r*0.10, x,y, r);
-        g.addColorStop(0, `${GREEN}${alpha})`);
-        g.addColorStop(1, `${GREEN}0)`);
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(x,y,r,0,Math.PI*2);
-        ctx.fill();
-      }
+      const blobs = Array.from({length: blobCount}, (_, i) => {
+        const r = rand(Math.min(w, h / 6) * 0.10, Math.min(w, h / 6) * 0.22);
+        return {
+          x: rand(0,w),
+          // Spread initial y across the full document height in bands so
+          // blobs don't bunch up near the top before they've had time to drift.
+          y: (h / blobCount) * i + rand(-h * 0.03, h * 0.03),
+          vx: rand(-0.35,0.35), vy: rand(-0.35,0.35),
+          r,
+          seed: Math.random()*1000
+        };
+      });
 
-      let t = 0;
+      function drawBlob(x,y,r,alpha){
+        const g = ctx.createRadialGradient(x,y, r*0.10, x,y, r);
+        g.addColorStop(0, `${GREEN}${alpha})`);
+        g.addColorStop(1, `${GREEN}0)`);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(x,y,r,0,Math.PI*2);
+        ctx.fill();
+      }
 
-      function tick(){
-        t += 0.008;
+      let t = 0;
 
-        // Ease mouse for nicer lag
-        mouse.x += (mouse.tx - mouse.x) * 0.08;
-        mouse.y += (mouse.ty - mouse.y) * 0.08;
+      function tick(){
+        t += 0.008;
 
-        ctx.clearRect(0,0,w,h);
+        // Ease mouse for nicer lag
+        mouse.x += (mouse.tx - mouse.x) * 0.08;
+        mouse.y += (mouse.ty - mouse.y) * 0.08;
 
-        // Soft base haze
-        ctx.globalCompositeOperation = "source-over";
-        drawBlob(w*0.35, h*0.55, Math.min(w,h)*0.42, 0.10);
-        drawBlob(w*0.72, h*0.45, Math.min(w,h)*0.38, 0.08);
+        ctx.clearRect(0,0,w,h);
 
-        // Blobs: additive + blur to merge
-        ctx.globalCompositeOperation = "screen";
-        ctx.filter = "blur(18px)";
+        // Soft base haze, spread down the full page rather than clustered
+        // around one spot near the middle.
+        ctx.globalCompositeOperation = "source-over";
+        drawBlob(w*0.30, h*0.06, w*0.45, 0.09);
+        drawBlob(w*0.72, h*0.22, w*0.40, 0.08);
+        drawBlob(w*0.35, h*0.45, w*0.42, 0.10);
+        drawBlob(w*0.75, h*0.62, w*0.40, 0.08);
+        drawBlob(w*0.28, h*0.80, w*0.42, 0.09);
+        drawBlob(w*0.68, h*0.95, w*0.40, 0.08);
 
-        for (const b of blobs){
-          // organic drift
-          b.x += b.vx + Math.sin(t + b.seed) * 0.12;
-          b.y += b.vy + Math.cos(t + b.seed) * 0.12;
+        // Blobs: additive + blur to merge
+        ctx.globalCompositeOperation = "screen";
+        ctx.filter = "blur(18px)";
 
-          // wrap edges
-          if (b.x < -b.r) b.x = w + b.r;
-          if (b.x > w + b.r) b.x = -b.r;
-          if (b.y < -b.r) b.y = h + b.r;
-          if (b.y > h + b.r) b.y = -b.r;
+        for (const b of blobs){
+          // organic drift
+          b.x += b.vx + Math.sin(t + b.seed) * 0.12;
+          b.y += b.vy + Math.cos(t + b.seed) * 0.12;
 
-          // attraction to mouse (only when active)
-          if (mouse.active){
-            const dx = mouse.x - b.x;
-            const dy = mouse.y - b.y;
-            const dist = Math.hypot(dx,dy) || 1;
+          // wrap edges
+          if (b.x < -b.r) b.x = w + b.r;
+          if (b.x > w + b.r) b.x = -b.r;
+          if (b.y < -b.r) b.y = h + b.r;
+          if (b.y > h + b.r) b.y = -b.r;
 
-            const pullRadius = 520;
-            if (dist < pullRadius){
-              const pull = (1 - dist/pullRadius) * 0.22;
-              b.vx += (dx / dist) * pull * 0.02;
-              b.vy += (dy / dist) * pull * 0.02;
-            }
-          }
+          // attraction to mouse (only when active)
+          if (mouse.active){
+            const dx = mouse.x - b.x;
+            const dy = mouse.y - b.y;
+            const dist = Math.hypot(dx,dy) || 1;
 
-          // damping
-          b.vx *= 0.985;
-          b.vy *= 0.985;
+            const pullRadius = 520;
+            if (dist < pullRadius){
+              const pull = (1 - dist/pullRadius) * 0.22;
+              b.vx += (dx / dist) * pull * 0.02;
+              b.vy += (dy / dist) * pull * 0.02;
+            }
+          }
 
-          // draw
-          const pulse = 1 + Math.sin(t*1.8 + b.seed) * 0.05;
-          drawBlob(b.x, b.y, b.r * pulse, 0.22);
-        }
+          // damping
+          b.vx *= 0.985;
+          b.vy *= 0.985;
 
-        ctx.filter = "none";
-        ctx.globalCompositeOperation = "source-over";
+          // draw
+          const pulse = 1 + Math.sin(t*1.8 + b.seed) * 0.05;
+          drawBlob(b.x, b.y, b.r * pulse, 0.22);
+        }
 
-        requestAnimationFrame(tick);
-      }
+        ctx.filter = "none";
+        ctx.globalCompositeOperation = "source-over";
 
-      requestAnimationFrame(tick);
-    })();
+        requestAnimationFrame(tick);
+      }
 
-    // Mouse halo for .lava-follow (optional)
-    (() => {
-      const el = document.querySelector('#c2Hero .lava-follow');
-      if (!el) return;
+      requestAnimationFrame(tick);
+    })();
 
-      let targetX = window.innerWidth * 0.5;
-      let targetY = window.innerHeight * 0.5;
-      let currentX = targetX;
-      let currentY = targetY;
+    // Mouse halo for .lava-follow (optional)
+    (() => {
+      const el = document.querySelector('.lava-follow');
+      if (!el) return;
 
-      const ease = 0.14;
+      let targetX = window.innerWidth * 0.5;
+      let targetY = window.innerHeight * 0.5;
+      let currentX = targetX;
+      let currentY = targetY;
 
-      function animate(){
-        currentX += (targetX - currentX) * ease;
-        currentY += (targetY - currentY) * ease;
+      const ease = 0.14;
 
-        el.style.setProperty('--mx', currentX + 'px');
-        el.style.setProperty('--my', currentY + 'px');
+      function animate(){
+        currentX += (targetX - currentX) * ease;
+        currentY += (targetY - currentY) * ease;
 
-        requestAnimationFrame(animate);
-      }
-      animate();
+        el.style.setProperty('--mx', currentX + 'px');
+        el.style.setProperty('--my', currentY + 'px');
 
-      window.addEventListener('pointermove', (e) => {
-        targetX = e.clientX;
-        targetY = e.clientY;
-      }, { passive: true });
+        requestAnimationFrame(animate);
+      }
+      animate();
 
-      window.addEventListener('resize', () => {
-        targetX = window.innerWidth * 0.5;
-        targetY = window.innerHeight * 0.5;
-      });
-    })();
-  </script>
+      window.addEventListener('pointermove', (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        targetX = window.innerWidth * 0.5;
+        targetY = window.innerHeight * 0.5;
+      });
+    })();
+  </script>
   <br />
   <br />
 </div>
