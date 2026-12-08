@@ -49,11 +49,18 @@ const ogImageUrl = ogImage.startsWith('http')
   ? ogImage
   : new URL(ogImage, 'https://mitchchadban.com').href;
 
-// Site-wide entity graph: WebSite + Person (Mitch Chadban), connected via stable @id.
-// sameAs lists only confirmed public profiles that identify the same person.
-// The travel entry is There & Back Again's author page — which names Mitch
-// Chadban and carries its own Person node pointing back here — not that
-// publication's homepage, which is a property he owns rather than an identity.
+// Site-wide entity graph: WebSite + Person + ProfessionalService (Mitch
+// Chadban), connected via stable @id. sameAs lists only confirmed public
+// profiles that identify the same person. The travel entry is There & Back
+// Again's author page — which names Mitch Chadban and carries its own
+// Person node pointing back here — not that publication's homepage, which
+// is a property he owns rather than an identity.
+//
+// The ProfessionalService node anchors the Newcastle NSW / Australia (AEST)
+// location explicitly in structured data (it's otherwise only mentioned in
+// passing, unstructured, on the About page and hero), so Google and AI
+// answer engines (ChatGPT, Perplexity, AI Overviews) can resolve "Mitch
+// Chadban" to a real, located service entity rather than just a name.
 const siteSchema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -64,7 +71,7 @@ const siteSchema = {
       name: 'Mitch Chadban',
       description:
         'Design, SEO and marketing for brands, SaaS companies and service businesses that need sharper websites, stronger content and cleaner growth systems.',
-      publisher: { '@id': 'https://mitchchadban.com/#person' },
+      publisher: { '@id': 'https://mitchchadban.com/#business' },
       inLanguage: lang
     },
     {
@@ -73,9 +80,41 @@ const siteSchema = {
       name: 'Mitch Chadban',
       url: 'https://mitchchadban.com/',
       jobTitle: 'Designer, SEO & Marketing Specialist',
+      worksFor: { '@id': 'https://mitchchadban.com/#business' },
+      knowsAbout: [
+        'Brand identity design',
+        'Technical SEO',
+        'Answer Engine Optimization (AEO)',
+        'Growth marketing'
+      ],
       sameAs: [
         'https://www.instagram.com/mitch_chadban/',
         'https://travel.mitchchadban.com/about-the-traveller/'
+      ]
+    },
+    {
+      '@type': 'ProfessionalService',
+      '@id': 'https://mitchchadban.com/#business',
+      name: 'Mitch Chadban — Design, SEO & Marketing',
+      url: 'https://mitchchadban.com/',
+      founder: { '@id': 'https://mitchchadban.com/#person' },
+      description:
+        'Freelance brand identity design, technical SEO and AEO (answer engine optimization), and growth marketing for brands, SaaS companies and service businesses, based in Newcastle NSW, Australia (AEST) and working with clients across CET and GMT.',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Newcastle',
+        addressRegion: 'NSW',
+        addressCountry: 'AU'
+      },
+      areaServed: [
+        { '@type': 'Country', name: 'Australia' },
+        { '@type': 'AdministrativeArea', name: 'New South Wales' }
+      ],
+      knowsAbout: [
+        'Brand identity design',
+        'Technical SEO',
+        'Answer Engine Optimization (AEO)',
+        'Growth marketing'
       ]
     }
   ]
