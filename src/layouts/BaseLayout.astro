@@ -93,13 +93,17 @@ const siteSchema = {
       ]
     },
     {
-      '@type': 'ProfessionalService',
+      '@type': ['ProfessionalService', 'Organization'],
       '@id': 'https://mitchchadban.com/#business',
       name: 'Mitch Chadban — Design, SEO & Marketing',
       url: 'https://mitchchadban.com/',
+      logo: 'https://mitchchadban.com/icon-192.png',
       founder: { '@id': 'https://mitchchadban.com/#person' },
       description:
         'Freelance brand identity design, technical SEO and AEO (answer engine optimization), and growth marketing for brands, SaaS companies and service businesses, based in Newcastle NSW, Australia (AEST) and working with clients across CET and GMT.',
+      sameAs: [
+        'https://www.instagram.com/mitch_chadban/'
+      ],
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Newcastle',
