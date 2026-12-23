@@ -1,0 +1,270 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Cargo es cómodo para enseñar trabajo visual. El problema llega el día que quieres publicar artículos, tener la web en dos idiomas o controlar los datos estructurados.</p>
+<p>Yo pasé esta web de Cargo a Astro, alojada en Vercel, en junio de 2026. El archivo de redirecciones acabó con 176 reglas permanentes hacia 54 páginas. Son unas 88 direcciones antiguas, porque cada una lleva dos reglas: con barra final y sin ella. De esas reglas, 68 llevan caracteres especiales, y ahí se concentraron los problemas técnicos que te cuento aquí.</p>
+`;
+
+const body = String.raw`
+<h2 id="lo-que-cargo-te-deja-llevarte-y-lo-que-no">Lo que Cargo te deja llevarte y lo que no</h2>
+<p>No hay botón de exportar. La <a href="https://cargo.site/docs/managing-sites">documentación de Cargo</a> lo dice sin rodeos, y añade que tampoco guarda versiones anteriores de la web publicada. Si cancelas la suscripción, la web puede dejar de estar disponible.</p>
+<p>De ahí sale la primera regla: mantén Cargo activo y pagado hasta que la web nueva esté comprobada.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Elemento</th>
+<th>¿Se puede llevar?</th>
+<th>Cómo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Textos</td>
+<td>Sí, a mano</td>
+<td>Copia a Markdown, junto con el título y la descripción de cada página</td>
+</tr>
+<tr>
+<td>Imágenes</td>
+<td>Sí</td>
+<td>Desde tus originales, no desde las versiones comprimidas de la web</td>
+</tr>
+<tr>
+<td>Diseño</td>
+<td>Solo como referencia</td>
+<td>Capturas de cada plantilla en móvil y escritorio</td>
+</tr>
+<tr>
+<td>URL</td>
+<td>No todas</td>
+<td>Conserva las limpias y redirige las demás</td>
+</tr>
+<tr>
+<td>Dominio</td>
+<td>Sí</td>
+<td>Cambias los DNS. Si lo compraste en Cargo, su soporte puede ayudarte a transferirlo a otro registrador</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="haz-el-inventario-de-url-antes-de-disenar-nada">Haz el inventario de URL antes de diseñar nada</h2>
+<p>Cargo crea la dirección a partir del título de la página, y <a href="https://cargo.site/docs/pages-and-sets">si cambias el título cambia la URL</a>. Una web con varios años suele tener más direcciones antiguas de las que recuerda su dueño.</p>
+<p>Búscalas en la lista de páginas de Cargo, en los informes de rendimiento e indexación de Search Console, en la analítica y en los enlaces externos. Google propone <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes">fuentes parecidas en su guía de traslados</a> y recuerda que las imágenes también cuentan.</p>
+<p>Con eso montas una hoja con cuatro columnas: URL antigua, URL nueva, decisión y comprobado. Este es un ejemplo ilustrativo de un estudio de diseño:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>URL antigua</th>
+<th>URL nueva</th>
+<th>Decisión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/identidad-visual-(2022)</code></td>
+<td><code>/identidad-visual/</code></td>
+<td>Conservar y limpiar</td>
+</tr>
+<tr>
+<td><code>/carteles-+-fanzines</code></td>
+<td><code>/carteles/</code></td>
+<td>Fusionar</td>
+</tr>
+<tr>
+<td><code>/fanzines</code></td>
+<td><code>/carteles/</code></td>
+<td>Fusionar</td>
+</tr>
+<tr>
+<td><code>/diseño-editorial</code></td>
+<td><code>/diseno-editorial/</code></td>
+<td>Conservar y limpiar</td>
+</tr>
+<tr>
+<td><code>/prueba-galería-3</code></td>
+<td>ninguna</td>
+<td>Dejar que devuelva 404</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fusionar es sano si la página de destino trata lo mismo. Mandar todo lo sobrante a la portada no lo es: Google avisa de que puede tratar esas redirecciones como errores 404 encubiertos.</p>
+<h2 id="reconstruye-las-paginas-en-astro">Reconstruye las páginas en Astro</h2>
+<p>Astro convierte archivos en direcciones. <code>src/pages/contacto.astro</code> <a href="https://docs.astro.build/en/guides/routing/">se publica como <code>/contacto</code></a>, sin configurar nada más. Para un portfolio, yo pondría los proyectos y artículos en Markdown y dejaría la portada y las páginas de servicio como archivos <code>.astro</code>.</p>
+<p>Guarda las imágenes en <code>src/</code> y no en <code>public/</code>. Astro <a href="https://docs.astro.build/en/guides/images/">optimiza las primeras y copia las segundas tal cual</a>. Además, su componente de imagen da error si falta el texto alternativo, y eso te obliga a escribir los que llevas años aplazando.</p>
+<p>Si la web será bilingüe, decide la estructura ahora. Astro permite <a href="https://docs.astro.build/en/guides/internationalization/">dejar el idioma principal sin prefijo</a> y colocar el otro en su carpeta, por ejemplo <code>/en/</code>. Añadir un idioma más tarde es fácil. Cambiar todas las direcciones del idioma principal porque no lo pensaste es otra migración. Antes de duplicar contenido, valora si <a href="/traducir-blog-merece-la-pena/">traducir el blog te merece la pena</a>.</p>
+<p>Y un consejo de orden: no cambies diseño, textos y arquitectura a la vez. Si algo falla, no sabrás qué lo causó.</p>
+<div class="img-full-ctm"><img src="/images/pexels/moving-boxes-stacked-in-a-living-room-8962864.jpg" alt="Cajas de mudanza apiladas en un salón" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="parentesis-signos-y-enes-en-vercel-json">Paréntesis, signos + y eñes en vercel.json</h2>
+<p>Estas eran dos de mis direcciones en Cargo, tal cual:</p>
+<div class="code-pen"><pre><code>/branding-designer-(logos-+-visual-identity)
+/ai-seo-vs-traditional-seo-what's-changed
+</code></pre></div>
+<p>El campo <code>source</code> de una redirección en Vercel parece una dirección, pero es un patrón. Sigue la <a href="https://vercel.com/docs/errors/error-list">sintaxis de path-to-regexp</a>, donde los paréntesis agrupan, los dos puntos crean un parámetro y <code>+</code>, <code>*</code> y <code>?</code> <a href="https://raw.githubusercontent.com/pillarjs/path-to-regexp/v6.1.0/Readme.md">modifican lo que tienen delante</a>.</p>
+<p>Para que se lean como texto hay que escaparlos con una barra invertida. Como JSON también escapa las barras invertidas, se escriben dos:</p>
+<div class="code-pen"><pre><code>{
+  &quot;trailingSlash&quot;: true,
+  &quot;redirects&quot;: [
+    {
+      &quot;source&quot;: &quot;/identidad-visual-\\(2022\\)/&quot;,
+      &quot;destination&quot;: &quot;/identidad-visual/&quot;,
+      &quot;permanent&quot;: true
+    },
+    {
+      &quot;source&quot;: &quot;/carteles-\\+-fanzines/&quot;,
+      &quot;destination&quot;: &quot;/carteles/&quot;,
+      &quot;permanent&quot;: true
+    }
+  ]
+}
+</code></pre></div>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Carácter en la URL</th>
+<th>¿Se escapa?</th>
+<th>Qué pasa si no lo haces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>(</code> y <code>)</code></td>
+<td>Sí, <code>\\(</code> y <code>\\)</code></td>
+<td>Una pareja sin escapar se acepta, pero la regla no coincide con tu URL</td>
+</tr>
+<tr>
+<td><code>+</code></td>
+<td>Sí, <code>\\+</code></td>
+<td>Vercel rechaza el patrón al desplegar</td>
+</tr>
+<tr>
+<td><code>:</code></td>
+<td>Sí, <code>\\:</code></td>
+<td>Se interpreta como inicio de un parámetro</td>
+</tr>
+<tr>
+<td><code>'</code></td>
+<td>No</td>
+<td>Nada</td>
+</tr>
+<tr>
+<td><code>ñ</code>, tildes</td>
+<td>No</td>
+<td>Funciona como texto, pero prueba también la forma codificada</td>
+</tr>
+</tbody>
+</table></div>
+<p>El caso de los paréntesis es el traicionero, porque no da error. El despliegue sale bien y la URL antigua devuelve un 404.</p>
+<p>Las eñes y las tildes merecen atención en una web española. El navegador enseña <code>/diseño-editorial</code>, pero en la petición viaja <code>/dise%C3%B1o-editorial</code>. Prueba las dos y, si una falla, añade una regla para ella. En la web nueva, usa direcciones sin tildes ni eñes y te ahorras el asunto para siempre.</p>
+<h3>Un script para no escribirlas a mano</h3>
+<p>Exporta tu hoja a un CSV con cabecera <code>old,new</code>. El script escapa los caracteres y crea la versión con barra final y la versión sin ella:</p>
+<div class="code-pen"><pre><code>// build-redirects.mjs
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const escapar = (ruta) =&gt; ruta.replace(/[\\(){}:*+?]/g, '\\$&amp;');
+
+const filas = readFileSync('redirect-map.csv', 'utf8')
+  .trim().split('\n').slice(1)
+  .map((linea) =&gt; linea.split(',').map((celda) =&gt; celda.trim()));
+
+const redirects = filas.flatMap(([antigua, nueva]) =&gt; {
+  const source = escapar(antigua.replace(/\/$/, ''));
+  return [source, &#96;&#36;{source}/&#96;].map((s) =&gt; ({
+    source: s, destination: nueva, permanent: true,
+  }));
+});
+
+const config = JSON.parse(readFileSync('vercel.json', 'utf8'));
+writeFileSync('vercel.json', JSON.stringify({ ...config, redirects }, null, 2));
+console.log(&#96;&#36;{redirects.length} reglas escritas&#96;);
+</code></pre></div>
+<p>Sobrescribe la lista <code>redirects</code> que ya tengas, así que haz un commit antes. Excel en español suele exportar con punto y coma: cambia el separador a coma o ajusta el <code>split</code>.</p>
+<h2 id="la-barra-final-se-decide-una-vez">La barra final se decide una vez</h2>
+<p>Mi primer intento fue cubrir <code>/pagina</code> y <code>/pagina/</code> con una sola regla terminada en <code>/?</code>. Vercel la rechazó por patrón no válido. Por eso cada URL antigua tiene dos reglas en mi archivo. También existe la forma <code>/pagina{/}?</code>, que sí es válida en esa sintaxis, aunque dos reglas simples se entienden mejor al volver al archivo un año después.</p>
+<p>Después fijé la política para toda la web con <code>trailingSlash: true</code>. Si no defines nada, Vercel sirve la misma página estática con y sin barra, y <a href="https://vercel.com/docs/project-configuration/vercel-json">su documentación lo desaconseja</a> por el riesgo de contenido duplicado.</p>
+<p>Haz que Astro diga lo mismo con <code>trailingSlash: 'always'</code> en <code>astro.config.mjs</code>. Si uno pone barra y el otro la quita, tendrás canónicas que apuntan a una redirección.</p>
+<h2 id="redirecciones-en-astro-o-en-vercel">¿Redirecciones en Astro o en Vercel?</h2>
+<p>En Vercel, para este caso. Astro tiene su propia opción <code>redirects</code>, pero en una web estática sin adaptador <a href="https://docs.astro.build/en/reference/configuration-reference/">genera una página con meta refresh</a>, sin código de estado real. Google la entiende, aunque <a href="https://developers.google.com/search/docs/crawling-indexing/301-redirects">prefiere las redirecciones de servidor</a>.</p>
+<p>Con <code>permanent: true</code>, Vercel responde con un 308, que para Google equivale a un 301. El límite es de <a href="https://vercel.com/docs/routing/redirects/configuration-redirects">2.048 redirecciones por archivo</a>, más que suficiente para un estudio o un freelance.</p>
+<h2 id="pruebas-antes-y-despues-de-cambiar-el-dominio">Pruebas antes y después de cambiar el dominio</h2>
+<p>El servidor local de Astro no lee <code>vercel.json</code>. Prueba en un despliegue de vista previa con este bucle:</p>
+<div class="code-pen"><pre><code>BASE=&quot;https://tu-vista-previa.vercel.app&quot;
+tail -n +2 redirect-map.csv | while IFS=, read -r old new; do
+  got=$(curl -sgL -o /dev/null \
+    -w '%{http_code} saltos=%{num_redirects} %{url_effective}' &quot;$BASE$old&quot; &lt;/dev/null)
+  echo &quot;$old | esperada $new | obtenida $got&quot;
+done
+</code></pre></div>
+<p>Cada línea debe terminar en 200, en la página correcta y con uno o dos saltos. Google recomienda no pasar de dos.</p>
+<p>Lista para el día del cambio:</p>
+<ul>
+<li>☐ Todas las filas del CSV llegan a su destino</li>
+<li>☐ La canónica de cada página es su propia URL nueva</li>
+<li>☐ Ningún enlace interno pasa por una redirección</li>
+<li>☐ No queda ningún <code>noindex</code> de las pruebas</li>
+<li>☐ <code>robots.txt</code> apunta a <a href="https://docs.astro.build/en/guides/integrations-guide/sitemap/"><code>sitemap-index.xml</code></a>, el nombre que usa Astro</li>
+<li>☐ El sitemap nuevo está enviado en Search Console y el antiguo, retirado</li>
+<li>☐ El formulario, el aviso legal y el banner de cookies funcionan</li>
+<li>☐ Los DNS apuntan a Vercel y el certificado HTTPS está activo</li>
+</ul>
+<p>En mi caso, las canónicas y los enlaces internos se corrigieron después del lanzamiento. Rastrear la vista previa antes de publicar es mejor orden. El resto de comprobaciones está en mi <a href="/checklist-de-seo-tecnico-en-lenguaje-claro/">checklist de SEO técnico</a>, y si el código te lo escribe un asistente, pasa también esta <a href="/revisar-seo-codigo-ia-antes-de-publicar/">revisión SEO del código hecho con IA</a>.</p>
+<p>Luego toca esperar. En una web pequeña o mediana, cuenta con unas semanas de oscilaciones y conserva las redirecciones un año como mínimo. Yo no las borraría nunca. Si la caída se alarga, sigue un orden de diagnóstico como el de <a href="/que-hacer-cuando-tus-rankings-de-google-caen-de-repente/">qué hacer cuando caen los rankings</a>.</p>
+<h2 id="cuando-no-merece-la-pena-migrar">Cuándo no merece la pena migrar</h2>
+<p>Si tu web es una galería, te gusta editarla con el ratón y los encargos te llegan por contactos, quédate en Cargo. Astro exige tocar archivos o tener a alguien que lo haga.</p>
+<p>Migra si publicas a menudo, necesitas dos idiomas o quieres control total de la parte técnica. Y si también cambias de nombre o de dominio, sepáralo en otra fase: lo explico en <a href="/rebranding-sin-perder-seo/">rebranding sin perder SEO</a>.</p>
+<p>Puedo revisar el mapa de redirecciones antes de que cambies el dominio. Los servicios están en <a href="/precios-y-paquetes/">precios y paquetes</a>, y para contarme el caso basta con enviarme la web actual por el <a href="/contacto/">formulario de contacto</a>.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Puedo descargar mi web de Cargo en HTML?</h3>
+<p>Cargo no ofrece esa opción. Guardar las páginas desde el navegador sirve como archivo de textos y metadatos, pero ese código depende de los scripts de Cargo y no es una buena base para la web nueva.</p>
+<h3>¿Perderé posiciones en Google al migrar?</h3>
+<p>Puede haber oscilaciones durante semanas, y nadie puede prometerte que no bajes. Reduces el riesgo si mantienes el contenido, rediriges cada URL a su equivalente y no aprovechas para cambiarlo todo a la vez.</p>
+<h3>¿Es obligatorio alojar Astro en Vercel?</h3>
+<p>No. Astro genera archivos estáticos que puedes subir a casi cualquier alojamiento. Lo que cambia es el formato de las redirecciones: lo que explico aquí sobre <code>vercel.json</code> no sirve en otro proveedor, que tendrá su propia sintaxis.</p>
+<h3>¿Mantengo las tildes y la eñe en las URL nuevas?</h3>
+<p>Funcionan, pero al copiarlas suelen aparecer codificadas con porcentajes y complican redirecciones, informes y enlaces. Yo usaría <code>diseno</code> en la dirección y <code>diseño</code> en el título, que es donde lo lee la gente.</p>
+<h3>¿Cuándo puedo cancelar Cargo?</h3>
+<p>Cuando el dominio ya apunte a la web nueva, todas las redirecciones estén probadas y tengas copia de textos, imágenes y metadatos. Si compraste el dominio en Cargo, comprueba antes su renovación: se gestiona aparte de la suscripción.</p>
+`;
+
+const faq = [
+  { q: "¿Puedo descargar mi web de Cargo en HTML?", a: "Cargo no ofrece esa opción. Guardar las páginas desde el navegador sirve como archivo de textos y metadatos, pero ese código depende de los scripts de Cargo y no es una buena base para la web nueva." },
+  { q: "¿Perderé posiciones en Google al migrar?", a: "Puede haber oscilaciones durante semanas, y nadie puede prometerte que no bajes. Reduces el riesgo si mantienes el contenido, rediriges cada URL a su equivalente y no aprovechas para cambiarlo todo a la vez." },
+  { q: "¿Es obligatorio alojar Astro en Vercel?", a: "No. Astro genera archivos estáticos que puedes subir a casi cualquier alojamiento. Lo que cambia es el formato de las redirecciones: lo que explico aquí sobre vercel.json no sirve en otro proveedor, que tendrá su propia sintaxis." },
+  { q: "¿Mantengo las tildes y la eñe en las URL nuevas?", a: "Funcionan, pero al copiarlas suelen aparecer codificadas con porcentajes y complican redirecciones, informes y enlaces. Yo usaría diseno en la dirección y diseño en el título, que es donde lo lee la gente." },
+  { q: "¿Cuándo puedo cancelar Cargo?", a: "Cuando el dominio ya apunte a la web nueva, todas las redirecciones estén probadas y tengas copia de textos, imágenes y metadatos. Si compraste el dominio en Cargo, comprueba antes su renovación: se gestiona aparte de la suscripción." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"Cómo pasar una web de Cargo.site a Astro sin romper las URL"}
+  metaTitle={"Pasar una web de Cargo.site a Astro sin perder URL"}
+  description={"Guía para pasar tu portfolio de Cargo a Astro en Vercel: inventario, redirecciones con paréntesis, eñes y signos +, barra final y pruebas antes de publicar."}
+  answer={"Para migrar de Cargo a Astro tienes que reconstruir las páginas a mano, porque Cargo no ofrece exportación. Antes de empezar, apunta todas las URL publicadas. Después redirige cada una a su página equivalente con una redirección permanente de servidor, escapa los paréntesis y los signos + en vercel.json, fija una sola política de barra final y prueba todas las direcciones antiguas antes de cambiar el dominio."}
+  slug="migrar-cargo-a-astro"
+  alternateSlug="cargo-to-astro-migration"
+  image="/images/pexels/laptop-with-code-on-screen-beside-a-phone-48606.jpg"
+  imageAlt={"Portátil con código en pantalla junto a un móvil"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "lo-que-cargo-te-deja-llevarte-y-lo-que-no", label: "Lo que Cargo te deja llevarte y lo que no" },
+    { href: "haz-el-inventario-de-url-antes-de-disenar-nada", label: "Haz el inventario de URL antes de diseñar nada" },
+    { href: "reconstruye-las-paginas-en-astro", label: "Reconstruye las páginas en Astro" },
+    { href: "parentesis-signos-y-enes-en-vercel-json", label: "Paréntesis, signos + y eñes en vercel.json" },
+    { href: "la-barra-final-se-decide-una-vez", label: "La barra final se decide una vez" },
+    { href: "redirecciones-en-astro-o-en-vercel", label: "¿Redirecciones en Astro o en Vercel?" },
+    { href: "pruebas-antes-y-despues-de-cambiar-el-dominio", label: "Pruebas antes y después de cambiar el dominio" },
+    { href: "cuando-no-merece-la-pena-migrar", label: "Cuándo no merece la pena migrar" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/checklist-de-seo-tecnico-en-lenguaje-claro/", label: "Checklist de SEO Técnico en Lenguaje Claro" },
+    { href: "/rebranding-sin-perder-seo/", label: "Rebranding sin perder SEO: cómo cambiar de nombre y dominio" },
+    { href: "/revisar-seo-codigo-ia-antes-de-publicar/", label: "Cómo revisar el SEO del código hecho con IA antes de publicarlo" },
+    { href: "/que-hacer-cuando-tus-rankings-de-google-caen-de-repente/", label: "Qué Hacer Cuando tus Rankings de Google Caen de Repente" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

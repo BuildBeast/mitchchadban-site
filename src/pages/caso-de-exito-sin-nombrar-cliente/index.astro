@@ -1,0 +1,201 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>"Empresa líder de su sector mejora su eficiencia gracias a nuestro equipo." Has leído esa frase cien veces y no recuerdas ninguna. No falla por ser anónima, sino porque no cuenta nada.</p>
+<p>Un caso sin nombre convence menos que uno con nombre, apellidos y teléfono. Hay que asumirlo. Aun así puede servir para que un cliente parecido piense "eso nos pasa a nosotros", siempre que lo escribas con precisión y sin trampas.</p>
+`;
+
+const body = String.raw`
+<h2 id="tres-comprobaciones-antes-de-escribir">Tres comprobaciones antes de escribir</h2>
+<p><strong>Qué firmaste.</strong> Busca en el contrato las cláusulas de confidencialidad, publicidad y propiedad intelectual. Algunas impiden incluso decir que trabajáis juntos.</p>
+<p><strong>Si hay un secreto empresarial.</strong> La <a href="https://boe.es/buscar/pdf/2019/BOE-A-2019-2364-consolidado.pdf">Ley 1/2019</a> protege la información que no es conocida en su sector, tiene valor por ser secreta y cuyo titular ha tomado medidas razonables para mantenerla así. Revelarla incumpliendo un acuerdo de confidencialidad es ilícito. Un margen, un proceso de fabricación o una lista de proveedores pueden entrar ahí aunque omitas el nombre de la empresa.</p>
+<p><strong>Si hay personas.</strong> Un autónomo, un paciente o una empleada son personas identificables. La <a href="https://www.aepd.es/prensa-y-comunicacion/blog/anonimizacion-y-seudonimizacion">AEPD distingue</a> entre datos anonimizados, que quedan fuera del RGPD, y seudonimizados, que siguen dentro porque existe información adicional para revertirlos. Llamar "María" a una clienta que se llama Lucía no la hace anónima.</p>
+<p>Tu profesión puede añadir límites. El <a href="https://www.coamu.es/wcoamuficheros/colegio/deontologia/CSCAE_CODIGO_DEONTOLOGICO.pdf">código deontológico de los arquitectos de 2015</a>, por ejemplo, exige permiso expreso para nombrar clientes en la publicidad salvo que ya sean públicos. En abogacía, sanidad o asuntos en litigio, consulta con tu asesor antes de redactar.</p>
+<h2 id="que-puedes-difuminar-y-que-no-debes-tocar">Qué puedes difuminar y qué no debes tocar</h2>
+<p>La regla es sencilla: menos precisión sí, datos falsos no.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Dato real</th>
+<th>Versión aceptable</th>
+<th>Versión engañosa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conservera de Santoña</td>
+<td>Empresa alimentaria del norte de España</td>
+<td>Conservera de Galicia</td>
+</tr>
+<tr>
+<td>143 empleados</td>
+<td>Entre 100 y 200 empleados</td>
+<td>300 empleados</td>
+</tr>
+<tr>
+<td>2,31 millones de euros</td>
+<td>Algo más de 2 millones</td>
+<td>Varios millones</td>
+</tr>
+<tr>
+<td>De 9 a 19 consultas al mes</td>
+<td>De menos de 10 a casi 20</td>
+<td>"+111 %", sin más</td>
+</tr>
+<tr>
+<td>Marzo de 2025</td>
+<td>2025</td>
+<td>2026</td>
+</tr>
+<tr>
+<td>Frase larga del cliente</td>
+<td>Otra frase que él apruebe</td>
+<td>Frase retocada por ti</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fíjate en la cuarta fila. El porcentaje es correcto y aun así confunde, porque el lector imagina cientos de consultas.</p>
+<p>Si el cliente no te deja dar ninguna cifra, cuenta el cambio de forma observable: "el parte de los lunes ya no lo prepara nadie a mano".</p>
+<p>Tampoco mezcles tres clientes en uno y lo presentes como real. Para eso escribe un artículo sobre problemas habituales y titúlalo así.</p>
+<p>Con las opiniones hay menos margen todavía. La <a href="https://boe.es/buscar/pdf/1991/BOE-A-1991-628-consolidado.pdf">Ley de Competencia Desleal</a> considera desleal añadir o encargar reseñas falsas de consumidores, y también distorsionarlas para promocionar un producto. Aunque tu cliente sea una empresa, aplicaría el mismo criterio: palabras suyas, aprobadas por escrito.</p>
+<h2 id="la-prueba-del-curioso">La prueba del curioso</h2>
+<p>Quitar el nombre no basta. Este ejemplo ilustrativo no lo menciona:</p>
+<blockquote>
+<p>Bodega familiar de la Ribeira Sacra que exporta a Japón y estrenó hotel en 2024.</p>
+</blockquote>
+<p>Cualquiera daría con ella antes de terminar el café. La AEPD advierte de que la reidentificación puede llegar <a href="https://www.aepd.es/prensa-y-comunicacion/blog/anonimizacion-iii-el-riesgo-de-la-reidentificacion">al cruzar los datos con otra información</a>. Pone como ejemplo las carreras de los taxis de Nueva York: se publicaron sin pasajeros, pero unas fotos de famosos subiendo a los coches permitieron relacionar trayectos con personas. También recuerda que siempre queda un riesgo residual.</p>
+<p>Haz tu propia prueba en veinte minutos:</p>
+<ol>
+<li>Subraya cada dato del borrador: sector, zona, tamaño, fecha, premio, producto, herramienta.</li>
+<li>Busca en Google combinaciones de tres. Prueba también con noticias, mapas y LinkedIn.</li>
+<li>Revisa tu web. Si enseñas el logo de una sola conservera en la portada, el misterio dura poco.</li>
+<li>Mira capturas, nombres de archivo, metadatos y la propia URL.</li>
+<li>Pide a alguien del sector que intente adivinarlo.</li>
+<li>Amplía o elimina datos hasta que falle.</li>
+</ol>
+<p>En sectores pequeños habrá quien lo reconozca de todos modos. En una provincia con cuatro empresas de lo mismo, decir la provincia ya es dar el nombre. Avisa al cliente de esa posibilidad antes de que acepte.</p>
+<div class="img-full-ctm"><img src="/images/pexels/blurred-silhouettes-of-people-walking-through-a-hall-5849505.jpg" alt="Siluetas borrosas de personas cruzando un vestíbulo" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="como-compensar-que-falte-el-nombre">Cómo compensar que falte el nombre</h2>
+<p>Cuando no puedes enseñar quién, enseña cómo.</p>
+<p>Un caso publicado que ayuda a verlo es el de FTI Consulting sobre <a href="https://www.fticonsulting.com/es-es/spain/insights/success-stories/enabling-project-delivery-increase-global-technology-firm">una multinacional tecnológica</a>. No la nombra, la describe como constructora y operadora de centros de datos. Explica el problema (entregas irregulares y falta de un método común), el papel de la consultora y los entregables, y afirma que la entrega de proyectos se duplicó.</p>
+<p>Lo que funciona es la secuencia y la lista de entregables. Lo que echo en falta es el plazo, la base de ese 100 % y una línea que explique el anonimato. No puedo comprobar sus resultados, solo comento la página.</p>
+<p>En la tuya puedes incluir:</p>
+<ul>
+<li>La alternativa que descartaste y el motivo.</li>
+<li>Un contratiempo real y cómo lo resolvisteis.</li>
+<li>Un esquema redibujado con datos inventados, etiquetado como tal.</li>
+<li>Los nombres y la experiencia de tu propio equipo.</li>
+<li>Una referencia privada: "El cliente acepta hablar por teléfono con empresas en fase de propuesta".</li>
+</ul>
+<p>La última vale mucho. La página protege la identidad y el comprador serio puede verificar.</p>
+<h2 id="correo-para-pedir-permiso">Correo para pedir permiso</h2>
+<p>Ofrece varias opciones. Es más fácil elegir una letra que decidir sobre una petición abierta.</p>
+<div class="code-pen"><pre><code>Asunto: ¿Podemos contar el proyecto sin dar vuestro nombre?
+
+Hola, [nombre]:
+
+Queremos preparar una página breve sobre [proyecto]. Entendemos que
+quizá prefiráis no aparecer, así que dinos qué opción os encaja:
+
+A) Con vuestro nombre, sin cifras económicas.
+B) Sin nombre: &quot;una empresa de [sector] en [zona amplia]&quot;, con
+   horquillas en lugar de datos exactos.
+C) Como la B, y además atenderíais alguna llamada de un posible cliente.
+D) Mejor no publicar nada.
+
+En cualquier caso revisaréis el texto, las imágenes y la cita antes de
+publicarlos. Alguien de vuestro entorno podría reconocer el proyecto,
+por lo que os pedimos que marquéis cualquier detalle delicado.
+
+Lo usaríamos en la web, en propuestas y en LinkedIn. Si cambiáis de
+opinión, retiraremos la página, aunque no podremos recuperar las
+propuestas ya enviadas.
+
+¿Nos respondes con A, B, C o D antes del [fecha]?
+
+Un saludo,
+[nombre]
+</code></pre></div>
+<p>Guarda la respuesta junto a la versión aprobada. Dentro de dos años nadie recordará qué se acordó.</p>
+<h2 id="plantilla-del-caso">Plantilla del caso</h2>
+<div class="code-pen"><pre><code>TÍTULO     Cómo [tipo de empresa] [resolvió qué] [con qué límite]
+AVISO      El cliente ha pedido no aparecer. Las cifras son horquillas
+           y aprobó este texto en [mes y año].
+CLIENTE    Sector, tamaño aproximado, zona amplia
+SITUACIÓN  Qué ocurría y qué le costaba
+LÍMITES    Dinero, plazo, sistemas, personas
+OPCIONES   Qué valoramos y descartamos
+TRABAJO    De 3 a 5 pasos, con responsables
+RESULTADO  Horquilla, periodo y cómo se midió
+MATIZ      Qué más cambió durante esos meses
+CITA       Palabras aprobadas y cargo
+¿TE SIRVE? Para quién encaja este enfoque y para quién no
+</code></pre></div>
+<p>Así podría empezar uno. Es un ejemplo ilustrativo:</p>
+<blockquote>
+<p><strong>Cómo una distribuidora redujo los errores de pedido sin cambiar de ERP</strong></p>
+<p><em>El cliente ha pedido no aparecer. Las cifras son horquillas y ha aprobado el texto.</em></p>
+<p>Una distribuidora de entre 50 y 100 empleados recibía pedidos por teléfono, correo y WhatsApp. Dos personas los copiaban a mano y cada semana salían varios envíos equivocados. La dirección acababa de pagar el ERP, así que cambiarlo no era una opción.</p>
+</blockquote>
+<p>El último dato, tan poco lucido, hace creíble el resto.</p>
+<h2 id="donde-publicarlo">Dónde publicarlo</h2>
+<p>Enlázalo desde la <a href="/seo-para-paginas-de-servicio-estructura-que-genera-consultas/">página de servicio</a> a la que apoya y resume el problema en el enlace, en vez de escribir "ver caso". Si puedes, acompáñalo de al menos un proyecto con nombre. Los anónimos se leen con otra confianza cuando no están solos.</p>
+<p>Este tipo de prueba encaja con lo que explico sobre <a href="/como-mejorar-el-e-e-a-t-en-2026/">mejorar el E-E-A-T</a> y, si vendes asesoramiento, con la guía de <a href="/marketing-para-consultores/">marketing para consultores</a>. Los estudios de arquitectura tienen el reto añadido de las fotos, que trato en <a href="/paginas-de-proyectos-arquitectura-seo/">páginas de proyectos</a>.</p>
+<p>Si necesitas una plantilla diseñada que tu equipo pueda reutilizar, el caso de estudio suele formar parte de mi pack de material comercial, desde 900 €. El detalle está en <a href="/precios-y-paquetes/">precios y paquetes</a>.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Tiene credibilidad un caso de éxito anónimo?</h3>
+<p>Tiene menos que uno con nombre, y conviene reconocerlo. Gana fuerza si explica límites, decisiones y método, da cifras con su base y ofrece una referencia privada. Si solo dice que una empresa importante mejoró un 200 %, casi nadie lo creerá y con motivo.</p>
+<h3>¿Necesito permiso si no digo quién es el cliente?</h3>
+<p>Pídelo siempre. Puede haber una cláusula de confidencialidad que cubra la información o la propia relación, y el cliente detecta mejor que tú qué detalle lo delata. Un correo en el que aprueba la versión final evita malentendidos a ambos.</p>
+<h3>¿Puedo cambiarle el nombre y poner uno inventado?</h3>
+<p>Mejor usa una descripción: "una clínica dental de una capital de provincia". Un nombre ficticio puede parecer real y engañar al lector. Si aun así lo empleas por claridad, avisa de que es ficticio. Y recuerda que un seudónimo no convierte por sí solo los datos personales en anónimos.</p>
+<h3>¿Cómo firmo el testimonio?</h3>
+<p>Con el cargo real y una descripción amplia: "Responsable de compras, empresa alimentaria". No añadas una foto de banco de imágenes ni unas iniciales inventadas. Conserva el mensaje original, porque quizá tengas que demostrar que la cita existe.</p>
+<h3>¿Qué hago si el cliente se niega?</h3>
+<p>Respétalo y no publiques una versión tan disimulada que solo tú creas irreconocible. Puedes escribir sobre ese tipo de problema con fuentes públicas y tu método general. Para el próximo proyecto, incluye en el contrato una cláusula sobre publicidad y casos de éxito.</p>
+`;
+
+const faq = [
+  { q: "¿Tiene credibilidad un caso de éxito anónimo?", a: "Tiene menos que uno con nombre, y conviene reconocerlo. Gana fuerza si explica límites, decisiones y método, da cifras con su base y ofrece una referencia privada. Si solo dice que una empresa importante mejoró un 200 %, casi nadie lo creerá y con motivo." },
+  { q: "¿Necesito permiso si no digo quién es el cliente?", a: "Pídelo siempre. Puede haber una cláusula de confidencialidad que cubra la información o la propia relación, y el cliente detecta mejor que tú qué detalle lo delata. Un correo en el que aprueba la versión final evita malentendidos a ambos." },
+  { q: "¿Puedo cambiarle el nombre y poner uno inventado?", a: "Mejor usa una descripción: \"una clínica dental de una capital de provincia\". Un nombre ficticio puede parecer real y engañar al lector. Si aun así lo empleas por claridad, avisa de que es ficticio. Y recuerda que un seudónimo no convierte por sí solo los datos personales en anónimos." },
+  { q: "¿Cómo firmo el testimonio?", a: "Con el cargo real y una descripción amplia: \"Responsable de compras, empresa alimentaria\". No añadas una foto de banco de imágenes ni unas iniciales inventadas. Conserva el mensaje original, porque quizá tengas que demostrar que la cita existe." },
+  { q: "¿Qué hago si el cliente se niega?", a: "Respétalo y no publiques una versión tan disimulada que solo tú creas irreconocible. Puedes escribir sobre ese tipo de problema con fuentes públicas y tu método general. Para el próximo proyecto, incluye en el contrato una cláusula sobre publicidad y casos de éxito." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"Cómo escribir un caso de éxito sin nombrar al cliente"}
+  metaTitle={"Caso de éxito sin nombrar al cliente: plantilla"}
+  description={"Cómo contar un caso de éxito anónimo sin mentir ni delatar al cliente: permisos, datos que conviene difuminar, prueba de reidentificación y plantilla."}
+  answer={"Pide permiso aunque no vayas a poner el nombre. Describe al cliente por sector, tamaño aproximado y situación, y dedica el detalle al problema, las decisiones y el método. Convierte los datos delatores en horquillas, nunca los cambies por otros falsos, y explica por qué no aparece el nombre. Antes de publicar, comprueba si alguien ajeno podría averiguar quién es."}
+  slug="caso-de-exito-sin-nombrar-cliente"
+  alternateSlug="anonymous-case-study"
+  image="/images/pexels/man-in-a-suit-with-his-face-out-8382079.jpg"
+  imageAlt={"Hombre con traje, con el rostro desenfocado y en sombra"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "tres-comprobaciones-antes-de-escribir", label: "Tres comprobaciones antes de escribir" },
+    { href: "que-puedes-difuminar-y-que-no-debes-tocar", label: "Qué puedes difuminar y qué no debes tocar" },
+    { href: "la-prueba-del-curioso", label: "La prueba del curioso" },
+    { href: "como-compensar-que-falte-el-nombre", label: "Cómo compensar que falte el nombre" },
+    { href: "correo-para-pedir-permiso", label: "Correo para pedir permiso" },
+    { href: "plantilla-del-caso", label: "Plantilla del caso" },
+    { href: "donde-publicarlo", label: "Dónde publicarlo" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/pagina-comparativa-honesta/", label: "Cómo hacer una página comparativa honesta cuando tú eres una de las opciones" },
+    { href: "/como-mejorar-el-e-e-a-t-en-2026/", label: "Cómo Mejorar el E-E-A-T en 2026" },
+    { href: "/marketing-para-consultores/", label: "Marketing para Consultores" },
+    { href: "/paginas-de-proyectos-arquitectura-seo/", label: "Páginas de proyectos de arquitectura" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

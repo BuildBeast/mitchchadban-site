@@ -1,0 +1,182 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>"Pídenos presupuesto sin compromiso" suele significar que tendrás que contar tu caso, esperar dos días y descubrir que se sale de lo que podías pagar. Muchos clientes no llegan a escribir.</p>
+<p>Yo publico mis tarifas: una auditoría técnica SEO son 475 €, un logotipo con sus archivos 725 € y una identidad de marca completa parte de 3.000 €. Están todas en <a href="/precios-y-paquetes/">precios y paquetes</a>. No puedo decirte que eso me haya traído más clientes, porque no he hecho una prueba que lo demuestre. Sí puedo ayudarte a decidir qué hacer con las tuyas.</p>
+`;
+
+const body = String.raw`
+<h2 id="decide-servicio-por-servicio">Decide servicio por servicio</h2>
+<p>La pregunta "¿pongo precios?" es demasiado amplia. Un mismo negocio puede tener un servicio con tarifa cerrada y otro que solo admite ejemplos.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Situación</th>
+<th>Qué publicar</th>
+<th>Cómo redactarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Siempre entregas lo mismo</td>
+<td>Precio cerrado</td>
+<td>"400 €. Una web, un informe, una reunión."</td>
+</tr>
+<tr>
+<td>Hay un mínimo claro</td>
+<td>Precio "desde"</td>
+<td>"Desde 950 €. Sube si redactamos los textos."</td>
+</tr>
+<tr>
+<td>Varía, pero conoces los límites</td>
+<td>Horquilla</td>
+<td>"La mayoría de encargos cuesta entre 2.000 € y 3.500 €."</td>
+</tr>
+<tr>
+<td>Cada encargo es un mundo</td>
+<td>Dos o tres ejemplos</td>
+<td>"Local de 90 m², tres reuniones y proyecto: 2.400 €."</td>
+</tr>
+<tr>
+<td>Trabajo continuo</td>
+<td>Cuota mínima y qué cubre</td>
+<td>"Desde 600 €/mes por un máximo de 10 horas."</td>
+</tr>
+<tr>
+<td>Depende de un riesgo que debes valorar</td>
+<td>Método de cálculo</td>
+<td>"Presupuesto cerrado tras revisar la documentación."</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las cifras de la tabla son ilustrativas. Un truco para saber si tu "desde" es real: abre las últimas diez facturas de ese servicio. Si ninguna se acerca al mínimo anunciado, cámbialo.</p>
+<h2 id="lo-que-exige-la-ley-en-espana">Lo que exige la ley en España</h2>
+<p>Si te diriges a consumidores, no basta con poner un número y añadir "+ IVA" en letra pequeña. El <a href="https://www.conceptosjuridicos.com/articulos/ley-general-defensa-consumidores-usuarios-articulo-20/">artículo 20 de la ley de consumidores</a> pide el precio final completo, con impuestos, y el desglose de los gastos adicionales que cobres.</p>
+<p>La <a href="https://boe.es/buscar/pdf/2025/BOE-A-2025-26698-consolidado.pdf">Ley 10/2025</a>, publicada en el BOE el 27 de diciembre de 2025 y en vigor desde el día siguiente, reforzó este punto. La Dirección General de Consumo lo resume en una <a href="https://www.dsca.gob.es/es/consumo/novedades-introducidas-ley-sac-respecto-indicacion-precios">nota de agosto de 2026</a>:</p>
+<ul>
+<li>El precio final debe aparecer desde la primera oferta. En internet, desde la primera pantalla en la que se muestra el precio.</li>
+<li>Los gastos de gestión, se llamen como se llamen, forman parte de ese precio y deben corresponder a un servicio que prestes de verdad.</li>
+<li>Si no puedes calcular el importe de antemano, debes explicar los criterios y avisar de los gastos adicionales inevitables, con una estimación cuando sea posible.</li>
+<li>Si un sistema automatizado personaliza el precio, tienes que informar de ello.</li>
+</ul>
+<p>El tercer punto es la base legal de un buen "desde". No te obliga a adivinar el total. Te obliga a explicar cómo se llega a él.</p>
+<p><strong>¿Y si solo trabajas con empresas?</strong> Estas reglas protegen a consumidores. Entre profesionales es habitual hablar sin IVA, pero dilo junto a la cifra: "Precios sin IVA, para empresas y profesionales". Si tu web la visitan ambos, muestra el importe con IVA o los dos, bien visibles. Para profesiones reguladas o dudas concretas, consulta con tu asesor.</p>
+<p>También hay un límite para los colegios profesionales. La <a href="https://www.cnmc.es/prensa/inf-costas-abogados-zaragoza-20260618?page=0">CNMC recordó en junio de 2026</a> que los honorarios de los abogados se fijan libremente y que los colegios no pueden publicar baremos ni recomendaciones de precios. Mira lo que publica tu competencia si quieres, pero no pactes tarifas con ella.</p>
+<h2 id="que-sabemos-sobre-el-efecto">Qué sabemos sobre el efecto</h2>
+<p>Mucho menos de lo que se afirma en LinkedIn.</p>
+<p>Nielsen Norman Group observó a compradores de empresa y <a href="https://www.nngroup.com/articles/show-price/">contó que abandonaban webs sin precios</a> para irse a otras que sí los mostraban. Es un artículo de 2013 y no detalla el tamaño de la muestra. En una encuesta de TrustRadius <a href="https://www.emarketer.com/content/b2b-tech-buyers-crave-pricing-transparency">recogida por EMARKETER</a>, el 45 % de 2.058 compradores de tecnología pidió, como principal cambio, más transparencia en los precios. Son personas que compran software, y una cosa es lo que piden y otra lo que hacen.</p>
+<p>En sentido contrario, un experimento de StubHub, el portal de entradas, mostró a la mitad de sus usuarios los gastos solo al final. <a href="https://faculty.haas.berkeley.edu/stadelis/AIP.pdf">Gastaron alrededor de un 21 % más</a> que quienes vieron el total desde el inicio. Ocultar puede salir rentable a corto plazo. Con las normas que acabas de leer, hacerlo con un consumidor en España es mala idea.</p>
+<p>No he encontrado un estudio fiable que mida qué ocurre cuando una asesoría, un estudio o un fisioterapeuta publica sus tarifas. Quien te prometa un porcentaje debería enseñarte de dónde lo saca.</p>
+<div class="img-full-ctm"><img src="/images/pexels/laptop-showing-a-services-website-on-an-office-16675632.jpg" alt="Portátil con una web de servicios en la mesa de una oficina" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="un-precio-necesita-cuatro-frases">Un precio necesita cuatro frases</h2>
+<p>La cifra sola genera dudas. Acompáñala de:</p>
+<ol>
+<li><strong>Qué incluye.</strong> Entregables, no adjetivos.</li>
+<li><strong>Qué no incluye.</strong> Mi logo simple de 240 € es un PNG y no lleva vectores ni variantes. Decirlo evita un disgusto en la imprenta.</li>
+<li><strong>Qué lo encarece.</strong> Urgencia, tamaño, desplazamientos, número de personas.</li>
+<li><strong>Con qué límites.</strong> Rondas de cambios, páginas, reuniones.</li>
+</ol>
+<p>En <a href="/cuanto-cuesta-un-logo-en-espana-que-incluye/">cuánto cuesta un logo en España</a> puedes ver cómo cambia una tarifa según los archivos que recibes.</p>
+<h2 id="ejemplo-una-fisioterapeuta-y-un-despacho">Ejemplo: una fisioterapeuta y un despacho</h2>
+<p>Estos dos casos son ilustrativos. Las cifras no representan precios de mercado.</p>
+<p><strong>Fisioterapia, clientes particulares</strong></p>
+<div class="code-pen"><pre><code>SESIÓN DE FISIOTERAPIA - 45 €
+Precio final. 50 minutos, incluye valoración breve.
+
+PRIMERA VISITA - 55 €
+70 minutos: historia, exploración, tratamiento y pauta en casa.
+
+BONO DE 5 SESIONES - 210 € (42 € por sesión)
+Caduca a los 6 meses. Devolvemos las sesiones no usadas.
+
+A DOMICILIO - suplemento de 15 € en [municipio].
+Fuera de esa zona, te decimos el importe antes de reservar.
+</code></pre></div>
+<p><strong>Asesoría laboral, clientes empresa</strong></p>
+<div class="code-pen"><pre><code>NÓMINAS Y SEGUROS SOCIALES
+Desde 60 €/mes + IVA. Precio para empresas y autónomos.
+
+Hasta 3 personas en plantilla ........ 60 €/mes
+De 4 a 10 personas ................... 60 € + 14 € por persona
+                                       a partir de la cuarta
+Más de 10 ............................ presupuesto en 48 horas
+
+Aparte: altas y bajas (18 €), inspecciones y despidos
+(presupuesto previo, nunca sin tu aprobación).
+</code></pre></div>
+<p>La primera muestra el importe final porque compra un particular. La segunda avisa de que el IVA va aparte y permite calcular casi cualquier caso sin llamar. Una empresa con siete personas hace la cuenta: 60 € más cuatro por 14 €, 116 € al mes.</p>
+<p>Coloca este bloque después de explicar el servicio y antes del formulario. Si tu página aún no tiene ese orden, usa la <a href="/seo-para-paginas-de-servicio-estructura-que-genera-consultas/">estructura para páginas de servicio</a>.</p>
+<h2 id="los-reparos-habituales">Los reparos habituales</h2>
+<p><strong>"Me va a copiar la competencia."</strong> Ya puede conseguir tus tarifas pidiendo un presupuesto falso. Lo que cuesta copiar es el alcance bien explicado y el trabajo. Quien compara <a href="/freelance-vs-agencia-como-elegir/">freelance y agencia</a> mira bastante más que la cifra.</p>
+<p><strong>"Voy a espantar a gente."</strong> A alguna, sí. Pregúntate cuántas de esas personas habrían aceptado tras una llamada de media hora.</p>
+<p><strong>"Prefiero explicarlo antes."</strong> Explícalo en la propia página. Una analista de Forrester <a href="https://www.forrester.com/blogs/prices-public-on-website">defendía en 2019</a> que las ofertas nuevas o muy a medida pueden salir perjudicadas si el coste aparece antes que el valor. Es una opinión sin datos, pero razonable. En esos casos usa una horquilla y un ejemplo.</p>
+<p><strong>"Cada cliente es distinto."</strong> Enseña tres distintos.</p>
+<p>Hay motivos legítimos para no dar una cifra: una valoración de riesgo previa, un concurso con oferta confidencial o un servicio que todavía no sabes cuánto te cuesta prestar. Dilo tal cual e indica cuándo recibirá respuesta la persona.</p>
+<h2 id="como-comprobar-si-te-funciona">Cómo comprobar si te funciona</h2>
+<p>Empieza por un solo servicio, el que más presupuestas. Apunta durante dos meses antes y dos después:</p>
+<ul>
+<li>Contactos por cada 100 visitas a esa página.</li>
+<li>Contactos con presupuesto suficiente.</li>
+<li>Encargos cerrados.</li>
+<li>Horas dedicadas a presupuestos perdidos.</li>
+</ul>
+<p>Es posible que recibas menos mensajes y cierres los mismos trabajos con menos horas. También puede salir mal. Con cinco contactos al mes no vas a obtener una prueba estadística, así que mira la tendencia y escucha qué te preguntan.</p>
+<p>Evita el cambio en agosto o en plena campaña de la renta si tu negocio depende de esas fechas.</p>
+<p>Cuando el problema no es la cifra sino que nadie entiende qué compra, revisa antes <a href="/posicionamiento-vs-mensaje-por-que-tus-anuncios-no-funcionan/">posicionamiento y mensaje</a>.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Es obligatorio poner los precios en la web en España?</h3>
+<p>La ley de consumidores exige información completa sobre el precio cuando haces una oferta comercial a un particular y antes de que contrate. Una página que solo describe tu actividad es otra situación. La frontera depende del texto y del sector, y algunas actividades tienen normas propias, así que confírmalo con tu asesor.</p>
+<h3>¿Pongo los precios con IVA o sin IVA?</h3>
+<p>Con IVA si te puede contratar un particular. Si vendes solo a empresas y profesionales, puedes trabajar sin IVA siempre que lo indiques junto al importe. Con público mixto, lo más claro es mostrar el precio final y, al lado, la base imponible.</p>
+<h3>¿Un precio "desde" es publicidad engañosa?</h3>
+<p>Puede serlo si casi nadie paga ese mínimo o si escondes gastos obligatorios. Es correcto cuando corresponde a un encargo real y explicas qué lo aumenta. Añade un ejemplo de proyecto habitual para que el lector no se quede solo con la cifra más baja.</p>
+<h3>¿Los precios ayudan al SEO?</h3>
+<p>Permiten responder a búsquedas como "cuánto cuesta" con algo concreto. No conozco ninguna documentación de Google que diga que mostrar precios suba posiciones por sí mismo. La ventaja es de contenido: quien pregunta por un coste encuentra una cifra, sus condiciones y la fecha.</p>
+<h3>¿Cada cuánto debo actualizar las tarifas?</h3>
+<p>Al menos una vez al año y siempre que cambien el alcance o tus costes. Actualiza el mismo día la web, los PDF y los perfiles en directorios. Dos importes distintos para un mismo servicio generan una discusión que probablemente perderás, y con razón.</p>
+`;
+
+const faq = [
+  { q: "¿Es obligatorio poner los precios en la web en España?", a: "La ley de consumidores exige información completa sobre el precio cuando haces una oferta comercial a un particular y antes de que contrate. Una página que solo describe tu actividad es otra situación. La frontera depende del texto y del sector, y algunas actividades tienen normas propias, así que confírmalo con tu asesor." },
+  { q: "¿Pongo los precios con IVA o sin IVA?", a: "Con IVA si te puede contratar un particular. Si vendes solo a empresas y profesionales, puedes trabajar sin IVA siempre que lo indiques junto al importe. Con público mixto, lo más claro es mostrar el precio final y, al lado, la base imponible." },
+  { q: "¿Un precio \"desde\" es publicidad engañosa?", a: "Puede serlo si casi nadie paga ese mínimo o si escondes gastos obligatorios. Es correcto cuando corresponde a un encargo real y explicas qué lo aumenta. Añade un ejemplo de proyecto habitual para que el lector no se quede solo con la cifra más baja." },
+  { q: "¿Los precios ayudan al SEO?", a: "Permiten responder a búsquedas como \"cuánto cuesta\" con algo concreto. No conozco ninguna documentación de Google que diga que mostrar precios suba posiciones por sí mismo. La ventaja es de contenido: quien pregunta por un coste encuentra una cifra, sus condiciones y la fecha." },
+  { q: "¿Cada cuánto debo actualizar las tarifas?", a: "Al menos una vez al año y siempre que cambien el alcance o tus costes. Actualiza el mismo día la web, los PDF y los perfiles en directorios. Dos importes distintos para un mismo servicio generan una discusión que probablemente perderás, y con razón." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"¿Conviene poner los precios de tus servicios en la web?"}
+  metaTitle={"¿Poner precios en la web? Cuándo sí y cómo hacerlo"}
+  description={"Cuándo publicar un precio cerrado, un desde o una horquilla, qué exige la ley española sobre el precio final con IVA y textos para copiar en tu web."}
+  answer={"Sí, en la mayoría de los servicios conviene dar alguna cifra: un precio cerrado si el alcance se repite, un 'desde' o una horquilla si varía, y ejemplos resueltos si cada encargo es distinto. Si vendes a particulares, el precio debe ser final e incluir impuestos y gastos obligatorios. No hay pruebas sólidas de que publicarlo aumente siempre los contactos."}
+  slug="poner-precios-en-la-web"
+  alternateSlug="should-you-list-prices"
+  image="/images/pexels/blank-white-price-tag-on-beige-fabric-11417942.jpg"
+  imageAlt={"Etiqueta de precio en blanco sobre una tela beige"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "decide-servicio-por-servicio", label: "Decide servicio por servicio" },
+    { href: "lo-que-exige-la-ley-en-espana", label: "Lo que exige la ley en España" },
+    { href: "que-sabemos-sobre-el-efecto", label: "Qué sabemos sobre el efecto" },
+    { href: "un-precio-necesita-cuatro-frases", label: "Un precio necesita cuatro frases" },
+    { href: "ejemplo-una-fisioterapeuta-y-un-despacho", label: "Ejemplo: una fisioterapeuta y un despacho" },
+    { href: "los-reparos-habituales", label: "Los reparos habituales" },
+    { href: "como-comprobar-si-te-funciona", label: "Cómo comprobar si te funciona" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/precios-y-paquetes/", label: "Precios y Paquetes" },
+    { href: "/seo-para-paginas-de-servicio-estructura-que-genera-consultas/", label: "SEO para Páginas de Servicio: La Estructura que Genera Consultas" },
+    { href: "/cuanto-cuesta-un-logo-en-espana-que-incluye/", label: "¿Cuánto cuesta un logo en España (2026)? Qué incluye según el precio" },
+    { href: "/freelance-vs-agencia-como-elegir/", label: "Freelance vs Agencia" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

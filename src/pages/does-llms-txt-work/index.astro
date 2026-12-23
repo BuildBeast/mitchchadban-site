@@ -1,0 +1,241 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Plenty of audits now flag a missing llms.txt file as a problem. Some plugins generate one with a tick box, and some agencies charge for it. If you run a normal business website, you can leave that item at the bottom of the list. There is now enough evidence to say so.</p>
+<p>There is one group it does make sense for, and I will get to them.</p>
+`;
+
+const body = String.raw`
+<h2 id="what-the-file-was-meant-to-do">What the file was meant to do</h2>
+<p>llms.txt is a plain Markdown file that sits at the root of a site. It names the site, sums it up and links to the pages worth reading.</p>
+<p>Jeremy Howard <a href="https://llmstxt.org/">proposed it on 3 September 2024</a> so that AI agents could read a short, clean guide without working through full HTML pages. The intended moment of use was when an agent needs information to help somebody. The proposal does not present it as a ranking signal.</p>
+<p>It is a proposal, and its name makes it easy to confuse with two files that search engines do support:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>File</th>
+<th>Who reads it</th>
+<th>What it does</th>
+<th>Do you need it?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>robots.txt</code></td>
+<td>Search and AI crawlers that choose to obey it</td>
+<td>Says which paths each bot may crawl</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>sitemap.xml</code></td>
+<td>Search engines</td>
+<td>Lists the URLs you want discovered</td>
+<td>Yes, for most sites</td>
+</tr>
+<tr>
+<td><code>llms.txt</code></td>
+<td>Mostly coding agents and checking tools, on current evidence</td>
+<td>Offers a curated reading list</td>
+<td>Rarely</td>
+</tr>
+</tbody>
+</table></div>
+<p>llms.txt does not block anything. If you want to keep a bot out, that belongs in robots.txt.</p>
+<h2 id="what-google-says">What Google says</h2>
+<p>Google's position on Search is clear. Its <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">guide to optimising for generative AI features</a> says you do not need llms.txt, Markdown versions or other machine-readable files to appear, because Search does not use them. Making one for another service is fine and neither helps nor hurts you in Google.</p>
+<p>The confusion comes from another Google team. Chrome's Lighthouse tool now has an <a href="https://developer.chrome.com/docs/lighthouse/agentic-browsing/llms-txt">llms.txt audit under agentic browsing</a>. Read the detail before worrying about it. If the file is missing and the server returns a 404, the check is marked not applicable, and the page calls the file optional for now. It flags a problem when the server returns an error.</p>
+<p>Asked about the mismatch in June 2026, Google's John Mueller said the file was <a href="https://www.searchenginejournal.com/google-says-llms-txt-is-purely-speculative-for-now/577576/">"purely speculative for now"</a>. He added that if an AI platform that sends you clients asks for one, you should make it. That is a sensible test.</p>
+<p>OpenAI and Perplexity both publish pages on how site owners control their crawlers: <a href="https://developers.openai.com/api/docs/bots">OpenAI's</a> and <a href="https://docs.perplexity.ai/docs/resources/perplexity-crawlers">Perplexity's</a>. In both, the control described is robots.txt.</p>
+<h2 id="what-the-studies-found">What the studies found</h2>
+<h3>Do sites with the file get more citations?</h3>
+<p>No study I found shows that it does.</p>
+<p>SE Ranking looked at <a href="https://seranking.com/blog/llms-txt/">nearly 300,000 domains</a> and found the file on 10.13% of them. It then built a model to predict how often a domain is cited by AI tools. Taking the llms.txt variable out made the model more accurate, which suggests the file added noise. This is a correlation study, and it recorded only whether a file existed. It cannot rule out that a very good one helps somebody.</p>
+<p>A smaller before-and-after comparison on Search Engine Land followed <a href="https://searchengineland.com/does-llms-txt-matter-467740">10 sites for 90 days either side of adding the file</a>. Eight saw no measurable change. One fell. Two gained AI traffic, but both had launched other things in the same period, including new templates in one case and PR and restructured product pages in the other. Ten sites with no control group is thin evidence, though it is a good picture of how success stories about llms.txt get made.</p>
+<h3>Does anything read it?</h3>
+<p>Before a file can help, something has to fetch it. This is where the evidence is strongest.</p>
+<ul>
+<li><strong>Ahrefs, May 2026.</strong> Of 137,210 domains, about 28% had the file, and <a href="https://ahrefs.com/blog/llmstxt-study/">97% of those files received no requests all month</a>. Bots that fetch pages for AI search answers made up 1.1% of the requests that did arrive. SEO audit tools made up 21.7%.</li>
+<li><strong>OtterlyAI, 90 days on one site.</strong> <a href="https://otterly.ai/blog/the-llms-txt-experiment/">84 of more than 62,100 AI bot visits</a> went to llms.txt, about 0.1%. An average content page received roughly three times as many.</li>
+<li><strong>Reboot Online, two sites, three months.</strong> Four unlinked test pages per site were listed only in llms.txt. <a href="https://www.rebootonline.com/geo/llms-txt-experiment/">No AI bot visited any of them</a>.</li>
+</ul>
+<p>Each has limits. Ahrefs' customers are more technical than average, so 28% is likely higher than the real adoption rate. Otterly tested one site and Reboot two. All three companies sell services in this field. But they used different methods, and they agree.</p>
+<p>One detail from Ahrefs deserves attention if you are being sold the file. No AI bot asked for an llms.txt that was missing. Assistants are not knocking on the door and being disappointed.</p>
+<p>A fetch does not prove use, either. The same gap between "can read it" and "it changes citations" runs through the <a href="/does-schema-help-ai-citations/">evidence on schema</a>. So these figures are the upper limit of what the file could be doing.</p>
+<div class="img-full-ctm"><img src="/images/pexels/neatly-bundled-cables-in-a-server-rack-19166565.jpg" alt="Neatly bundled cables in a server rack" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h3>A small check: do the people selling SEO publish one?</h3>
+<p>On 23 December 2026 I requested <code>/llms.txt</code> from the eight Newcastle and Hunter providers in my <a href="/seo-cost-newcastle/">local SEO price comparison</a>. It is a tiny sample and it says nothing about results. It does show how the file gets used in practice.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>What came back</th>
+<th style="text-align: right;">Providers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A real llms.txt file</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>An error</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table></div>
+<p>I repeated it with the seven Spanish providers in the Spanish version of my AEO price guide. All seven had one.</p>
+<p>The interesting part is inside. The files ranged from about two links to more than 300. Four of the five Newcastle files listed roughly 50 links or more, one of them close to 190. The proposal describes a short, curated reading list. Most of these are closer to a second sitemap, which suggests a plugin wrote them and nobody edited the result.</p>
+<p>So twelve of fifteen firms that sell this work publish the file. That is a reason to expect it in your next quote. It is no evidence that it works.</p>
+<h2 id="where-it-does-make-sense">Where it does make sense</h2>
+<p>The exception is developer documentation.</p>
+<p>In the Ahrefs data, Claude Code, a coding agent, fetched llms.txt more often than any AI search or assistant bot. The development studio Evil Martians reported the same pattern from its own logs: of 47 llms.txt and llms-full.txt fetches by named AI assistants in September and October 2026, <a href="https://evilmartians.com/chronicles/which-ai-actually-reads-your-site-two-months-of-llm-traffic-measured">43 came from Claude Code</a>.</p>
+<p>The more interesting number there is a different one. Agents working for a person read Markdown versions of that site's ordinary pages about 34,300 times in the same two months. The index file was a rounding error next to the pages. If your users point coding agents at your docs, clean Markdown pages look like the better investment, with llms.txt as a small extra on top.</p>
+<p>So here is how I would decide:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Your site</th>
+<th>Publish llms.txt?</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API, SDK or developer tool docs</td>
+<td>Yes</td>
+<td>Coding agents do fetch it, and your users benefit</td>
+</tr>
+<tr>
+<td>Large help centre or knowledge base</td>
+<td>Maybe</td>
+<td>Cheap if generated automatically, unproven otherwise</td>
+</tr>
+<tr>
+<td>SaaS marketing site</td>
+<td>Low priority</td>
+<td>Fix pricing, comparison and product pages first</td>
+</tr>
+<tr>
+<td>Local or professional service business</td>
+<td>No</td>
+<td>No evidence of benefit, and your pages need the time more</td>
+</tr>
+<tr>
+<td>Online shop</td>
+<td>No</td>
+<td>Product data and feeds matter more to shopping systems</td>
+</tr>
+<tr>
+<td>Any site where a client or platform requires it</td>
+<td>Yes</td>
+<td>It is a requirement, so meet it</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-small-one-done-properly">A small one, done properly</h2>
+<p>If you fall into a "yes" row, keep it short. In the specification only the H1 title is required. This template is illustrative, for an invented invoicing API:</p>
+<div class="code-pen"><pre><code># Example Invoicing API
+
+&gt; REST API for creating, sending and reconciling invoices in Australia and New Zealand. Current version: v3.
+
+Use v3 for all new work. v2 stops accepting requests on 30 June 2027.
+
+## Start here
+- [Quickstart](https://docs.example.com/quickstart.md): authenticate and send a first invoice
+- [Authentication](https://docs.example.com/auth.md): API keys, scopes and rotation
+
+## Reference
+- [Invoices](https://docs.example.com/invoices.md): create, update, void, list
+- [Errors](https://docs.example.com/errors.md): codes, causes and retry rules
+- [Changelog](https://docs.example.com/changelog.md): releases by date
+</code></pre></div>
+<p>Then follow a few rules:</p>
+<ol>
+<li><strong>Generate it from the same source as the docs.</strong> A hand-made file goes stale, and a stale guide sends an agent to the wrong version.</li>
+<li><strong>Link only to public, live pages.</strong> The file is readable by anyone. Never list staging URLs, internal docs or client areas.</li>
+<li><strong>State facts and skip the sales copy.</strong> "The leading platform" helps nobody complete a task.</li>
+<li><strong>Check it returns a 200 status</strong> as plain text or Markdown, and that it is not redirected to your home page.</li>
+<li><strong>Do not hide claims in it.</strong> If something matters to buyers, put it on a page they can see.</li>
+</ol>
+<h2 id="check-your-own-logs-before-paying-anyone">Check your own logs before paying anyone</h2>
+<p>You can settle the question for your own site if your host gives you raw access logs. On a typical Linux server, this counts requests for the file by user agent:</p>
+<div class="code-pen"><pre><code>grep &quot;GET /llms.txt&quot; access.log | awk -F'&quot;' '{print $6}' | sort | uniq -c | sort -nr
+</code></pre></div>
+<p>The path and format of the log vary by host, so your developer may need to adjust it. Read the output like this:</p>
+<ul>
+<li><strong>SEO tools and unnamed scripts:</strong> checkers looking at whether you have the file. Ignore them.</li>
+<li><strong>GPTBot or ClaudeBot:</strong> crawlers associated with model training. Interesting, but no sign of a citation.</li>
+<li><strong>OAI-SearchBot, PerplexityBot:</strong> search crawlers. If these appear regularly, that would be worth noting, as it is rare in the published data.</li>
+<li><strong>Claude Code or similar:</strong> somebody is using a coding agent on your site. If you have docs, take that as a reason to improve them.</li>
+</ul>
+<p>User agents can be faked, so match important ones against the IP ranges the companies publish.</p>
+<p>If an agency has quoted for llms.txt under AI visibility, ask which assistant has said it uses the file and what they will measure afterwards. There should be a specific answer to both.</p>
+<h2 id="what-to-do-with-the-hour-instead">What to do with the hour instead</h2>
+<p>For a service business or small SaaS site, these have a more direct line to being found:</p>
+<ul>
+<li>Confirm robots.txt and your firewall are not blocking OAI-SearchBot, PerplexityBot or Googlebot by accident.</li>
+<li>Turn JavaScript off and check that your main content, prices and contact details are still on the page.</li>
+<li>Take one page that matters and put the answer in the first few lines, with a number and a named author.</li>
+<li>Fix or fill out the listings that already describe you elsewhere.</li>
+</ul>
+<p>The <a href="/technical-seo-checklist-plain-english/">technical SEO checklist</a> covers the first two and <a href="/how-to-get-cited-in-ai-generated-answers/">how to get cited in AI-generated answers</a> covers the third. For the last, <a href="/sources-chatgpt-cites-in-your-industry/">find the sources ChatGPT cites in your industry</a> so you know which listings count. If you want it all looked at together, my <a href="/aeo-audit-australia/">SEO + AEO audit</a> is a fixed $1,290, and a missing llms.txt will not be presented to you as an emergency.</p>
+<h2 id="what-would-change-my-mind">What would change my mind</h2>
+<p>This verdict has a shelf life. I would move llms.txt up the list if a major AI search product documented that it reads the file, if log studies showed search and assistant bots fetching it regularly, or if a controlled test showed pages gaining citations with nothing else changed.</p>
+<p>None of the sources above shows any of those as of December 2026. If one appears, adding the file will take an afternoon, so waiting costs you very little.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Can llms.txt hurt my SEO?</h3>
+<p>Google says it neither helps nor hurts visibility in Search. The practical risks are elsewhere: an outdated file that misdirects agents, private URLs listed by accident, or a server error at that address. If you have a small, accurate one already, you can leave it.</p>
+<h3>Should I delete the llms.txt my plugin created?</h3>
+<p>You do not have to. Open it first and see what it lists. If it includes tag archives, drafts or old offers, fix the settings or turn it off. If it is clean and updates itself, it can stay without any further attention.</p>
+<h3>Does ChatGPT read llms.txt?</h3>
+<p>I found no OpenAI documentation saying that ChatGPT search uses it. In the log studies here, OpenAI's search crawler requested the file only rarely. Fetching a file is also different from using it to choose sources, which nobody outside OpenAI can see.</p>
+<h3>Is llms-full.txt any better?</h3>
+<p>It is a related convention that puts the full text of the docs in one file. It may be handy for pasting documentation into a coding assistant. The Evil Martians logs showed even fewer requests for it than for llms.txt, and I found no evidence that it affects citations.</p>
+<h3>Does llms.txt stop AI companies training on my content?</h3>
+<p>No. It has no blocking function. Use robots.txt rules for the training crawlers you want to refuse, such as GPTBot, and check each company's documentation for the right name. Compliance is up to the crawler, so sensitive material should sit behind a login.</p>
+`;
+
+const faq = [
+  { q: "Can llms.txt hurt my SEO?", a: "Google says it neither helps nor hurts visibility in Search. The practical risks are elsewhere: an outdated file that misdirects agents, private URLs listed by accident, or a server error at that address. If you have a small, accurate one already, you can leave it." },
+  { q: "Should I delete the llms.txt my plugin created?", a: "You do not have to. Open it first and see what it lists. If it includes tag archives, drafts or old offers, fix the settings or turn it off. If it is clean and updates itself, it can stay without any further attention." },
+  { q: "Does ChatGPT read llms.txt?", a: "I found no OpenAI documentation saying that ChatGPT search uses it. In the log studies here, OpenAI's search crawler requested the file only rarely. Fetching a file is also different from using it to choose sources, which nobody outside OpenAI can see." },
+  { q: "Is llms-full.txt any better?", a: "It is a related convention that puts the full text of the docs in one file. It may be handy for pasting documentation into a coding assistant. The Evil Martians logs showed even fewer requests for it than for llms.txt, and I found no evidence that it affects citations." },
+  { q: "Does llms.txt stop AI companies training on my content?", a: "No. It has no blocking function. Use robots.txt rules for the training crawlers you want to refuse, such as GPTBot, and check each company's documentation for the right name. Compliance is up to the crawler, so sensitive material should sit behind a login." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"Does llms.txt Work? What the Evidence Shows"}
+  metaTitle={"Does llms.txt Work? What the Evidence Shows"}
+  description={"Studies of up to 300,000 sites, server logs and Google's own guidance on llms.txt, plus who should still publish one and a short template to copy."}
+  answer={"For getting cited in AI answers, there is no good evidence that llms.txt works. Google says its Search does not use the file, a study of nearly 300,000 domains found no link with AI citations, and Ahrefs found that 97% of llms.txt files received no requests in a month. It can still help coding agents read developer documentation, and it does no harm elsewhere."}
+  slug="does-llms-txt-work"
+  alternateSlug="llms-txt-funciona"
+  image="/images/pexels/laptop-with-a-code-file-open-on-a-34804000.jpg"
+  imageAlt={"Laptop with a code file open on a wooden table"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "what-the-file-was-meant-to-do", label: "What the file was meant to do" },
+    { href: "what-google-says", label: "What Google says" },
+    { href: "what-the-studies-found", label: "What the studies found" },
+    { href: "where-it-does-make-sense", label: "Where it does make sense" },
+    { href: "a-small-one-done-properly", label: "A small one, done properly" },
+    { href: "check-your-own-logs-before-paying-anyone", label: "Check your own logs before paying anyone" },
+    { href: "what-to-do-with-the-hour-instead", label: "What to do with the hour instead" },
+    { href: "what-would-change-my-mind", label: "What would change my mind" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/technical-seo-checklist-plain-english/", label: "Technical SEO Checklist (Plain English): Speed, Indexing & Site Health" },
+    { href: "/how-to-get-cited-in-ai-generated-answers/", label: "How to Get Cited in AI-Generated Answers" },
+    { href: "/does-schema-help-ai-citations/", label: "Does schema help AI citations? What the docs and tests show" },
+    { href: "/how-chatgpt-chooses-sources/", label: "How ChatGPT Chooses Sources" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

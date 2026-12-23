@@ -1,0 +1,173 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>En casi todos los despachos hay un correo que se reenvía cada semana. El de los papeles para la declaración de herencia, el de qué pasa si el inquilino no paga, el de lo que hay que llevar a la primera consulta.</p>
+<p>Ese correo contesta mejor que la mayoría de los blogs de empresa. Y casi nunca está en la web. Este artículo va de sacarlo de la bandeja de enviados, publicarlo bien y no meterte en un lío con tu colegio.</p>
+`;
+
+const body = String.raw`
+<h2 id="elige-preguntas-en-las-que-tu-seas-mejor-fuente-que-un">Elige preguntas en las que tú seas mejor fuente que un portal</h2>
+<p>Con "qué es una herencia" compites con notarías, periódicos y administraciones. Baja un escalón: territorio, trámite, caso.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Demasiado amplia</th>
+<th>Donde un despacho aporta algo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qué es el impuesto de sucesiones</td>
+<td>Qué documentos hacen falta para una herencia entre hermanos en Andalucía</td>
+</tr>
+<tr>
+<td>Cómo reclamar a un inquilino</td>
+<td>Qué ocurre, paso a paso, desde el primer impago en un alquiler de vivienda</td>
+</tr>
+<tr>
+<td>Implantes dentales</td>
+<td>Cuántas visitas suele tener un implante y qué se hace en cada una</td>
+</tr>
+<tr>
+<td>Cuánto cobra un arquitecto</td>
+<td>Qué incluye cada fase de los honorarios en una reforma integral</td>
+</tr>
+</tbody>
+</table></div>
+<p>España ayuda en esto. Buena parte de las respuestas cambia según la comunidad autónoma o el ayuntamiento, y los textos genéricos suelen pasarlo por alto. Si tu página dice desde la primera línea a qué territorio se aplica, ya es más útil.</p>
+<p>¿Cita Google a webs comerciales en temas delicados? Un estudio de SE Ranking sobre salud en Alemania clasificó <a href="https://seranking.com/blog/health-ai-overviews-youtube-vs-medical-sites/">solo en torno al 34 % de las citas</a> en su grupo de fuentes más fiables, como hospitales, aseguradoras u organismos públicos. La clasificación es de la propia autora y los datos son alemanes, de diciembre de 2025. No he encontrado uno equivalente para España. Tómalo como indicio de que hay sitio, sin más.</p>
+<h2 id="antes-de-escribir-comprueba-que-puedes-salir">Antes de escribir, comprueba que puedes salir</h2>
+<p>Google exige que la página esté <a href="https://developers.google.com/search/docs/appearance/ai-features">indexada y sea apta para mostrarse con un fragmento</a>. No pide marcado especial para la IA.</p>
+<p>Revisa tres fallos fáciles de pasar por alto: circulares que solo existen en PDF, textos metidos dentro de una imagen y versiones en catalán, gallego o euskera que apuntan a la página equivocada. Mira también el <a href="https://support.google.com/webmasters/answer/16908024?hl=en">control de IA generativa de Search Console</a>, por si alguien lo desactivó.</p>
+<h2 id="la-ficha-que-usaria-para-cada-respuesta">La ficha que usaría para cada respuesta</h2>
+<p>Google recomienda <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">autoría clara, con acceso a información sobre quien firma</a>, y da más peso a la confianza en asuntos de salud, dinero o seguridad. Aclara que el E-E-A-T no es por sí solo un factor de posicionamiento.</p>
+<div class="code-pen"><pre><code>TÍTULO      La pregunta, como la haría un cliente
+RESPUESTA   40-70 palabras. Di el territorio y la fecha
+A QUIÉN     Casos en los que se aplica y casos en los que no
+PASOS       Qué ocurre, en orden, con documentos y plazos
+COSTE       Honorarios orientativos, con o sin IVA
+EXCEPCIONES Las dos o tres situaciones que cambian la respuesta
+NORMA       Enlace al BOE, boletín autonómico o sede electrónica
+FIRMA       Nombre, profesión, colegio y número de colegiado
+REVISADO    Fecha y qué ha cambiado
+AVISO       Información general. Consulta tu caso.
+</code></pre></div>
+<p>La parte de excepciones es donde se nota el oficio. Un redactor externo puede resumir una ley. Lo que no sabe es qué detalle tumba el trámite en la práctica.</p>
+<div class="img-full-ctm"><img src="/images/pexels/health-staff-talking-at-a-clinic-reception-desk-6129147.jpg" alt="Personal sanitario hablando en la recepción de una clínica" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="lo-que-tu-profesion-no-te-deja-publicar">Lo que tu profesión no te deja publicar</h2>
+<p>Consulté estas normas el 23 de diciembre de 2026. Es información general. Tu colegio o tu asesor jurídico tienen la última palabra, y las comunidades autónomas pueden añadir requisitos.</p>
+<h3>Abogacía</h3>
+<p>El Estatuto General (Real Decreto 135/2021) deja hacer publicidad con límites. Según el <a href="https://www.abogacia.es/publicaciones/estatuto-general-de-la-abogacia/novedades-en-la-regulacion-de-la-actividad-publicitaria-de-la-abogacia-introducidas-por-el-nuevo-estatuto-general-de-la-abogacia/">resumen publicado por la Abogacía Española</a>, no puedes, entre otras cosas:</p>
+<ul>
+<li>revelar datos protegidos por el secreto profesional, ni siquiera de forma indirecta</li>
+<li>prometer resultados que no dependan solo de tu trabajo</li>
+<li>mencionar a clientes sin su autorización</li>
+<li>ofrecerte a víctimas de accidentes o catástrofes hasta pasados 45 días, salvo que lo pidan</li>
+<li>usar emblemas colegiales o institucionales que confundan</li>
+</ul>
+<p>Si dices que eres especialista, tienes que poder apoyarlo en títulos, cursos homologados o práctica que lo avale. Y cuidado con los "casos de éxito": un pueblo, una fecha y una cantidad bastan para reconocer a alguien. Aquí explico <a href="/caso-de-exito-sin-nombrar-cliente/">cómo contar un caso sin nombrar al cliente</a>.</p>
+<h3>Sanidad</h3>
+<p>El <a href="https://www.boe.es/boe/dias/1996/08/06/pdfs/A24322-24325.pdf">Real Decreto 1907/1996</a> prohíbe en la publicidad con pretendida finalidad sanitaria usar testimonios de profesionales, famosos o pacientes para inducir al consumo, y también asegurar alivio o curación. La publicidad de un centro sanitario tiene que ajustarse a su autorización.</p>
+<p>Traducido a la web: el carrusel de "me cambió la vida" es un riesgo, y el antes y después con promesa implícita, otro. Consulta a tu consejería y a tu colegio antes de publicar opiniones de pacientes, también si las copias de Google.</p>
+<h3>Arquitectura</h3>
+<p>El <a href="https://www.coamu.es/wcoamuficheros/colegio/deontologia/CSCAE_CODIGO_DEONTOLOGICO.pdf">código deontológico del CSCAE</a> prohíbe atribuirse trabajos ajenos y pide consignar a todos los autores. También limita citar a clientes sin permiso y las ofertas genéricas de honorarios que puedan engañar. En una página de proyecto, eso significa créditos completos. Es además información muy citable: lugar, año, autoría y superficie.</p>
+<h3>Asesorías fiscales y contables</h3>
+<p>No he localizado una norma de publicidad específica para las asesorías comparable a la de la abogacía. Si estás colegiado como economista, abogado o gestor administrativo, mira las reglas de tu colegio. En cualquier caso, no uses un título que no tienes ni prometas "la máxima devolución".</p>
+<h2 id="como-cambiar-una-frase-arriesgada-por-una-que-se-pueda">Cómo cambiar una frase arriesgada por una que se pueda citar</h2>
+<p>Ejemplos ilustrativos.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>En vez de</th>
+<th>Escribe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Ganamos el 98 % de los juicios"</td>
+<td>"Qué plazos y costes tiene una reclamación de cantidad"</td>
+</tr>
+<tr>
+<td>"Adiós al dolor en tres sesiones"</td>
+<td>"Qué se valora en la primera sesión y cuándo se revisa el plan"</td>
+</tr>
+<tr>
+<td>"Expertos líderes en fiscalidad"</td>
+<td>"Modelos que presenta un autónomo cada trimestre, con enlaces a la Agencia Tributaria"</td>
+</tr>
+<tr>
+<td>"Proyecto propio" en una obra compartida</td>
+<td>"Proyecto de X y Y; dirección de obra, Z"</td>
+</tr>
+</tbody>
+</table></div>
+<p>La segunda columna no presume de nada. Por eso se puede comprobar, y lo que se puede comprobar se puede citar.</p>
+<h2 id="que-todos-los-registros-digan-lo-mismo">Que todos los registros digan lo mismo</h2>
+<p>Si tu despacho figura como "Pérez y Asociados" en la web, "Pérez Abogados SLP" en el colegio y "Bufete Pérez" en Google, estás pidiendo que te confundan. Unifica nombre, dirección y teléfono. Haz una página por profesional con su nombre completo, colegio, número y temas que revisa. Y retira a quien ya no trabaja contigo.</p>
+<p>Lo amplío en <a href="/seo-de-entidades-y-por-que-importa-en-la-busqueda-con-ia/">SEO de entidades y búsqueda con IA</a>.</p>
+<p>Después mira fuera: prueba diez preguntas y apunta <a href="/fuentes-que-citan-ai-overviews/">qué fuentes citan los AI Overviews</a>. Si aparece la revista de tu colegio o el diario provincial, ofrécete a escribir allí.</p>
+<h2 id="un-mes-de-trabajo-realista">Un mes de trabajo realista</h2>
+<ol>
+<li><strong>Semana 1.</strong> Quien coge el teléfono apunta las diez preguntas más repetidas. Elige tres.</li>
+<li><strong>Semana 2.</strong> El profesional responde a cada una en voz alta, diez minutos, grabado. Alguien lo pasa a la ficha.</li>
+<li><strong>Semana 3.</strong> Corrige quien firma. Otra persona revisa la norma de publicidad y guarda constancia con fecha.</li>
+<li><strong>Semana 4.</strong> Publica, enlaza desde la página del servicio y anota en qué preguntas te nombran hoy Google, ChatGPT y Perplexity.</li>
+</ol>
+<p>Tres respuestas firmadas y al día valen más que treinta artículos que nadie va a actualizar. Si quieres una revisión externa de estructura, autoría y pruebas, está mi <a href="/precios-y-paquetes/">auditoría SEO + AEO</a>. No sustituye a una revisión jurídica.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Puede un abogado publicar sentencias ganadas en su web?</h3>
+<p>Con mucho cuidado. No puede revelar datos cubiertos por el secreto profesional ni citar a clientes sin permiso, y tampoco dar a entender que el resultado se repetirá. Suele ser más seguro explicar el criterio jurídico enlazando una resolución pública y anonimizada.</p>
+<h3>¿Puedo poner reseñas de Google en la web de mi clínica?</h3>
+<p>Es una zona delicada. El Real Decreto 1907/1996 prohíbe los testimonios de pacientes como medio para inducir al consumo. Consulta a tu colegio y a tu comunidad autónoma antes de reproducirlas, sobre todo si hablan del tratamiento o de sus resultados.</p>
+<h3>¿Tiene que firmar un colegiado cada artículo?</h3>
+<p>Google no lo exige. En temas legales, fiscales o de salud me parece lo sensato: alguien identificable responde por el texto y quien lee puede comprobar quién es. Si el borrador lo hizo una IA, la firma solo vale si esa persona lo ha revisado de verdad.</p>
+<h3>¿Sirve publicar en castellano y en la lengua cooficial?</h3>
+<p>Sí, si tus clientes preguntan en las dos y puedes mantener ambas al día. Cada versión necesita su propia URL y una revisión hecha por alguien que domine la lengua. Una traducción automática de un texto jurídico puede cambiar el sentido.</p>
+<h3>¿Cómo sé si la IA me ha traído un cliente?</h3>
+<p>Pregúntalo. Añade al formulario una <a href="/formulario-contacto-atribucion-ia/">pregunta sobre cómo te han encontrado</a> y compárala con tus datos de analítica. Ninguna de las dos fuentes es completa, pero juntas orientan.</p>
+`;
+
+const faq = [
+  { q: "¿Puede un abogado publicar sentencias ganadas en su web?", a: "Con mucho cuidado. No puede revelar datos cubiertos por el secreto profesional ni citar a clientes sin permiso, y tampoco dar a entender que el resultado se repetirá. Suele ser más seguro explicar el criterio jurídico enlazando una resolución pública y anonimizada." },
+  { q: "¿Puedo poner reseñas de Google en la web de mi clínica?", a: "Es una zona delicada. El Real Decreto 1907/1996 prohíbe los testimonios de pacientes como medio para inducir al consumo. Consulta a tu colegio y a tu comunidad autónoma antes de reproducirlas, sobre todo si hablan del tratamiento o de sus resultados." },
+  { q: "¿Tiene que firmar un colegiado cada artículo?", a: "Google no lo exige. En temas legales, fiscales o de salud me parece lo sensato: alguien identificable responde por el texto y quien lee puede comprobar quién es. Si el borrador lo hizo una IA, la firma solo vale si esa persona lo ha revisado de verdad." },
+  { q: "¿Sirve publicar en castellano y en la lengua cooficial?", a: "Sí, si tus clientes preguntan en las dos y puedes mantener ambas al día. Cada versión necesita su propia URL y una revisión hecha por alguien que domine la lengua. Una traducción automática de un texto jurídico puede cambiar el sentido." },
+  { q: "¿Cómo sé si la IA me ha traído un cliente?", a: "Pregúntalo. Añade al formulario una pregunta sobre cómo te han encontrado y compárala con tus datos de analítica. Ninguna de las dos fuentes es completa, pero juntas orientan." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"Cómo conseguir que tu despacho aparezca como fuente en AI Overviews"}
+  metaTitle={"Tu despacho como fuente en AI Overviews: guía 2026"}
+  description={"Qué publicar para que Google cite a tu despacho, clínica o estudio en AI Overviews y qué límites de publicidad tienen abogacía, sanidad y arquitectura."}
+  answer={"Publica respuestas concretas a lo que te preguntan tus clientes, firmadas por un profesional identificable, con fecha, ámbito territorial y enlace a la norma. La página tiene que estar indexada y poder mostrarse con un fragmento. Después revisa los límites de publicidad de tu profesión: la abogacía, la sanidad y la arquitectura tienen los suyos. Nadie puede garantizarte la cita."}
+  slug="aparecer-fuente-ai-overviews-despacho"
+  alternateSlug="get-your-practice-cited-ai-overviews"
+  image="/images/pexels/older-couple-talking-with-an-adviser-at-an-8439737.jpg"
+  imageAlt={"Pareja mayor hablando con un asesor en una oficina"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "elige-preguntas-en-las-que-tu-seas-mejor-fuente-que-un", label: "Elige preguntas en las que tú seas mejor fuente que un portal" },
+    { href: "antes-de-escribir-comprueba-que-puedes-salir", label: "Antes de escribir, comprueba que puedes salir" },
+    { href: "la-ficha-que-usaria-para-cada-respuesta", label: "La ficha que usaría para cada respuesta" },
+    { href: "lo-que-tu-profesion-no-te-deja-publicar", label: "Lo que tu profesión no te deja publicar" },
+    { href: "como-cambiar-una-frase-arriesgada-por-una-que-se-pueda", label: "Cómo cambiar una frase arriesgada por una que se pueda citar" },
+    { href: "que-todos-los-registros-digan-lo-mismo", label: "Que todos los registros digan lo mismo" },
+    { href: "un-mes-de-trabajo-realista", label: "Un mes de trabajo realista" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/seo-para-servicios-profesionales-en-espana/", label: "SEO para Servicios Profesionales en España" },
+    { href: "/checklist-eeat-paginas-servicios-espana/", label: "Checklist E-E-A-T para Páginas de Servicios" },
+    { href: "/como-elige-google-ai-overviews-sus-fuentes/", label: "Cómo Elige Google AI Overviews sus Fuentes" },
+    { href: "/marketing-para-asesorias-y-despachos-contables/", label: "Marketing para Asesorías y Despachos Contables" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

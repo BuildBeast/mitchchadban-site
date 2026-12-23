@@ -1,0 +1,216 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Una camiseta es de las pocas cosas que un grupo vende sin intermediarios al final de la noche. También es un anuncio que otra persona paga por llevar. Merece algo más que pegar el logo en grande y mandar un JPG al taller.</p>
+<p>Lo que decide si queda bien ocurre antes de imprimir: cuántas tintas, qué grosor, qué prenda y qué permiso tienes sobre el dibujo.</p>
+`;
+
+const body = String.raw`
+<h2 id="empieza-por-la-tirada">Empieza por la tirada</h2>
+<p>El número de unidades elige la técnica casi por ti. Una <a href="https://www.gelato.com/es/connect/article/dtf-vs-dtg-vs-serigrafia">comparativa de Gelato</a>, empresa de impresión bajo demanda, sitúa el DTG en tiradas de 1 a 50, el DTF entre 25 y 500 y la serigrafía a partir de unas 100. Tómalo como orientación comercial: hay talleres que hacen serigrafía con muchas menos.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Tu situación</th>
+<th>Yo empezaría por</th>
+<th>Motivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primera camiseta, no sabes si venderá</td>
+<td>DTF o DTG, 20 a 30 unidades</td>
+<td>Poca inversión y sin pantallas</td>
+</tr>
+<tr>
+<td>Diseño de una o dos tintas, gira de verano</td>
+<td>Serigrafía</td>
+<td>El coste por prenda baja al repetir</td>
+</tr>
+<tr>
+<td>Ilustración pintada o con foto</td>
+<td>DTG sobre algodón</td>
+<td>Admite degradados y muchos colores</td>
+</tr>
+<tr>
+<td>Gorras, riñoneras, prendas técnicas</td>
+<td>DTF</td>
+<td>Se adapta a tejidos variados</td>
+</tr>
+<tr>
+<td>Venta solo por internet</td>
+<td>Impresión bajo demanda</td>
+<td>Sin stock, con menos margen</td>
+</tr>
+<tr>
+<td>Edición especial para fans</td>
+<td>Serigrafía a mano, numerada</td>
+<td>El acabado forma parte del producto</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mi recomendación para un grupo pequeño es probar dos diseños en tirada corta y serigrafiar solo el que se agote.</p>
+<h2 id="cada-tinta-tiene-un-precio-fijo">Cada tinta tiene un precio fijo</h2>
+<p>En serigrafía, cada color necesita su pantalla. Así lo explica <a href="https://cdn.shopify.com/s/files/1/0422/5649/files/tupropiamarca.pdf">La Cosmonauta</a>, un taller de Alicante que trabaja con marcas de ropa y que propone vectorizar, tramar o reducir colores para contener el coste.</p>
+<p>Como la pantalla cuesta lo mismo para 25 camisetas que para 200, el reparto lo cambia todo. Ejemplo ilustrativo, con una pantalla a 30 € que me invento para hacer la cuenta:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Camisetas</th>
+<th>1 pantalla (30 €)</th>
+<th>3 pantallas (90 €)</th>
+<th>6 pantallas (180 €)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>25</td>
+<td>1,20 €</td>
+<td>3,60 €</td>
+<td>7,20 €</td>
+</tr>
+<tr>
+<td>50</td>
+<td>0,60 €</td>
+<td>1,80 €</td>
+<td>3,60 €</td>
+</tr>
+<tr>
+<td>100</td>
+<td>0,30 €</td>
+<td>0,90 €</td>
+<td>1,80 €</td>
+</tr>
+<tr>
+<td>200</td>
+<td>0,15 €</td>
+<td>0,45 €</td>
+<td>0,90 €</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pide el precio real de la pantalla y rehaz la tabla. Pregunta también si las guardan para la reimpresión y si la base blanca sobre prenda oscura cuenta como una tinta más, porque suele contar.</p>
+<p>El truco más barato es usar el color de la camiseta como parte del dibujo. Tinta crudo sobre verde botella da un diseño de dos tonos con una sola pantalla.</p>
+<h2 id="como-dibujar-para-serigrafia">Cómo dibujar para serigrafía</h2>
+<p>La serigrafía agradece las decisiones claras: formas llenas, bordes limpios y una paleta corta.</p>
+<ul>
+<li><strong>Tintas planas.</strong> Una capa por color, con su referencia Pantone y al 100 %.</li>
+<li><strong>Vectorial si el dibujo lo permite.</strong> AI, EPS, PDF o SVG con los textos trazados. Si es ilustración con textura, mapa de bits a tamaño real.</li>
+<li><strong>Grosor suficiente.</strong> No hay una cifra universal. Pide a tu taller el mínimo para línea positiva y para hueco, porque los huecos también se cierran con la tinta.</li>
+<li><strong>Separación hablada.</strong> Unos talleres separan los colores ellos y otros quieren el archivo separado. Pregúntalo antes de invertir una tarde.</li>
+</ul>
+<h3>Tramas sin misterio</h3>
+<p>La pantalla deja pasar tinta o no la deja, así que un gris es en realidad un conjunto de puntos. Su densidad se mide en líneas por pulgada (LPI).</p>
+<p>Un distribuidor estadounidense de material recomienda una <a href="https://help.screenprinting.com/en-US/what-mesh-count-should-i-use-for-halftones-16556">malla de cuatro a cinco veces la lineatura</a>: para 45 LPI, entre 180 y 225 hilos por pulgada. En España muchos talleres hablan de hilos por centímetro, donde ese intervalo equivale a unos 71 a 89. No tienes que elegir la malla. Sí conviene preguntar qué lineatura imprimen antes de tramar por tu cuenta.</p>
+<p>Un punto gordo y visible también es un recurso gráfico. Queda mejor un tramado que se asume que una foto que intenta disimular.</p>
+<div class="img-full-ctm"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;align-items:start"><img src="/images/NFC-10.jpg" alt="Camiseta naranja con un texto pequeño delante y un chile ilustrado detrás" loading="lazy" decoding="async" width="1080" height="692" /><img src="/images/YB-8.jpg" alt="Camiseta color arena de The Sty con un sándwich dibujado a línea" loading="lazy" decoding="async" width="1080" height="692" /></div></div>
+
+<p>Son dos camisetas mías para hostelería, y las reglas valen igual para un puesto de conciertos: formas cerradas, contorno firme y color plano. La del chile deja el pecho tranquilo y guarda el chiste para la espalda.</p>
+<h2 id="archivos-para-dtg-y-dtf">Archivos para DTG y DTF</h2>
+<p>En digital sobran colores y molestan las transparencias. Un resplandor suave que en pantalla parece elegante acaba en un borde lechoso sobre la camiseta negra.</p>
+<p>La <a href="https://help.printful.com/hc/en-us/articles/28491464259740-How-should-I-prepare-my-print-file-for-the-best-results">guía de archivos de Printful</a> recomienda PNG para DTG, perfil sRGB y tamaño de impresión real, con 150 a 300 dpi según el producto. Desaconseja los bordes semitransparentes en ambas técnicas y propone tramarlos.</p>
+<p>En DTF hay un límite físico: lo fino tiene que pegarse a la tela. Un proveedor canadiense de transfers pide <a href="https://support.t-shirt.ca/hc/en-us/articles/49065984469268-Artwork-Requirements">líneas de 0,5 mm como mínimo</a> y colores opacos. Salpicaduras, polvo y rayitas sueltas son lo primero que se despega.</p>
+<p>Antes de enviar:</p>
+<ul>
+<li>☐ Lienzo al tamaño final. Unos 30 cm de ancho a 300 dpi son 3.543 píxeles</li>
+<li>☐ Fondo transparente de verdad, comprobado sobre un color chillón</li>
+<li>☐ Sin sombras difusas, resplandores ni opacidades intermedias</li>
+<li>☐ Si la prenda es negra, el negro del dibujo eliminado para que lo ponga la tela</li>
+<li>☐ Prueba impresa en papel a tamaño real, puesta sobre una camiseta</li>
+</ul>
+<h2 id="un-dibujo-que-alguien-quiera-ponerse">Un dibujo que alguien quiera ponerse</h2>
+<p>La gente compra una camiseta que le queda bien y que le gusta llevar un martes. El nombre del grupo es una parte del motivo, a veces pequeña.</p>
+<p>Piensa primero para quién es. Si necesitas darte a conocer, el nombre debe leerse a dos metros. Si ya tienes un público fiel, un dibujo raro con el nombre en la nuca puede funcionar mejor.</p>
+<p>Un personaje o un objeto da más recorrido que un logo. En mi portfolio, <a href="/es/portfolio/yellow-billy-the-sty/">Yellow Billy &amp; The Sty</a> reúne varias camisetas en torno a un personaje, una llama y una calavera. <a href="/es/portfolio/newy-fried-chicken/">Newy Fried Chicken</a> lleva sus mascotas retro del cartel al merchandising. Son restaurantes, pero la idea sirve para un grupo: un mismo mundo gráfico alimenta varias prendas.</p>
+<p>Si partes de un cartel, prepárate para redibujar. La letra pequeña, los logotipos y el fondo completo sobran en el pecho. En la guía de <a href="/diseno-carteles-conciertos/">carteles de conciertos</a> explico qué cambia.</p>
+<h2 id="los-derechos-que-no-te-pillen-con-mil-camisetas">Los derechos: que no te pillen con mil camisetas</h2>
+<p>Pagar una ilustración no significa poder hacer cualquier cosa con ella. La <a href="https://datos.gob.es/sites/default/files/doc/file/boe-a-1996-8930-consolidado.pdf">Ley de Propiedad Intelectual</a> (enlazo una copia consolidada de 2014, contrasta la vigente en el BOE) contiene tres reglas que afectan mucho a un grupo:</p>
+<ol>
+<li>La cesión debe hacerse por escrito.</li>
+<li>Si no se indica el tiempo, queda limitada a cinco años.</li>
+<li>Si no se indica el territorio, se limita al país donde se cede.</li>
+</ol>
+<p>Es decir, un "te paso el dibujo y ya está" por WhatsApp deja mal cubierta una reedición dentro de seis años o la venta en Portugal. Consulta con tu asesor si hay discográfica, editorial o una suma importante.</p>
+<p>Este párrafo sirve como punto de partida para hablarlo con el ilustrador. Es un modelo ilustrativo, no un contrato revisado:</p>
+<div class="code-pen"><pre><code>El autor cede a [grupo / titular] los derechos de reproducción,
+distribución, comunicación pública y transformación de la obra
+&quot;[título]&quot; para camisetas, sudaderas, carteles y promoción del grupo.
+Ámbito: mundial. Duración: [x] años. Exclusiva: sí / no.
+Tirada máxima: [sin límite / x unidades]. Reediciones: incluidas.
+Venta por terceros (sello, tienda, plataforma): permitida / no.
+El autor conserva la autoría y puede mostrar la obra en su portfolio.
+Precio y forma de pago: [ ].
+</code></pre></div>
+<p>Decidid también quién firma por el grupo. Si la banda se separa, el dibujo no sabe con quién irse.</p>
+<h2 id="ficha-tecnica-para-enviar-al-taller">Ficha técnica para enviar al taller</h2>
+<p>Una ficha evita la mayoría de los correos. Ejemplo ilustrativo:</p>
+<div class="code-pen"><pre><code>DISEÑO: Grupo Ejemplo, polilla
+PRENDA: algodón 180 g, negra, S a XXL
+CANTIDAD: 60 (S 10, M 18, L 18, XL 10, XXL 4)
+TÉCNICA: serigrafía al agua
+FRONTAL: 30 cm de ancho, a 8 cm del cuello
+TINTAS: base blanca + Pantone 7499 C + Pantone 179 C
+TRAMA: sí, el taller confirma lineatura
+ARCHIVO: AI por capas, textos trazados, PDF de prueba al 100 %
+PRUEBA: foto de la primera camiseta antes de seguir
+ENTREGA: una semana antes del concierto
+</code></pre></div>
+<p>Pide siempre la foto de la primera unidad. Es el último momento en que un color equivocado cuesta una sola camiseta.</p>
+<p>En cuanto al dibujo, mis <a href="/precios-y-paquetes/">tarifas publicadas</a> parten de 275 € por ilustración y de 725 € por un pack de tres a cinco piezas. La página de <a href="/ilustracion-comercial-digital-y-impresa/">ilustración comercial</a> explica el proceso. Indica la técnica desde el primer mensaje, porque condiciona cómo se dibuja.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Qué técnica dura más en los lavados?</h3>
+<p>Una serigrafía bien curada tiene fama de ser la más resistente, y la comparativa de Gelato la sitúa por delante. Un DTF bien prensado también aguanta bastante. La ejecución pesa tanto como la técnica, así que pide una muestra y lávala cinco o seis veces antes de encargar cien.</p>
+<h3>¿Cuántas camisetas pido para empezar?</h3>
+<p>Las que puedas pagar sin depender de venderlas todas. Para un grupo local, 25 o 30 unidades en un solo diseño enseñan mucho. Anota las tallas que se agotan. Con esos datos, la segunda tirada se reparte mejor y ya puede ir a serigrafía.</p>
+<h3>¿Puedo usar la portada del disco?</h3>
+<p>Solo si el acuerdo con quien la hizo incluye merchandising. Además suele necesitar adaptación, porque una portada cuadrada con fondo se imprime como un parche pesado. Aísla el motivo principal, quita los textos pequeños y revisa cuántas tintas harían falta.</p>
+<h3>¿Qué pasa si envío un JPG sacado de Instagram?</h3>
+<p>Se verá borroso o pixelado. Las imágenes de redes están comprimidas y tienen pocos píxeles para 30 cm de tela. Busca el archivo original o pide que lo redibujen. Ampliarlo con un programa aumenta el tamaño, pero no recupera el detalle que falta.</p>
+<h3>¿Hace falta registrar el nombre del grupo?</h3>
+<p>No hace falta para imprimir la primera camiseta. Si el merchandising crece, registrar la marca facilita impedir que otros la usen. Comprueba antes que nadie tenga ya el nombre en ropa o espectáculos y pide orientación a un profesional de propiedad industrial.</p>
+`;
+
+const faq = [
+  { q: "¿Qué técnica dura más en los lavados?", a: "Una serigrafía bien curada tiene fama de ser la más resistente, y la comparativa de Gelato la sitúa por delante. Un DTF bien prensado también aguanta bastante. La ejecución pesa tanto como la técnica, así que pide una muestra y lávala cinco o seis veces antes de encargar cien." },
+  { q: "¿Cuántas camisetas pido para empezar?", a: "Las que puedas pagar sin depender de venderlas todas. Para un grupo local, 25 o 30 unidades en un solo diseño enseñan mucho. Anota las tallas que se agotan. Con esos datos, la segunda tirada se reparte mejor y ya puede ir a serigrafía." },
+  { q: "¿Puedo usar la portada del disco?", a: "Solo si el acuerdo con quien la hizo incluye merchandising. Además suele necesitar adaptación, porque una portada cuadrada con fondo se imprime como un parche pesado. Aísla el motivo principal, quita los textos pequeños y revisa cuántas tintas harían falta." },
+  { q: "¿Qué pasa si envío un JPG sacado de Instagram?", a: "Se verá borroso o pixelado. Las imágenes de redes están comprimidas y tienen pocos píxeles para 30 cm de tela. Busca el archivo original o pide que lo redibujen. Ampliarlo con un programa aumenta el tamaño, pero no recupera el detalle que falta." },
+  { q: "¿Hace falta registrar el nombre del grupo?", a: "No hace falta para imprimir la primera camiseta. Si el merchandising crece, registrar la marca facilita impedir que otros la usen. Comprueba antes que nadie tenga ya el nombre en ropa o espectáculos y pide orientación a un profesional de propiedad industrial." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"Cómo hacer merchandising para tu banda: camisetas que se impriman bien"}
+  metaTitle={"Cómo hacer merchandising para una banda: guía"}
+  description={"Prepara el diseño de merchandising de tu banda: serigrafía, DTG o DTF, número de tintas, tramas, grosor de línea, coste por camiseta y cesión de derechos."}
+  answer={"Para que el merchandising de una banda se imprima bien, elige primero la técnica y el color de la prenda. La serigrafía pide pocas tintas planas y compensa en tiradas largas. DTG y DTF admiten muchos colores en tiradas cortas, con PNG a 300 dpi y sin semitransparencias. Deja por escrito que la ilustración puede usarse en productos a la venta."}
+  slug="diseno-merchandising-bandas"
+  alternateSlug="band-merch-artwork"
+  image="/images/pexels/man-lifting-the-frame-of-a-screen-printing-33284506.jpg"
+  imageAlt={"Hombre levantando el marco de una prensa de serigrafía"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "empieza-por-la-tirada", label: "Empieza por la tirada" },
+    { href: "cada-tinta-tiene-un-precio-fijo", label: "Cada tinta tiene un precio fijo" },
+    { href: "como-dibujar-para-serigrafia", label: "Cómo dibujar para serigrafía" },
+    { href: "archivos-para-dtg-y-dtf", label: "Archivos para DTG y DTF" },
+    { href: "un-dibujo-que-alguien-quiera-ponerse", label: "Un dibujo que alguien quiera ponerse" },
+    { href: "los-derechos-que-no-te-pillen-con-mil-camisetas", label: "Los derechos: que no te pillen con mil camisetas" },
+    { href: "ficha-tecnica-para-enviar-al-taller", label: "Ficha técnica para enviar al taller" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/diseno-carteles-conciertos/", label: "Cómo hacer un cartel de concierto: diseño, medidas y ejemplos reales" },
+    { href: "/ilustracion-comercial-digital-y-impresa/", label: "Servicios de ilustración comercial para marcas, bandas y campañas" },
+    { href: "/es/portfolio/yellow-billy-the-sty/", label: "Yellow Billy & The Sty" },
+    { href: "/es/portfolio/newy-fried-chicken/", label: "Newy Fried Chicken" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

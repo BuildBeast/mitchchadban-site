@@ -1,0 +1,167 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>El regalo suele decidirse tarde y con las fotos que hay en el móvil. Entre ellas aparece siempre la misma: preciosa, a contraluz, con el perro convertido en una mancha negra delante del mar.</p>
+<p>Esa foto sirve para saber por qué lo quieres. Para dibujarlo hace falta otra, quizá más sosa, donde se vea de qué color tiene los ojos.</p>
+`;
+
+const body = String.raw`
+<h2 id="empieza-por-la-foto-principal">Empieza por la foto principal</h2>
+<p>La foto principal decide la pose, el encuadre y la expresión. Todo lo demás se puede ajustar. Busca una que cumpla esto:</p>
+<ul>
+<li>☐ Se ven los dos ojos y están enfocados</li>
+<li>☐ La cabeza sale entera, con orejas, pelo o sombrero</li>
+<li>☐ La cámara está a la altura de la cara</li>
+<li>☐ La luz da en el rostro, no por detrás</li>
+<li>☐ No lleva filtros, modo belleza ni desenfoque artificial en los bordes</li>
+<li>☐ No hay manos, correas ni reflejos tapando algo importante</li>
+<li>☐ Al ampliar los ojos se sigue viendo detalle</li>
+</ul>
+<p>Haz la última prueba en tu móvil. Amplía hasta que la cara ocupe la pantalla. Si solo ves cuadraditos, elige otra.</p>
+<h2 id="las-fotos-de-apoyo-resuelven-dudas-concretas">Las fotos de apoyo resuelven dudas concretas</h2>
+<p>Con dos a cinco fotos suele bastar. Mandar sesenta sin explicación traslada el trabajo de elegir a quien no conoce a tu abuela. Numera los archivos y di para qué sirve cada uno.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Foto</th>
+<th>Duda que resuelve</th>
+<th>Cómo conseguirla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Pose</td>
+<td>Postura, mirada, encuadre</td>
+<td>La mejor de la lista anterior</td>
+</tr>
+<tr>
+<td>2. Color real</td>
+<td>Pelo, piel, ojos, pelaje</td>
+<td>A la sombra, de día, sin filtro</td>
+</tr>
+<tr>
+<td>3. Detalle</td>
+<td>Lunar, mancha, tatuaje, medalla</td>
+<td>De cerca y de frente</td>
+</tr>
+<tr>
+<td>4. Gesto</td>
+<td>Lo que lo hace único</td>
+<td>Un momento espontáneo</td>
+</tr>
+<tr>
+<td>5. Objeto</td>
+<td>Camiseta, instrumento, collar</td>
+<td>Bien iluminado, aunque sea suelto</td>
+</tr>
+</tbody>
+</table></div>
+<p>Si el pelo parece rojizo en una y castaño en otra, dilo. "La 2 es la buena" ahorra una corrección.</p>
+<h2 id="si-vas-a-hacer-fotos-nuevas-de-una-persona">Si vas a hacer fotos nuevas de una persona</h2>
+<p>Ponla de cara a una ventana, sin sol directo, y apaga las luces de casa. La mezcla de bombilla y luz de día deja media cara naranja. En España el sol de mediodía es tu enemigo de mayo a septiembre: marca sombras duras bajo los ojos. Mejor un portal, un soportal o la última hora de la tarde.</p>
+<p>Aléjate unos dos metros y usa un poco de zoom. El móvil muy cerca agranda la nariz. Mantén el teléfono a la altura de los ojos y dispara mientras habláis, porque el gesto natural sale cuando la persona deja de posar.</p>
+<p>Si lleva gafas a diario, que no se las quite. Mueve la cámara un poco hacia un lado hasta que desaparezca el reflejo.</p>
+<p>Para una familia, las fotos pueden ser separadas. Procura que la luz venga del mismo lado y la cámara esté a una altura parecida. Indica las estaturas: el cuñado que sale más bajo de lo que es lo recordará en todas las Navidades.</p>
+<h2 id="si-es-un-perro-un-gato-o-lo-que-tengas-en-casa">Si es un perro, un gato o lo que tengas en casa</h2>
+<p>Agáchate. La organización veterinaria británica <a href="https://www.pdsa.org.uk/what-we-do/blog/how-to-take-a-good-photo-of-your-pet">PDSA</a> aconseja fotografiar a la altura del animal, con la luz de tu lado y sin flash, que puede asustarlo. La <a href="https://nextgen.rspca.org.uk/crafts/how-to-take-the-perfect-photograph">RSPCA</a> coincide en la luz natural y añade algo sensato: si el animal no está a gusto, déjalo y prueba más tarde.</p>
+<p>Según el pelaje, cambia la receta:</p>
+<ul>
+<li><strong>Negro o muy oscuro.</strong> Día nublado o sombra luminosa. Toca la cara en la pantalla y sube la exposición hasta distinguir los ojos.</li>
+<li><strong>Blanco.</strong> Baja un poco la exposición para no perder la textura.</li>
+<li><strong>Atigrado o con manchas.</strong> Una foto de cada lado. Ojo con la cámara frontal, que puede invertir la imagen y cambiar la mancha de ojo.</li>
+<li><strong>Hocico largo.</strong> Añade una foto de tres cuartos, porque de frente se acorta.</li>
+</ul>
+<p>Un premio junto al objetivo consigue la mirada. Dos premios consiguen un perro que ya no se sienta.</p>
+<div class="img-full-ctm"><img src="/images/pexels/mother-holding-her-baby-outdoors-in-warm-light-27177317.jpg" alt="Madre con su bebé en brazos al aire libre con luz cálida" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="fotos-antiguas-o-de-alguien-que-ya-no-esta">Fotos antiguas o de alguien que ya no está</h2>
+<p>Se puede trabajar con material imperfecto, sabiendo qué permite. Un dibujo puede limpiar el fondo, corregir un tono amarillento y juntar detalles de varias fotos. Lo que ninguna imagen muestra hay que interpretarlo, y es mejor hablarlo antes.</p>
+<p>Busca más allá de tu móvil: el grupo de la familia, la caja de latón, el vídeo de una boda. Un fotograma tiene poca calidad, pero puede enseñar el perfil que falta.</p>
+<p>Las copias en papel, mejor escaneadas a 600 ppp que fotografiadas. Sin escáner, saca la foto del marco y colócala a la sombra para evitar brillos. No recortes nada: las manos y la postura también cuentan.</p>
+<p>Con referencias flojas, un estilo de línea o de formas planas suele quedar mejor que uno realista, porque exige menos detalle.</p>
+<h2 id="como-enviar-los-archivos-sin-que-pierdan-calidad">Cómo enviar los archivos sin que pierdan calidad</h2>
+<p>WhatsApp comprime las imágenes incluso en la opción HD. Para evitarlo, envíalas como documento, tal como <a href="https://www.macrumors.com/how-to/send-original-quality-photos-videos-whatsapp/">explica MacRumors</a> para iPhone. Una carpeta compartida o un correo con el tamaño original también valen.</p>
+<p>Nada de capturas de pantalla. Si la única copia está en Instagram, pide el original a quien la subió.</p>
+<p>Como referencia, yo buscaría 2.000 píxeles o más en el lado largo, con la cara ocupando buena parte de la foto. Una imagen pequeña y nítida sirve más que una enorme y movida.</p>
+<h2 id="permisos-el-fotografo-y-la-persona-retratada">Permisos: el fotógrafo y la persona retratada</h2>
+<p>Son dos permisos distintos, y a menudo se confunden. Uno protege a quien hizo la foto. El otro, a quien sale en ella.</p>
+<p><strong>Quien hizo la foto.</strong> En España, pagar un reportaje no te da por sí solo todos los derechos. La <a href="https://datos.gob.es/sites/default/files/doc/file/boe-a-1996-8930-consolidado.pdf">Ley de Propiedad Intelectual</a> exige que las cesiones consten por escrito y las limita a lo pactado (artículos 43 y 45, en una copia consolidada de 2014). Incluso una foto sencilla, sin carácter de obra, tiene <a href="https://www.wipo.int/wipolex/en/text/469281">protección propia durante 25 años</a>, según el artículo 128. Si la foto es de boda, comunión o estudio, revisa el contrato o pide un sí por escrito. Contrasta la redacción vigente en el BOE.</p>
+<p><strong>Quien aparece en ella.</strong> La <a href="https://www.congreso.es/constitucion/ficheros/leyes_espa/lo_001_1982.pdf">Ley Orgánica 1/1982</a> protege la propia imagen y pide consentimiento expreso para muchos usos, en especial los publicitarios y comerciales. Un retrato colgado en el salón no plantea el mismo problema que ese retrato en una etiqueta o en el escaparate de tu tienda. Con menores hace falta más cuidado, y la ley prevé reglas específicas para su consentimiento.</p>
+<p>Hay cambios en camino. El Congreso publicó en julio de 2026 un <a href="https://www.congreso.es/public_oficiales/L15/CONG/BOCG/A/BOCG-15-A-104-1.PDF">proyecto de ley</a> que sustituiría a la de 1982. Comprueba si se ha aprobado y consulta con tu asesor si el uso es comercial.</p>
+<h3>¿Y si paso la foto por una IA para mejorarla?</h3>
+<p>Piénsalo antes, sobre todo si la cara es de otra persona. La <a href="https://www.aepd.es/guias/guia-aepd-uso-de-imagenes-de-terceros-en-sistemas-ia.pdf">Agencia Española de Protección de Datos</a> advierte de que subir imágenes ajenas a estos servicios supone perder control sobre ellas, y pide la máxima prudencia con menores. El uso puramente doméstico suele quedar fuera del RGPD, aunque otros derechos siguen ahí.</p>
+<p>Hay además una razón práctica: esos programas inventan pestañas, dientes y manchas. El resultado parece nítido y puede no parecerse. Envía siempre el original, aunque esté borroso.</p>
+<h2 id="mensaje-para-copiar-y-enviar">Mensaje para copiar y enviar</h2>
+<p>Rellena los huecos y adjunta las fotos. Los datos son un ejemplo ilustrativo:</p>
+<div class="code-pen"><pre><code>RETRATO DE: Lola, galga, una sola mascota
+PARA: cumpleaños de mi hermano, 14 de mayo. Es sorpresa: no publicar
+FOTO PRINCIPAL: 1.jpg (pose y expresión)
+COLOR: el de la 2.jpg es el real, gris claro
+DETALLES: mancha blanca en el pecho, oreja izquierda doblada
+INCLUIR: collar rojo
+QUITAR: correa y sofá
+ESTILO: limpio y moderno
+TEXTO: LOLA, debajo
+TAMAÑO: A3 vertical, para enmarcar
+FOTOS HECHAS POR: yo (1 y 2) y un amigo que da permiso (3)
+SE PUEDE ENSEÑAR EN EL PORTFOLIO: no, hasta después del día 14
+</code></pre></div>
+<p>En mi página de <a href="/precios-y-paquetes/">precios</a> la ilustración personalizada parte de 275 €, según complejidad y uso. Si el dibujo es para una marca, una portada o un producto, mira cómo trabajo la <a href="/ilustracion-comercial-digital-y-impresa/">ilustración comercial</a>. Para contarme un retrato familiar o de mascota, escríbeme desde el <a href="/contacto/">formulario de contacto</a> con el texto anterior.</p>
+<p>Decide el tamaño antes de empezar si vas a imprimirlo. La <a href="/checklist-archivo-listo-para-imprimir/">lista para archivos de imprenta</a> te dirá qué pedir. Y si te tienta generar el retrato con una herramienta automática, la comparación entre <a href="/ilustracion-personalizada-vs-imagenes-ia/">ilustración e imágenes de IA</a> explica qué ganas y qué pierdes.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Vale una sola foto?</h3>
+<p>Sí, si está enfocada, tiene buena luz y muestra la cabeza entera. El retrato quedará muy ligado a ese ángulo. Con una segunda foto para el color y otra para los detalles baja el riesgo de equivocarse, aunque esas dos no sean bonitas.</p>
+<h3>¿Se puede juntar en un retrato a personas que no coincidieron?</h3>
+<p>Sí. Es habitual unir fotos separadas, por ejemplo de un abuelo y un nieto. Conviene que la luz y la altura de cámara se parezcan. Explica las estaturas y quién va al lado de quién, porque esa colocación suele tener más importancia de la que parece.</p>
+<h3>¿Puedo usar la foto del fotógrafo de mi boda?</h3>
+<p>Mira primero el contrato. Tener los archivos no siempre incluye permiso para crear otra obra a partir de ellos. Un correo breve al fotógrafo suele resolverlo. Si solo la usas para comprobar el color del vestido y la pose viene de otra foto tuya, el conflicto es menos probable.</p>
+<h3>¿Es mejor una foto de estudio que una del móvil?</h3>
+<p>No necesariamente. Una foto de móvil junto a la ventana, sin filtro y con los ojos enfocados, es una referencia estupenda. La de estudio puede tener más detalle, pero también una luz muy marcada y un permiso pendiente. Envía las dos si las tienes.</p>
+<h3>¿Se pueden cambiar la ropa o el fondo?</h3>
+<p>Normalmente sí, porque el retrato se dibuja. Pídelo antes del primer boceto y adjunta una foto de la prenda. Cambiar el fondo al final suele ser asumible. Cambiar la postura o la ropa cuando el dibujo está terminado equivale casi a empezar de nuevo.</p>
+`;
+
+const faq = [
+  { q: "¿Vale una sola foto?", a: "Sí, si está enfocada, tiene buena luz y muestra la cabeza entera. El retrato quedará muy ligado a ese ángulo. Con una segunda foto para el color y otra para los detalles baja el riesgo de equivocarse, aunque esas dos no sean bonitas." },
+  { q: "¿Se puede juntar en un retrato a personas que no coincidieron?", a: "Sí. Es habitual unir fotos separadas, por ejemplo de un abuelo y un nieto. Conviene que la luz y la altura de cámara se parezcan. Explica las estaturas y quién va al lado de quién, porque esa colocación suele tener más importancia de la que parece." },
+  { q: "¿Puedo usar la foto del fotógrafo de mi boda?", a: "Mira primero el contrato. Tener los archivos no siempre incluye permiso para crear otra obra a partir de ellos. Un correo breve al fotógrafo suele resolverlo. Si solo la usas para comprobar el color del vestido y la pose viene de otra foto tuya, el conflicto es menos probable." },
+  { q: "¿Es mejor una foto de estudio que una del móvil?", a: "No necesariamente. Una foto de móvil junto a la ventana, sin filtro y con los ojos enfocados, es una referencia estupenda. La de estudio puede tener más detalle, pero también una luz muy marcada y un permiso pendiente. Envía las dos si las tienes." },
+  { q: "¿Se pueden cambiar la ropa o el fondo?", a: "Normalmente sí, porque el retrato se dibuja. Pídelo antes del primer boceto y adjunta una foto de la prenda. Cambiar el fondo al final suele ser asumible. Cambiar la postura o la ropa cuando el dibujo está terminado equivale casi a empezar de nuevo." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"Qué fotos enviar para un retrato personalizado de persona o mascota"}
+  metaTitle={"Fotos para un retrato personalizado: cuáles enviar"}
+  description={"Qué fotos enviar para un retrato personalizado: luz, ángulo, calidad, mascotas, fotos antiguas, permiso del fotógrafo y derecho a la propia imagen en España."}
+  answer={"Envía entre dos y cinco fotos nítidas, hechas a la altura de los ojos y con luz natural suave. Una debe marcar la pose y las demás aclarar color, marcas y expresión. Manda el archivo original, no una captura ni la copia de WhatsApp. Si la hizo un fotógrafo, pide su permiso, y si el retrato se va a publicar, también el de la persona retratada."}
+  slug="fotos-para-retrato-personalizado"
+  alternateSlug="photos-for-custom-portraits"
+  image="/images/pexels/boston-terrier-looking-up-in-soft-window-light-26664392.jpg"
+  imageAlt={"Boston terrier mirando hacia arriba con luz suave de ventana"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "empieza-por-la-foto-principal", label: "Empieza por la foto principal" },
+    { href: "las-fotos-de-apoyo-resuelven-dudas-concretas", label: "Las fotos de apoyo resuelven dudas concretas" },
+    { href: "si-vas-a-hacer-fotos-nuevas-de-una-persona", label: "Si vas a hacer fotos nuevas de una persona" },
+    { href: "si-es-un-perro-un-gato-o-lo-que-tengas-en-casa", label: "Si es un perro, un gato o lo que tengas en casa" },
+    { href: "fotos-antiguas-o-de-alguien-que-ya-no-esta", label: "Fotos antiguas o de alguien que ya no está" },
+    { href: "como-enviar-los-archivos-sin-que-pierdan-calidad", label: "Cómo enviar los archivos sin que pierdan calidad" },
+    { href: "permisos-el-fotografo-y-la-persona-retratada", label: "Permisos: el fotógrafo y la persona retratada" },
+    { href: "mensaje-para-copiar-y-enviar", label: "Mensaje para copiar y enviar" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/ilustracion-comercial-digital-y-impresa/", label: "Servicios de ilustración comercial para marcas, bandas y campañas" },
+    { href: "/ilustracion-personalizada-vs-imagenes-ia/", label: "Ilustración personalizada, banco de imágenes o IA" },
+    { href: "/checklist-archivo-listo-para-imprimir/", label: "Checklist para enviar un archivo a imprenta" },
+    { href: "/precios-y-paquetes/", label: "Precios y Paquetes" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

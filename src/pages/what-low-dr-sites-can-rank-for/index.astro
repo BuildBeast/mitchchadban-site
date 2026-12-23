@@ -1,0 +1,203 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Most keyword lists handed to new businesses are wish lists. They start with the biggest search volume and work down, which means the first six months of effort go into queries held by banks, marketplaces and publishers with a long head start.</p>
+<p>I would run it the other way. Look at who holds the results now, decide whether they deserve to, and only then look at volume.</p>
+`;
+
+const body = String.raw`
+<h2 id="domain-rating-is-a-comparison-tool-not-a-ceiling">Domain Rating is a comparison tool, not a ceiling</h2>
+<p>Domain Rating (DR) is a number made by Ahrefs. It runs from 0 to 100 and <a href="https://ahrefs.com/blog/domain-rating/">describes the relative strength of a site's backlink profile</a>, based only on links from other domains. It ignores traffic, age and how good your pages are. Moz's Domain Authority is the same kind of thing from a different vendor.</p>
+<p>Google does not read either one. John Mueller of Google said in 2023 that Search <a href="https://searchengineland.com/google-search-seo-tools-scores-430771">does not use scores from third-party SEO tools</a>, and that includes scores for a site's authority.</p>
+<p>That does not make the number useless, and it does not mean every site starts level. Google's own guide to its ranking systems says they work <a href="https://developers.google.com/search/docs/appearance/ranking-systems-guide">mainly at page level, while also using some site-wide signals</a>, and it lists PageRank among its core systems. Links still count. DR is a rough public estimate of one input.</p>
+<p>So use it for one job: comparing yourself with the sites already in the results. A DR of 8 tells you little alone. A DR of 8 against ten results between 70 and 90, all with pages built for that exact query, tells you to pick another fight this year.</p>
+<h2 id="how-long-new-pages-take-to-rank">How long new pages take to rank</h2>
+<p>The best public data comes from Ahrefs, and it is sobering. In its 2025 write-up, <a href="https://ahrefs.com/blog/how-long-does-it-take-to-rank-in-google-and-how-old-are-top-ranking-pages/">1.74% of a random sample of one million new URLs reached the top 10 within a year</a>. A second sample, limited to English pages with actual content on them, came out at 6.11%, which the author considers a possibly fairer figure.</p>
+<p>Two other findings from the same study matter more for planning:</p>
+<ul>
+<li>72.9% of pages in the top 10 were more than three years old, and the average number one result was five years old.</li>
+<li>Of the pages that did reach the top 10, about 41% got there within a month.</li>
+</ul>
+<p>Read together, those numbers suggest that pages which fit an open gap often show it early, while most pages never get there at all. Waiting is rarely the missing ingredient for a page aimed at the wrong query.</p>
+<p>There are limits to this. The age analysis used US keywords, "age" means when Ahrefs first saw the page, and random web pages include a great deal of rubbish nobody tried to rank. Treat it as a guide to the odds, not a forecast for your site. I go through timelines in more detail in <a href="/how-long-does-seo-take-an-honest-answer-for-australian-businesses/">how long SEO takes for Australian businesses</a>.</p>
+<h2 id="six-kinds-of-query-a-small-site-can-win">Six kinds of query a small site can win</h2>
+<p>These are the places where being small matters least, because the searcher wants something the large sites have not bothered to provide.</p>
+<p><strong>1. Your own name.</strong> Your business name, your product name, your founder's name plus the trade. It sounds trivial until a directory outranks you for it. Fix this first with a clear homepage, an about page and consistent details everywhere. <a href="/entity-seo-and-why-it-matters-for-ai-search/">Entity SEO</a> covers the detail.</p>
+<p><strong>2. A narrow service in a real place.</strong> "Accountant Sydney" is a brawl. "Bookkeeper for cafes Newcastle" may have three relevant pages in the whole country. Volume tools will often show zero for these. That is a reason to check the results by hand, not to skip them.</p>
+<p><strong>3. Questions only a practitioner can answer well.</strong> Sizes, tolerances, failure modes, what happens after the deposit is paid. If the current results are generic summaries, first-hand detail is a real advantage.</p>
+<p><strong>4. New things.</strong> When a rule, product or standard changes, everybody starts with an empty page. Australia's <a href="https://www.ato.gov.au/businesses-and-organisations/super-for-employers/payday-super">Payday Super began on 1 July 2026</a>, and guides to paying super quarterly went out of date that day. An old site has no ten-year lead on a rule that did not exist. Google also says it runs <a href="https://developers.google.com/search/docs/appearance/ranking-systems-guide">freshness systems for queries where newer content is expected</a>.</p>
+<p><strong>5. Combinations.</strong> Two tools used together, a tool plus a trade, a material plus a climate. Each part is competitive. The combination often is not.</p>
+<p><strong>6. Comparisons and alternatives in a small category.</strong> If you sell something, you know the four products your buyers weigh up. Large publishers only cover the famous ones. Be fair about it: <a href="/honest-comparison-page/">a comparison page where you are one of the options</a> needs to say when the other option is better.</p>
+<p>Small volume is normal here. Ahrefs reports that almost <a href="https://ahrefs.com/blog/long-tail-keywords/">93% of the keywords in its US database get fewer than 10 searches a month</a>. The same article makes a useful distinction. Some long phrases are just rewordings of a popular query, so the page that ranks for the big term ranks for them too. Others are topics in their own right. You want the second group.</p>
+<h2 id="what-to-leave-alone-for-now">What to leave alone for now</h2>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Query type</th>
+<th>Illustrative example</th>
+<th>Why it is a poor first target</th>
+<th>What to do instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single-word or category head terms</td>
+<td>"accounting software"</td>
+<td>Strong pages, strong sites, vague intent</td>
+<td>A page for one trade's use of it</td>
+</tr>
+<tr>
+<td>"Best X" lists</td>
+<td>"best CRM"</td>
+<td>Publishers and review sites own them</td>
+<td>Earn a mention on those lists</td>
+</tr>
+<tr>
+<td>Definitions</td>
+<td>"what is SEO"</td>
+<td>Often answered on the results page itself</td>
+<td>Answer the harder follow-up question</td>
+</tr>
+<tr>
+<td>Results full of tools or maps</td>
+<td>"mortgage calculator"</td>
+<td>An article is the wrong format</td>
+<td>Build the tool, or work on your Business Profile</td>
+</tr>
+<tr>
+<td>Medical, legal and money advice</td>
+<td>"can I claim my car on tax"</td>
+<td>Government and institutions dominate for good reason</td>
+<td>Write for the narrow scenario you handle, with credentials shown</td>
+</tr>
+</tbody>
+</table></div>
+<p>None of these are banned forever. They are bad places to spend your first ten pages.</p>
+<div class="img-full-ctm"><img src="/images/pexels/street-signpost-casting-a-shadow-on-a-brick-10685218.jpg" alt="Street signpost casting a shadow on a brick wall" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="score-the-query-before-you-write-the-page">Score the query before you write the page</h2>
+<p>Do this by hand in a private window, set to the country you sell to. It takes about ten minutes a query once you are used to it. Give each line 0, 1 or 2.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Test</th>
+<th>0 points</th>
+<th>1 point</th>
+<th>2 points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who ranks</td>
+<td>All major brands or government</td>
+<td>Mixed</td>
+<td>At least two small sites in the top 10</td>
+</tr>
+<tr>
+<td>How well they answer</td>
+<td>Directly and in depth</td>
+<td>Partly</td>
+<td>They miss the question or answer a different one</td>
+</tr>
+<tr>
+<td>How current they are</td>
+<td>Recent and maintained</td>
+<td>Some old</td>
+<td>Mostly out of date for a topic that has changed</td>
+</tr>
+<tr>
+<td>Format match</td>
+<td>You cannot make what ranks</td>
+<td>You could with help</td>
+<td>You can make it now</td>
+</tr>
+<tr>
+<td>Your evidence</td>
+<td>Nothing beyond what they have</td>
+<td>Some experience</td>
+<td>Data, photos, prices or process nobody else shows</td>
+</tr>
+<tr>
+<td>Value to you</td>
+<td>Curious readers</td>
+<td>Future buyers</td>
+<td>People choosing a supplier now</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>9 to 12:</strong> write it now. <strong>6 to 8:</strong> write it if it supports a page that scores higher. <strong>0 to 5:</strong> park it and look again in six months.</p>
+<p>The thresholds are my judgement, not a formula from Google. The two lines I weigh most are "who ranks" and "how well they answer". Small sites in the results show that Google will accept a small site for that query. Poor answers show there is room for a better one.</p>
+<p>You can use Keyword Difficulty as a first filter, but know what it is. Ahrefs builds it from <a href="https://ahrefs.com/blog/keyword-difficulty/">the number of websites linking to the current top 10 pages</a>, and says it does not account for content quality, intent or your own site's strength. A low score with excellent results is still hard. A middling score with ten stale results may be easier than it looks.</p>
+<h2 id="a-worked-example">A worked example</h2>
+<p>This is illustrative, with an invented business. A new physio clinic in Newcastle is choosing between two pages.</p>
+<p><strong>"Physiotherapist Newcastle"</strong>: established clinics and directories rank (0), they answer well enough (0), pages are current (0), the clinic can match the format (2), it has little unique proof yet (1), and searchers want to book (2). Total 5. The clinic should do its Google Business Profile and a decent service page, then stop fussing over it.</p>
+<p><strong>"Physio for netball ankle injury Newcastle"</strong>: one local clinic and several general health articles rank (2), none describes a return-to-court plan (2), dates are mixed (1), format is easy (2), the physio works with a netball club and can show the staged plan (2), and some searchers will book (1). Total 10. That is the first page to write.</p>
+<p>The second page will have fewer searches. It also gives the clinic something specific to send to local clubs, which is how a small site starts to pick up relevant links.</p>
+<h2 id="build-the-ladder-then-climb">Build the ladder, then climb</h2>
+<p>Pick a cluster of five to eight queries that score well around one service, rather than eight unrelated winners. Then:</p>
+<ol>
+<li>Write the <a href="/service-page-seo-the-exact-structure-that-gets-enquiries/">service page</a> that takes the enquiry.</li>
+<li>Write the supporting pages, each answering one question that a buyer has before enquiring.</li>
+<li>Link each supporting page to the service page, and to each other where a reader would want it.</li>
+<li>Send the most useful one to people who have a reason to reference it: suppliers, associations, clubs, clients, local press.</li>
+<li>After eight to twelve weeks, check Search Console for queries you did not plan for. Improve the page that is closest before writing a new one.</li>
+</ol>
+<p>Step four is the part most people skip. Ahrefs found that <a href="https://ahrefs.com/blog/search-traffic-study/">96.55% of the roughly 14 billion pages it studied got no Google traffic</a>, and named missing backlinks as one of three main reasons, alongside no demand and poor intent match. It also cautions that the link relationship is a correlation. Pages in that study with traffic and no links mostly sat on low-competition topics, which is the whole argument for starting there.</p>
+<p>If you are showing up but nobody clicks, that is a different problem, covered in <a href="/high-impressions-no-clicks/">high impressions and no clicks</a>. If you sit at positions 11 to 20, read <a href="/why-youre-stuck-on-page-2-the-5-seo-problems-keeping-good-pages-off-page-1/">why pages get stuck on page 2</a>.</p>
+<p>When you want this done for you, my Buyer-Intent SEO Build starts at $2,500 and begins with exactly this kind of query selection. The scope is on the <a href="/pricing-and-packages/">pricing page</a>.</p>
+<h2 id="faq">FAQ</h2>
+<h3>What is a good DR for a new website?</h3>
+<p>There is no good number in isolation. New sites start near zero and that is normal. Compare your DR with the sites ranking for the queries you want. Chasing the score for its own sake leads to buying links, which breaches Google's spam policies and does nothing for customers.</p>
+<h3>Can a DR 0 site rank on the first page of Google?</h3>
+<p>Yes, for the right query. Nothing in Google's documentation sets a minimum authority. The realistic openings are brand searches, narrow local services and topics where the present results are thin or outdated. A competitive national term is very unlikely early on.</p>
+<h3>Should I target keywords with zero search volume?</h3>
+<p>Sometimes. Volume figures are estimates and tools handle rare phrases poorly. If customers ask you the question and the results are weak, one enquiry can pay for the page. Do not publish dozens of near-identical pages for tiny variations, because one good page will usually cover them.</p>
+<h3>How many articles does a new site need before it ranks?</h3>
+<p>Google gives no number. Five useful pages around one service are a better start than fifty on loosely related topics. Publish what you can keep accurate, watch which queries appear in Search Console, then expand around the pages that show signs of life.</p>
+<h3>Do I need backlinks for low-competition keywords?</h3>
+<p>Often fewer than you think, but not none forever. Some low-competition pages rank on relevance and internal links. A handful of relevant mentions from suppliers, associations or local media still helps Google find you and helps people trust you.</p>
+`;
+
+const faq = [
+  { q: "What is a good DR for a new website?", a: "There is no good number in isolation. New sites start near zero and that is normal. Compare your DR with the sites ranking for the queries you want. Chasing the score for its own sake leads to buying links, which breaches Google's spam policies and does nothing for customers." },
+  { q: "Can a DR 0 site rank on the first page of Google?", a: "Yes, for the right query. Nothing in Google's documentation sets a minimum authority. The realistic openings are brand searches, narrow local services and topics where the present results are thin or outdated. A competitive national term is very unlikely early on." },
+  { q: "Should I target keywords with zero search volume?", a: "Sometimes. Volume figures are estimates and tools handle rare phrases poorly. If customers ask you the question and the results are weak, one enquiry can pay for the page. Do not publish dozens of near-identical pages for tiny variations, because one good page will usually cover them." },
+  { q: "How many articles does a new site need before it ranks?", a: "Google gives no number. Five useful pages around one service are a better start than fifty on loosely related topics. Publish what you can keep accurate, watch which queries appear in Search Console, then expand around the pages that show signs of life." },
+  { q: "Do I need backlinks for low-competition keywords?", a: "Often fewer than you think, but not none forever. Some low-competition pages rank on relevance and internal links. A handful of relevant mentions from suppliers, associations or local media still helps Google find you and helps people trust you." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"What can a low-DR site realistically rank for?"}
+  metaTitle={"What Low-DR Sites Can Realistically Rank For"}
+  description={"What a new or low-authority website can rank for in Google, how long it tends to take, and a 12-point scoring sheet for choosing your first queries."}
+  answer={"A low-DR site can realistically rank for specific, low-competition queries where the current results are weak, off-topic or out of date: narrow services in one location, questions tied to a product or trade, new rules and tools, and searches for your own brand. Broad head terms usually need more links and time. Domain Rating is an Ahrefs score, not something Google uses."}
+  slug="what-low-dr-sites-can-rank-for"
+  alternateSlug="posicionar-web-nueva-poca-autoridad"
+  image="/images/pexels/hiker-looking-at-a-snow-covered-peak-in-3410547.jpg"
+  imageAlt={"Hiker looking at a snow-covered peak in the distance"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "domain-rating-is-a-comparison-tool-not-a-ceiling", label: "Domain Rating is a comparison tool, not a ceiling" },
+    { href: "how-long-new-pages-take-to-rank", label: "How long new pages take to rank" },
+    { href: "six-kinds-of-query-a-small-site-can-win", label: "Six kinds of query a small site can win" },
+    { href: "what-to-leave-alone-for-now", label: "What to leave alone for now" },
+    { href: "score-the-query-before-you-write-the-page", label: "Score the query before you write the page" },
+    { href: "a-worked-example", label: "A worked example" },
+    { href: "build-the-ladder-then-climb", label: "Build the ladder, then climb" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/how-long-does-seo-take-an-honest-answer-for-australian-businesses/", label: "How Long Does SEO Take? An Honest Answer for Australian Businesses" },
+    { href: "/seo-for-product-nobody-searches/", label: "SEO for a product nobody searches for: use adjacent demand" },
+    { href: "/why-youre-stuck-on-page-2-the-5-seo-problems-keeping-good-pages-off-page-1/", label: "Why You’re Stuck on Page 2" },
+    { href: "/seo-or-google-ads-new-product/", label: "SEO or Google Ads first for a new product?" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

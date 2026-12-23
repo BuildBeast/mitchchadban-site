@@ -1,0 +1,254 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Ask the printer for their artwork specifications before you open the design file. That one email prevents most reprints, because printers do not agree with each other.</p>
+<p>I compared the published specs of several Australian suppliers for this guide. They ask for different bleed, different blacks and different PDF versions. A file that is perfect for one can be rejected by the next.</p>
+`;
+
+const body = String.raw`
+<h2 id="the-print-ready-checklist">The print-ready checklist</h2>
+<p>Copy this into your project notes. The numbers in brackets are common starting points, to be replaced by your printer's.</p>
+<p><strong>Before you design</strong></p>
+<ul>
+<li>☐ Printer chosen and spec sheet saved</li>
+<li>☐ Final trim size confirmed, including folds</li>
+<li>☐ Paper known: coated or uncoated</li>
+<li>☐ Digital, offset or large format confirmed</li>
+<li>☐ Any special finish listed: foil, spot varnish, die cut</li>
+</ul>
+<p><strong>Page setup</strong></p>
+<ul>
+<li>☐ Document is the trim size, not trim plus bleed</li>
+<li>☐ Bleed set on all sides (3 mm)</li>
+<li>☐ Backgrounds and photos extend to the edge of the bleed</li>
+<li>☐ Text and logos sit inside the safe area (3 to 5 mm from trim)</li>
+<li>☐ Extra room left at folds, staples or spirals</li>
+</ul>
+<p><strong>Colour</strong></p>
+<ul>
+<li>☐ Everything is CMYK or an agreed spot colour</li>
+<li>☐ Small text and thin lines are 100% K only</li>
+<li>☐ Large black areas use the printer's rich black recipe</li>
+<li>☐ Total ink is under the printer's limit</li>
+<li>☐ White objects are not set to overprint</li>
+<li>☐ Unused spot colours deleted</li>
+</ul>
+<p><strong>Images and type</strong></p>
+<ul>
+<li>☐ Photos are around 300 dpi at the size they print</li>
+<li>☐ Logos are vector</li>
+<li>☐ Fonts are embedded or outlined</li>
+<li>☐ No stray RGB, web or screenshot images</li>
+</ul>
+<p><strong>Export and handover</strong></p>
+<ul>
+<li>☐ PDF version matches the spec sheet</li>
+<li>☐ Crop marks included only if asked for</li>
+<li>☐ Bleed included in the export</li>
+<li>☐ Final PDF opened and checked, page by page</li>
+<li>☐ A second person has read the text</li>
+<li>☐ Quantity, stock, finish and delivery date written in the email</li>
+</ul>
+<h2 id="what-australian-printers-actually-ask-for">What Australian printers actually ask for</h2>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Supplier</th>
+<th>Bleed</th>
+<th>Safe area</th>
+<th>Images</th>
+<th>PDF and colour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.pegasus.com.au/manufacturing/prepress/pdfspecifications">Pegasus</a></td>
+<td>At least 3 mm</td>
+<td>At least 5 mm</td>
+<td>300 dpi</td>
+<td>PDF/X-1a:2001 or PDF/X-4, CMYK, crop marks</td>
+</tr>
+<tr>
+<td><a href="https://printonline.snap.com.au/artwork-checklist.html">Snap Print Online</a></td>
+<td>2 mm as standard, more for some products</td>
+<td>At least 3 mm</td>
+<td>250 dpi</td>
+<td>Prefers PDF/X-4 or PDF 1.6, PSO Coated v3 or Uncoated v3</td>
+</tr>
+<tr>
+<td><a href="https://rogueprintandmail.com.au/artwork-set-up-for-print/">Rogue Print and Mail</a></td>
+<td>3 mm</td>
+<td>3 mm</td>
+<td>300 dpi</td>
+<td>Flattened single-page PDF, CMYK</td>
+</tr>
+<tr>
+<td><a href="https://adg.com.au/wp-content/uploads/2020/01/Print-specifications.pdf">ADG</a></td>
+<td>5 mm</td>
+<td>Not stated</td>
+<td>300 dpi advised, 150 minimum</td>
+<td>CMYK, crop marks, total ink up to 280%</td>
+</tr>
+</tbody>
+</table></div>
+<p>These were checked in December 2026 and can change. ADG's sheet dates from 2020.</p>
+<p>If you have to start before the printer is chosen, set 5 mm of bleed. You can export less later. You cannot invent background that was never there.</p>
+<h2 id="bleed-trim-and-safe-area-in-one-drawing">Bleed, trim and safe area in one drawing</h2>
+<div class="code-pen"><pre><code>+--------------------------------------+  &lt;- bleed edge: 216 x 303 mm
+|   background runs out to here        |
+|  +--------------------------------+  |  &lt;- trim: A4, 210 x 297 mm
+|  |                                |  |
+|  |  +--------------------------+  |  |  &lt;- safe area: 5 mm inside
+|  |  |  text, logos, QR codes   |  |  |
+|  |  +--------------------------+  |  |
+|  +--------------------------------+  |
++--------------------------------------+
+</code></pre></div>
+<p>Paper moves slightly when it is cut. Bleed means a small shift shows more background and not a white sliver. The safe area means the same shift does not shave a phone number.</p>
+<p>Avoid thin borders close to the edge. A 2 mm frame around a business card makes a half-millimetre shift obvious to everyone.</p>
+<h2 id="colour-profiles-use-the-one-your-printer-names">Colour profiles: use the one your printer names</h2>
+<p>A colour profile describes how a certain press, ink and paper reproduce colour. Convert to the wrong one and the file still prints, only heavier, duller or with a shifted hue.</p>
+<p>Two names come up often. PSO Coated v3 is built on FOGRA51 data and is <a href="https://print.app/resources/icc-profiles/pso-coated-v3">the successor to ISO Coated v2, which is built on FOGRA39</a>. The same reference advises against swapping one for the other when the printer has specified a standard. These are European characterisations, yet Snap's Australian site asks for the newer pair, with the uncoated version for uncoated paper.</p>
+<p>Several of the spec sheets above name no profile at all. In that case, ask. If the answer is "just send CMYK", keep your software's existing CMYK setting, avoid converting twice, and order a proof for anything where colour matters.</p>
+<p>Bright RGB greens, oranges and blues will lose intensity in CMYK whichever profile you use. If your brand depends on one of those, ask for a price on a spot colour, and record its CMYK version in your <a href="/the-12-point-brand-consistency-checklist/">brand consistency checklist</a> so every job uses the same mix.</p>
+<h2 id="black-text-rich-black-and-total-ink">Black text, rich black and total ink</h2>
+<p>This is where files most often go wrong while looking fine on screen.</p>
+<p><strong>Small text: 100% K, nothing else.</strong> One ink cannot fall out of alignment with itself. Four-colour black at 8 points can show coloured fringes. ADG and Snap both ask for black-only text.</p>
+<p><strong>Large areas: rich black.</strong> Black ink alone can look grey across a big panel, so printers add other inks beneath it. The recipes vary:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Source</th>
+<th>Recipe</th>
+<th>Total ink</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ADG</td>
+<td>C70 K100</td>
+<td>170%</td>
+</tr>
+<tr>
+<td>Pegasus</td>
+<td>C30 M30 Y30 K100</td>
+<td>190%</td>
+</tr>
+<tr>
+<td>Rogue Print and Mail</td>
+<td>C60 M40 Y40 K100</td>
+<td>240%</td>
+</tr>
+<tr>
+<td><a href="https://www.signwave.com.au/sub/63293/documents/Signwave-Supplied-Art-Requirements.pdf">Signwave, for signage</a></td>
+<td>C100 M100 Y100 K100</td>
+<td>400%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Look at the last row. Signwave's recipe suits its signage process, and it would go far past ADG's 280% ceiling on a printed brochure. Too much ink on paper can dry slowly and mark the next sheet. So never carry a black swatch from a sign file into a flyer.</p>
+<p><strong>Total ink</strong> is the four percentages added together at one point. Dark photos are the usual offenders, since shadows can climb without anyone choosing a number.</p>
+<p><strong>Overprint</strong> tells an ink to print on top of what is below, without knocking a hole in it. It is useful for small black text. It is a disaster for white, because white has no ink, so an overprinting white logo disappears. Pegasus warns about exactly this kind of vanishing element.</p>
+<div class="img-full-ctm"><img src="/images/pexels/tin-of-ink-on-a-printing-press-41088463.jpg" alt="Tin of ink on a printing press" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="resolution-is-about-printed-size">Resolution is about printed size</h2>
+<p>A photo has no useful "dpi" until you know how wide it prints. Divide the pixels by the inches.</p>
+<p>A worked example: a phone photo 3,000 pixels wide.</p>
+<ul>
+<li>At 254 mm (10 inches) wide, it prints at 300 dpi. Fine.</li>
+<li>At 420 mm (16.5 inches), it drops to about 181 dpi. Acceptable for a poster, soft in a brochure.</li>
+<li>At 841 mm (33.1 inches), it is about 91 dpi. Only for something read from a distance.</li>
+</ul>
+<p>Typing 300 into the resolution box of a small image adds pixels and no detail. Find the original.</p>
+<p>Large format relaxes the rule. Signwave accepts 150 dpi at full size, and 72 dpi for prints over one square metre.</p>
+<p>Logos should skip this question by being vector. If yours is a PNG, read <a href="/logo-files-you-should-get/">which logo files you should get</a> before you order signage.</p>
+<h2 id="how-to-check-the-file-in-your-software">How to check the file in your software</h2>
+<p><strong>Acrobat Pro.</strong> This is the best final check, because it inspects the PDF you will actually send. Open <a href="https://helpx.adobe.com/acrobat/using/previewing-output-acrobat-pro.html">Output Preview from the print production tools</a>. Switch the plates on and off to confirm small text appears only on black. Set Total Area Coverage to your printer's limit, and anything over it lights up. Turn on Simulate Overprinting and look for elements that vanish. Object Inspector shows the resolution of a picture under the pointer.</p>
+<p><strong>InDesign.</strong> Open <a href="https://helpx.adobe.com/indesign/using/preflighting-files-handoff.html">Window &gt; Output &gt; Preflight</a>. It flags missing fonts, modified links, overset text and low-resolution images, and links to the page. The basic profile will not know your printer's rules, so treat a green light as partial. Add <a href="https://helpx.adobe.com/indesign/using/printers-marks-bleeds.html">marks and bleed at output, using the document's bleed settings</a>.</p>
+<p><strong>Illustrator.</strong> Use its <a href="https://helpx.adobe.com/illustrator/desktop/manage-colors/learn-color-basics/preview-color-separations.html">separations preview, which covers spot colours, rich black and overprinting</a>. Delete unused swatches, and look for hidden artwork outside the artboard.</p>
+<p><strong>Canva.</strong> Download as PDF with the Print preset and turn on <a href="https://www.canva.com/en_au/help/margins-bleed-crop-marks-variantb/">crop marks and bleed, which is off by default</a>. Canva sets the bleed at 3.175 mm. That covers a 3 mm request, and falls short of a printer that wants 5 mm. Check the exported PDF in Acrobat, or ask the printer to confirm its colours before they run the job.</p>
+<p>If you hit that ceiling often, <a href="/canva-vs-designer-when-diy-starts-costing-you/">Canva versus a designer</a> covers when the switch pays for itself.</p>
+<h2 id="the-email-to-send-with-the-file">The email to send with the file</h2>
+<div class="code-pen"><pre><code>Subject: Print artwork: [job name], [size], [quantity]
+
+Hi [name],
+
+Artwork attached / linked: [file name, version, date]
+
+Finished size:
+Bleed supplied:
+Pages and sides:
+Stock and weight:
+Finish (laminate, fold, foil):
+Quantity:
+Needed by:
+Delivery address:
+
+Colours: CMYK / CMYK + [spot colour]
+Please confirm the file meets your spec, and send a proof
+before printing. Please do not alter the artwork without asking.
+
+Final approval: [one name and mobile]
+</code></pre></div>
+<p>Ask for a hard-copy proof when the run is large, the colour is critical, or the paper is new to you. A PDF proof shows layout and text. It cannot show ink on that stock.</p>
+<p>I supply print files as part of <a href="/graphic-designer-for-modern-brands/">graphic design work</a>, and print versions of brochures and one-pagers sit inside the <a href="/pricing-and-packages/">collateral pack from $1,500</a>. Either way, the printer's spec sheet is the first thing I would ask you for.</p>
+<h2 id="faq">FAQ</h2>
+<h3>What does print-ready mean?</h3>
+<p>It means the printer can send the file to press with no edits. Size, bleed, colours, images and fonts already match their requirements. A printer can still find problems, so ask whether their price includes a file check or only an automatic scan.</p>
+<h3>Is 3 mm bleed always enough?</h3>
+<p>It is the most common request in the specs I compared, though they ranged from 2 mm to 5 mm. Signs, packaging and books often need more. Setting up 5 mm costs nothing, and you can trim the export to suit.</p>
+<h3>Should I send PDF/X-1a or PDF/X-4?</h3>
+<p>Send the one named on the spec sheet. PDF/X-1a is the older and stricter standard, with transparency flattened. PDF/X-4 keeps transparency live. If a printer accepts both, I would send PDF/X-4 and keep the working file.</p>
+<h3>Can I send an RGB file and let the printer convert it?</h3>
+<p>Some digital printers accept it. The catch is that you will not see the converted colours until the job is done. Convert it yourself and check the result, or ask for a proof made from their conversion.</p>
+<h3>Do I need to outline my fonts?</h3>
+<p>Embedding them in the PDF is usually enough. Outline them if the printer asks, or when sending a native file to a signwriter. Save an editable copy first, because outlined text cannot be corrected by typing.</p>
+<h3>Who pays if the print is wrong?</h3>
+<p>It depends on the terms you accepted and on where the error started. If the printed job matches the proof you approved, expect a reprint to be your cost. That is why one named person should check the final proof, slowly.</p>
+`;
+
+const faq = [
+  { q: "What does print-ready mean?", a: "It means the printer can send the file to press with no edits. Size, bleed, colours, images and fonts already match their requirements. A printer can still find problems, so ask whether their price includes a file check or only an automatic scan." },
+  { q: "Is 3 mm bleed always enough?", a: "It is the most common request in the specs I compared, though they ranged from 2 mm to 5 mm. Signs, packaging and books often need more. Setting up 5 mm costs nothing, and you can trim the export to suit." },
+  { q: "Should I send PDF/X-1a or PDF/X-4?", a: "Send the one named on the spec sheet. PDF/X-1a is the older and stricter standard, with transparency flattened. PDF/X-4 keeps transparency live. If a printer accepts both, I would send PDF/X-4 and keep the working file." },
+  { q: "Can I send an RGB file and let the printer convert it?", a: "Some digital printers accept it. The catch is that you will not see the converted colours until the job is done. Convert it yourself and check the result, or ask for a proof made from their conversion." },
+  { q: "Do I need to outline my fonts?", a: "Embedding them in the PDF is usually enough. Outline them if the printer asks, or when sending a native file to a signwriter. Save an editable copy first, because outlined text cannot be corrected by typing." },
+  { q: "Who pays if the print is wrong?", a: "It depends on the terms you accepted and on where the error started. If the printed job matches the proof you approved, expect a reprint to be your cost. That is why one named person should check the final proof, slowly." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"Print-ready file checklist: bleed, colour, resolution and PDF settings"}
+  metaTitle={"Print-ready file checklist for Australian printers"}
+  description={"A tick-box print-ready checklist using specs published by Australian printers, with rich black and ink limits, and how to check a PDF before you send it."}
+  answer={"A print-ready file is a PDF at final trim size with bleed on every side, usually 3 mm in Australia, text kept 3 to 5 mm inside the edge, images at about 300 dpi at printed size, CMYK or named spot colours, embedded or outlined fonts and small black text in 100% K. Your printer's own spec sheet overrides all of it."}
+  slug="print-ready-file-checklist"
+  alternateSlug="checklist-archivo-listo-para-imprimir"
+  image="/images/pexels/row-of-colour-units-on-an-offset-printing-41088462.jpg"
+  imageAlt={"Row of colour units on an offset printing press"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "the-print-ready-checklist", label: "The print-ready checklist" },
+    { href: "what-australian-printers-actually-ask-for", label: "What Australian printers actually ask for" },
+    { href: "bleed-trim-and-safe-area-in-one-drawing", label: "Bleed, trim and safe area in one drawing" },
+    { href: "colour-profiles-use-the-one-your-printer-names", label: "Colour profiles: use the one your printer names" },
+    { href: "black-text-rich-black-and-total-ink", label: "Black text, rich black and total ink" },
+    { href: "resolution-is-about-printed-size", label: "Resolution is about printed size" },
+    { href: "how-to-check-the-file-in-your-software", label: "How to check the file in your software" },
+    { href: "the-email-to-send-with-the-file", label: "The email to send with the file" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/logo-files-you-should-get/", label: "Which logo files should your designer give you?" },
+    { href: "/graphic-designer-for-modern-brands/", label: "Graphic Design for Australian Businesses (Clean, Premium, Ready to Use)" },
+    { href: "/capability-statement-design/", label: "What to Include in a Capability Statement: Australian Layout and Template" },
+    { href: "/canva-vs-designer-when-diy-starts-costing-you/", label: "Canva vs Designer: When DIY Starts Costing You" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

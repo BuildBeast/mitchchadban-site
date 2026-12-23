@@ -1,0 +1,152 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>La página más citada por ChatGPT en España en octubre de 2026 no era un artículo. Era el configurador de coches de Mercedes-Benz, seguido de la portada de Mercadona y de una página de ayuda sobre alérgenos.</p>
+<p>Lo recoge Ahrefs en su <a href="https://ahrefs.com/es/blog/paginas-mas-citadas-chatgpt-espana/">análisis de las 100 páginas más citadas</a>: solo 24 de esas 100 eran artículos o guías. Es un ranking general, dominado por grandes marcas, y no describe tu sector. Aun así desmonta la idea de que para salir en ChatGPT hay que publicar un blog.</p>
+<p>Para saber qué cita cuando le preguntan por lo tuyo, tienes que mirarlo tú.</p>
+`;
+
+const body = String.raw`
+<h2 id="por-que-no-basta-con-preguntarselo">Por qué no basta con preguntárselo</h2>
+<p>Si escribes "¿qué fuentes usas para hablar de asesoría laboral en España?", te dará una lista muy digna: el BOE, la Seguridad Social, algún medio económico. La redacta en ese momento. No tiene un registro de lo que ha enlazado en otras conversaciones.</p>
+<p>La única prueba válida es una respuesta con búsqueda hecha y sus enlaces delante.</p>
+<h2 id="que-respuestas-llevan-fuentes">Qué respuestas llevan fuentes</h2>
+<p>Solo las que pasan por la web. OpenAI explica que ChatGPT <a href="https://help.openai.com/en/articles/9237897-chatgpt-search">busca de forma automática cuando cree que la pregunta lo necesita</a>, y que también puedes activar la búsqueda a mano.</p>
+<p>Muchas respuestas no llegan a ese punto. En una muestra de 66,6 millones de respuestas gratuitas y sin sesión iniciada, Ahrefs detectó <a href="https://ahrefs.com/blog/query-fan-out-chatgpt/">subconsultas de búsqueda en el 14,4 %</a>. Los modelos de pago buscan más, y en esa muestra hay de todo, también deberes del colegio.</p>
+<p>Así que haz dos pruebas distintas y no juntes los resultados:</p>
+<ul>
+<li><strong>Búsqueda en automático:</strong> apunta si buscó o no. Te dice cuántas veces tu cliente verá enlaces.</li>
+<li><strong>Búsqueda activada:</strong> apunta qué citó. Te da el mapa de fuentes.</li>
+</ul>
+<h2 id="prepara-el-chat">Prepara el chat</h2>
+<p><strong>Usa un chat temporal.</strong> Según OpenAI, <a href="https://help.openai.com/en/articles/8914046-temporary-chat-faq">no accede a la memoria ni a conversaciones anteriores</a>, aunque sí respeta las instrucciones personalizadas. Si en ellas cuentas a qué te dedicas, desactívalas.</p>
+<p><strong>Conéctate desde España.</strong> ChatGPT puede usar una ubicación aproximada a partir de la IP. Con una VPN en otro país estarías midiendo otro mercado.</p>
+<p><strong>Apunta el modelo.</strong> Dos modelos distintos no son dos repeticiones de la misma prueba.</p>
+<p><strong>Copia todo antes de cerrar.</strong> Los chats temporales no quedan en el historial.</p>
+<h2 id="preguntas-que-funcionan-en-un-sector-espanol">Preguntas que funcionan en un sector español</h2>
+<p>Con quince tienes un buen mapa. Repártelas para que no salgan todas del mismo tipo. Este ejemplo es ilustrativo, para una correduría de seguros que trabaja con hostelería:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Momento</th>
+<th>Pregunta</th>
+<th>Qué te interesa ver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Obligación</td>
+<td>"¿Qué seguros son obligatorios para abrir un bar en España?"</td>
+<td>Si cita al organismo oficial o a una aseguradora</td>
+</tr>
+<tr>
+<td>Coste</td>
+<td>"¿Cuánto cuesta el seguro de responsabilidad civil de un bar pequeño?"</td>
+<td>Quién se atreve a dar precios</td>
+</tr>
+<tr>
+<td>Problema</td>
+<td>"Un cliente se ha caído en mi terraza, ¿qué hago con el seguro?"</td>
+<td>Si hay contenido práctico o solo definiciones</td>
+</tr>
+<tr>
+<td>Elección</td>
+<td>"¿Es mejor una correduría o contratar directamente con la aseguradora?"</td>
+<td>Si aparecen comparadores o foros</td>
+</tr>
+<tr>
+<td>Proveedor</td>
+<td>"Corredurías de seguros especializadas en hostelería en Sevilla"</td>
+<td>Directorios, webs locales, asociaciones</td>
+</tr>
+</tbody>
+</table></div>
+<p>Escríbelas en español de aquí. En un estudio de CreceRank con preguntas nativas en español y en inglés, solo coincidía <a href="https://mercado.com.ar/innovacion/crecerank-midio-96-785-citas-y-hallo-brecha-de-fuentes-entre-idiomas">el 12 % de los dominios citados</a>. En finanzas personales, de los diez primeros dominios se repetía uno. El estudio suma cuatro plataformas y cada idioma se midió en un país distinto, así que no lo atribuyas todo a la lengua. Lo que sí deja claro es que un listado de fuentes hecho en Estados Unidos no te vale.</p>
+<h2 id="citada-o-solo-listada">Citada o solo listada</h2>
+<p>Debajo de la respuesta está el botón de fuentes. Reúne las páginas citadas y otros enlaces relacionados. Sepáralos, porque no valen lo mismo.</p>
+<p>Una página <strong>citada</strong> sostiene una frase concreta. Una página <strong>listada</strong> se ofrece como relacionada y no sostiene nada que puedas señalar.</p>
+<p>Ahrefs analizó 1,4 millones de prompts y publicó en abril de 2026 que <a href="https://ahrefs.com/blog/why-chatgpt-cites-pages/">se citaba en torno a la mitad de las URL recuperadas</a>. Las que venían de resultados de búsqueda generales se citaban el 88 % de las veces; los hilos de Reddit, menos del 2 %. Los propios autores avisan de que trabajan desde fuera de un sistema cerrado y de que algunas etiquetas son deducciones suyas.</p>
+<p>Si tu web sale listada y no citada, tienes una pista buena. Le pareció lo bastante cercana como para enseñarla, pero ninguna frase se apoya en ella. Revisa si la respuesta está arriba, si das un dato y si se entiende sin leer el resto.</p>
+<div class="img-full-ctm"><img src="/images/pexels/library-shelf-with-a-section-labelled-internet-256517.jpg" alt="Estantería de biblioteca con una sección sobre internet" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="la-hoja-y-el-momento-de-parar">La hoja y el momento de parar</h2>
+<p>Una fila por enlace:</p>
+<div class="code-pen"><pre><code>fecha;modelo;busqueda;id_pregunta;repeticion;url;dominio;citada_o_listada;frase_que_apoya;tipo_pagina;pais_de_la_fuente
+</code></pre></div>
+<p>Dos columnas dan mucho juego. En <code>frase_que_apoya</code> pega la frase que lleva el enlace: verás qué clase de afirmaciones necesitan respaldo en tu sector. En <code>pais_de_la_fuente</code> marca si la página es española. Cuando una pregunta sobre España se contesta con una web mexicana o estadounidense, hay un hueco.</p>
+<p>El hueco existe de verdad en algunos temas. En el análisis de las 100 páginas citado al principio, las fuentes de salud que destacaban eran sobre todo instituciones de Estados Unidos, aunque la consulta fuera en español.</p>
+<p>Repite cada pregunta cinco veces en dos o más días. Son 75 respuestas, que se hacen mejor repartidas en una semana. Puedes parar cuando las diez últimas ya no metan dominios nuevos entre los veinte primeros.</p>
+<p>No ordenes la lista al milímetro. Un <a href="https://arxiv.org/html/2603.08924v2">preprint de 2026</a> que repitió consultas idénticas vio que dos tandas del buscador de OpenAI compartían bastante menos de la mitad del conjunto de dominios citados. Trabaja con tres grupos: "casi siempre", "a veces" y "una vez".</p>
+<h2 id="interpreta-la-forma-de-la-lista">Interpreta la forma de la lista</h2>
+<p>Mira cuánto pesa la primera fuente frente a la quinta.</p>
+<p>Si la primera arrasa, hay unas pocas instituciones que dominan el tema. Es lo que midió BrightEdge en Estados Unidos en agosto de 2026 para <a href="https://www.brightedge.com/resources/weekly-ai-search-insights/ai-overviews-chatgpt-authority-health-finance">salud, con nih.gov en el 43 % de los prompts</a>. Ahí conviene bajar a preguntas más concretas: tu comunidad autónoma, tu tipo de cliente, un caso poco frecuente.</p>
+<p>Si las cinco primeras andan parejas, nadie manda. En finanzas, según la misma medición, la primera llegaba al 19 % y la quinta al 11 %. En un reparto así, una página clara y específica tiene una oportunidad más realista.</p>
+<h2 id="que-hacer-con-cada-grupo">Qué hacer con cada grupo</h2>
+<p><strong>Fuentes oficiales.</strong> BOE, Agencia Tributaria, Seguridad Social, tu comunidad autónoma. Enlázalas y explica qué significa la norma para tu cliente, con fecha de consulta. No compitas con ellas.</p>
+<p><strong>Páginas de producto, precios y ayuda.</strong> Si ves muchas en tu lista, deja el calendario del blog para después y revisa las tuyas. ¿Tu página de tarifas dice una cifra, o dice "solicita presupuesto"? La <a href="/seo-para-paginas-de-servicio-estructura-que-genera-consultas/">guía de SEO para páginas de servicio</a> explica qué debería contestar.</p>
+<p><strong>Directorios, colegios y asociaciones.</strong> Date de alta donde tenga sentido y usa siempre el mismo nombre, actividad y zona. El motivo está en <a href="/seo-de-entidades-y-por-que-importa-en-la-busqueda-con-ia/">SEO de entidades</a>.</p>
+<p><strong>Competidores.</strong> Lee la página citada y busca qué responde que la tuya no. Mejora esa respuesta con datos tuyos.</p>
+<p><strong>Medios.</strong> Ten preparada una cifra propia o un comentario experto. Sin eso, no escribas.</p>
+<h2 id="antes-de-pensar-que-chatgpt-te-ignora">Antes de pensar que ChatGPT te ignora</h2>
+<p>Comprueba que puede entrar. La <a href="https://developers.openai.com/api/docs/bots">página de rastreadores de OpenAI</a> indica que una web que bloquea OAI-SearchBot no saldrá en las respuestas de búsqueda de ChatGPT, salvo quizá como enlace de navegación. GPTBot es otro agente, relacionado con el entrenamiento de modelos, y se controla aparte. Es fácil haber bloqueado los dos con la misma regla.</p>
+<p>Mira <code>tudominio.es/robots.txt</code> y pregunta a tu hosting si filtra bots de IA. Los cambios pueden tardar alrededor de 24 horas en aplicarse.</p>
+<p>Repite el ejercicio a los tres meses con las mismas preguntas. Si quieres entender por qué una página pasa el corte y otra no, sigue con <a href="/como-elige-chatgpt-sus-fuentes/">cómo elige ChatGPT sus fuentes</a>. Para Google necesitas otra lista, y el método está en <a href="/fuentes-que-citan-ai-overviews/">fuentes que citan las AI Overviews</a>.</p>
+<p>Y si ya tienes la hoja y no sabes por dónde empezar, en <a href="/precios-y-paquetes/">precios y paquetes</a> puedes ver cómo trabajo la parte de SEO. Que ChatGPT te cite no lo puede prometer nadie.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Por qué ChatGPT responde a veces sin fuentes?</h3>
+<p>Porque ha contestado con lo que el modelo ya sabe, sin buscar en la web. Activa la búsqueda y repite la pregunta si necesitas enlaces. Anota también esas respuestas sin fuentes: te dicen cuántas veces tu cliente no verá ninguna web.</p>
+<h3>¿Hace falta ChatGPT de pago para hacer esta prueba?</h3>
+<p>No. La búsqueda funciona sin suscripción. Eso sí, los planes usan modelos distintos y no todos buscan con la misma frecuencia. Si puedes, haz una muestra pequeña con cada tipo de cuenta y guarda los resultados en pestañas separadas.</p>
+<h3>¿ChatGPT cita las mismas webs que Google?</h3>
+<p>No lo des por hecho. Puede haber coincidencias, sobre todo en organismos oficiales, pero son sistemas distintos. En el análisis de Ahrefs para España, 34 de las 100 páginas más citadas tenían menos de 100 visitas orgánicas al mes.</p>
+<h3>¿Me puedo fiar de los enlaces que da ChatGPT?</h3>
+<p>Ábrelos siempre. Comprueba que la página existe, que dice lo que se le atribuye y que habla de España. Un enlace correcto puede acompañar a una frase que exagera o mezcla normativas de otro país.</p>
+<h3>¿Cada cuánto conviene repetir el análisis?</h3>
+<p>Cada tres meses suele bastar para una pyme. Adelántalo si OpenAI cambia de modelo, si tu sector estrena normativa o si has renovado una página importante. Usa las mismas preguntas o no podrás comparar.</p>
+`;
+
+const faq = [
+  { q: "¿Por qué ChatGPT responde a veces sin fuentes?", a: "Porque ha contestado con lo que el modelo ya sabe, sin buscar en la web. Activa la búsqueda y repite la pregunta si necesitas enlaces. Anota también esas respuestas sin fuentes: te dicen cuántas veces tu cliente no verá ninguna web." },
+  { q: "¿Hace falta ChatGPT de pago para hacer esta prueba?", a: "No. La búsqueda funciona sin suscripción. Eso sí, los planes usan modelos distintos y no todos buscan con la misma frecuencia. Si puedes, haz una muestra pequeña con cada tipo de cuenta y guarda los resultados en pestañas separadas." },
+  { q: "¿ChatGPT cita las mismas webs que Google?", a: "No lo des por hecho. Puede haber coincidencias, sobre todo en organismos oficiales, pero son sistemas distintos. En el análisis de Ahrefs para España, 34 de las 100 páginas más citadas tenían menos de 100 visitas orgánicas al mes." },
+  { q: "¿Me puedo fiar de los enlaces que da ChatGPT?", a: "Ábrelos siempre. Comprueba que la página existe, que dice lo que se le atribuye y que habla de España. Un enlace correcto puede acompañar a una frase que exagera o mezcla normativas de otro país." },
+  { q: "¿Cada cuánto conviene repetir el análisis?", a: "Cada tres meses suele bastar para una pyme. Adelántalo si OpenAI cambia de modelo, si tu sector estrena normativa o si has renovado una página importante. Usa las mismas preguntas o no podrás comparar." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"Qué fuentes cita ChatGPT en tu sector y cómo averiguarlo"}
+  metaTitle={"Qué fuentes cita ChatGPT en tu sector"}
+  description={"Cómo averiguar qué webs cita ChatGPT en tu sector desde España: activar la búsqueda, abrir el panel de fuentes, repetir y clasificar lo que encuentres."}
+  answer={"Abre un chat temporal, activa la búsqueda web y haz a ChatGPT las preguntas que hacen tus clientes, en español y desde España. En cada respuesta abre el panel de fuentes y anota los enlaces, separando los citados en el texto de los que solo figuran en la lista. Repite cada pregunta cinco veces en días distintos: los dominios que vuelven son las fuentes de tu sector."}
+  slug="que-fuentes-cita-chatgpt-en-tu-sector"
+  alternateSlug="sources-chatgpt-cites-in-your-industry"
+  image="/images/pexels/phone-with-an-ai-chatbot-app-beside-a-16380906.jpg"
+  imageAlt={"Móvil con una aplicación de chatbot junto a un libro sobre IA"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "por-que-no-basta-con-preguntarselo", label: "Por qué no basta con preguntárselo" },
+    { href: "que-respuestas-llevan-fuentes", label: "Qué respuestas llevan fuentes" },
+    { href: "prepara-el-chat", label: "Prepara el chat" },
+    { href: "preguntas-que-funcionan-en-un-sector-espanol", label: "Preguntas que funcionan en un sector español" },
+    { href: "citada-o-solo-listada", label: "Citada o solo listada" },
+    { href: "la-hoja-y-el-momento-de-parar", label: "La hoja y el momento de parar" },
+    { href: "interpreta-la-forma-de-la-lista", label: "Interpreta la forma de la lista" },
+    { href: "que-hacer-con-cada-grupo", label: "Qué hacer con cada grupo" },
+    { href: "antes-de-pensar-que-chatgpt-te-ignora", label: "Antes de pensar que ChatGPT te ignora" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/como-elige-chatgpt-sus-fuentes/", label: "Cómo elige ChatGPT sus fuentes" },
+    { href: "/fuentes-que-citan-ai-overviews/", label: "Cómo encontrar las fuentes que citan las AI Overviews de tu sector" },
+    { href: "/ver-menciones-marca-perplexity/", label: "Cómo ver si Perplexity menciona tu marca" },
+    { href: "/prompts-seguimiento-visibilidad-ia/", label: "Qué prompts seguir para medir tu visibilidad en IA" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

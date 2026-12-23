@@ -1,0 +1,219 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Readers of a "Product A vs Product B" page published by Product A already suspect the ending. You can't remove that conflict of interest. You can show enough of your working that a sceptical buyer gets something useful out of the page anyway.</p>
+<p>I have one of these pages in public. <a href="https://gosortie.app/blog/sortie-vs-wanderlog">Sortie vs Wanderlog</a> compares my travel planner with a larger, better-known one. Parts of it hold up. Parts of it need work, and I'll mark those too, because the faults are the common ones.</p>
+`;
+
+const body = String.raw`
+<h2 id="decide-whether-the-page-should-exist">Decide whether the page should exist</h2>
+<p>A comparison page earns its place when three conditions are met:</p>
+<ol>
+<li><strong>Buyers really do weigh up the two products.</strong> Sales calls, support emails, reviews and search suggestions will tell you. If nobody mentions the pair together, you are borrowing a famous name.</li>
+<li><strong>You can name a real group who should pick the competitor.</strong> If you can't, you don't understand the competitor well enough yet.</li>
+<li><strong>Someone will maintain it.</strong> Competitors change prices and plans without telling you.</li>
+</ol>
+<p>Fail the second one and write a "who this is for" page about your own product instead. It will be more believable and it won't go stale when someone else ships a release.</p>
+<p>This guide covers fairness and evidence. For the effect of the format on AI answers, read <a href="/how-comparison-content-affects-aeo-rankings/">how comparison content affects AEO</a>.</p>
+<h2 id="put-the-disclosure-where-people-will-see-it">Put the disclosure where people will see it</h2>
+<p>A byline is not a disclosure. My Sortie page credits "Mitch Chadban, Founder of Sortie", which is accurate, but a reader who skips the byline has to work out the relationship alone. Nowhere does the page say "we make one of these". That is fault number one.</p>
+<p>A line like this belongs directly under the heading:</p>
+<blockquote>
+<p>We make Sortie, so we have a stake in this comparison. Facts about Wanderlog come from its own website and help centre, checked on the date shown beside each one. If we have something wrong, email us and we will correct it.</p>
+</blockquote>
+<p>It names the interest, explains where the facts came from and offers a way to dispute them. Google's guidance on <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">helpful content</a> asks similar questions about who made a page, how and why. Answering them is good manners first.</p>
+<h2 id="choose-criteria-before-you-choose-winners">Choose criteria before you choose winners</h2>
+<p>The easiest way to rig a comparison is through the row headings. Ten rows covering your ten best features can all be true and still give a false picture.</p>
+<p>Write the criteria first, from the buyer's side, and only then fill in the cells. My order would be:</p>
+<ul>
+<li>What does the buyer need to finish?</li>
+<li>What would stop them using the product at all? Platform, team size, data export, price.</li>
+<li>What do people complain about after switching, in either direction?</li>
+<li>What is different about how the two products work?</li>
+</ul>
+<p>The Sortie table has 11 rows. Wanderlog wins four outright: collaboration, reservations, budgeting and the free plan. Sortie wins one, multi-city structure. Day-by-day planning is a tie, and the other five depend on what the traveller prefers. I'm comfortable with that score, since Wanderlog is the broader product.</p>
+<p>Your own losses should be easy to find. If the only thing you concede is "they have been around longer", the reader will notice.</p>
+<h2 id="make-every-claim-checkable">Make every claim checkable</h2>
+<p>Google's advice for <a href="https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews">high-quality reviews</a> includes evidence of your own experience, measurements, benefits and drawbacks from original research, and which option suits which use. Apply it to both products, including yours.</p>
+<p>This is how the Sortie page measures up:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>What a buyer would check</th>
+<th>What the page does</th>
+<th>What I would change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who wrote it</td>
+<td>Names the founder in the byline</td>
+<td>Add a plain disclosure under the heading</td>
+</tr>
+<tr>
+<td>Where competitor facts come from</td>
+<td>Lists seven sources at the bottom</td>
+<td>Link each claim where it appears</td>
+</tr>
+<tr>
+<td>When facts were checked</td>
+<td>Shows a page update date only</td>
+<td>Date each competitor claim</td>
+</tr>
+<tr>
+<td>How products were tested</td>
+<td>Describes no testing method</td>
+<td>Run one trip through both and show it</td>
+</tr>
+<tr>
+<td>User opinions</td>
+<td>Cites Reddit and calls it anecdotal</td>
+<td>Keep that label</td>
+</tr>
+<tr>
+<td>Competitor pricing</td>
+<td>Sends readers to Wanderlog</td>
+<td>Keep the link, or publish a dated price</td>
+</tr>
+<tr>
+<td>Claims about Sortie</td>
+<td>Mostly unsupported</td>
+<td>Link to help pages or screenshots</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last row is the one I would fix first. The page is more careful about sourcing Wanderlog than about sourcing Sortie. It's an easy mistake, because your own features feel like common knowledge. To a reader they are the claims with the strongest motive behind them.</p>
+<p>The page date deserves care as well. "Last updated 21 December 2026" says somebody edited the article. It doesn't say anyone reopened the competitor's help centre that day.</p>
+<div class="img-full-ctm"><img src="/images/pexels/hand-writing-notes-beside-a-cup-of-black-7964376.jpg" alt="Hand writing notes beside a cup of black coffee" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="keep-a-claim-ledger">Keep a claim ledger</h2>
+<p>A small spreadsheet turns fairness into a job someone can do on a Tuesday. One row per factual claim, for both products.</p>
+<p>The entries below are illustrative and use invented products:</p>
+<div class="code-pen"><pre><code>Claim:        ExampleApp's free plan allows 3 projects
+Product:      Competitor
+Type:         Plan limit
+Source:       URL of ExampleApp's pricing page
+Checked:      12 January 2027
+Checked by:   Sam
+Plan/region:  Free, Australia, web
+Next check:   12 April 2027
+If changed:   Edit table row 4 and FAQ 2
+
+Claim:        We export to PDF and CSV
+Product:      Ours
+Type:         Feature
+Source:       Our help article + screenshot
+Checked:      12 January 2027
+Checked by:   Sam
+Plan/region:  All paid plans, web
+Next check:   At each release that touches export
+If changed:   Edit table row 7
+</code></pre></div>
+<p>If a claim can't fill the "Source" line, delete it or rewrite it as opinion. "We think its editor is cluttered" is fair comment. "Its editor is slower" is a measurement, and you need the measurement.</p>
+<p>Check prices and plan limits quarterly, features twice a year, and everything on the day a competitor announces a pricing change. That schedule is my judgement, not a standard.</p>
+<h2 id="handle-pricing-without-setting-a-trap">Handle pricing without setting a trap</h2>
+<p>Competitor pricing is the claim most likely to expire. You have three workable choices:</p>
+<ul>
+<li><strong>Publish the price with a date, currency and plan name.</strong> Most useful, most upkeep.</li>
+<li><strong>Describe the model and link out.</strong> "Free plan plus a paid tier, see current pricing." Less useful, and it stays accurate.</li>
+<li><strong>Compare total cost for a stated scenario.</strong> Good for software sold per seat, as long as you show the sum.</li>
+</ul>
+<p>The Sortie page takes the second route. It gives Sortie's own annual price and sends readers to Wanderlog, because pricing there varies by platform and changes. A reader has to click away for half the answer, which is a real cost. An undated wrong price would be worse.</p>
+<p>Whichever you choose, compare plans that do the same job. Setting your annual discount against their monthly price is a trick, and buyers find it at checkout.</p>
+<h2 id="know-the-australian-legal-limits">Know the Australian legal limits</h2>
+<p>Comparative advertising is legal in Australia, and so is naming the competitor. The <a href="https://www.accc.gov.au/business/advertising-and-promotions/false-or-misleading-claims">ACCC's guidance</a> says comparisons can mislead when they are inaccurate or don't compare products fairly. You must be able to prove what you claim, the overall impression counts, and it makes no difference whether you meant to mislead. Leaving out something relevant can be a problem too.</p>
+<p>That has practical consequences:</p>
+<ul>
+<li><strong>Don't rely on a footnote.</strong> Fine print can't rescue a headline that says something different.</li>
+<li><strong>Don't compare against an old version.</strong> LegalVision's summary of <a href="https://legalvision.com.au/comparative-advertising-claims">comparative advertising claims</a> warns against using an older or cheaper competitor product, and advises monitoring the comparison for as long as it runs.</li>
+<li><strong>Use the competitor's name as a reference, not as decoration.</strong> The fight over the phrase "instant Botox alternative" went all the way to the High Court, which <a href="https://www.hcourt.gov.au/assets/publications/judgment-summaries/2023/hca-8-2023-03-15.pdf">found in 2023</a> that it wasn't used as a trade mark. The advertiser won after losing in the court below. Few small businesses would call that a good outcome.</li>
+</ul>
+<p>I would write the name in plain text and leave out the logo. If a claim could seriously hurt the competitor, or the market is litigious, check with your adviser before publishing.</p>
+<h2 id="write-a-verdict-with-conditions-in-it">Write a verdict with conditions in it</h2>
+<p>"It depends" is useless and "we win" isn't credible. A good verdict names the condition and then commits.</p>
+<p>Here is a template to copy:</p>
+<div class="code-pen"><pre><code>Choose [competitor] if you need [thing it does better], especially
+when [situation]. It is also the safer pick if [constraint].
+
+Choose [us] if [specific job] matters more than [thing we lack],
+and you can live without [named gap].
+
+If you are undecided, test both with [one realistic task]. The
+difference shows up when you [specific moment].
+</code></pre></div>
+<p>Sortie's version comes down to breadth against structure: Wanderlog for the all-in-one workspace, Sortie for people who want control of a multi-city itinerary. The page also has separate sections for who should choose each product. For <a href="/sortie/">the wider Sortie project</a>, sending a group-trip organiser to Wanderlog costs less than a disappointed user would.</p>
+<p>The same structure works for services. If you compare yourself with an agency or an in-house hire, the <a href="/how-to-choose-the-right-freelancer-vs-agency/">freelancer versus agency guide</a> shows how to make the criteria practical, and <a href="/service-page-seo-the-exact-structure-that-gets-enquiries/">service page structure</a> covers what your own page needs before you send comparison readers there.</p>
+<h2 id="run-a-hostile-review-before-publishing">Run a hostile review before publishing</h2>
+<p>Give the draft to somebody who likes the competitor. Ask them to mark every line they would dispute, then work through this list:</p>
+<ul>
+<li>☐ The conflict of interest is stated above the first comparison.</li>
+<li>☐ Criteria reflect buyer needs, including ones we lose.</li>
+<li>☐ Each competitor claim has a link and a check date.</li>
+<li>☐ Each claim about us has evidence as well.</li>
+<li>☐ Plans, regions and billing periods match.</li>
+<li>☐ Opinions read as opinions.</li>
+<li>☐ User quotes are labelled as anecdotes and come with a link.</li>
+<li>☐ The page says who should choose the competitor.</li>
+<li>☐ There is an email address for corrections.</li>
+<li>☐ A named person owns the next review.</li>
+</ul>
+<p>Leave the link to the competitor as a normal link. Google says <a href="https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links">ordinary outbound links</a> need no special attribute, and "sponsored" is for paid placements.</p>
+<p>If you want a second pair of eyes on the page and its place in your site, that sits inside my <a href="/aeo-audit-australia/">SEO + AEO audit</a>. It's a review of structure and proof. Nobody can promise that a comparison page will rank or be cited.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Can I use a competitor's name in my page title?</h3>
+<p>Generally yes, when you use it to identify the product you are comparing and the content is accurate. Avoid wording or design that suggests affiliation or endorsement. Trade mark disputes turn on context, so get advice if the name is the most prominent thing on the page or you plan to use the logo.</p>
+<h3>Should I let the competitor win any rows?</h3>
+<p>Yes, wherever it is better. Buyers will usually look at the other product too, so a hidden weakness gets found within minutes. Conceding it early gives readers a reason to believe the rows you do win, and it filters out customers you would struggle to keep.</p>
+<h3>Do I need to test the competitor's product?</h3>
+<p>You should if you make claims about speed, ease or quality. For documented facts such as plan limits, a dated link to the competitor's own page is enough. If you haven't tested it, say so and describe the page as a comparison of published features.</p>
+<h3>Can I quote Reddit threads or reviews?</h3>
+<p>You can cite them as individual opinions. Link the original, avoid presenting two threads as a pattern, and don't pick only complaints about the other side. A useful habit is to search for praise of the competitor with the same effort you used to find criticism.</p>
+<h3>How often should a comparison page be updated?</h3>
+<p>Review it whenever either product changes price, plan limits or a compared feature. Without a trigger, quarterly checks for pricing are a sensible starting point. Only change the visible date after rechecking the claims, since correcting a typo is not a review.</p>
+`;
+
+const faq = [
+  { q: "Can I use a competitor's name in my page title?", a: "Generally yes, when you use it to identify the product you are comparing and the content is accurate. Avoid wording or design that suggests affiliation or endorsement. Trade mark disputes turn on context, so get advice if the name is the most prominent thing on the page or you plan to use the logo." },
+  { q: "Should I let the competitor win any rows?", a: "Yes, wherever it is better. Buyers will usually look at the other product too, so a hidden weakness gets found within minutes. Conceding it early gives readers a reason to believe the rows you do win, and it filters out customers you would struggle to keep." },
+  { q: "Do I need to test the competitor's product?", a: "You should if you make claims about speed, ease or quality. For documented facts such as plan limits, a dated link to the competitor's own page is enough. If you haven't tested it, say so and describe the page as a comparison of published features." },
+  { q: "Can I quote Reddit threads or reviews?", a: "You can cite them as individual opinions. Link the original, avoid presenting two threads as a pattern, and don't pick only complaints about the other side. A useful habit is to search for praise of the competitor with the same effort you used to find criticism." },
+  { q: "How often should a comparison page be updated?", a: "Review it whenever either product changes price, plan limits or a compared feature. Without a trigger, quarterly checks for pricing are a sensible starting point. Only change the visible date after rechecking the claims, since correcting a typo is not a review." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"How to Write an Honest Comparison Page When You Are One of the Options"}
+  metaTitle={"How to Write an Honest Comparison Page (With Example)"}
+  description={"How to write a comparison page about your own product: disclosure wording, fair criteria, dated claims, legal limits and a live page marked up, faults included."}
+  answer={"Say at the top that you make one of the products. Choose criteria buyers care about before you know who wins them, compare equivalent plans, and link and date every claim about the competitor. Name the people who should choose the other product. Then recheck the page on a schedule, because a comparison that was accurate in March can mislead by September."}
+  slug="honest-comparison-page"
+  alternateSlug="pagina-comparativa-honesta"
+  image="/images/pexels/blank-directional-signs-pointing-left-and-right-10035931.jpg"
+  imageAlt={"Blank directional signs pointing left and right"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "decide-whether-the-page-should-exist", label: "Decide whether the page should exist" },
+    { href: "put-the-disclosure-where-people-will-see-it", label: "Put the disclosure where people will see it" },
+    { href: "choose-criteria-before-you-choose-winners", label: "Choose criteria before you choose winners" },
+    { href: "make-every-claim-checkable", label: "Make every claim checkable" },
+    { href: "keep-a-claim-ledger", label: "Keep a claim ledger" },
+    { href: "handle-pricing-without-setting-a-trap", label: "Handle pricing without setting a trap" },
+    { href: "know-the-australian-legal-limits", label: "Know the Australian legal limits" },
+    { href: "write-a-verdict-with-conditions-in-it", label: "Write a verdict with conditions in it" },
+    { href: "run-a-hostile-review-before-publishing", label: "Run a hostile review before publishing" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/how-comparison-content-affects-aeo-rankings/", label: "How Comparison Content Affects AEO Rankings" },
+    { href: "/sortie/", label: "Sortie" },
+    { href: "/less-reliance-on-software-directories/", label: "Are G2 and Capterra Worth It for SaaS Vendors? How to Depend on Them Less" },
+    { href: "/service-page-seo-the-exact-structure-that-gets-enquiries/", label: "Service Page SEO: The Exact Structure That Gets Enquiries" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

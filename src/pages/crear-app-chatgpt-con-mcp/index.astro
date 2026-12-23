@@ -1,0 +1,268 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>"Muéveme el museo al jueves." Decirlo es fácil. Lo complicado es que ChatGPT encuentre el viaje correcto, compruebe que es tuyo, te enseñe el cambio y lo guarde una sola vez.</p>
+<p>Eso es lo que resuelve Sortie Connect, la conexión entre ChatGPT y <a href="/sortie/">Sortie</a>, mi planificador de viajes. Con ella ChatGPT puede leer los viajes del usuario, hacer cambios aprobados, crear borradores privados y guardar sitios. Aquí tienes las decisiones que tomé y las reglas oficiales que conviene conocer antes de escribir código.</p>
+<p>Un aviso sobre los nombres: la documentación de OpenAI llama ahora <em>plugin</em> a lo que se envía a revisión. Yo diré "app", que es como la busca casi todo el mundo.</p>
+`;
+
+const body = String.raw`
+<h2 id="las-piezas-de-una-app-de-chatgpt">Las piezas de una app de ChatGPT</h2>
+<p>MCP (Model Context Protocol) es un protocolo abierto para que un asistente use herramientas de otro servicio. En este caso, ChatGPT es el cliente y tú alojas el servidor.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Qué hace</th>
+<th>Quién la controla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChatGPT</td>
+<td>Interpreta la petición y elige herramienta</td>
+<td>OpenAI</td>
+</tr>
+<tr>
+<td>Servidor MCP</td>
+<td>Publica las herramientas y responde</td>
+<td>Tú</td>
+</tr>
+<tr>
+<td>Servidor de autorización</td>
+<td>Identifica al usuario y emite los tokens</td>
+<td>Tú o tu proveedor de identidad</td>
+</tr>
+<tr>
+<td>Servicios de tu producto</td>
+<td>Aplican las reglas y guardan los datos</td>
+<td>Tú</td>
+</tr>
+<tr>
+<td>Interfaz dentro del chat</td>
+<td>Muestra tarjetas o formularios. Es opcional</td>
+<td>Tú</td>
+</tr>
+</tbody>
+</table></div>
+<p>El modelo elige herramienta leyendo su nombre y su descripción. Por eso redactarlas bien es diseño de producto. Si <code>ver_viaje</code> y <code>buscar_viaje</code> se explican casi igual, habrá errores.</p>
+<h2 id="lo-que-un-tutorial-no-te-cuenta">Lo que un tutorial no te cuenta</h2>
+<p>Si buscas código que funcione desde cero, empieza por la <a href="https://developers.openai.com/plugins/build/app-quickstart">guía rápida de OpenAI</a>. Lo que sigue es la distancia entre una demo que contesta y algo que yo conectaría a viajes reales.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>En una demo</th>
+<th>En Sortie Connect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Quién lo pide?</td>
+<td>Un usuario de prueba</td>
+<td>Token verificado en cada llamada</td>
+</tr>
+<tr>
+<td>¿Y si se desconecta?</td>
+<td>No se contempla</td>
+<td>Los tokens ya emitidos se rechazan</td>
+</tr>
+<tr>
+<td>¿Y si el modelo se equivoca al editar?</td>
+<td>Se repite</td>
+<td>Vista previa, aprobación y después el cambio</td>
+</tr>
+<tr>
+<td>¿Y si la petición llega dos veces?</td>
+<td>Dos registros</td>
+<td>La segunda devuelve el primer resultado</td>
+</tr>
+<tr>
+<td>¿Cómo lo apago?</td>
+<td>Paro el servidor</td>
+<td>La herramienta se oculta y el servidor la rechaza</td>
+</tr>
+<tr>
+<td>¿Cómo sé que sigue funcionando?</td>
+<td>Pregunto y miro</td>
+<td>31 pruebas automáticas y un viaje de 51 paradas</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ninguna fila trata de MCP. Es trabajo normal de producto, y es donde se va el tiempo.</p>
+<h2 id="no-le-des-la-base-de-datos-al-modelo">No le des la base de datos al modelo</h2>
+<p>Sortie funciona con Next.js y Supabase. Lo más rápido habría sido una herramienta genérica capaz de consultar tablas. Decidí lo contrario: un adaptador MCP separado y autenticado que llama a los servicios que la aplicación ya tenía.</p>
+<p>Así, una edición hecha desde el chat pasa por las mismas validaciones que una hecha desde la web. El modelo no conoce el esquema ni puede saltarse una regla.</p>
+<p>Además, OpenAI no admite otra cosa en su directorio. Sus <a href="https://developers.openai.com/apps-sdk/app-submission-guidelines">normas para plugins</a> descartan los ejecutores genéricos y piden que cada herramienta haga una tarea concreta y declarada.</p>
+<h2 id="una-ruta-de-cuatro-fases">Una ruta de cuatro fases</h2>
+<p>Este es el orden que yo seguiría en cualquier proyecto parecido, con lo que hice en el mío.</p>
+<p><strong>Fase 1, leer.</strong> Sortie Connect empezó con dos herramientas: <code>list_trips</code> y <code>get_daily_itinerary</code>. Bastan para probar la conexión, el inicio de sesión y los permisos. Si algo falla, el usuario ve un texto equivocado, pero su viaje sigue intacto.</p>
+<p><strong>Fase 2, crear en privado.</strong> La creación de borradores llegó después, tras un interruptor de función y con una sola cuenta piloto. Con el interruptor apagado, la herramienta desaparece de la lista y el servidor también rechaza las llamadas directas. Necesitas las dos cosas, porque ocultar un botón nunca ha sido una medida de seguridad.</p>
+<p><strong>Fase 3, editar con vista previa.</strong> El primer paso calcula y explica el cambio. El segundo lo guarda cuando el usuario lo aprueba.</p>
+<p><strong>Fase 4, abrir a más gente.</strong> Solo cuando la desconexión, los registros y las pruebas de permisos funcionen.</p>
+<h2 id="transporte-e-inicio-de-sesion">Transporte e inicio de sesión</h2>
+<p>Son las dos partes que más cambian en la documentación, así que comprueba siempre la versión vigente.</p>
+<h3>La trampa de los tutoriales antiguos</h3>
+<p>Sortie Connect usa Streamable HTTP sobre HTTPS. La revisión vigente del protocolo es del 28 de julio de 2026 y <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http">eliminó las sesiones y el flujo GET</a> de ese transporte. Queda un único punto de entrada que recibe peticiones POST.</p>
+<p>Muchos ejemplos publicados siguen usando identificadores de sesión. Mira siempre a qué versión de la especificación se refieren.</p>
+<p>La misma página obliga a validar la cabecera <code>Origin</code> y a responder 403 si no es válida. Y si necesitas recordar algo entre llamadas, devuelve un identificador explícito y comprueba en cada uso que pertenece a quien lo presenta.</p>
+<h3>OAuth: aquí se va el tiempo</h3>
+<p>El usuario nunca debería dar su contraseña de tu producto a un asistente. Sortie Connect usa OAuth con código de autorización y PKCE (S256), tokens de actualización y una pantalla de aplicaciones conectadas. Al desconectar, se rechazan también los tokens ya emitidos.</p>
+<p>Ese último detalle se olvida con facilidad. Si el botón "Desconectar" solo impide nuevos accesos, un token antiguo podría seguir funcionando hasta caducar.</p>
+<p>Según la <a href="https://developers.openai.com/apps-sdk/build/auth">guía de autenticación de OpenAI</a> y la <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization">especificación de autorización de MCP</a>, tu servidor tiene que:</p>
+<ol>
+<li>Publicar sus metadatos en <code>/.well-known/oauth-protected-resource</code>.</li>
+<li>Anunciar que admite S256.</li>
+<li>Verificar en cada petición la firma, el emisor, la caducidad, el destinatario y los permisos del token.</li>
+<li>Responder 401 con la cabecera <code>WWW-Authenticate</code> si algo no cuadra.</li>
+<li>Rechazar los tokens emitidos para otro servicio.</li>
+</ol>
+<p>Para registrar clientes, la vía preferida son ahora los Client ID Metadata Documents. El registro dinámico figura como obsoleto en la especificación, aunque OpenAI todavía lo acepta.</p>
+<div class="img-full-ctm"><img src="/images/pexels/phone-showing-the-chatgpt-loading-screen-17560575.jpg" alt="Móvil con la pantalla de carga de ChatGPT" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="vista-previa-y-peticiones-repetidas">Vista previa y peticiones repetidas</h2>
+<p>Los modelos reintentan. Las redes también. Si una petición de "crear viaje" llega dos veces, el usuario no quiere dos viajes. En Sortie, repetir la misma petición no duplica el resultado.</p>
+<p>Este es un ejemplo ilustrativo con el SDK oficial de TypeScript. No es el código de Sortie:</p>
+<div class="code-pen"><pre><code>server.registerTool('aplicar_cambio', {
+  title: 'Aplicar un cambio aprobado',
+  description: 'Guarda un cambio que el usuario ya ha visto y aprobado.',
+  inputSchema: {
+    previewId: z.string(),
+    requestId: z.string().uuid(),
+  },
+  outputSchema: { tripId: z.string(), yaAplicado: z.boolean() },
+  annotations: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    idempotentHint: true,
+    openWorldHint: false,
+  },
+}, async ({ previewId, requestId }) =&gt; {
+  const resultado = await viajes.aplicar({
+    usuarioId: usuario.id, // sale del token verificado, nunca del modelo
+    previewId,
+    requestId,
+  });
+  return {
+    structuredContent: resultado,
+    content: [{ type: 'text', text: resultado.yaAplicado ? 'Ya estaba guardado.' : 'Cambio guardado.' }],
+  };
+});
+</code></pre></div>
+<p>El servicio <code>aplicar</code> debe comprobar que la vista previa es de ese usuario, que no ha caducado y que el viaje no ha cambiado desde entonces. Si falla cualquiera de las tres cosas, se pide una vista previa nueva.</p>
+<p>Las anotaciones (<code>readOnlyHint</code> y compañía) informan al cliente. OpenAI exige declarar tres de ellas en cada herramienta, pero no sustituyen a la autenticación ni a la confirmación. La propia <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools">especificación de herramientas de MCP</a> pide desconfiar de las que vengan de un servidor desconocido. Si tu herramienta borra o sobrescribe datos, <code>destructiveHint</code> debe ser <code>true</code>.</p>
+<h2 id="proteccion-de-datos-si-tienes-usuarios-en-espana">Protección de datos si tienes usuarios en España</h2>
+<p>Una app conectada a ChatGPT mueve datos personales entre tu producto, el usuario y OpenAI. Un viaje parece inofensivo hasta que revela dónde estará una familia y cuándo su casa queda vacía.</p>
+<p>La AEPD publicó en febrero de 2026 unas <a href="https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-agencia-publica-unas-orientaciones-sobre-inteligencia">orientaciones sobre IA agéntica</a> para responsables y encargados del tratamiento. En octubre añadió un <a href="https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-aepd-publica-un-decalogo-para-delegar-tareas-en-asistentes">decálogo para usuarios</a> que sirve muy bien como lista de requisitos, porque dice lo que la gente debería poder exigirte.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Lo que recomienda la AEPD al usuario</th>
+<th>Lo que te toca construir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conceder solo los permisos imprescindibles</td>
+<td>Permisos separados de lectura y escritura</td>
+</tr>
+<tr>
+<td>Confirmar antes de enviar, compartir o contratar</td>
+<td>Vista previa y aprobación</td>
+</tr>
+<tr>
+<td>Poder detener al agente y retirar el acceso</td>
+<td>Pantalla de conexiones con revocación inmediata</td>
+</tr>
+<tr>
+<td>Desconfiar de instrucciones ocultas en webs o correos</td>
+<td>Validación en el servidor, sin fiarte del texto recibido</td>
+</tr>
+<tr>
+<td>Proteger datos de otras personas</td>
+<td>No devolver datos de acompañantes si no hacen falta</td>
+</tr>
+</tbody>
+</table></div>
+<p>Actualiza la política de privacidad y el registro de actividades antes de abrir la conexión. El encaje exacto depende de tu caso, así que consúltalo con tu asesor de protección de datos.</p>
+<h2 id="pruebas-que-yo-no-me-saltaria">Pruebas que yo no me saltaría</h2>
+<p>Las pruebas automáticas de Sortie Connect llegaron a 31. Además, pasé por todo el circuito un plan de 17 días, 5 bases y 51 paradas, y se volvió a abrir correctamente en la aplicación. Un ejemplo de dos paradas no te enseña si un texto largo se corta o si un guardado se queda a medias.</p>
+<p>Copia esta lista:</p>
+<ul>
+<li>☐ Se rechazan los tokens ausentes, caducados, revocados y de otro servicio</li>
+<li>☐ Un usuario no puede abrir el registro de otro cambiando el identificador</li>
+<li>☐ Una herramienta desactivada no aparece y tampoco responde</li>
+<li>☐ La misma petición enviada dos veces produce un solo cambio</li>
+<li>☐ Una vista previa antigua se rechaza</li>
+<li>☐ La entrada más grande que esperas se guarda entera o no se guarda</li>
+<li>☐ Una petición ambigua en español elige la herramienta correcta</li>
+<li>☐ Una petición ajena a tu producto no activa nada</li>
+</ul>
+<p>La penúltima importa si tus descripciones están en inglés. Prueba con frases como las diría tu cliente, no como las escribirías tú.</p>
+<p>Otro consejo práctico: revisa la lista de archivos antes que el código. Mi primera rama funcionaba, pero arrastraba cambios ajenos en 56 archivos. Preparé una limpia solo con esta función. Es la misma cautela que aplico a la <a href="/revisar-seo-codigo-ia-antes-de-publicar/">revisión de código hecho con IA</a>.</p>
+<h2 id="verificacion-y-revision-de-openai">Verificación y revisión de OpenAI</h2>
+<p>Son dos trámites distintos. OpenAI aprobó mi verificación como desarrollador de empresa el 25 de noviembre de 2026. Eso acredita quién envía la app, no que la app cumpla las normas.</p>
+<p>Para la revisión, la <a href="https://developers.openai.com/apps-sdk/deploy/submission">guía de envío</a> pide una URL HTTPS pública y estable, verificación del dominio, una cuenta de demostración si hay inicio de sesión, cinco casos que deban funcionar y tres que no, un vídeo y notas de la versión.</p>
+<p>Comprueba también el modelo de negocio. Dentro de la app no puedes vender suscripciones ni bienes digitales, y la descripción no puede hablar de precios. Si dependías de eso, vuelve a pensar cómo vas a <a href="/precios-app-independiente/">cobrar por tu aplicación</a>.</p>
+<h2 id="te-compensa-construirla">¿Te compensa construirla?</h2>
+<p>Sí, si tus usuarios ya guardan datos en tu producto y tiene sentido consultarlos hablando. No, si lo que buscas es que ChatGPT recomiende tu marca. Una app da una herramienta a quien la conecta. Las recomendaciones a desconocidos dependen de otros factores, que explico en <a href="/como-elige-chatgpt-sus-fuentes/">cómo elige ChatGPT sus fuentes</a>.</p>
+<p>Si aún no sabes si alguien quiere el producto, primero <a href="/validar-idea-de-software/">valida la idea</a>. Y si ya lo tienes en marcha, asegúrate de que Google puede encontrarlo con esta guía de <a href="/seo-para-aplicaciones-web/">SEO para aplicaciones web</a>. Para la parte de mensaje y lanzamiento, puedes ver cómo trabajo el <a href="/growth-marketing-para-saas-y-startups/">growth marketing para SaaS y startups</a>.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Hace falta saber programar para crear una app de ChatGPT?</h3>
+<p>Para una conexión propia con datos de usuarios, sí, o contar con alguien que sepa. Las herramientas de código con IA ayudan, pero los permisos, los tokens y las pruebas tienen que revisarlos personas que entiendan lo que pasa si fallan.</p>
+<h3>¿Puedo usar una clave de API en lugar de OAuth?</h3>
+<p>En una app pública, no. OpenAI no admite servidores MCP con claves de API o tokens fijos en el envío público. Con OAuth cada persona autoriza su propia cuenta y puede retirar el acceso cuando quiera.</p>
+<h3>¿Sirve el mismo servidor MCP para otros asistentes?</h3>
+<p>En buena parte, porque el protocolo es abierto. Cambian los métodos de autenticación admitidos, las pantallas de confirmación y la versión de la especificación. Mantén las herramientas básicas dentro del estándar y separa lo específico de ChatGPT.</p>
+<h3>¿Las herramientas se describen en español o en inglés?</h3>
+<p>Los modelos entienden ambos. Yo elegiría el idioma de la mayoría de tus usuarios y probaría peticiones en los dos. Lo decisivo es que cada descripción aclare cuándo usar la herramienta y cuándo no.</p>
+<h3>¿Puede ChatGPT borrar datos de mi aplicación?</h3>
+<p>Solo si publicas una herramienta que lo permita y tu servidor acepta la llamada. La opción más prudente es no ofrecer el borrado al principio. Si lo añades, exige confirmación, limita el alcance y conserva una forma de recuperar lo eliminado.</p>
+`;
+
+const faq = [
+  { q: "¿Hace falta saber programar para crear una app de ChatGPT?", a: "Para una conexión propia con datos de usuarios, sí, o contar con alguien que sepa. Las herramientas de código con IA ayudan, pero los permisos, los tokens y las pruebas tienen que revisarlos personas que entiendan lo que pasa si fallan." },
+  { q: "¿Puedo usar una clave de API en lugar de OAuth?", a: "En una app pública, no. OpenAI no admite servidores MCP con claves de API o tokens fijos en el envío público. Con OAuth cada persona autoriza su propia cuenta y puede retirar el acceso cuando quiera." },
+  { q: "¿Sirve el mismo servidor MCP para otros asistentes?", a: "En buena parte, porque el protocolo es abierto. Cambian los métodos de autenticación admitidos, las pantallas de confirmación y la versión de la especificación. Mantén las herramientas básicas dentro del estándar y separa lo específico de ChatGPT." },
+  { q: "¿Las herramientas se describen en español o en inglés?", a: "Los modelos entienden ambos. Yo elegiría el idioma de la mayoría de tus usuarios y probaría peticiones en los dos. Lo decisivo es que cada descripción aclare cuándo usar la herramienta y cuándo no." },
+  { q: "¿Puede ChatGPT borrar datos de mi aplicación?", a: "Solo si publicas una herramienta que lo permita y tu servidor acepta la llamada. La opción más prudente es no ofrecer el borrado al principio. Si lo añades, exige confirmación, limita el alcance y conserva una forma de recuperar lo eliminado." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"Crear una app para ChatGPT con MCP: lo que aprendí con Sortie Connect"}
+  metaTitle={"Crear una app de ChatGPT con MCP paso a paso"}
+  description={"Qué hace falta para crear una app de ChatGPT con MCP: herramientas de lectura, OAuth con PKCE, vista previa antes de guardar, pruebas, RGPD y revisión."}
+  answer={"Para crear una app de ChatGPT necesitas un servidor MCP accesible por HTTPS que ofrezca unas pocas herramientas bien descritas, y OAuth si maneja datos privados. Empieza solo con lectura. Antes de permitir cambios, añade comprobación de permisos en el servidor, vista previa, aprobación del usuario, protección frente a peticiones repetidas y una forma real de desconectar la cuenta."}
+  slug="crear-app-chatgpt-con-mcp"
+  alternateSlug="building-a-chatgpt-app-with-mcp"
+  image="/images/pexels/laptop-with-a-code-editor-open-on-a-34804008.jpg"
+  imageAlt={"Portátil con un editor de código abierto junto a una planta"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "las-piezas-de-una-app-de-chatgpt", label: "Las piezas de una app de ChatGPT" },
+    { href: "lo-que-un-tutorial-no-te-cuenta", label: "Lo que un tutorial no te cuenta" },
+    { href: "no-le-des-la-base-de-datos-al-modelo", label: "No le des la base de datos al modelo" },
+    { href: "una-ruta-de-cuatro-fases", label: "Una ruta de cuatro fases" },
+    { href: "transporte-e-inicio-de-sesion", label: "Transporte e inicio de sesión" },
+    { href: "vista-previa-y-peticiones-repetidas", label: "Vista previa y peticiones repetidas" },
+    { href: "proteccion-de-datos-si-tienes-usuarios-en-espana", label: "Protección de datos si tienes usuarios en España" },
+    { href: "pruebas-que-yo-no-me-saltaria", label: "Pruebas que yo no me saltaría" },
+    { href: "verificacion-y-revision-de-openai", label: "Verificación y revisión de OpenAI" },
+    { href: "te-compensa-construirla", label: "¿Te compensa construirla?" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/sortie/", label: "Sortie" },
+    { href: "/seo-para-aplicaciones-web/", label: "SEO para aplicaciones web: qué indexar y qué ocultar" },
+    { href: "/validar-idea-de-software/", label: "Cómo validar una idea de software antes de programarla" },
+    { href: "/revisar-seo-codigo-ia-antes-de-publicar/", label: "Cómo revisar el SEO del código hecho con IA antes de publicarlo" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

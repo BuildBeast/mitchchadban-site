@@ -1,0 +1,201 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Si tu app promete que todo se queda en el ordenador del usuario, no puedes meterle un sistema de analítica y seguir contando lo mismo. Toca hacer marketing con menos datos.</p>
+<p>Es el caso de <a href="/digr/">Digr</a>, mi reproductor de música. La aplicación no tiene cuentas, ni telemetría, ni un servicio que envíe los errores. La buena noticia es que las decisiones que más importan en un producto pequeño rara vez dependen de saber qué botón pulsó cada persona.</p>
+`;
+
+const body = String.raw`
+<h2 id="tu-app-puede-no-recoger-datos-y-tu-negocio-si">Tu app puede no recoger datos y tu negocio sí</h2>
+<p>Conviene separar tres cosas antes de escribir una sola frase de publicidad:</p>
+<ul>
+<li><strong>La aplicación:</strong> puede funcionar sin enviar nada.</li>
+<li><strong>La web:</strong> genera registros en el servidor y quizá usa analítica.</li>
+<li><strong>La empresa:</strong> guarda pedidos, facturas y correos.</li>
+</ul>
+<p>La <a href="https://getdigr.app/privacy">página de privacidad de Digr</a> distingue entre ellas. La app no envía datos de uso. La web utiliza una analítica sin cookies de Ahrefs y solo carga Google Analytics si aceptas.</p>
+<p>"No recogemos ningún dato" suena mejor, pero es falso en cuanto alguien te compra una licencia y le haces una factura.</p>
+<h2 id="cuando-una-direccion-ip-cuenta-como-dato-personal">Cuándo una dirección IP cuenta como dato personal</h2>
+<p>En Europa, la definición es amplia. La AEPD explica que es dato personal <a href="https://www.aepd.es/preguntas-frecuentes/0-conceptos-basicos">cualquier información que permita identificar a alguien</a>, de forma directa o indirecta, e incluye los identificadores en línea. El <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32016R0679">RGPD</a> menciona las direcciones IP entre los identificadores que pueden asociarse a una persona.</p>
+<p>Eso afecta a dos funciones que parecen inocentes.</p>
+<p><strong>Buscar actualizaciones.</strong> Al conectarse, la app muestra su IP al servidor. <a href="https://sparkle-project.github.io/documentation/">Sparkle</a>, un sistema de actualización habitual en Mac, lo hace por defecto cada 24 horas después de pedir permiso. También permite activar un <a href="https://sparkle-project.github.io/documentation/system-profiling/">perfil del sistema</a> con el modelo de Mac, la memoria o el idioma, pero el desarrollador tiene que habilitarlo.</p>
+<p><strong>Enviar errores.</strong> Un informe puede arrastrar rutas de archivos con el nombre del usuario o títulos de documentos. Quien lo recibe suele descubrirlo tarde.</p>
+<p>En Digr elegí la opción estricta. Solo busca actualizaciones cuando pulsas el botón, y la página avisa de que GitHub recibe tu IP. Los errores se guardan en local y tú decides si los exportas. A cambio, habrá quien siga con una versión antigua y me enteraré de menos fallos.</p>
+<p>Los datos anónimos de verdad quedan fuera del RGPD. Los seudonimizados, no. Cambiar un correo por un código no convierte a nadie en anónimo si tú conservas la tabla que los relaciona.</p>
+<h2 id="analitica-en-la-web-que-dice-la-aepd">Analítica en la web: qué dice la AEPD</h2>
+<p>Aquí es donde muchas webs que presumen de privacidad fallan. La AEPD publicó en enero de 2024 una <a href="https://www.aepd.es/guias/guia-cookies-analiticas-externas.pdf">guía sobre herramientas de medición de audiencia</a> que permite prescindir del consentimiento si se cumplen todas las condiciones. Resumo las principales:</p>
+<div class="code-pen"><pre><code>[ ] Solo mide la audiencia de tu web o app
+[ ] Trabaja únicamente para ti
+[ ] Produce estadísticas anónimas
+[ ] No cruza datos con otros tratamientos ni los cede
+[ ] No sigue a la persona por otras webs
+[ ] La cookie dura 13 meses como máximo y no se renueva sola
+[ ] Los datos se conservan 25 meses como máximo
+[ ] Hay contrato con el proveedor y le prohíbe reutilizarlos
+[ ] Informas de todo ello en tu política de privacidad
+</code></pre></div>
+<p>Si el proveedor aprovecha los datos para sus propios fines, no hay exención que valga.</p>
+<p>Hay un matiz. La <a href="https://www.aepd.es/guias/guia-cookies.pdf">guía general de cookies</a>, actualizada en mayo de 2024, es más prudente con las cookies de análisis y sigue hablando de consentimiento, aunque reconoce que su riesgo es bajo en ciertas condiciones. Si tienes dudas sobre tu herramienta, pide consentimiento o consulta con tu asesor.</p>
+<p>Y si muestras un banner, rechazar debe estar al mismo nivel que aceptar. Un botón gris escondido en la segunda pantalla dice más de tu empresa que toda la página de privacidad.</p>
+<div class="img-full-ctm"><img src="/images/pexels/finger-touching-an-app-icon-on-a-phone-2142424.jpg" alt="Dedo tocando el icono de una aplicación en un móvil" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="que-puedes-medir-sin-mirar-dentro-de-la-app">Qué puedes medir sin mirar dentro de la app</h2>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Lo que quieres saber</th>
+<th>Dónde mirarlo</th>
+<th>Qué no te dice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Si te encuentran</td>
+<td>Search Console</td>
+<td>Qué hizo después esa persona</td>
+</tr>
+<tr>
+<td>Si la web convence</td>
+<td>Descargas entre visitas</td>
+<td>La tasa exacta por persona</td>
+</tr>
+<tr>
+<td>Qué versión se descarga</td>
+<td>Contador de cada archivo</td>
+<td>Cuántos la usan</td>
+</tr>
+<tr>
+<td>Si el producto vale lo que cuesta</td>
+<td>Ventas, renovaciones y devoluciones</td>
+<td>Por qué, salvo que preguntes</td>
+</tr>
+<tr>
+<td>Cómo llegaron</td>
+<td>Pregunta voluntaria tras la compra</td>
+<td>Todo lo que no recuerdan</td>
+</tr>
+<tr>
+<td>Qué falla</td>
+<td>Correos de soporte por tema</td>
+<td>Los problemas de quien calla</td>
+</tr>
+</tbody>
+</table></div>
+<p>Si alojas las versiones en GitHub, su API ofrece un <a href="https://docs.github.com/en/rest/releases/assets">contador de descargas por archivo</a>. No explica cómo lo calcula, así que úsalo para ver tendencias.</p>
+<p>Una descarga no es un usuario. Una persona puede bajar el archivo tres veces y no abrirlo nunca. Si publicas cifras, llámalas por su nombre.</p>
+<p>Lo que se pierde es la retención, el uso de cada función y el camino completo desde un anuncio hasta un usuario fiel. No hay truco para recuperarlo. Decide si de verdad lo necesitas para la próxima decisión.</p>
+<h2 id="como-saber-si-una-campana-ha-funcionado">Cómo saber si una campaña ha funcionado</h2>
+<p>Trabaja con totales y con paciencia.</p>
+<ol>
+<li>Anota cuatro semanas normales: visitas, descargas y ventas.</li>
+<li>Lanza una sola acción. Una colaboración, un artículo o una campaña pequeña.</li>
+<li>Dale una página propia o un código de descuento.</li>
+<li>Espera lo que tarde la gente en decidirse.</li>
+<li>Compara los totales y apunta qué más cambió esas semanas.</li>
+</ol>
+<p>Ejemplo ilustrativo: en un mes normal tienes 1.200 visitas, 90 descargas y 9 ventas de 39 €. Publicas una colaboración en un boletín de aficionados a la música que cuesta 120 €. Ese mes hay 45 descargas más y 5 ventas más.</p>
+<p>Con unos 30 € netos por venta (así se calcula <a href="/precios-app-independiente/">lo que queda de cada licencia</a>), has ingresado 150 € por 120 € de coste. Sobre el papel compensa. Pero cinco ventas pueden ser casualidad, así que lo razonable es repetir antes de triplicar la inversión.</p>
+<p>La telemetría no arreglaría ese problema. Con volúmenes pequeños, la duda viene de la muestra.</p>
+<p>Para que la campaña no dependa de la suerte, elige bien dónde aparecer. Puedes partir de esta comparación de <a href="/mejores-canales-de-growth-marketing-2026-espana/">canales de growth marketing en España</a>.</p>
+<h2 id="preguntar-funciona-mejor-de-lo-que-parece">Preguntar funciona mejor de lo que parece</h2>
+<p>Pon una pregunta opcional en la página de confirmación:</p>
+<div class="code-pen"><pre><code>¿Cómo conociste [app]?
+( ) Buscador
+( ) Asistente de IA, como ChatGPT
+( ) Un amigo o compañero
+( ) Foro o red social
+( ) Artículo, vídeo o pódcast
+( ) Otro: ____________
+
+Es opcional. Usamos la respuesta solo para saber
+qué canales funcionan.
+</code></pre></div>
+<p>Cumple lo que pone debajo. Si la guardas junto al pedido, dilo.</p>
+<p>Un mes más tarde, escribe a quienes hayan aceptado recibir mensajes y haz una sola pregunta: "¿Qué estuvo a punto de hacer que no compraras?". Las respuestas suelen darte mejores titulares que una tarde de <em>brainstorming</em>.</p>
+<p>Con el soporte, etiqueta cada correo por tema y cuenta al final del mes. Diez personas que no encuentran cómo añadir su carpeta te han escrito la siguiente mejora y un apartado de la documentación.</p>
+<h2 id="la-etiqueta-de-privacidad-de-apple">La etiqueta de privacidad de Apple</h2>
+<p>Si publicas en la App Store, Apple te pide declarar qué recoges. Usa <a href="https://developer.apple.com/app-store/app-privacy-details/">su definición</a>: un dato se recoge cuando sale del dispositivo y tú o un tercero podéis acceder a él más tiempo del necesario para atender la petición.</p>
+<p>Lo que se procesa solo en el dispositivo no se declara. Una IP que llega con una petición y no se conserva, tampoco. En cambio, el código de terceros que incluyas cuenta como si fuera tuyo.</p>
+<p>Ojo: esta definición sirve para la ficha de Apple y no sustituye al RGPD. Puedes tener una etiqueta limpia y seguir obligado a informar de un tratamiento.</p>
+<h2 id="como-explicarlo-para-que-ayude-a-vender">Cómo explicarlo para que ayude a vender</h2>
+<p>La gente compra una app porque resuelve algo. La privacidad refuerza esa decisión, sobre todo cuando hay archivos personales, trabajo confidencial o cansancio de crear cuentas. Yo empezaría por la utilidad y pondría la privacidad como prueba.</p>
+<p>Cambia los adjetivos por hechos que se puedan comprobar:</p>
+<ul>
+<li>En vez de "100 % privada", escribe <strong>"La biblioteca se guarda en tu disco"</strong>.</li>
+<li>En vez de "sin rastreo", escribe <strong>"No hay cuenta ni datos de uso"</strong>.</li>
+<li>En vez de "máxima seguridad", escribe <strong>"La app solo se conecta en estos tres casos"</strong>, y enuméralos.</li>
+</ul>
+<p>Digr enumera la transmisión por la red local, la búsqueda de actualizaciones y las consultas opcionales de metadatos. Cualquiera puede comprobarlo con un monitor de red, y eso vale más que un sello inventado.</p>
+<p>La misma precisión ayuda a que buscadores y asistentes te describan bien. Si quieres trabajar esa parte, lee <a href="/por-que-algunas-marcas-aparecen-en-la-ia-y-otras-no/">por qué algunas marcas aparecen en la IA y otras no</a>. Y si no consigues resumir tu propuesta en dos frases, un <a href="/precios-y-paquetes/">workshop de mensaje</a> cuesta menos que una campaña mal planteada.</p>
+<h2 id="tu-cuadro-de-control-en-una-pagina">Tu cuadro de control en una página</h2>
+<div class="code-pen"><pre><code>MES: __________              Este mes | Anterior | Media 3 meses
+Clics desde buscadores       ______   | ______   | ______
+Visitas a la web             ______   | ______   | ______
+Descargas última versión     ______   | ______   | ______
+Ventas nuevas                ______   | ______   | ______
+Renovaciones                 ______   | ______   | ______
+Devoluciones                 ______   | ______   | ______
+Tres temas de soporte:       ________________________________
+Tres respuestas a &quot;cómo nos conociste&quot;: ______________________
+Qué hemos cambiado:          ________________________________
+Qué decidimos:               ________________________________
+</code></pre></div>
+<p>Si un número no ha cambiado ninguna decisión en tres meses, bórralo. Es una buena norma para el marketing y también para decidir qué datos no necesitas pedir.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Necesito banner de cookies si mi app no recoge datos?</h3>
+<p>Depende de la web, no de la app. Si solo usas cookies técnicas, no hace falta pedir permiso para ellas. Si cargas publicidad o una analítica que no cumple las condiciones de la AEPD, necesitas consentimiento. Revisa también los vídeos incrustados y otros servicios externos, porque pueden añadir cookies.</p>
+<h3>¿Necesito política de privacidad aunque la app no envíe nada?</h3>
+<p>Sí, si tratas datos en la web, las ventas o el soporte, que es lo normal. Explica cada caso por separado y di también lo que la app no hace. Una página breve y concreta resulta más útil que una plantilla llena de tratamientos que no realizas.</p>
+<h3>¿Puedo saber cuántos usuarios activos tengo sin telemetría?</h3>
+<p>No con precisión. Las comprobaciones de actualización pueden darte una aproximación, pero implican conexiones y debes informar de ellas. Las ventas y renovaciones te dirán cuánta gente valora el producto. Para lo demás, usa encuestas voluntarias y no presentes las descargas como usuarios activos.</p>
+<h3>¿La analítica sin cookies está siempre permitida sin consentimiento?</h3>
+<p>No. Las normas también alcanzan a técnicas como los píxeles o la huella del dispositivo. Lo que importa es qué información se obtiene, para qué se usa y quién puede reutilizarla. Pide al proveedor esa información por escrito y compárala con la guía de la AEPD antes de quitar el banner.</p>
+<h3>¿Se puede hacer publicidad de una app privada en Google o Meta?</h3>
+<p>Sí. Anunciarte no te obliga a poner rastreadores dentro de la app. Medirás peor si no usas etiquetas en la web, así que trabaja con páginas por campaña, códigos y totales de ventas. Si decides usar un píxel publicitario, pide consentimiento y no digas que la web no rastrea.</p>
+`;
+
+const faq = [
+  { q: "¿Necesito banner de cookies si mi app no recoge datos?", a: "Depende de la web, no de la app. Si solo usas cookies técnicas, no hace falta pedir permiso para ellas. Si cargas publicidad o una analítica que no cumple las condiciones de la AEPD, necesitas consentimiento. Revisa también los vídeos incrustados y otros servicios externos, porque pueden añadir cookies." },
+  { q: "¿Necesito política de privacidad aunque la app no envíe nada?", a: "Sí, si tratas datos en la web, las ventas o el soporte, que es lo normal. Explica cada caso por separado y di también lo que la app no hace. Una página breve y concreta resulta más útil que una plantilla llena de tratamientos que no realizas." },
+  { q: "¿Puedo saber cuántos usuarios activos tengo sin telemetría?", a: "No con precisión. Las comprobaciones de actualización pueden darte una aproximación, pero implican conexiones y debes informar de ellas. Las ventas y renovaciones te dirán cuánta gente valora el producto. Para lo demás, usa encuestas voluntarias y no presentes las descargas como usuarios activos." },
+  { q: "¿La analítica sin cookies está siempre permitida sin consentimiento?", a: "No. Las normas también alcanzan a técnicas como los píxeles o la huella del dispositivo. Lo que importa es qué información se obtiene, para qué se usa y quién puede reutilizarla. Pide al proveedor esa información por escrito y compárala con la guía de la AEPD antes de quitar el banner." },
+  { q: "¿Se puede hacer publicidad de una app privada en Google o Meta?", a: "Sí. Anunciarte no te obliga a poner rastreadores dentro de la app. Medirás peor si no usas etiquetas en la web, así que trabaja con páginas por campaña, códigos y totales de ventas. Si decides usar un píxel publicitario, pide consentimiento y no digas que la web no rastrea." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"Analítica de apps sin rastrear usuarios: qué puedes medir y cómo hacer marketing"}
+  metaTitle={"Analítica de apps sin rastrear usuarios: qué medir"}
+  description={"Cómo hacer marketing de una app sin telemetría en España: qué medir sin espiar, qué exige la AEPD en tu web y cómo explicar la privacidad sin exagerar."}
+  answer={"Sin telemetría puedes medir búsquedas, visitas a la web, descargas por versión, ventas, devoluciones, motivos de soporte y encuestas voluntarias. No sabrás qué hace cada persona dentro de la app ni cuántas siguen activas. Decide con totales comparados en el tiempo, pregunta a los compradores cómo te encontraron y explica con exactitud cuándo se conecta la app a internet."}
+  slug="marketing-app-sin-datos"
+  alternateSlug="marketing-an-app-with-no-data"
+  image="/images/pexels/hand-holding-a-small-brass-padlock-36740854.jpg"
+  imageAlt={"Mano sujetando un pequeño candado de latón"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "tu-app-puede-no-recoger-datos-y-tu-negocio-si", label: "Tu app puede no recoger datos y tu negocio sí" },
+    { href: "cuando-una-direccion-ip-cuenta-como-dato-personal", label: "Cuándo una dirección IP cuenta como dato personal" },
+    { href: "analitica-en-la-web-que-dice-la-aepd", label: "Analítica en la web: qué dice la AEPD" },
+    { href: "que-puedes-medir-sin-mirar-dentro-de-la-app", label: "Qué puedes medir sin mirar dentro de la app" },
+    { href: "como-saber-si-una-campana-ha-funcionado", label: "Cómo saber si una campaña ha funcionado" },
+    { href: "preguntar-funciona-mejor-de-lo-que-parece", label: "Preguntar funciona mejor de lo que parece" },
+    { href: "la-etiqueta-de-privacidad-de-apple", label: "La etiqueta de privacidad de Apple" },
+    { href: "como-explicarlo-para-que-ayude-a-vender", label: "Cómo explicarlo para que ayude a vender" },
+    { href: "tu-cuadro-de-control-en-una-pagina", label: "Tu cuadro de control en una página" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/precios-app-independiente/", label: "Cómo poner precio a una app de escritorio independiente" },
+    { href: "/mac-app-store-vs-descarga-directa/", label: "Vender una app para Mac fuera de la App Store" },
+    { href: "/lanzar-producto-sin-audiencia/", label: "Cómo lanzar un producto sin audiencia: plan realista de 6 semanas" },
+    { href: "/motor-open-source-app-de-pago/", label: "Motor open source y app de pago: cómo separar las dos cosas" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

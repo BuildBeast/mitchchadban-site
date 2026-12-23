@@ -1,0 +1,185 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Un bar de barrio puede funcionar treinta años con un toldo de una marca de cerveza y una pizarra. Funciona porque los vecinos ya saben quién está dentro. Un local nuevo no tiene esa ventaja: el rótulo, la carta y la ficha de Google tienen que presentarlo desde el primer día.</p>
+<p>Esta guía ordena el trabajo como lo haría yo: primero lo que ve quien pasa por la acera, luego lo que lee quien se sienta y al final todo lo demás.</p>
+`;
+
+const body = String.raw`
+<h2 id="que-piezas-forman-la-marca-de-un-local">Qué piezas forman la marca de un local</h2>
+<p>La identidad sirve cuando resuelve piezas reales. Antes de pedir presupuesto, marca en esta tabla lo que necesitas de verdad. La prioridad es mi recomendación para un local independiente.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Qué debe resolver</th>
+<th>Prioridad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logotipo y símbolo</td>
+<td>Leerse en el rótulo y en un círculo de 1 cm en redes</td>
+<td>Antes de abrir</td>
+</tr>
+<tr>
+<td>Carta de comida y bebida</td>
+<td>Pedir sin preguntar, cambiar precios sin rehacerla</td>
+<td>Antes de abrir</td>
+</tr>
+<tr>
+<td>Menú del día</td>
+<td>Plantilla que se rellena en cinco minutos</td>
+<td>Antes de abrir</td>
+</tr>
+<tr>
+<td>Rótulo y puerta</td>
+<td>Nombre, tipo de local, horario</td>
+<td>Antes de abrir, con licencia prevista</td>
+</tr>
+<tr>
+<td>Ficha de Google y redes</td>
+<td>Foto, horario y carta coherentes</td>
+<td>Antes de abrir</td>
+</tr>
+<tr>
+<td>Envase para llevar</td>
+<td>Pegatina o sello sobre envase neutro</td>
+<td>Primer mes</td>
+</tr>
+<tr>
+<td>Uniforme y merchandising</td>
+<td>Camiseta o delantal que el equipo quiera llevar</td>
+<td>Cuando haya clientela</td>
+</tr>
+<tr>
+<td>Murales y gráfica interior</td>
+<td>Dar carácter sin tapar el local</td>
+<td>Con la obra o más adelante</td>
+</tr>
+</tbody>
+</table></div>
+<p>Un sello de caucho y una tirada corta de pegatinas dan mucho juego. Las cajas impresas a medida pueden esperar hasta que sepas qué tamaños gastas cada semana.</p>
+<h2 id="una-idea-que-el-camarero-pueda-contar">Una idea que el camarero pueda contar</h2>
+<p>La marca necesita una idea que quepa en una frase y que el equipo pueda repetir en la mesa. "Cocina de mercado con un toque moderno" la firmaría media ciudad. "La casa de comidas de la antigua ferretería" ya sugiere tipografías, objetos y un nombre para el vermut.</p>
+<p>Dos trabajos de mi portfolio muestran caminos distintos. En <a href="/es/portfolio/newy-fried-chicken/">Newy Fried Chicken</a>, un local de pollo frito de Newcastle (Australia), la marca se apoya en personajes de estilo retro que pasan del cartel al merchandising. En <a href="/es/portfolio/yellow-billy-the-sty/">Yellow Billy &amp; The Sty</a>, un restaurante de cocina al fuego en una zona vinícola, todo gira en torno a un personaje, con camisetas, ilustraciones y posavasos.</p>
+<p>Un personaje conviene a un local informal que publica mucho. Un restaurante de ticket alto suele ganar más con buena tipografía, buen papel y pocas palabras.</p>
+<h2 id="la-carta-diseno-y-obligaciones">La carta: diseño y obligaciones</h2>
+<p>La carta es la pieza que más tiempo pasa en manos del cliente. También es la que tiene más consecuencias legales. Lo que sigue es un resumen con fuentes. Las comunidades autónomas añaden sus propias reglas, así que consulta con tu asesoría o asociación de hostelería antes de imprimir.</p>
+<p><strong>Precios completos.</strong> La <a href="https://www.comunidad.madrid/node/72821">Comunidad de Madrid</a> explica que los precios han de estar visibles, incluir impuestos y servicio, e indicar si cambian entre barra, mesa y terraza. La <a href="https://www.ocu.org/consumo-familia/derechos-consumidor/consejos/pagos-hosteleria">OCU</a> recuerda que el aviso de que el IVA va aparte no es válido. Los platos fuera de carta también necesitan precio.</p>
+<p><strong>Pan, cubierto y terraza.</strong> Aquí las fuentes no coinciden del todo. La OCU considera ilegal cobrar el cubierto y admite el pan si aparece en la lista de precios. El <a href="https://www.dsca.gob.es/ca/consumo/preguntas-frecuentes/puede-restaurante-cobrarme-suplemento-terraza-pan-cubierto-servicio">ministerio de Consumo</a> responde que estos suplementos dependen de la norma autonómica y exigen informar antes y con claridad. Mi consejo es práctico: no cobres cubierto, pon el pan como un producto más y expresa el suplemento de terraza en euros.</p>
+<p><strong>Alérgenos.</strong> El <a href="https://www.boe.es/buscar/pdf/2015/BOE-A-2015-2293-consolidado.pdf">Real Decreto 126/2015</a> permite dar esta información de palabra, siempre que se haga antes de terminar la compra y sin coste. A cambio, debe existir un registro escrito o electrónico accesible para el personal, los inspectores y los clientes, y un aviso que diga dónde consultarlo. Son 14 grupos, recogidos en el <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:02011R1169-20180101">anexo II del Reglamento (UE) 1169/2011</a>. La información debe estar al menos en castellano.</p>
+<p><strong>Agua del grifo.</strong> La Ley 7/2022 obliga a la hostelería a <a href="https://portal-cec.consumo.gob.es/es/comunicacion/noticias/2022/nueva-norma-que-garantiza-agua-de-grifo-gratis-en-hosteleria-y-reduce-el">ofrecer agua no envasada gratis</a>. Una línea discreta en la carta evita la conversación incómoda en cada mesa.</p>
+<div class="img-full-ctm"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;align-items:start"><img src="/images/JB-7.jpg" alt="Carta de bebidas de Johnny Bird en rojo con recuadros por categoría" loading="lazy" decoding="async" width="809" height="1080" /><img src="/images/JB-8.jpg" alt="Carta de comida de Johnny Bird con el mismo estilo a una tinta" loading="lazy" decoding="async" width="809" height="1080" /></div></div>
+
+<h3>Un pie de carta que puedes copiar</h3>
+<p>Ejemplo ilustrativo, con importes inventados. Ajústalo a tu local y a tu comunidad:</p>
+<div class="code-pen"><pre><code>Precios en euros, impuestos y servicio incluidos.
+Suplemento de terraza: 0,30 € por consumición.
+Pan de masa madre: 1,50 € por persona, solo si lo pides.
+Agua del grifo gratuita.
+¿Alergias o intolerancias? Pregunta a nuestro equipo o consulta
+la ficha de alérgenos de cada plato en la barra y en el código QR.
+</code></pre></div>
+<h3>Iconos de alérgenos: úsalos con cabeza</h3>
+<p>Catorce dibujitos junto a cada plato convierten la carta en un jeroglífico. Si tienes pocos platos y recetas estables, funcionan. Si cambias a menudo, es más seguro mantener una ficha fechada y actualizarla en cocina.</p>
+<p>Si usas iconos, añade leyenda con el nombre completo. Un pez y un crustáceo reducidos a tres milímetros se parecen demasiado para jugársela.</p>
+<h2 id="carta-fisica-qr-o-las-dos">Carta física, QR o las dos</h2>
+<p>Yo tendría las dos. La carta en papel es más cómoda para compartir y para quien no quiere sacar el móvil. La versión QR sirve para idiomas, fichas de alérgenos y cambios rápidos.</p>
+<p>Haz la versión digital como página web con texto real. Un PDF en A3 obliga a ampliar y arrastrar, y tarda más en abrirse con mala cobertura. Revisa que los precios sean idénticos en papel, web y plataformas propias.</p>
+<p>En zonas turísticas, encarga la traducción a una persona. Un plato mal traducido se comparte mucho, por razones que no te convienen.</p>
+<h2 id="rotulo-y-fachada-pregunta-antes-de-fabricar">Rótulo y fachada: pregunta antes de fabricar</h2>
+<p>El rótulo necesita permiso con más frecuencia de la que se cree. La regla la pone cada ayuntamiento, y la comunidad de propietarios puede tener algo que decir sobre la fachada.</p>
+<p>Madrid sirve como ejemplo. La <a href="https://www.madrid.es/UnidadesDescentralizadas/AgenciaActividades/Ficheros/GuiaImplantacionUsoComercialuOficina.pdf">guía municipal para implantar un local comercial</a> remite a la ordenanza de publicidad exterior, más exigente en el centro histórico. También advierte de que cambiar el nombre, la marca o el logotipo de la señal obliga a tramitar una nueva licencia o declaración responsable. Es decir, un rediseño de marca puede implicar un trámite aunque el soporte sea el mismo.</p>
+<p>Pide por escrito estas respuestas antes de pagar al rotulista:</p>
+<ul>
+<li>☐ Qué trámite exige el ayuntamiento y cuánto tarda</li>
+<li>☐ Si el edificio o la zona están protegidos</li>
+<li>☐ Medidas, saliente e iluminación permitidos</li>
+<li>☐ Qué dicen los estatutos de la comunidad y el contrato de alquiler</li>
+<li>☐ Quién retira el rótulo antiguo y repara la fachada</li>
+</ul>
+<p>En cuanto al diseño, manda la distancia. Nombre grande, una palabra que diga qué sois y nada más. Míralo desde la acera de enfrente, de día y de noche.</p>
+<h2 id="cartas-carteles-y-piezas-que-mantienen-vivo-el-local">Cartas, carteles y piezas que mantienen vivo el local</h2>
+<p>La identidad se gasta si nadie la usa bien. Por eso importan los recursos sencillos: un patrón, dos ilustraciones, una plantilla de eventos.</p>
+<p>La página de <a href="/es/portfolio/pinos-restaurant/">Pino's Restaurant</a>, un restaurante vegetariano ya cerrado, muestra cartas, un patrón, una ilustración de pasta y una camiseta. La de <a href="/es/portfolio/the-star-hotel/">The Star Hotel</a> enseña una serie de carteles geométricos para noches de jazz. Son composiciones distintas que se reconocen como familia, justo lo que necesita un bar con programación semanal.</p>
+<p>Si haces conciertos, monólogos o catas, fija siempre el mismo sitio para fecha, hora y precio. Lo explico en la guía de <a href="/diseno-carteles-conciertos/">diseño de carteles de conciertos</a>.</p>
+<h2 id="cuanto-cuesta-y-en-que-gastaria-primero">Cuánto cuesta y en qué gastaría primero</h2>
+<p>El presupuesto depende de cuántas piezas hay que terminar y cuántas se dibujan desde cero. Estas son mis tarifas publicadas, como referencia:</p>
+<ul>
+<li>Diseño de logotipo: 725 €.</li>
+<li>Mini sistema de marca: 1.100 €.</li>
+<li>Identidad de marca completa: desde 3.000 €.</li>
+<li>Ilustración: desde 275 € por pieza o desde 725 € el pack de tres a cinco.</li>
+<li>Plantillas para redes: 595 €.</li>
+</ul>
+<p>Imprenta, rotulación, fotografía, tasas y traducciones van aparte. Tienes el detalle en <a href="/precios-y-paquetes/">precios y paquetes</a>.</p>
+<p>Ejemplo ilustrativo: una cafetería de 30 plazas contrata el mini sistema (1.100 €), una ilustración (275 €) y las plantillas (595 €). Suma 1.970 € de diseño, antes de maquetar la carta y de imprimir nada.</p>
+<p>Con menos dinero, yo recortaría en merchandising y redes, nunca en la carta. Si dudas entre hacerlo tú o encargarlo, la comparación de <a href="/canva-vs-disenador-cuando-el-diy-te-cuesta-dinero/">Canva frente a un diseñador</a> ayuda a repartir tareas.</p>
+<h2 id="errores-que-salen-caros-en-hosteleria">Errores que salen caros en hostelería</h2>
+<p>Los fallos más caros aparecen cuando la pieza ya está fabricada. Estos son los que revisaría:</p>
+<ul>
+<li><strong>Nombre sin comprobar.</strong> Busca marcas registradas, dominio y perfiles antes de encargar el rótulo.</li>
+<li><strong>Logo con demasiado detalle.</strong> Si no se entiende bordado en un delantal, simplifícalo.</li>
+<li><strong>Carta sin archivo editable.</strong> Cada subida del aceite se convierte en una factura de diseño.</li>
+<li><strong>Negro sobre madera oscura con luz tenue.</strong> Imprime una prueba y léela en el local a las diez de la noche.</li>
+<li><strong>Horario distinto en la puerta y en Google.</strong> Es el error más barato de arreglar y el que más enfada.</li>
+</ul>
+<h2 id="faq">FAQ</h2>
+<h3>¿Es obligatorio poner los alérgenos en la carta?</h3>
+<p>No necesariamente en la propia carta. La norma estatal admite informar de palabra si existe un registro escrito o electrónico accesible y un aviso que indique dónde consultarlo. Muchos locales lo incluyen igualmente porque ahorra preguntas. Comprueba si tu comunidad autónoma añade requisitos.</p>
+<h3>¿Puedo poner los precios sin IVA?</h3>
+<p>No en una carta dirigida a consumidores. El cliente debe ver el importe final, con impuestos y servicio incluidos. Si tienes precios distintos para barra, mesa o terraza, muéstralos antes de que pida.</p>
+<h3>¿Cuánto se tarda en crear la marca de un restaurante?</h3>
+<p>Depende de cuántas personas deciden y de cuántas piezas hay. El rótulo y su tramitación suelen marcar el calendario, así que empieza por ahí. Deja cerrado el texto de la carta pronto: esperar a los platos definitivos retrasa más que elegir colores.</p>
+<h3>¿Necesito licencia para cambiar solo el logo del rótulo?</h3>
+<p>Puede que sí. En Madrid, la guía municipal indica que modificar el nombre o el logotipo exige un nuevo trámite. En otros municipios la norma será distinta. Consulta la ordenanza de publicidad o paisaje urbano antes de quitar la señal antigua.</p>
+<h3>¿Merece la pena una mascota?</h3>
+<p>Sí, si el local es informal y vas a usarla con constancia en carteles, envases y redes. No, si la dibujas una vez y la dejas en una esquina del menú. Pide varias poses desde el principio y fija por escrito dónde puedes utilizarla.</p>
+`;
+
+const faq = [
+  { q: "¿Es obligatorio poner los alérgenos en la carta?", a: "No necesariamente en la propia carta. La norma estatal admite informar de palabra si existe un registro escrito o electrónico accesible y un aviso que indique dónde consultarlo. Muchos locales lo incluyen igualmente porque ahorra preguntas. Comprueba si tu comunidad autónoma añade requisitos." },
+  { q: "¿Puedo poner los precios sin IVA?", a: "No en una carta dirigida a consumidores. El cliente debe ver el importe final, con impuestos y servicio incluidos. Si tienes precios distintos para barra, mesa o terraza, muéstralos antes de que pida." },
+  { q: "¿Cuánto se tarda en crear la marca de un restaurante?", a: "Depende de cuántas personas deciden y de cuántas piezas hay. El rótulo y su tramitación suelen marcar el calendario, así que empieza por ahí. Deja cerrado el texto de la carta pronto: esperar a los platos definitivos retrasa más que elegir colores." },
+  { q: "¿Necesito licencia para cambiar solo el logo del rótulo?", a: "Puede que sí. En Madrid, la guía municipal indica que modificar el nombre o el logotipo exige un nuevo trámite. En otros municipios la norma será distinta. Consulta la ordenanza de publicidad o paisaje urbano antes de quitar la señal antigua." },
+  { q: "¿Merece la pena una mascota?", a: "Sí, si el local es informal y vas a usarla con constancia en carteles, envases y redes. No, si la dibujas una vez y la dejas en una esquina del menú. Pide varias poses desde el principio y fija por escrito dónde puedes utilizarla." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"Branding para restaurantes: qué incluye, qué exige la carta y cuánto cuesta"}
+  metaTitle={"Branding para restaurantes: guía, carta y precios"}
+  description={"Qué incluye el branding de un restaurante, bar o cafetería en España: identidad, carta, alérgenos, precios con IVA, rótulo, licencias y presupuesto real."}
+  answer={"El branding de un restaurante reúne la idea del local, el logotipo, la carta, el rótulo, el envase para llevar y los perfiles online. En España conviene empezar por identidad, carta y rótulo. La carta tiene además obligaciones: precios finales con impuestos, información de alérgenos y suplementos avisados. Un sistema de marca básico puede partir de unos 1.100 €, sin imprenta ni rotulación."}
+  slug="branding-restaurantes-guia"
+  alternateSlug="restaurant-branding-guide"
+  image="/images/pexels/diner-reading-a-printed-restaurant-menu-2349993.jpg"
+  imageAlt={"Cliente leyendo la carta impresa de un restaurante"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "que-piezas-forman-la-marca-de-un-local", label: "Qué piezas forman la marca de un local" },
+    { href: "una-idea-que-el-camarero-pueda-contar", label: "Una idea que el camarero pueda contar" },
+    { href: "la-carta-diseno-y-obligaciones", label: "La carta: diseño y obligaciones" },
+    { href: "carta-fisica-qr-o-las-dos", label: "Carta física, QR o las dos" },
+    { href: "rotulo-y-fachada-pregunta-antes-de-fabricar", label: "Rótulo y fachada: pregunta antes de fabricar" },
+    { href: "cartas-carteles-y-piezas-que-mantienen-vivo-el-local", label: "Cartas, carteles y piezas que mantienen vivo el local" },
+    { href: "cuanto-cuesta-y-en-que-gastaria-primero", label: "Cuánto cuesta y en qué gastaría primero" },
+    { href: "errores-que-salen-caros-en-hosteleria", label: "Errores que salen caros en hostelería" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/es/portfolio/newy-fried-chicken/", label: "Newy Fried Chicken" },
+    { href: "/brief-diseno-logotipo/", label: "Cómo preparar un brief para el diseño de un logotipo (con plantilla)" },
+    { href: "/checklist-de-coherencia-de-marca-de-12-puntos/", label: "Checklist de Coherencia de Marca de 12 Puntos" },
+    { href: "/checklist-archivo-listo-para-imprimir/", label: "Checklist para enviar un archivo a imprenta" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

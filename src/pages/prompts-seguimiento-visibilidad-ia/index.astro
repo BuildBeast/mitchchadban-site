@@ -1,0 +1,198 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Dos empresas iguales pueden sacar un 12 % y un 60 % de "visibilidad en IA" el mismo día. Basta con que una haya metido en la herramienta preguntas difíciles y la otra haya incluido su propio nombre en la mitad.</p>
+<p>El porcentaje depende de la lista de preguntas. Por eso merece más tiempo que elegir la herramienta.</p>
+`;
+
+const body = String.raw`
+<h2 id="que-hace-que-un-prompt-merezca-un-hueco">Qué hace que un prompt merezca un hueco</h2>
+<p>Tiene que cumplir tres condiciones:</p>
+<ol>
+<li><strong>Lo haría un cliente tuyo.</strong> Con sus palabras y sin conocer las tuyas.</li>
+<li><strong>Hay una página tuya que debería contestarlo.</strong> Si no existe, has encontrado una tarea.</li>
+<li><strong>Un mal resultado cambiaría algo.</strong> Escribirías una página, corregirías un precio, te darías de alta en un directorio.</li>
+</ol>
+<p>"Mejor empresa de España" no pasa ninguna de las tres. "Necesito un arquitecto para legalizar una ampliación en un chalet, ¿por dónde empiezo?" las pasa todas si te dedicas a eso.</p>
+<h2 id="de-donde-sacar-las-preguntas">De dónde sacar las preguntas</h2>
+<p>No hay un listado público de lo que la gente escribe en ChatGPT. Los "volúmenes de prompts" que muestran algunas herramientas son estimaciones propias.</p>
+<p>Tienes mejores fuentes en casa: los mensajes de WhatsApp de clientes, el correo, el formulario de contacto, lo que preguntan por teléfono, las reseñas y las consultas largas de Search Console. Copia la frase tal cual. Quita nombres, teléfonos y cualquier dato personal antes de pasarla a una hoja o a una herramienta externa.</p>
+<p>Dos avisos para quien trabaja en España:</p>
+<ul>
+<li><strong>No partas de una lista en inglés.</strong> "Accountant near me" no es "gestoría para autónomos que me lleve el IVA". Cambian el servicio, el nombre del profesional y el trámite.</li>
+<li><strong>Cuida las palabras que solo se usan aquí.</strong> Gestoría, asesoría, autónomo, comunidad de propietarios, presupuesto. Si dudas entre dos términos, mira cuál usan tus clientes y no el que prefiere tu sector.</li>
+</ul>
+<p>Mezcla preguntas cortas con otras que expliquen una situación. La longitud altera el resultado: en un <a href="https://momenticmarketing.com/blog/prompt-set-worth-tracking">estudio de Momentic con 18 marcas</a>, los prompts de categoría de menos de 40 caracteres nombraban a la marca el 30,4 % de las veces y los de longitud media, el 17,3 %. Una lista de frases cortas te haría parecer más visible de lo que eres.</p>
+<h2 id="un-reparto-de-partida">Un reparto de partida</h2>
+<p>Pensado para unos 40 prompts. Es mi propuesta, no una norma, y los ejemplos son ilustrativos para una empresa inventada de instalación de placas solares en Murcia.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Grupo</th>
+<th>Cuántos</th>
+<th>Ejemplo</th>
+<th>Si no apareces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problema</td>
+<td>10</td>
+<td>"Pago 180 € de luz al mes en un chalet, ¿qué puedo hacer?"</td>
+<td>No te asocian con lo que resuelves</td>
+</tr>
+<tr>
+<td>Elegir proveedor</td>
+<td>10</td>
+<td>"Empresas de placas solares de confianza en Murcia"</td>
+<td>No estás entre las opciones</td>
+</tr>
+<tr>
+<td>Comparar</td>
+<td>8</td>
+<td>"¿Placas con batería o sin batería para una casa de cuatro personas?"</td>
+<td>Otro está planteando la decisión</td>
+</tr>
+<tr>
+<td>Precio, permisos y ayudas</td>
+<td>6</td>
+<td>"¿Qué permisos hacen falta para poner placas en un adosado?"</td>
+<td>Faltan datos claros en tu web</td>
+</tr>
+<tr>
+<td>Con tu marca</td>
+<td>6</td>
+<td>"¿Qué opiniones tiene [tu empresa]?"</td>
+<td>Hay poca información o es incorrecta</td>
+</tr>
+</tbody>
+</table></div>
+<p>El último grupo va siempre en un informe separado. Preguntar por tu marca casi garantiza que salga: un 91,6 % de las veces en los datos de Momentic, frente al 19,6 % del resto.</p>
+<p>Incluye también preguntas que pidan una recomendación directa. Si solo pides explicaciones, muchas respuestas no nombrarán a nadie y no sabrás si es por ti o por la pregunta.</p>
+<h2 id="cuantos-prompts-hacen-falta">Cuántos prompts hacen falta</h2>
+<p>Aleyda Solis, consultora SEO española, propone en su <a href="https://www.aleydasolis.com/en/ai-search/ai-search-prompt-library/">guía para crear una biblioteca de prompts</a> entre 30 y 60 para un producto en un solo mercado, y de 100 a 250 si vendes software o servicios a varios perfiles de cliente. Para cada país prioritario recomienda un grupo propio de 30 a 100. Ella misma los presenta como puntos de partida.</p>
+<p>Para la mayoría de las pymes, yo me quedaría entre 30 y 50. Menos de 20 da un porcentaje que salta sin motivo. Más de 100 significa que nadie va a leer las respuestas, y leerlas es lo que descubre un precio equivocado o un directorio que no conocías.</p>
+<p>Si trabajas en castellano y en catalán, o en España y en México, haz listas distintas. No sumes los resultados.</p>
+<h2 id="cada-cuanto-lanzarlos">Cada cuánto lanzarlos</h2>
+<p><strong>Con herramienta:</strong> recogida diaria o semanal y lectura mensual. Profound comparó <a href="https://www.tryprofound.com/blog/is-once-a-day-enough">753 prompts lanzados una vez al día y diez veces al día</a> durante dos semanas de junio de 2026. Las diez pasadas mejoraban solo alrededor de un 11 % la precisión diaria de la visibilidad. Su conclusión fue que importa más qué preguntas eliges que cuántas veces las lanzas.</p>
+<p><strong>A mano:</strong> una vez al mes o al trimestre, repitiendo cada pregunta. Graphite recomienda <a href="https://graphite.io/five-percent/demystifying-randomness-in-ai">al menos diez respuestas por prompt</a> para una estimación rápida. Con 40 prompts serían 400 respuestas por plataforma, demasiadas para hacerlas tú. Elige los diez que más negocio traen y repite esos.</p>
+<p>En cuanto a plataformas, empieza por dos. Para vender a particulares o a negocios locales, yo elegiría las funciones de IA de Google y ChatGPT, y miraría Perplexity de vez en cuando para <a href="/ver-menciones-marca-perplexity/">ver qué fuentes manejan tu marca</a>.</p>
+<div class="img-full-ctm"><img src="/images/pexels/ai-chat-app-open-on-a-phone-lying-30479285.jpg" alt="Aplicación de chat de IA abierta en un móvil sobre una mesa" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="cuando-un-cambio-es-ruido">Cuándo un cambio es ruido</h2>
+<p>Casi siempre, el primer mes.</p>
+<p>SparkToro reunió <a href="https://sparktoro.com/blog/new-research-ais-are-highly-inconsistent-when-recommending-brands-or-products-marketers-should-take-care-when-tracking-ai-visibility/">2.961 respuestas de varias IA</a> y vio que la probabilidad de obtener dos veces la misma lista de marcas era menor de 1 entre 100. Estar o no estar en la respuesta es algo más estable: Momentic encontró desacuerdos en torno al 5 % de las veces al repetir la misma pregunta el mismo día. Por eso mide presencia y olvídate de la "posición media".</p>
+<p>Para la presencia, usa esta referencia. Son intervalos del 95 % con la fórmula de Wilson:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Menciones</th>
+<th>Porcentaje</th>
+<th>Rango razonable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9 de 30</td>
+<td>30 %</td>
+<td>De 17 % a 48 %</td>
+</tr>
+<tr>
+<td>18 de 60</td>
+<td>30 %</td>
+<td>De 20 % a 43 %</td>
+</tr>
+<tr>
+<td>45 de 150</td>
+<td>30 %</td>
+<td>De 23 % a 38 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Con 30 respuestas, pasar del 30 % al 40 % no demuestra nada. Con 150 empieza a ser interesante, y aun así esperaría otro periodo. Las respuestas a un mismo prompt se parecen entre sí, de modo que los rangos reales son más anchos que los de la tabla.</p>
+<h2 id="plantilla-la-lista-y-su-registro-de-cambios">Plantilla: la lista y su registro de cambios</h2>
+<p>Primera pestaña:</p>
+<div class="code-pen"><pre><code>id;grupo;prompt_exacto;mercado;idioma;perfil;url_que_deberia_contestar;motivo;alta;estado
+P01;proveedor;&quot;Empresas de placas solares de confianza en Murcia&quot;;ES;es;propietario;/placas-solares-murcia/;&quot;lo preguntan por WhatsApp&quot;;23/12/2026;fijo
+P02;permisos;&quot;¿Qué permisos hacen falta para poner placas en un adosado?&quot;;ES;es;propietario;;&quot;no tenemos página&quot;;23/12/2026;prueba
+P03;marca;&quot;¿Qué opiniones tiene [empresa]?&quot;;ES;es;indeciso;/opiniones/;&quot;revisar datos&quot;;23/12/2026;fijo
+</code></pre></div>
+<p>Segunda pestaña:</p>
+<div class="code-pen"><pre><code>fecha;id;cambio;motivo;efecto_esperado
+31/03/2027;P02;de prueba a fijo;&quot;página publicada&quot;;&quot;puede bajar el porcentaje&quot;
+</code></pre></div>
+<p>El segundo registro parece burocracia hasta que alguien pregunta en una reunión por qué subió la línea en abril.</p>
+<h2 id="como-mantener-la-lista-sin-romper-la-serie">Cómo mantener la lista sin romper la serie</h2>
+<p>Divide los prompts en <strong>fijos</strong> y <strong>de prueba</strong>. Los fijos forman el dato que comparas. Los de prueba sirven para explorar y no cuentan en el titular. Semrush plantea en su <a href="https://semrush.com/blog/ai-prompt-tracking-methodology">metodología de noviembre de 2026</a> un reparto de ejemplo del 60 % para el núcleo, 25 % para explorar y 15 % para verificar resultados dudosos.</p>
+<p>Mi calendario sería este:</p>
+<ul>
+<li><strong>A las tres o cuatro semanas:</strong> elimina las preguntas que devuelven respuestas sin relación. La serie empieza a contar después de esa limpieza.</li>
+<li><strong>Cada trimestre:</strong> cambia como mucho uno de cada diez prompts fijos. Si entra uno, sale otro.</li>
+<li><strong>Cuando cambie la realidad:</strong> una ayuda que caduca, un servicio nuevo, otra ciudad. Añade preguntas; no reescribas las antiguas.</li>
+<li><strong>Una vez al año:</strong> compara la lista con lo que te han preguntado de verdad ese año.</li>
+</ul>
+<p>No corrijas ni una tilde de un prompt fijo. Al cambiar el texto cambias la pregunta, y ya no comparas lo mismo.</p>
+<p>Y no borres los que pierdes. Es tentador, sube el porcentaje y deja el informe sin utilidad.</p>
+<h2 id="que-debe-decir-el-informe">Qué debe decir el informe</h2>
+<p>Una frase completa: "Nos nombran en 45 de 150 respuestas sin marca en ChatGPT, España, noviembre, con 30 prompts fijos y cinco repeticiones". Lleva el recuento, la plataforma, el país, el periodo y el tamaño de la lista.</p>
+<p>Debajo, lo que ayuda a decidir: preguntas en las que nunca sales, <a href="/que-fuentes-cita-chatgpt-en-tu-sector/">fuentes que más se citan</a>, datos falsos sobre ti y la siguiente tarea. Las visitas y los contactos van aparte, como explico en <a href="/como-medir-visibilidad-busqueda-ia-datos-incompletos/">medir la visibilidad en IA con datos incompletos</a>.</p>
+<p>En cuanto al presupuesto, en diciembre de 2026 LLM Pulse cobraba <a href="https://llmpulse.ai/pricing">49 € al mes por 50 prompts semanales, IVA aparte</a>. En <a href="https://otterly.ai/pricing">Otterly eran 29 € por 16 prompts</a> y 189 € por 120. Si aún no sabes si lo vas a usar, haz un ciclo a mano con el método de <a href="/seguimiento-de-citas-de-ia-para-pequenas-empresas/">seguimiento de citas para pequeñas empresas</a>.</p>
+<p>La lista te enseña los huecos, y llenarlos es otro trabajo. Si necesitas ayuda con esas páginas, mira mis <a href="/servicios-de-diseno-seo-y-marketing-en-espana/">servicios de SEO y marketing en España</a>. No prometo menciones, porque ninguna lista ni ninguna página las garantiza.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Puedo pedirle a ChatGPT que me escriba los prompts?</h3>
+<p>Sí, como borrador. Después tacha todos los que no se parezcan a algo que te haya dicho un cliente. Suelen salir demasiado ordenados, con vocabulario del sector y sin la duda concreta que tiene quien está a punto de contratar.</p>
+<h3>¿Uso los mismos prompts en ChatGPT, Google y Perplexity?</h3>
+<p>Usa el mismo texto para poder comparar, pero presenta cada plataforma por separado. Una media de las tres esconde cuál ha cambiado. Si una apenas te trae clientes, baja su frecuencia en vez de darle el mismo peso que a las demás.</p>
+<h3>¿Debo incluir a mis competidores en la lista?</h3>
+<p>En los prompts sin marca no hace falta: anota a quién nombran y ya los tienes. Añade tres o cuatro del tipo "alternativas a [competidor]" si tus clientes comparan así. Colócalos en el grupo de comparación, separados de los que llevan tu nombre.</p>
+<h3>¿Sirve el volumen de búsqueda de una palabra clave para elegir prompts?</h3>
+<p>Ayuda a saber qué temas interesan, pero no te dice cómo se pregunta en una conversación. Úsalo para ordenar temas y saca la redacción de clientes reales. Una pregunta con poco volumen puede venir de alguien que ya quiere contratar.</p>
+<h3>¿Cuánto tardo en montar todo esto?</h3>
+<p>Reserva una tarde para reunir preguntas y otra para depurarlas y asignar una página a cada una. El trabajo de verdad viene después, en no tocarlas. Si recogéis preguntas entre varios, que una sola persona decida la lista final.</p>
+`;
+
+const faq = [
+  { q: "¿Puedo pedirle a ChatGPT que me escriba los prompts?", a: "Sí, como borrador. Después tacha todos los que no se parezcan a algo que te haya dicho un cliente. Suelen salir demasiado ordenados, con vocabulario del sector y sin la duda concreta que tiene quien está a punto de contratar." },
+  { q: "¿Uso los mismos prompts en ChatGPT, Google y Perplexity?", a: "Usa el mismo texto para poder comparar, pero presenta cada plataforma por separado. Una media de las tres esconde cuál ha cambiado. Si una apenas te trae clientes, baja su frecuencia en vez de darle el mismo peso que a las demás." },
+  { q: "¿Debo incluir a mis competidores en la lista?", a: "En los prompts sin marca no hace falta: anota a quién nombran y ya los tienes. Añade tres o cuatro del tipo \"alternativas a [competidor]\" si tus clientes comparan así. Colócalos en el grupo de comparación, separados de los que llevan tu nombre." },
+  { q: "¿Sirve el volumen de búsqueda de una palabra clave para elegir prompts?", a: "Ayuda a saber qué temas interesan, pero no te dice cómo se pregunta en una conversación. Úsalo para ordenar temas y saca la redacción de clientes reales. Una pregunta con poco volumen puede venir de alguien que ya quiere contratar." },
+  { q: "¿Cuánto tardo en montar todo esto?", a: "Reserva una tarde para reunir preguntas y otra para depurarlas y asignar una página a cada una. El trabajo de verdad viene después, en no tocarlas. Si recogéis preguntas entre varios, que una sola persona decida la lista final." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"Qué prompts seguir para medir tu visibilidad en IA"}
+  metaTitle={"Qué prompts seguir para medir tu visibilidad en IA"}
+  description={"Qué prompts elegir para seguir tu visibilidad en ChatGPT, Google y Perplexity desde España, cuántos hacen falta, cada cuánto lanzarlos y una plantilla."}
+  answer={"Para una pyme con un mercado, sigue entre 30 y 50 prompts en español, la mayoría sin tu marca: el problema, el precio, la elección de proveedor y la comparación. Mide aparte los que llevan tu nombre. No cambies el texto durante un trimestre, lánzalos cada semana con herramienta o cada mes a mano, y valora el total de respuestas, nunca una sola."}
+  slug="prompts-seguimiento-visibilidad-ia"
+  alternateSlug="prompts-to-track-ai-visibility"
+  image="/images/pexels/notebook-with-handwritten-notes-highlighter-and-plants-7889065.jpg"
+  imageAlt={"Cuaderno con notas a mano, un subrayador y plantas"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "que-hace-que-un-prompt-merezca-un-hueco", label: "Qué hace que un prompt merezca un hueco" },
+    { href: "de-donde-sacar-las-preguntas", label: "De dónde sacar las preguntas" },
+    { href: "un-reparto-de-partida", label: "Un reparto de partida" },
+    { href: "cuantos-prompts-hacen-falta", label: "Cuántos prompts hacen falta" },
+    { href: "cada-cuanto-lanzarlos", label: "Cada cuánto lanzarlos" },
+    { href: "cuando-un-cambio-es-ruido", label: "Cuándo un cambio es ruido" },
+    { href: "plantilla-la-lista-y-su-registro-de-cambios", label: "Plantilla: la lista y su registro de cambios" },
+    { href: "como-mantener-la-lista-sin-romper-la-serie", label: "Cómo mantener la lista sin romper la serie" },
+    { href: "que-debe-decir-el-informe", label: "Qué debe decir el informe" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/seguimiento-de-citas-de-ia-para-pequenas-empresas/", label: "Seguimiento de Citas de IA para Pequeñas Empresas" },
+    { href: "/como-medir-visibilidad-busqueda-ia-datos-incompletos/", label: "Medir Visibilidad IA con Datos Incompletos" },
+    { href: "/ver-menciones-marca-perplexity/", label: "Cómo ver si Perplexity menciona tu marca" },
+    { href: "/que-fuentes-cita-chatgpt-en-tu-sector/", label: "Qué fuentes cita ChatGPT en tu sector y cómo averiguarlo" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

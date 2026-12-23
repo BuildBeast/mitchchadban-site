@@ -12,12 +12,13 @@ const pageContent = `
       "headline": "How to Measure AI Search Traffic in GA4",
       "description": "A practical guide to measuring AI search performance with GA4, Google Search Console and manual citation testing without overstating what the data can prove.",
       "datePublished": "2025-01-01",
-      "dateModified": "2026-07-01",
+      "dateModified": "2026-12-22",
       "author": {
         "@type": "Person",
         "name": "Mitch Chadban",
         "url": "https://mitchchadban.com/about/",
-        "jobTitle": "SEO & Marketing Strategist"
+        "jobTitle": "SEO & Marketing Strategist",
+        "@id": "https://mitchchadban.com/#person"
       },
       "publisher": {
         "@type": "Person",
@@ -38,7 +39,7 @@ const pageContent = `
           "name": "Can GA4 measure AI search traffic directly?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "GA4 can measure some AI-driven visits when they arrive with referral data, but it cannot show every AI influence directly. It is best used alongside Google Search Console and manual citation checks."
+            "text": "Partly. Its AI Assistant channel groups visits from assistants it recognises. It cannot show mentions without a click, and it counts clicks from AI Overviews and AI Mode as Organic Search."
           }
         },
         {
@@ -46,31 +47,47 @@ const pageContent = `
           "name": "What can Google Search Console show for AI search?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Search Console now has dedicated generative AI performance reports for supported Google Search and Discover features. They show impressions, but they do not measure every assistant citation or all AI-influenced visits."
+            "text": "Its generative AI report shows clicks, impressions and CTR for AI Overviews and AI Mode combined. It does not cover ChatGPT, Perplexity or the Gemini app."
           }
         },
         {
           "@type": "Question",
-          "name": "How do you know if AI answers are helping your business?",
+          "name": "What is the best way to measure whether AI answers are helping?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Use a mixed measurement model: track AI referrals in GA4, monitor landing pages and assisted conversions, review branded search lift in Search Console, and run manual citation checks on priority prompts each month."
+            "text": "Use a mixed model: GA4 for measurable visits and outcomes, GSC for visibility and branded lift, and manual citation checks for proof that your pages are actually being referenced."
           }
         },
         {
           "@type": "Question",
-          "name": "What referral sources should you monitor?",
+          "name": "Which pages should I track first?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Monitor referral traffic from sources such as ChatGPT, Perplexity, Gemini surfaces where visible, Bing or Copilot-related sources when present, and any other identifiable AI answer or assistant referrers that appear in GA4 over time."
+            "text": "Start with pages that answer high-intent questions, compare options, or influence commercial decisions. These are usually the pages most likely to earn citations and contribute to revenue."
           }
         },
         {
           "@type": "Question",
-          "name": "Why is manual citation testing still necessary?",
+          "name": "Why does manual citation testing still matter?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Manual citation testing is necessary because many AI answer impressions do not send a measurable click or provide a consistent referrer. Manual testing helps confirm whether your pages are actually being referenced for important prompts."
+            "text": "Because an assistant can recommend you without sending a click. A repeated manual check is the simplest way to see that, as long as you keep the questions the same."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is there no AI Assistant channel in my GA4?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The most likely reason is that no visits were recorded in the dates you chose. Try a longer period from May 2026 onwards, and make sure you are looking at the default channel group rather than a custom one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I add UTM tags to track AI traffic?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You cannot tag links that an assistant creates. Only use UTMs on links you control, such as one inside your own custom GPT. Never add them to internal links, because they can overwrite the original source."
           }
         }
       ]
@@ -99,41 +116,39 @@ const pageContent = `
 <div class="service-ctm blog-ctm">
   <div class="service-ctm__body">
     <p style="font-size: 13px; color: #888; margin: 0 0 12px; letter-spacing: 0.02em;">
-      By <strong>Mitch Chadban</strong> — SEO &amp; Marketing Strategist, Australia | <time datetime=\"2026-07-01\">Updated July 2026</time>
+      By <strong><a href="/about/">Mitch Chadban</a></strong> | SEO &amp; Marketing Strategist, Australia | <time datetime="2026-12-22">Updated 22 December 2026</time>
     </p>
 
     <h1>How to Measure AI Search Traffic in GA4</h1>
 
     <blockquote>
-      <p><strong>You cannot measure AI search perfectly in one tool.</strong> The practical approach is to combine <strong>GA4</strong> for identifiable referrals and landing-page performance, <strong>Google Search Console</strong> for search demand and branded lift, and <strong>manual citation testing</strong> to confirm whether your pages are actually being referenced inside AI answers. Some signals are measurable, some are inferred, and you need both to judge whether AI search is helping your business.</p>
+      <p><strong>GA4 now has an AI Assistant channel for visits from tools such as ChatGPT, Gemini and Copilot. Clicks from Google's AI Overviews and AI Mode are counted under Organic Search instead.</strong> To see those, use the generative AI report in Search Console. Neither tool shows every time an assistant mentions you, so check a fixed set of questions by hand each month.</p>
     </blockquote>
 
-    <p>That distinction matters. A lot of commentary about AI search analytics overpromises what the data can prove. In reality, some AI answer experiences send referrals, some do not, and some influence branded searches or later return visits without leaving a clean attribution trail.</p>
+    <p>That split catches people out. You can have an empty AI Assistant report and still be getting clicks from AI Overviews, because <a href="https://support.google.com/analytics/answer/9756891">Google classifies them as organic</a>.</p>
 
     <p>This guide gives you a practical measurement model you can actually maintain. It works best when paired with strong source-quality content such as <a href="/aeo-explained-how-to-rank-in-ai-answers/">AEO explained</a>, <a href="/how-to-get-cited-in-ai-generated-answers/">How to Get Cited in AI-Generated Answers</a>, and <a href="/how-comparison-content-affects-aeo-rankings/">How Comparison Content Affects AEO Rankings</a>.</p>
 
-    <div class="img-full-ctm"><div class="img-full-ctm"><img class="" src="/images/The-Analytics-Blindfold.jpg" alt="An analyst wearing an “Analytics” blindfold beside a GA4 dashboard, with a whiteboard splitting what analytics can and cannot see about AI search influence" loading="lazy" decoding="async" width="1535" height="1024"></div></div>
+    <div class="img-full-ctm"><div class="img-full-ctm"><img class="" src="/images/pexels/team-reviewing-charts-on-a-large-screen-15096572.jpg" alt="Team reviewing charts on a large screen" loading="lazy" decoding="async" width="1200" height="800"></div></div>
 
     <details class="blog-menu" open>
-      <summary class="blog-menu__header">
-        <span class="blog-menu__title">On this page</span>
-        <span aria-hidden="true" class="blog-menu__toggle"></span>
-      </summary>
-      <div class="blog-menu__body">
-        <a class="blog-menu__item" href="#what-ai-search-traffic-looks-like" onclick="location.hash='what-ai-search-traffic-looks-like'; return false;">What AI search traffic looks like</a>
-        <a class="blog-menu__item" href="#what-ga4-can-track" onclick="location.hash='what-ga4-can-track'; return false;">What GA4 can track</a>
-        <a class="blog-menu__item" href="#what-gsc-can-show" onclick="location.hash='what-gsc-can-show'; return false;">What GSC can and cannot show</a>
-        <a class="blog-menu__item" href="#referral-sources" onclick="location.hash='referral-sources'; return false;">Referral sources to monitor</a>
-        <a class="blog-menu__item" href="#landing-page-analysis" onclick="location.hash='landing-page-analysis'; return false;">Landing page analysis</a>
-        <a class="blog-menu__item" href="#branded-search-lift" onclick="location.hash='branded-search-lift'; return false;">Branded search lift</a>
-        <a class="blog-menu__item" href="#manual-citation-tracking" onclick="location.hash='manual-citation-tracking'; return false;">Manual citation tracking</a>
-        <a class="blog-menu__item" href="#measurement-table" onclick="location.hash='measurement-table'; return false;">Measurement table</a>
-        <a class="blog-menu__item" href="#monthly-reporting-template" onclick="location.hash='monthly-reporting-template'; return false;">Monthly reporting template</a>
-        <a class="blog-menu__item" href="#faq" onclick="location.hash='faq'; return false;">FAQ</a>
-      </div>
-    </details>
+<summary class="blog-menu__header"><span class="blog-menu__title">On this page</span><span aria-hidden="true" class="blog-menu__toggle"></span></summary>
+<div class="blog-menu__body">
+<a class="blog-menu__item" href="#what-ai-search-traffic-looks-like">What AI search traffic looks like</a>
+<a class="blog-menu__item" href="#what-ga4-can-track">What GA4 can track</a>
+<a class="blog-menu__item" href="#what-gsc-can-show">What GSC can and cannot show</a>
+<a class="blog-menu__item" href="#referral-sources">Referral sources to monitor</a>
+<a class="blog-menu__item" href="#a-worked-example">A worked example</a>
+<a class="blog-menu__item" href="#landing-page-analysis">Landing page analysis</a>
+<a class="blog-menu__item" href="#branded-search-lift">Branded search lift</a>
+<a class="blog-menu__item" href="#manual-citation-tracking">Manual citation tracking</a>
+<a class="blog-menu__item" href="#measurement-table">AI search measurement table</a>
+<a class="blog-menu__item" href="#monthly-reporting-template">Monthly reporting template</a>
+<a class="blog-menu__item" href="#faq">FAQ</a>
+</div>
+</details>
 
-    <h2 id="what-ai-search-traffic-looks-like">What AI search traffic looks like</h2>
+<h2 id="what-ai-search-traffic-looks-like">What AI search traffic looks like</h2>
 
     <p>AI search traffic does not behave exactly like traditional organic traffic. In some cases, a user sees your site cited in ChatGPT, Perplexity, Gemini or a Google AI search experience and clicks through immediately. In other cases, they read the answer, remember your brand, then come back later through direct traffic, branded search or another channel.</p>
 
@@ -149,68 +164,22 @@ const pageContent = `
     <p>If you expect a single dashboard to show every AI answer impression and downstream impact, you will overstate the certainty of the data. The better approach is evidence stacking.</p>
 
     <h2 id="what-ga4-can-track">What GA4 can track</h2>
+<p>GA4 records what happens after someone clicks. Start with the built-in channel, then check for visits it missed.</p><div class="img-full-ctm"><div class="img-full-ctm"><img class="zoomable" src="/images/pexels/laptop-showing-data-charts-in-a-bright-577210.jpg" alt="Laptop showing data charts in a bright room" loading="lazy" decoding="async" width="1200" height="800"></div></div>
+<h3>Find the AI Assistant channel</h3><ol><li>Open <strong>Reports</strong>, then <strong>Acquisition</strong>, then <strong>Traffic acquisition</strong>.</li><li>Set the main dimension to <strong>Session default channel group</strong>.</li><li>Look for <strong>AI Assistant</strong>. If it is missing, you may have no recorded visits in that period.</li><li>Add <strong>Session source</strong> as a second dimension to see which assistant sent them.</li></ol><p>Google added this channel in May 2026. It uses the medium <code>ai-assistant</code>, which GA4 assigns when it <a href="https://support.google.com/analytics/answer/9756891">recognises the referrer</a>. Don't compare it with a period before then and call the difference growth.</p>
+<h3>Check what it missed</h3>
+<p>Some assistant visits can still appear under Referral. In the same report, switch to <strong>Session source / medium</strong> and filter for names such as <code>chatgpt</code>, <code>perplexity</code>, <code>gemini</code>, <code>copilot</code> and <code>claude</code>.</p>
+<h3>What GA4 cannot tell you</h3><ul><li>How often you were named without a click.</li><li>What the person asked.</li><li>Whether a later direct visit began with an AI answer.</li><li>Which organic clicks came from an AI Overview rather than a normal result.</li></ul>
 
-    <div class="img-full-ctm"><div class="img-full-ctm"><img class="zoomable" src="/images/The-Dashboard-Illusion-Mirror.jpg" alt="A clean GA4 dashboard reflected in a mirror that reveals dark traffic, unattributed conversions and AI influence the report cannot track" loading="lazy" decoding="async" width="1535" height="1024"></div></div>
+<h2 id="what-gsc-can-show">What GSC can and cannot show</h2>
+<p>Search Console covers Google's side. Its <a href="https://support.google.com/webmasters/answer/16984139">generative AI performance report</a> shows clicks, impressions and CTR for AI Overviews and AI Mode together.</p><div class="table-scroll" style="overflow-x:auto"><table class="table-ctm"><thead><tr><th>You can see</th><th>You cannot see</th></tr></thead><tbody><tr><td>Pages that appeared</td><td>The exact question behind each appearance</td></tr><tr><td>Country, device and date</td><td>AI Overviews and AI Mode as separate lines</td></tr><tr><td>Clicks, impressions and CTR</td><td>Average position</td></tr><tr><td>Google Search only</td><td>ChatGPT, Perplexity or the Gemini app</td></tr></tbody></table></div><p>The report may not appear if your site has too few impressions. That isn't a fault. Use the standard Performance report for queries and branded demand, and read <a href="/measuring-ai-search-visibility-with-incomplete-data/">how to work with incomplete data</a> before drawing conclusions from small numbers.</p>
 
-    <p>GA4 is useful for measuring what reaches your site with usable session data. It can show whether visits arrived from identifiable AI-related referrals, which landing pages received those visits, and whether those sessions assisted conversions or generated engaged traffic.</p>
+<h2 id="referral-sources">Referral sources to monitor</h2>
+<p>Keep one list and review it monthly, because assistants change domains and new ones appear.</p><div class="img-full-ctm"><div class="img-full-ctm"><img class="zoomable" src="/images/pexels/tablet-showing-traffic-charts-beside-a-coffee-106344.jpg" alt="Tablet showing traffic charts beside a coffee cup" loading="lazy" decoding="async" width="1200" height="800"></div></div><div class="table-scroll" style="overflow-x:auto"><table class="table-ctm"><thead><tr><th>Source</th><th>Where to look first</th><th>Watch for</th></tr></thead><tbody><tr><td>ChatGPT</td><td>AI Assistant</td><td>Visits left in Referral</td></tr><tr><td>Gemini app</td><td>AI Assistant</td><td>Do not confuse it with AI Mode</td></tr><tr><td>Copilot</td><td>AI Assistant</td><td>Bing search clicks are organic</td></tr><tr><td>Perplexity</td><td>AI Assistant and Referral</td><td>Google does not name it among its examples, so check both</td></tr><tr><td>AI Overviews and AI Mode</td><td>Search Console</td><td>They sit in Organic Search in GA4</td></tr></tbody></table></div><p>If you need one combined view, create a custom channel group with a rule for the AI sources you see in Referral. Leave the default group alone so you can still compare the two.</p>
 
-    <h3>GA4 is good for:</h3>
-    <ul>
-      <li>referral traffic from AI platforms when referrers are passed through,</li>
-      <li>landing-page performance for cited or citation-worthy content,</li>
-      <li>engagement and conversion quality from those visits,</li>
-      <li>trend monitoring over time by source and landing page.</li>
-    </ul>
+<h2 id="a-worked-example">A worked example</h2>
+<p>These numbers are invented to show the method. A small consultancy sees this in November:</p><div class="table-scroll" style="overflow-x:auto"><table class="table-ctm"><thead><tr><th>Signal</th><th>October</th><th>November</th></tr></thead><tbody><tr><td>AI Assistant sessions</td><td>14</td><td>22</td></tr><tr><td>AI sources left in Referral</td><td>6</td><td>5</td></tr><tr><td>Enquiries from both</td><td>1</td><td>2</td></tr><tr><td>Clicks in the generative AI report</td><td>9</td><td>11</td></tr><tr><td>Questions where the brand was named</td><td>3 of 20</td><td>5 of 20</td></tr></tbody></table></div><p>The accurate summary is: "Recorded assistant visits rose from 20 to 27, and we were named in two more of our test questions. Enquiries are too few to call a trend." It would be wrong to report "AI leads up 100%", even though the maths works.</p>
 
-    <h3>GA4 is not good for:</h3>
-    <ul>
-      <li>showing every AI answer impression,</li>
-      <li>proving that a later direct session started with an AI answer unless the path is explicit,</li>
-      <li>isolating all Google AI search exposure in a clean native report.</li>
-    </ul>
-
-    <p>So use GA4 for what it does well: measurable visits, landing pages and outcomes. Do not force it to answer a visibility question it cannot fully answer on its own.</p>
-
-    <h2 id="what-gsc-can-show">What GSC can and cannot show</h2>
-
-    <p>Google Search Console adds the demand layer. Its dedicated generative AI performance reports now show impressions for supported Google Search and Discover features. The standard Search performance report remains useful for page, query and branded-demand trends. See <a href="https://support.google.com/webmasters/answer/16984139">Google’s Search report guidance</a> and <a href="/measuring-ai-search-visibility-with-incomplete-data/">the updated measurement workflow</a>.</p>
-
-    <h3>GSC can help you see:</h3>
-    <ul>
-      <li>which landing pages are gaining search visibility,</li>
-      <li>whether branded queries are rising over time,</li>
-      <li>whether non-branded informational and comparison queries are expanding,</li>
-      <li>whether CTR or impressions change as your content cluster improves.</li>
-      <li>which pages earn reported impressions in supported Google AI features.</li>
-    </ul>
-
-    <h3>GSC cannot cleanly show:</h3>
-    <ul>
-      <li>whether ChatGPT or Perplexity cited you,</li>
-      <li>which exact AI answer caused a later branded search.</li>
-      <li>every AI-influenced journey across devices and assistants.</li>
-    </ul>
-
-    <p>That is why GSC should be treated as supporting evidence, not as a complete AI citation report.</p>
-
-    <h2 id="referral-sources">Referral sources to monitor</h2>
-
-    <div class="img-full-ctm"><div class="img-full-ctm"><img class="zoomable" src="/images/The-Referral-Leak-Pipe.jpg" alt="An “AI traffic” pipe leaking into buckets for direct, dark and misattributed sources while only identifiable AI referrals reach the GA4 bucket" loading="lazy" decoding="async" width="1535" height="1024"></div></div>
-
-    <p>Referral source names change over time, so the goal is not a once-off static list. The goal is to monitor the identifiable AI-related sources that actually appear in your analytics and review that list monthly.</p>
-
-    <p>In practice, that often includes sources associated with:</p>
-
-    <ul>
-      <li>ChatGPT,</li>
-      <li>Perplexity,</li>
-      <li>Gemini surfaces when referrals are visible,</li>
-      <li>Bing or Copilot-related AI experiences where applicable.</li>
-    </ul>
-
-    <p>Build a saved GA4 exploration or report filter for those sources. Then review sessions, engaged sessions, key events and conversions by source plus landing page. If you already run an AI-assisted content operation, connect this reporting layer to your production workflow in <a href="/best-seo-and-ai-workflow-for-2026/">Best SEO + AI Workflow for 2026</a>.</p>
-
-    <h2 id="landing-page-analysis">Landing page analysis</h2>
+<h2 id="landing-page-analysis">Landing page analysis</h2>
 
     <p>Landing-page analysis is often more useful than source totals. AI-driven discovery tends to favour pages that answer a specific question clearly, compare options, or help a buyer evaluate a decision. That means you should watch the pages most likely to earn citations, not only the traffic source line items.</p>
 
@@ -254,6 +223,8 @@ const pageContent = `
     </ul>
 
     <p>This makes the measurement honest. It separates “we think AI search is helping” from “we can see our pages being referenced for these prompts.” The content design principles behind that are covered in <a href="/how-to-get-cited-in-ai-generated-answers/">How to Get Cited in AI-Generated Answers</a>.</p>
+
+    <p>I run this check, with the analytics review, as part of an <a href="/aeo-audit-australia/">AEO audit for Australian businesses</a>.</p>
 
     <h2 id="measurement-table">AI search measurement table</h2>
 
@@ -315,7 +286,7 @@ const pageContent = `
 
     <h2 id="monthly-reporting-template">Monthly reporting template</h2>
 
-    <div class="img-full-ctm"><div class="img-full-ctm"><img class="zoomable" src="/images/The-Monthly-Reporting-War-Table.jpg" alt="A desk covered with a monthly AI search review: referral sources, top landing pages, manual citation tests and branded search lift" loading="lazy" decoding="async" width="1535" height="1024"></div></div>
+    <div class="img-full-ctm"><div class="img-full-ctm"><img class="zoomable" src="/images/pexels/people-reading-printed-reports-with-charts-7580792.jpg" alt="People reading printed reports with charts" loading="lazy" decoding="async" width="1200" height="800"></div></div>
 
     <p>A simple monthly AI search report should answer five questions:</p>
 
@@ -337,7 +308,7 @@ const pageContent = `
       <li>next actions for the pages most likely to influence revenue.</li>
     </ul>
 
-    <h2>Need clean AI search measurement, not guesswork?</h2>
+    <h2 id="need-clean-ai-search-measurement-not-guesswork">Need clean AI search measurement, not guesswork?</h2>
 
     <p>If you cannot tell whether AI search is helping or hiding your leads, I can build a simple measurement layer that combines GA4, GSC and citation testing with the content pages most likely to win visibility.</p>
 
@@ -348,21 +319,25 @@ const pageContent = `
     <h2 id="faq">FAQ</h2>
 
     <h3>Can GA4 measure AI search traffic directly?</h3>
-    <p>Partly. GA4 can measure identifiable AI-related referrals and what those visits do on your site, but it cannot capture every AI answer impression or every delayed influence on branded search and direct traffic.</p>
+<p>Partly. Its AI Assistant channel groups visits from assistants it recognises. It cannot show mentions without a click, and it counts clicks from AI Overviews and AI Mode as Organic Search.</p>
 
-    <h3>What can Google Search Console show for AI search?</h3>
-    <p>GSC now reports impressions for supported Google generative AI features, alongside standard page and query trends. It does not provide a complete citation report across ChatGPT, Perplexity and every other assistant.</p>
+<h3>What can Google Search Console show for AI search?</h3>
+<p>Its generative AI report shows clicks, impressions and CTR for AI Overviews and AI Mode combined. It does not cover ChatGPT, Perplexity or the Gemini app.</p>
 
-    <h3>What is the best way to measure whether AI answers are helping?</h3>
+<h3>What is the best way to measure whether AI answers are helping?</h3>
     <p>Use a mixed model: GA4 for measurable visits and outcomes, GSC for visibility and branded lift, and manual citation checks for proof that your pages are actually being referenced.</p>
 
     <h3>Which pages should I track first?</h3>
     <p>Start with pages that answer high-intent questions, compare options, or influence commercial decisions. These are usually the pages most likely to earn citations and contribute to revenue.</p>
 
     <h3>Why does manual citation testing still matter?</h3>
-    <p>Because AI platforms do not always send a consistent referrer or a click. Manual testing is the practical way to verify whether your content is being used as a source for the prompts that matter most.</p>
+    <p>Because an assistant can recommend you without sending a click. A repeated manual check is the simplest way to see that, as long as you keep the questions the same.</p>
+<h3>Why is there no AI Assistant channel in my GA4?</h3>
+<p>The most likely reason is that no visits were recorded in the dates you chose. Try a longer period from May 2026 onwards, and make sure you are looking at the default channel group rather than a custom one.</p>
+<h3>Should I add UTM tags to track AI traffic?</h3>
+<p>You cannot tag links that an assistant creates. Only use UTMs on links you control, such as one inside your own custom GPT. Never add them to internal links, because they can overwrite the original source.</p>
 
-    <div class="further-reading-ctm">
+<div class="further-reading-ctm">
       <h4>Further Reading</h4>
       <ul class="further-reading-ctm__list">
         <li><a class="further-reading-ctm__link" href="/aeo-explained-how-to-rank-in-ai-answers/">What AEO is and how it differs from SEO</a></li>
@@ -370,6 +345,9 @@ const pageContent = `
         <li><a class="further-reading-ctm__link" href="/how-comparison-content-affects-aeo-rankings/">How Comparison Content Affects AEO Rankings</a></li>
         <li><a class="further-reading-ctm__link" href="/best-seo-and-ai-workflow-for-2026/">Best SEO + AI Workflow for 2026</a></li>
         <li><a class="further-reading-ctm__link" href="/contact-form/">Book an AEO or AI search visibility audit</a></li>
+        <li class="further-reading-ctm__item"><a class="further-reading-ctm__link" href="/enquiry-form-ai-attribution/">The enquiry form question that shows when AI sent you a lead</a></li>
+        <li class="further-reading-ctm__item"><a class="further-reading-ctm__link" href="/prompts-to-track-ai-visibility/">Which Prompts to Track for AI Visibility (and How Many)</a></li>
+        <li class="further-reading-ctm__item"><a class="further-reading-ctm__link" href="/see-brand-mentions-in-perplexity/">How to See If Perplexity Mentions Your Brand</a></li>
       </ul>
     </div>
   </div>
@@ -391,10 +369,10 @@ const pageContent = `
   twitterImage="https://mitchchadban.com/images/og-default.jpg"
   imageAlt="Dashboard-style illustration representing AI search traffic measurement across GA4 and Google Search Console"
   publishDate="2025-01-01"
-  modifiedDate="2026-07-01"
+  modifiedDate="2026-12-22"
   author="Mitch Chadban"
   readTime="10 min read"
-  lang="en"
+  lang="en-AU"
   alternates={[
     { lang: 'en-AU', href: 'https://mitchchadban.com/how-to-measure-ai-search-traffic-in-ga4/' },
     { lang: 'es', href: 'https://mitchchadban.com/como-medir-el-trafico-de-busqueda-con-ia-en-ga4/' },

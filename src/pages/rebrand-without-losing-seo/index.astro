@@ -1,0 +1,220 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>A rebrand usually gets planned by the people who care about the logo. Search gets a meeting in the final week, when the new site is built, half the old pages have been cut and someone asks whether the developer has "done the redirects".</p>
+<p>By then the expensive decisions have been made. The order of work below puts them back where they belong.</p>
+`;
+
+const body = String.raw`
+<h2 id="first-decide-whether-the-domain-has-to-change">First decide whether the domain has to change</h2>
+<p>There are three sizes of rebrand, and only one of them carries serious search risk.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>What changes</th>
+<th>Search risk</th>
+<th>Main job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logo, colours and voice. Same name and domain</td>
+<td>Low</td>
+<td>Keep titles, headings and page content stable</td>
+</tr>
+<tr>
+<td>Name changes, domain stays</td>
+<td>Moderate</td>
+<td>Teach Google the new name, keep the old one visible for a while</td>
+</tr>
+<tr>
+<td>Name and domain both change</td>
+<td>High</td>
+<td>Full site move with redirects, Change of Address and link updates</td>
+</tr>
+</tbody>
+</table></div>
+<p>If your domain is a plain description, or initials that still fit, keeping it is a legitimate choice. You can rename a business and leave its web address alone for a year, then move when things are quiet.</p>
+<p>If the domain must change, check three things before anyone designs anything.</p>
+<p><strong>Can you own the name?</strong> <a href="https://www.ipaustralia.gov.au/trade-marks/what-are-trade-marks">Registering a business name does not give you exclusive rights to it</a>, and neither does a domain. IP Australia is clear that a trade mark is what puts you in a strong position to stop others. Search existing marks first and check with your adviser if it is close.</p>
+<p><strong>Are you eligible for the domain?</strong> A com.au name has to <a href="https://auda.org.au/au-domain-names/domain-name-help/comau-and-netau-rules-eligibility-and-allocation">connect to your business</a>, for example by matching your business name, an acronym of it, your Australian trade mark, or something you provide.</p>
+<p><strong>What did the domain do before you?</strong> Google advises checking a new domain for <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes">old manual actions and removed URLs</a>. Look at it in the Wayback Machine too. You do not want to inherit a casino.</p>
+<h2 id="change-one-thing-at-a-time">Change one thing at a time</h2>
+<p>This is the advice people least like to hear, because a rebrand is the obvious excuse to redo everything.</p>
+<p>Google's site move guide recommends changing one thing at a time, for example <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes">moving to the new domain first and changing the layout afterwards</a>. The Change of Address help page adds that redesigning during a move can cost you traffic.</p>
+<p>There is a practical reason as well. If you change the domain, the design, the page structure and half the copy on one Friday, and enquiries fall, you have four suspects and no way to question them separately.</p>
+<p>My preferred order:</p>
+<ol>
+<li>Put the new name, logo and colours on the existing structure.</li>
+<li>Move that site to the new domain with like-for-like URLs.</li>
+<li>Leave it to settle.</li>
+<li>Redesign, restructure and rewrite after that.</li>
+</ol>
+<p>If the business insists on one launch, at least keep the URL paths and the main copy of your top 20 pages the same.</p>
+<h2 id="build-the-redirect-map-before-the-new-site-is-finished">Build the redirect map before the new site is finished</h2>
+<p>Gather every URL that has ever mattered, not only the ones in your menu. Pull from the sitemap, Search Console, analytics, server logs and the list of pages other sites link to. Images and PDFs count. A capability statement PDF that suppliers have linked to for years is worth a redirect.</p>
+<p>Then give each one a destination. Here is a format you can paste into a spreadsheet. The rows are illustrative.</p>
+<div class="code-pen"><pre><code>old_url,new_url,type,reason,links_in,clicks_12m,tested
+/services/fitouts/,/services/fitouts/,same,moves as is,14,410,no
+/about-oldname/,/about/,301,renamed,3,95,no
+/blog/2019-christmas-hours/,,410,no value and no links,0,0,no
+/docs/capability-statement.pdf,/capability-statement.pdf,301,linked by suppliers,6,40,no
+</code></pre></div>
+<p>Four rules cover most cases:</p>
+<ul>
+<li>Send each page to its closest equivalent. Google warns against <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes">redirecting lots of pages to an unrelated page such as the homepage</a>.</li>
+<li>Use a <a href="https://developers.google.com/search/docs/crawling-indexing/301-redirects">permanent server-side redirect, 301 or 308</a>. A 302 tells Google the move is temporary.</li>
+<li>Go straight to the final URL. If <code>http://old</code> goes to <code>https://old</code> then <code>https://www.old</code> then <code>https://new</code>, collapse it into one hop.</li>
+<li>If a page has no equivalent and no value, let it return 404 or 410.</li>
+</ul>
+<p>Permanent redirects do not cost you link credit. Google's guide says plainly that they do not cause a loss in PageRank.</p>
+<p>Test the awkward URLs, not only the tidy ones. When I moved this site from Cargo to Astro in June 2026, 68 of the 176 redirect rules contained special characters, because the old addresses held brackets, plus signs and apostrophes. Several had to be escaped before the host would match them, and each address needed one rule with a trailing slash and one without. The <a href="/cargo-to-astro-migration/">Cargo to Astro article</a> has the details. Your old CMS will have its own version of this.</p>
+<div class="img-full-ctm"><img src="/images/pexels/street-name-signs-on-a-post-at-a-27865316.jpg" alt="Street name signs on a post at a corner" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="a-timeline-you-can-copy">A timeline you can copy</h2>
+<p>This suits a small business site of up to a few hundred pages. Bigger sites need longer and may want to move in sections.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>When</th>
+<th>Do this</th>
+<th>Done when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8 weeks before</td>
+<td>Clear the name and trade mark, buy the domain, check its history</td>
+<td>You own it and it is clean</td>
+</tr>
+<tr>
+<td>7 weeks before</td>
+<td>Export 12 months of Search Console and analytics data, crawl the old site, list linked pages</td>
+<td>You have a dated baseline file</td>
+</tr>
+<tr>
+<td>6 weeks before</td>
+<td>Build the redirect map</td>
+<td>Every old URL has a destination or a decision</td>
+</tr>
+<tr>
+<td>4 weeks before</td>
+<td>Verify old and new domains in Search Console and Bing Webmaster Tools. List every profile and directory that shows your name</td>
+<td>Access works for both sites</td>
+</tr>
+<tr>
+<td>2 weeks before</td>
+<td>Test the site and redirects on staging, with staging blocked from search</td>
+<td>No chains, no loops, no missing pages</td>
+</tr>
+<tr>
+<td>Launch day, early in a quiet week</td>
+<td>Turn on redirects, remove any <code>noindex</code> or robots.txt block, check canonicals, submit the new sitemap</td>
+<td>Your top 50 old URLs land correctly in one hop</td>
+</tr>
+<tr>
+<td>Same day</td>
+<td>Submit Change of Address in Search Console and Site Move in Bing</td>
+<td>Both accepted</td>
+</tr>
+<tr>
+<td>Week 1</td>
+<td>Update Business Profile, LinkedIn, email signatures, ads, invoices, directories</td>
+<td>List ticked off</td>
+</tr>
+<tr>
+<td>Weeks 1 to 4</td>
+<td>Email the owners of your best 20 links. Check 404s and server errors twice a week</td>
+<td>Main links point to the new domain</td>
+</tr>
+<tr>
+<td>Months 2 to 6</td>
+<td>Compare with baseline by page, not only in total</td>
+<td>Problem pages found and fixed</td>
+</tr>
+<tr>
+<td>Month 12 and later</td>
+<td>Renew the old domain and keep redirecting</td>
+<td>Do not let it lapse</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pick a slow period for launch. An accountant should not do this in July.</p>
+<h2 id="tell-the-search-engines-directly">Tell the search engines directly</h2>
+<p><strong>Google.</strong> The <a href="https://support.google.com/webmasters/answer/9370220">Change of Address tool</a> is for moves between domains or subdomains, used after the redirects are live. You need to be an owner of both properties under the same Google account. Google then forwards signals and favours the new site for 180 days. It is not for http to https, or for moving pages around within one site. Submit every old variant you had, including www and non-www.</p>
+<p><strong>Bing.</strong> Bing has a <a href="https://blogs.bing.com/webmaster/december-2020/Website-Migration-with-Bing/">Site Move tool</a> in its Webmaster Tools and suggests leaving redirects in place for one to two years at minimum. Bing also feeds Microsoft's AI products, so it deserves the ten minutes.</p>
+<p><strong>Your site name in results.</strong> The name shown above your listing comes mainly from <a href="https://developers.google.com/search/docs/appearance/site-names"><code>WebSite</code> structured data on the homepage</a>. Put the new name in <code>name</code>, and consider your old name in <code>alternateName</code> if people still use it. Google says updates can take several days to several weeks.</p>
+<h2 id="update-the-brand-not-only-the-website">Update the brand, not only the website</h2>
+<p>Google, AI assistants and customers all build their picture of you from many places. If your site says one name and forty directories say another, you look like two businesses.</p>
+<p>Start with these:</p>
+<ul>
+<li><strong>Google Business Profile.</strong> Read the rule before you touch it. Google says to edit the profile for a <a href="https://support.google.com/business/answer/3038177">minor name change where the category and services stay the same</a>. Larger changes may call for marking the old profile closed and creating a new one. That is a big step, because reviews are attached to the profile, so confirm with Google support first.</li>
+<li><strong>Organization markup</strong>, with the new name, logo and updated <code>sameAs</code> links.</li>
+<li><strong>One page that says it happened.</strong> "X is now Y", with the date, the reason and what stays the same. Link it from the about page. It answers the searches for your old name.</li>
+<li><strong>Old name in plain text</strong> on the homepage or about page for at least the first year.</li>
+<li><strong>ABN, ASIC, insurance, licences and invoices</strong>, because customers check them.</li>
+</ul>
+<p>My own travel planner went through this. It used to be called TripBeast, and <a href="/sortie/">Sortie</a> took gosortie.app as its canonical domain on 4 September 2026. It is a young product, so I would not hold it up as proof of anything about traffic. The useful part is the timing: the fewer pages, links and customers attached to a name, the less there is to move. If you suspect the name is wrong, change it early.</p>
+<p>For the visual side, use the <a href="/the-12-point-brand-consistency-checklist/">brand consistency checklist</a>. A brand refresh with me starts at $2,500 and a full identity at $5,000, both on the <a href="/pricing-and-packages/">pricing page</a>.</p>
+<h2 id="how-much-traffic-will-you-lose-and-for-how-long">How much traffic will you lose, and for how long?</h2>
+<p>Google says a medium-sized site can take a few weeks or more for new URLs to replace the old ones in results, and that fluctuation along the way is normal.</p>
+<p>Independent figures are gloomier. A study of <a href="https://www.searchenginejournal.com/study-how-long-should-SEO-migration-take/492050/">892 domain migrations published by Search Engine Journal</a> found an average of 523 days for the new domain to match the old one's estimated organic traffic, and 17% had not done so after 1,000 days. The quickest took 19 days.</p>
+<p>Read that with care. The traffic figures are third-party estimates, the domains were volunteered through Slack and X, and nobody can tell how many of those moves also cut content or redesigned at the same time. An earlier version of the study averaged 229 days. I take one thing from it: recovery is not automatic, so do not book a move just before you need the leads.</p>
+<p>Watch these after launch, in this order: old URLs that return 404, new pages marked <code>noindex</code>, canonicals still pointing at the old domain, then rankings. If traffic drops hard and stays down past a month, work through <a href="/what-to-do-when-your-google-rankings-drop-suddenly/">what to do when rankings fall suddenly</a>.</p>
+<p>If you want a second pair of eyes before you flip the switch, a <a href="/pricing-and-packages/">Technical SEO Audit</a> is $790. It is much cheaper before launch than after.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Does changing your business name affect SEO?</h3>
+<p>A name change alone is a modest risk if the domain, pages and content stay the same. You may lose some visibility for the old name if you delete every mention of it. Keep it in plain text on the about page and update your profiles so search engines can connect the two.</p>
+<h3>How long should I keep 301 redirects after a rebrand?</h3>
+<p>At least a year, and longer if you can. Google's general advice is one year as a minimum. I would keep paying for the old domain indefinitely, because it is cheap, old links keep sending people, and someone else could buy it if it lapses.</p>
+<h3>Can I redirect my whole old domain to the new homepage?</h3>
+<p>You can, and you should not. Visitors lose the page they wanted, and Google may treat the redirects as irrelevant. If paths stay identical, one pattern rule can send every old page to the matching new page, which is easier to write and works properly.</p>
+<h3>Should I redesign the website at the same time as rebranding?</h3>
+<p>Apply the new look, but leave the structure and main copy alone until the move settles. Combining a new domain, new layout and new content makes it nearly impossible to find the cause if traffic falls. Deeper changes can follow a few months later.</p>
+<h3>What happens to my Google reviews if I change my business name?</h3>
+<p>Reviews sit on the Business Profile. With a minor name change you edit the profile, so they normally stay. If Google's rules require a new profile because the business has changed substantially, they may not follow. Ask Google Business Profile support before closing anything.</p>
+`;
+
+const faq = [
+  { q: "Does changing your business name affect SEO?", a: "A name change alone is a modest risk if the domain, pages and content stay the same. You may lose some visibility for the old name if you delete every mention of it. Keep it in plain text on the about page and update your profiles so search engines can connect the two." },
+  { q: "How long should I keep 301 redirects after a rebrand?", a: "At least a year, and longer if you can. Google's general advice is one year as a minimum. I would keep paying for the old domain indefinitely, because it is cheap, old links keep sending people, and someone else could buy it if it lapses." },
+  { q: "Can I redirect my whole old domain to the new homepage?", a: "You can, and you should not. Visitors lose the page they wanted, and Google may treat the redirects as irrelevant. If paths stay identical, one pattern rule can send every old page to the matching new page, which is easier to write and works properly." },
+  { q: "Should I redesign the website at the same time as rebranding?", a: "Apply the new look, but leave the structure and main copy alone until the move settles. Combining a new domain, new layout and new content makes it nearly impossible to find the cause if traffic falls. Deeper changes can follow a few months later." },
+  { q: "What happens to my Google reviews if I change my business name?", a: "Reviews sit on the Business Profile. With a minor name change you edit the profile, so they normally stay. If Google's rules require a new profile because the business has changed substantially, they may not follow. Ask Google Business Profile support before closing anything." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"How to rebrand without losing SEO"}
+  metaTitle={"How to Rebrand Without Losing SEO: A Timeline"}
+  description={"A rebrand and domain change plan that protects search traffic: what to map, when to redirect, what to tell Google and Bing, and a timeline to copy."}
+  answer={"To rebrand without losing SEO, keep the same pages and change only the name and domain first. Map every old URL to its closest new one, use permanent 301 or 308 redirects, submit Google's Change of Address, then update every profile and important link. Keep the old domain and redirects for at least a year. Expect some fluctuation even when everything is done properly."}
+  slug="rebrand-without-losing-seo"
+  alternateSlug="rebranding-sin-perder-seo"
+  image="/images/pexels/smiling-woman-carrying-a-moving-box-4506231.jpg"
+  imageAlt={"Smiling woman carrying a moving box"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "first-decide-whether-the-domain-has-to-change", label: "First decide whether the domain has to change" },
+    { href: "change-one-thing-at-a-time", label: "Change one thing at a time" },
+    { href: "build-the-redirect-map-before-the-new-site-is-finished", label: "Build the redirect map before the new site is finished" },
+    { href: "a-timeline-you-can-copy", label: "A timeline you can copy" },
+    { href: "tell-the-search-engines-directly", label: "Tell the search engines directly" },
+    { href: "update-the-brand-not-only-the-website", label: "Update the brand, not only the website" },
+    { href: "how-much-traffic-will-you-lose-and-for-how-long", label: "How much traffic will you lose, and for how long?" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/cargo-to-astro-migration/", label: "Moving a Cargo.site Website to Astro Without Breaking Its URLs" },
+    { href: "/technical-seo-checklist-plain-english/", label: "Technical SEO Checklist (Plain English): Speed, Indexing & Site Health" },
+    { href: "/the-12-point-brand-consistency-checklist/", label: "The 12-Point Brand Consistency Checklist" },
+    { href: "/what-to-do-when-your-google-rankings-drop-suddenly/", label: "What to Do When Your Google Rankings Drop Suddenly" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

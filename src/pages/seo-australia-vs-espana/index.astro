@@ -1,0 +1,224 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Australia suele entrar en los planes de una empresa española de rebote. Alguien pide un presupuesto desde Melbourne, el equipo se ilusiona y se decide "poner la web en inglés". Se traduce con acento de ninguna parte, se deja el precio en euros y no vuelve a escribir nadie.</p>
+<p>Trabajo desde Newcastle, al norte de Sídney, y esta web está en inglés y en español. Lo que sigue es lo que yo revisaría antes de gastar en ese mercado.</p>
+`;
+
+const body = String.raw`
+<h2 id="cuanto-mercado-hay-y-donde-busca">Cuánto mercado hay y dónde busca</h2>
+<p>Australia tiene <a href="https://datareportal.com/reports/digital-2026-australia">27 millones de habitantes y un 97,1 % usa internet</a>. España ronda los <a href="https://datareportal.com/reports/digital-2026-spain">47,9 millones, con un 96,4 %</a>. Es un país con algo más de la mitad de población y una docena de zonas de negocio separadas por horas de avión.</p>
+<p>En buscadores, Google manda en ambos. Los datos son de StatCounter, noviembre de 2026, sumando todos los dispositivos:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Buscador</th>
+<th><a href="https://gs.statcounter.com/search-engine-market-share/all/spain">España</a></th>
+<th><a href="https://gs.statcounter.com/search-engine-market-share/all/australia">Australia</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google</td>
+<td>91,99 %</td>
+<td>87,59 %</td>
+</tr>
+<tr>
+<td>Bing</td>
+<td>4,30 %</td>
+<td>9,42 %</td>
+</tr>
+<tr>
+<td>Yahoo!</td>
+<td>2,72 %</td>
+<td>1,62 %</td>
+</tr>
+<tr>
+<td>DuckDuckGo</td>
+<td>0,52 %</td>
+<td>0,92 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bing pesa en Australia más del doble que aquí. En ordenadores de escritorio, que es donde compra buena parte del público profesional, StatCounter le daba <a href="https://gs.statcounter.com/search-engine-market-share/desktop/australia">cerca del 19 % en septiembre de 2026</a>. Son estimaciones basadas en las webs que llevan su código, pero la diferencia es lo bastante grande para actuar: da de alta el sitio en Bing Webmaster Tools el primer día.</p>
+<p>El resto de la técnica viaja sin cambios. Indexación, enlaces internos, velocidad y contenido útil funcionan igual, y la <a href="/checklist-de-seo-tecnico-en-lenguaje-claro/">checklist de SEO técnico</a> te vale tal cual.</p>
+<h2 id="el-ingles-australiano-no-es-el-de-tu-academia">El inglés australiano no es el de tu academia</h2>
+<p>El inglés que se aprende en España mezcla lo británico y lo americano. En Australia se escribe con ortografía parecida a la británica (<em>colour</em>, <em>organise</em>, <em>centre</em>) y con un vocabulario propio que aparece en las búsquedas.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Lo que quieres decir</th>
+<th>Traducción de manual</th>
+<th>Lo que conviene comprobar en Australia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Autónomo de un oficio</td>
+<td>Self-employed worker</td>
+<td><em>Tradie</em>, <em>sole trader</em></td>
+</tr>
+<tr>
+<td>Presupuesto</td>
+<td>Budget (falso amigo)</td>
+<td><em>Quote</em></td>
+</tr>
+<tr>
+<td>Gestoría, asesoría</td>
+<td>Agency, consultancy</td>
+<td><em>Accountant</em>, <em>bookkeeper</em>, <em>BAS agent</em></td>
+</tr>
+<tr>
+<td>Furgoneta de trabajo</td>
+<td>Van</td>
+<td><em>Ute</em>, si es tipo pick-up</td>
+</tr>
+<tr>
+<td>Dossier de empresa</td>
+<td>Company dossier</td>
+<td><em>Capability statement</em></td>
+</tr>
+<tr>
+<td>NIF en factura</td>
+<td>Tax ID</td>
+<td><em>ABN</em></td>
+</tr>
+<tr>
+<td>Cierre fiscal</td>
+<td>Fiscal year end</td>
+<td><em>EOFY</em>, y es el 30 de junio</td>
+</tr>
+</tbody>
+</table></div>
+<p>Son ejemplos ilustrativos para arrancar la investigación. Contrasta cada término con el autocompletado de Google, situando la búsqueda en Australia, y con los titulares de tres competidores de allí. Si los resultados son de Estados Unidos o del Reino Unido, no has dado con la palabra.</p>
+<p>El trato también cambia. En español tienes que elegir entre tú y usted. En inglés esa duda desaparece, pero el tono sigue contando: el registro comercial australiano es directo y poco ceremonioso. Un "we are pleased to offer our esteemed clients" suena a correo sospechoso.</p>
+<h2 id="un-solo-idioma-frente-a-nuestro-mapa-de-lenguas">Un solo idioma, frente a nuestro mapa de lenguas</h2>
+<p>En esto Australia es más sencilla. El 22 % de la población <a href="https://www.abs.gov.au/media-centre/media-releases/2021-census-highlights-increasing-cultural-diversity">usa en casa un idioma distinto del inglés</a>, según el censo de 2021, aunque el inglés basta para casi cualquier negocio.</p>
+<p>Aquí la decisión tiene más capas. Según el INE, <a href="https://www.ine.es/prensa/ecepov_2021.pdf">el 14,2 % de la población habla bien catalán, el 5,6 % valenciano, el 5,2 % gallego y el 2,3 % euskera</a>. Si ya gestionas tu web en castellano y catalán, tienes la mitad del trabajo aprendido: URL separadas, enlaces entre versiones y alguien que mantenga cada una.</p>
+<p>El mismo estudio da otra cifra incómoda: solo el 14,7 % dice hablar bien inglés. Antes de abrir Australia, cuenta cuántas personas de tu equipo pueden atender una llamada de un cliente de Brisbane.</p>
+<div class="img-full-ctm"><img src="/images/pexels/horse-carriages-and-pedestrians-on-a-sunny-square-37838621.jpg" alt="Coches de caballos y peatones en una plaza soleada de Sevilla" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="como-separar-las-versiones-para-google">Cómo separar las versiones para Google</h2>
+<p>Google recomienda <a href="https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites?hl=es">una URL distinta por idioma y no redirigir automáticamente</a> según lo que creas que habla el visitante. Un enlace visible en la cabecera es suficiente.</p>
+<p>Después se indican las equivalencias con hreflang. Si ya tienes una versión en inglés general y añades la australiana:</p>
+<div class="code-pen"><pre><code>&lt;link rel=&quot;alternate&quot; hreflang=&quot;es-ES&quot; href=&quot;https://ejemplo.com/servicios/&quot; /&gt;
+&lt;link rel=&quot;alternate&quot; hreflang=&quot;en&quot; href=&quot;https://ejemplo.com/en/services/&quot; /&gt;
+&lt;link rel=&quot;alternate&quot; hreflang=&quot;en-AU&quot; href=&quot;https://ejemplo.com/au/services/&quot; /&gt;
+&lt;link rel=&quot;alternate&quot; hreflang=&quot;x-default&quot; href=&quot;https://ejemplo.com/en/services/&quot; /&gt;
+</code></pre></div>
+<p>Todas las páginas deben llevar el bloque completo, incluida la línea que apunta a sí mismas. Si falta el enlace de vuelta, <a href="https://developers.google.com/search/docs/specialty/international/localized-versions">Google ignora la anotación</a>. Y no esperes que hreflang suba posiciones: sirve para enseñar la versión adecuada.</p>
+<p>Dos páginas en inglés solo tienen sentido si son distintas de verdad, con moneda, ejemplos y condiciones propias. Cambiar <em>organize</em> por <em>organise</em> no justifica una segunda URL.</p>
+<p><strong>¿Dominio .com.au?</strong> No basta con pagarlo. El nombre debe tener <a href="https://auda.org.au/au-domain-names/domain-name-help/comau-and-netau-rules-eligibility-and-allocation">relación con tu negocio</a>, por ejemplo por tu denominación, tu marca australiana o lo que ofreces, y además debes cumplir el <a href="https://auda.org.au/au-domain-names/domain-name-help/can-foreign-entities-register-au-domains">requisito de presencia australiana, con pruebas como un ABN o un ACN</a>. Una carpeta <code>/au/</code> en tu .com es más barata y aprovecha lo que ya tienes. Si tu web está en un .es, la cosa se complica, porque ese dominio le dice a Google que te diriges a España.</p>
+<h2 id="normas-menos-banners-pero-no-barra-libre">Normas: menos banners, pero no barra libre</h2>
+<p>Las diferencias legales son grandes. Este cuadro es una orientación, así que consulta con tu asesor antes de lanzar.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Tema</th>
+<th>España</th>
+<th>Australia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cookies de analítica</td>
+<td>Consentimiento previo, con <a href="https://www.aepd.es/guias/guia-cookies.pdf">un botón de rechazar tan visible como el de aceptar</a></td>
+<td>Sin una obligación general de aceptación previa. El regulador <a href="https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/organisations/tracking-pixels-and-privacy-obligations">no prohíbe los píxeles</a>, pero exige informar, minimizar y cuidar los datos sensibles</td>
+</tr>
+<tr>
+<td>Empresas pequeñas</td>
+<td>La norma de cookies se aplica también a ellas</td>
+<td>Muchas con <a href="https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/organisations/small-business">facturación de 3 millones de dólares australianos o menos</a> quedan fuera de la Privacy Act, con excepciones como sanidad</td>
+</tr>
+<tr>
+<td>Email comercial</td>
+<td><a href="https://www.conceptosjuridicos.com/articulos/ley-servicios-sociedad-informacion-articulo-21/">Autorización previa</a>, salvo clientes y productos similares propios</td>
+<td><a href="https://www.acma.gov.au/avoid-sending-spam">Consentimiento expreso o inferido</a>, remitente identificado y baja efectiva en 5 días laborables</td>
+</tr>
+<tr>
+<td>Datos en la web</td>
+<td><a href="https://www.conceptosjuridicos.com/articulos/ley-servicios-sociedad-informacion-articulo-10/">Titular, domicilio, correo, registro y NIF</a></td>
+<td>Lo habitual es mostrar el ABN, si lo tienes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ojo con la tentación de quitar el banner en la sección australiana. Si tu empresa está establecida en España, no des por hecho que las normas de aquí dejan de aplicarse porque el visitante esté en Perth. Mantener el mismo sistema de consentimiento en todo el sitio es la opción prudente.</p>
+<p>Esto afecta a las cifras. Con consentimiento obligatorio, la analítica cuenta de menos. Para comparar países, usa los clics de Search Console y las consultas recibidas.</p>
+<h2 id="la-confianza-se-gana-con-detalles-de-alli">La confianza se gana con detalles de allí</h2>
+<p>En búsquedas locales, Google aplica <a href="https://support.google.com/business/answer/7091">relevancia, distancia y prominencia</a> en todas partes. Sin local ni atención presencial en Australia no vas a salir en su mapa, así que céntrate en los resultados normales y en búsquedas por especialidad.</p>
+<p>He buscado un estudio fiable que compare cómo buscan negocios los españoles y los australianos y no lo he encontrado. Casi todas las cifras que circulan salen de encuestas estadounidenses. Lo que sigue es criterio, no estadística:</p>
+<ul>
+<li><strong>Precio en dólares australianos</strong>, indicando si el GST está incluido.</li>
+<li><strong>Horario explicado.</strong> Entre Madrid y Sídney hay entre ocho y diez horas según la época. Di en qué franja contestas. "Respondemos antes de las 9:00 de Sídney" tranquiliza más que "atención global".</li>
+<li><strong>Calendario invertido.</strong> Agosto es un mes laborable normal y enero está a medio gas. Las campañas de verano van en diciembre.</li>
+<li><strong>Pruebas comprensibles.</strong> Un colegio profesional español no les dice nada. Explica en media línea a qué equivale.</li>
+<li><strong>Menciones de allí.</strong> Un directorio sectorial australiano o una colaboración local pesan más para el lector que diez enlaces españoles.</li>
+</ul>
+<p>La referencia de tu mercado de origen también suma si la explicas bien. "Fabricamos en Castellón desde 1987" dice mucho a un importador de cerámica.</p>
+<h2 id="plan-de-60-dias">Plan de 60 días</h2>
+<ol>
+<li><strong>Semana 1.</strong> Elige un solo servicio o producto. Define quién responde y en qué horario.</li>
+<li><strong>Semanas 2 y 3.</strong> Reúne de 10 a 20 búsquedas reales con ayuda de una persona australiana del sector.</li>
+<li><strong>Semanas 3 a 5.</strong> Escribe desde cero, en inglés australiano, una página de servicio, una de empresa y una de contacto.</li>
+<li><strong>Semana 5.</strong> Hreflang, enlace de idioma, Bing Webmaster Tools y una vista de Search Console para esa carpeta.</li>
+<li><strong>Semanas 6 a 8.</strong> Dos o tres artículos que respondan dudas de compra: plazos de envío, garantías, normativa, comparación con proveedores locales.</li>
+<li><strong>Día 60.</strong> Revisa qué búsquedas aparecen y si ha entrado alguna consulta. Con eso decides si sigues.</li>
+</ol>
+<p>No traduzcas todo el blog de entrada. En <a href="/traducir-blog-merece-la-pena/">si merece la pena traducir tu blog</a> tienes una hoja de puntuación para decidirlo. Y si vendes software, mira antes qué funciona aquí en <a href="/seo-para-saas-en-espana-que-funciona-en-2026/">SEO para SaaS en España</a>, porque muchas bases son comunes.</p>
+<p>Si quieres llegar a Australia con la casa ordenada, la auditoría técnica cuesta 475 € y está en <a href="/precios-y-paquetes/">precios y paquetes</a>. También puedes <a href="/contacto/">contarme el caso</a> y te digo si le veo sentido.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Es más fácil posicionar en Australia que en España?</h3>
+<p>No necesariamente. En inglés compites con webs de Estados Unidos y del Reino Unido además de las australianas. La ventaja está en búsquedas con intención local, donde ese contenido no encaja. Mira los resultados reales de diez términos tuyos antes de sacar conclusiones.</p>
+<h3>¿Me sirve mi versión en inglés actual?</h3>
+<p>Como punto de partida, sí. Si la escribiste para un público internacional, puede posicionar algo, pero le faltarán los términos, la moneda y las condiciones de allí. Empieza adaptando la página del servicio que quieres vender, no el sitio entero.</p>
+<h3>¿Necesito un dominio .com.au para vender en Australia?</h3>
+<p>No para aparecer en Google. Una carpeta dentro de un .com con hreflang funciona. El .com.au transmite cercanía al comprador, pero tiene requisitos de elegibilidad y supone mantener otra web. Yo lo dejaría para cuando haya ventas que lo justifiquen.</p>
+<h3>¿Tengo que cumplir el RGPD con clientes australianos?</h3>
+<p>Si tu empresa está en España, cuenta con que sí al tratar sus datos, aunque vivan en Australia. Además, pueden afectarte normas australianas de email y de consumo. Es una pregunta para tu asesor jurídico, y conviene hacerla antes de montar formularios y campañas.</p>
+<h3>¿Cuánto tarda en notarse el SEO en un país nuevo?</h3>
+<p>Google habla de semanas o meses para ver el efecto de los cambios. En un país donde nadie te conoce, piensa en meses. Combina el SEO con contactos directos, ferias o socios locales, y usa las primeras conversaciones para afinar las palabras de la web.</p>
+`;
+
+const faq = [
+  { q: "¿Es más fácil posicionar en Australia que en España?", a: "No necesariamente. En inglés compites con webs de Estados Unidos y del Reino Unido además de las australianas. La ventaja está en búsquedas con intención local, donde ese contenido no encaja. Mira los resultados reales de diez términos tuyos antes de sacar conclusiones." },
+  { q: "¿Me sirve mi versión en inglés actual?", a: "Como punto de partida, sí. Si la escribiste para un público internacional, puede posicionar algo, pero le faltarán los términos, la moneda y las condiciones de allí. Empieza adaptando la página del servicio que quieres vender, no el sitio entero." },
+  { q: "¿Necesito un dominio .com.au para vender en Australia?", a: "No para aparecer en Google. Una carpeta dentro de un .com con hreflang funciona. El .com.au transmite cercanía al comprador, pero tiene requisitos de elegibilidad y supone mantener otra web. Yo lo dejaría para cuando haya ventas que lo justifiquen." },
+  { q: "¿Tengo que cumplir el RGPD con clientes australianos?", a: "Si tu empresa está en España, cuenta con que sí al tratar sus datos, aunque vivan en Australia. Además, pueden afectarte normas australianas de email y de consumo. Es una pregunta para tu asesor jurídico, y conviene hacerla antes de montar formularios y campañas." },
+  { q: "¿Cuánto tarda en notarse el SEO en un país nuevo?", a: "Google habla de semanas o meses para ver el efecto de los cambios. En un país donde nadie te conoce, piensa en meses. Combina el SEO con contactos directos, ferias o socios locales, y usa las primeras conversaciones para afinar las palabras de la web." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"Cómo hacer SEO en Australia si vendes desde España"}
+  metaTitle={"Cómo hacer SEO en Australia desde España"}
+  description={"Si quieres vender en Australia desde España: buscadores, inglés australiano, hreflang, normas de email y privacidad, dominios .au y plan de 60 días."}
+  answer={"La técnica del SEO es la misma en Australia y en España, porque Google domina en los dos países. Cambian el idioma que usa la gente, el peso de Bing, los dominios, las normas de privacidad y correo, el calendario y las pruebas que pide un cliente. Para vender en Australia necesitas inglés australiano, precios en dólares australianos y confianza local, no una traducción literal."}
+  slug="seo-australia-vs-espana"
+  alternateSlug="seo-australia-vs-spain"
+  image="/images/pexels/aerial-view-of-an-australian-headland-and-city-8521885.jpg"
+  imageAlt={"Vista aérea de un cabo y una ciudad costera de Australia"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "cuanto-mercado-hay-y-donde-busca", label: "Cuánto mercado hay y dónde busca" },
+    { href: "el-ingles-australiano-no-es-el-de-tu-academia", label: "El inglés australiano no es el de tu academia" },
+    { href: "un-solo-idioma-frente-a-nuestro-mapa-de-lenguas", label: "Un solo idioma, frente a nuestro mapa de lenguas" },
+    { href: "como-separar-las-versiones-para-google", label: "Cómo separar las versiones para Google" },
+    { href: "normas-menos-banners-pero-no-barra-libre", label: "Normas: menos banners, pero no barra libre" },
+    { href: "la-confianza-se-gana-con-detalles-de-alli", label: "La confianza se gana con detalles de allí" },
+    { href: "plan-de-60-dias", label: "Plan de 60 días" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/traducir-blog-merece-la-pena/", label: "¿Merece la pena traducir tu blog a otro idioma?" },
+    { href: "/seo-en-espana-para-empresas-pequenas/", label: "SEO en España para Empresas Pequeñas" },
+    { href: "/checklist-de-seo-tecnico-en-lenguaje-claro/", label: "Checklist de SEO Técnico en Lenguaje Claro" },
+    { href: "/seo-para-saas-en-espana-que-funciona-en-2026/", label: "SEO para SaaS en España: Qué funciona de verdad en 2026" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

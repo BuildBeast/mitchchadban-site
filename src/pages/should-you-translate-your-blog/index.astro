@@ -1,0 +1,231 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Software can turn a hundred English articles into a hundred Spanish ones before lunch. That has made the wrong question very cheap to answer. Producing the pages is the easy bit. You then own a second publication, with its own errors, enquiries and out-of-date advice.</p>
+<p>This site runs in English and Spanish, so I am not against it. I am against doing it because a plugin has a button.</p>
+`;
+
+const body = String.raw`
+<h2 id="two-questions-that-can-end-this-quickly">Two questions that can end this quickly</h2>
+<p><strong>Can a customer who only speaks that language buy from you?</strong> Think past the article. They will read a price, fill in a form, get an email, ask a question and maybe complain. If every step after the blog post is in English, the translation has invited someone to a shop with the door locked.</p>
+<p><strong>Is there a named person who will keep it right?</strong> They need to be fluent, and to have time next year as well as this month. When you change a price or a rule changes, two pages now need editing.</p>
+<p>If either answer is no, stop. Put the money into the language you can already serve.</p>
+<h2 id="what-the-preference-research-supports">What the preference research supports</h2>
+<p>The figure you will see everywhere comes from CSA Research. In its survey of <a href="https://csa-research.com/Blogs-Events/CSA-in-the-Media/Press-Releases/Consumers-Prefer-their-Own-Language">8,709 consumers in 29 countries</a>, 76% preferred products with information in their own language, and 40% said they would never buy from websites in other languages.</p>
+<p>It is a proper survey with a large sample. It is also from 2020, it asked consumers rather than business buyers, and CSA Research works for the language industry. More to the point, stated preference is not the same as behaviour. In the same release, 66% said they would take a cheaper product without information in their language.</p>
+<p>So it tells you that language matters to buyers. It does not tell you that translating a blog raises sales, and it says nothing about your blog. Shops and support pages sit much closer to those questions than a how-to article does.</p>
+<h2 id="what-google-allows">What Google allows</h2>
+<p>Google does not ban translated content or AI translation. In June 2025 a spokesperson told Search Engine Land that its policies <a href="https://searchengineland.com/google-comments-on-reddits-use-of-ai-to-translate-its-pages-456908">"do not strictly define content that has been translated by AI as spam"</a>.</p>
+<p>The same month, Google <a href="https://www.seroundtable.com/google-softens-automated-translation-stance-39579.html">removed old advice about blocking automatically translated pages</a> with robots.txt, and described that as a documentation change, not a change in behaviour.</p>
+<p>The limit is value. The <a href="https://developers.google.com/search/docs/essentials/spam-policies">scaled content abuse policy</a> covers producing many pages mainly to manipulate rankings, with little benefit to users, however they were made. Translating scraped content is one of the examples.</p>
+<p>Translating your own useful article, checking it and adapting it is a long way from that. Publishing 300 unread machine translations in six languages is much closer.</p>
+<p>Translated pages are not treated as duplicates either. Google says localised versions only count as duplicates <a href="https://developers.google.com/search/docs/specialty/international/localized-versions">when the main content stays untranslated</a>. A Spanish menu around an English article fails that test, and annoys everyone.</p>
+<h2 id="the-go-or-no-go-worksheet">The go or no-go worksheet</h2>
+<p>If you passed the two stop questions, score each line from 0 to 3. Write the evidence next to the score. "I reckon" gets a zero.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Factor</th>
+<th>0</th>
+<th>3</th>
+<th>Evidence to collect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Existing demand</td>
+<td>No contact from speakers of this language</td>
+<td>Regular enquiries or sales already</td>
+<td>Inbox, CRM, order addresses</td>
+</tr>
+<tr>
+<td>Search demand</td>
+<td>You cannot find real queries</td>
+<td>10 or more relevant queries checked by a native speaker</td>
+<td>Search results in the target country</td>
+</tr>
+<tr>
+<td>Competition</td>
+<td>Strong, specific local pages</td>
+<td>Thin, dated or badly translated results</td>
+<td>Top 10 for five main queries</td>
+</tr>
+<tr>
+<td>Fit of the content</td>
+<td>Tied to Australian law or places</td>
+<td>Applies almost anywhere</td>
+<td>Mark each article: keep, adapt, drop</td>
+</tr>
+<tr>
+<td>Profit per customer</td>
+<td>Low, one-off</td>
+<td>High or repeating</td>
+<td>Your own accounts</td>
+</tr>
+<tr>
+<td>Ability to maintain</td>
+<td>Spare time only</td>
+<td>Named person with hours set aside</td>
+<td>Their calendar</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>13 to 18:</strong> go, with the small pilot below. <strong>8 to 12:</strong> translate one service page and test it with ads or direct outreach first. <strong>Under 8:</strong> not now.</p>
+<p>The cut-offs are my judgement. The line people overrate is search demand, and the one they skip is maintenance.</p>
+<p>The fit row does the most work. An article on Australian super rules has almost no value in German. A guide to choosing between two materials may travel perfectly. Expect a good part of your archive to be marked "drop", which is a saving.</p>
+<div class="img-full-ctm"><img src="/images/pexels/coffee-on-top-of-highlighted-spanish-language-notes-5408919.jpg" alt="Coffee on top of highlighted Spanish language notes" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="work-out-the-real-cost">Work out the real cost</h2>
+<p>There are four parts, and quotes usually show only the first.</p>
+<ol>
+<li><strong>Translation or adaptation</strong>, priced per word.</li>
+<li><strong>Review by a second fluent person</strong>, ideally from your trade.</li>
+<li><strong>Local work</strong>: keyword checks, new examples, screenshots, prices, links to local sources.</li>
+<li><strong>Upkeep</strong>, every year, for as long as the pages are live.</li>
+</ol>
+<p>For an Australian benchmark, the translators' association AUSIT publishes a <a href="https://ausit.org/wp-content/uploads/2025/11/AUSIT-Fee-Scale-Translator-Guide_Nov-2025_for-printing.pdf">fee guide dated November 2025</a>. It lists minimums of $0.25 a word for education documents and $0.33 for legal, financial and technical ones, with editing at $65 an hour and post-editing of machine translation at 75% of the translation fee. AUSIT says the guide is for information and does not endorse the prices. It is aimed at certified document work, so use it as a yardstick and get real quotes for marketing copy.</p>
+<p>An illustrative budget for ten articles of 1,800 words each:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Item</th>
+<th>Working</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Translation</td>
+<td>18,000 words at $0.25 to $0.33</td>
+<td>$4,500 to $5,940</td>
+</tr>
+<tr>
+<td>Review</td>
+<td>2 hours each, 20 hours at $65</td>
+<td>$1,300</td>
+</tr>
+<tr>
+<td>Local work</td>
+<td>1.5 hours each, 15 hours at your own rate, here $80</td>
+<td>$1,200</td>
+</tr>
+<tr>
+<td><strong>First year</strong></td>
+<td></td>
+<td><strong>$7,000 to $8,440</strong></td>
+</tr>
+<tr>
+<td>Upkeep per year after that</td>
+<td>Assume 15% of the above</td>
+<td>$1,050 to $1,266</td>
+</tr>
+</tbody>
+</table></div>
+<p>Now divide by what a customer is worth. If your profit on a new customer is $1,500, you need five or six from that language in the first year to cover it. Do you believe that number? If you cannot say yes with a straight face, cut the scope until you can.</p>
+<p>An edited machine draft lowers the first line. It does not remove the other three, and it moves the risk to your reviewer. Medical, legal, financial and safety content should not go out without a qualified human check.</p>
+<h2 id="translate-adapt-or-write-new">Translate, adapt or write new?</h2>
+<p>These are three different jobs.</p>
+<ul>
+<li><strong>Translate</strong> when the facts are the same everywhere, such as how a product works.</li>
+<li><strong>Adapt</strong> when the question is the same but the answer changes: prices, suppliers, rules, examples. Most business articles belong here.</li>
+<li><strong>Write new</strong> when the audience asks something your English readers never would.</li>
+</ul>
+<p>A quick test is to read the headline and ask whether the reader would phrase it that way. "Logo design cost in Australia" is not an article to translate for Spain. It needs Spanish prices, Spanish sources and a different title. For the differences in that particular market, see <a href="/seo-australia-vs-spain/">SEO in Australia vs Spain</a>.</p>
+<h2 id="run-a-pilot-before-you-commit">Run a pilot before you commit</h2>
+<p>Six pages are enough to learn from.</p>
+<div class="code-pen"><pre><code>PILOT: [language] for [country]
+Owner (fluent):            Hours per month:
+Budget:                    Review date (6 months):
+
+Pages
+1. Main service page, adapted
+2. Contact page, with reply times and language of reply
+3. Article A: question buyers ask just before enquiring
+4. Article B: price or cost question, local figures
+5. Article C: comparison or how-to-choose question
+6. About page, with proof that makes sense locally
+
+Before launch
+[ ] Native speaker has read every page aloud
+[ ] Own URL for each page, e.g. /es/
+[ ] hreflang on both versions, each linking back
+[ ] Visible language switch, no automatic redirect
+[ ] Form, confirmation email and privacy text translated
+[ ] Links go to same-language pages where they exist
+
+Continue if, at the review date
+[ ] At least __ enquiries we could serve
+[ ] Relevant queries appearing in Search Console
+[ ] Owner still has the hours
+
+Otherwise: stop adding pages, keep or redirect what exists.
+</code></pre></div>
+<p>Fill in the blank before launch, not after. It is remarkable how a target drops once you have seen the result.</p>
+<p>On the technical side, Google recommends <a href="https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites">different URLs for each language and no automatic redirects</a>. A plugin that swaps the text on one URL, or by cookie, can leave the second language invisible to search. Hreflang links have to work in both directions or Google ignores them.</p>
+<p>The <a href="/service-page-seo-the-exact-structure-that-gets-enquiries/">service page</a> comes first for a reason. If it cannot win an enquiry in the new language, articles sending people to it will not help.</p>
+<h2 id="when-your-money-is-better-spent-elsewhere">When your money is better spent elsewhere</h2>
+<p>I would hold off if any of these is true:</p>
+<ul>
+<li>Your English service pages are thin, or do not bring in enquiries. Translation copies the problem.</li>
+<li>The only sign of demand is a few foreign visits in analytics.</li>
+<li>You want more pages because a competitor has more pages.</li>
+<li>You need sales this quarter. Search takes longer than that, as I explain in <a href="/how-long-does-seo-take-an-honest-answer-for-australian-businesses/">how long SEO takes</a>. A small ad test on one translated page will answer the question sooner, and <a href="/seo-or-google-ads-new-product/">SEO or Google Ads first</a> covers how to choose.</li>
+</ul>
+<p>If you are not sure whether your current content is worth carrying into a second language, the <a href="/aeo-audit-australia/">SEO + AEO audit</a> at $1,290 looks at structure and proof gaps in what you have. Fixing the original comes first, because every translation inherits it.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Is it OK to use ChatGPT or DeepL to translate my blog?</h3>
+<p>As a first draft, yes, if a fluent person checks every page before it goes live. The common faults are regional vocabulary, wrong technical terms and examples that make no sense locally. Google judges whether the result is useful, not which tool produced it.</p>
+<h3>Will translated pages hurt my English rankings?</h3>
+<p>Good translations on their own URLs should not. Google does not treat properly translated pages as duplicates of the original. The danger is volume without quality: a large set of poor pages can fall under the scaled content policy, and it takes attention from the pages that earn money.</p>
+<h3>Can I just add a Google Translate widget?</h3>
+<p>It can help a visitor understand a page they already found. It will not usually help new people find you, because widgets tend to change the text in the browser without creating separate pages. Use it as a courtesy, not as your international SEO.</p>
+<h3>Which articles should I translate first?</h3>
+<p>Start with the ones closest to a purchase, and only where the facts still hold abroad. Your most visited English article is often a poor choice if it draws casual readers. A cost, comparison or selection article that leads to a translated service page is a better first bet.</p>
+<h3>Do I need to translate every article?</h3>
+<p>No. A site can have a full version in one language and a small one in another. Link the pairs that exist with hreflang and leave the rest alone. Ten accurate pages are easier to trust, and cheaper to maintain, than a complete copy nobody checks.</p>
+`;
+
+const faq = [
+  { q: "Is it OK to use ChatGPT or DeepL to translate my blog?", a: "As a first draft, yes, if a fluent person checks every page before it goes live. The common faults are regional vocabulary, wrong technical terms and examples that make no sense locally. Google judges whether the result is useful, not which tool produced it." },
+  { q: "Will translated pages hurt my English rankings?", a: "Good translations on their own URLs should not. Google does not treat properly translated pages as duplicates of the original. The danger is volume without quality: a large set of poor pages can fall under the scaled content policy, and it takes attention from the pages that earn money." },
+  { q: "Can I just add a Google Translate widget?", a: "It can help a visitor understand a page they already found. It will not usually help new people find you, because widgets tend to change the text in the browser without creating separate pages. Use it as a courtesy, not as your international SEO." },
+  { q: "Which articles should I translate first?", a: "Start with the ones closest to a purchase, and only where the facts still hold abroad. Your most visited English article is often a poor choice if it draws casual readers. A cost, comparison or selection article that leads to a translated service page is a better first bet." },
+  { q: "Do I need to translate every article?", a: "No. A site can have a full version in one language and a small one in another. Link the pairs that exist with hreflang and leave the rest alone. Ten accurate pages are easier to trust, and cheaper to maintain, than a complete copy nobody checks." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"Should you translate your blog into another language?"}
+  metaTitle={"Should You Translate Your Blog? A Decision Guide"}
+  description={"Two stop questions, a scoring worksheet and a cost method for deciding whether to translate your blog, plus what Google says about AI translation."}
+  answer={"Translate your blog only if you can sell to and support customers in that language, and somebody fluent can maintain it. If so, start with your main service page and three to five articles, adapted rather than converted word for word. Google does not treat AI translation as spam by default, but publishing many translated pages that add little value can breach its policies."}
+  slug="should-you-translate-your-blog"
+  alternateSlug="traducir-blog-merece-la-pena"
+  image="/images/pexels/stack-of-vintage-english-and-spanish-dictionaries-13745480.jpg"
+  imageAlt={"Stack of vintage English and Spanish dictionaries"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "two-questions-that-can-end-this-quickly", label: "Two questions that can end this quickly" },
+    { href: "what-the-preference-research-supports", label: "What the preference research supports" },
+    { href: "what-google-allows", label: "What Google allows" },
+    { href: "the-go-or-no-go-worksheet", label: "The go or no-go worksheet" },
+    { href: "work-out-the-real-cost", label: "Work out the real cost" },
+    { href: "translate-adapt-or-write-new", label: "Translate, adapt or write new?" },
+    { href: "run-a-pilot-before-you-commit", label: "Run a pilot before you commit" },
+    { href: "when-your-money-is-better-spent-elsewhere", label: "When your money is better spent elsewhere" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/seo-australia-vs-spain/", label: "How to Do SEO in Spain: A Guide for Australian Businesses" },
+    { href: "/seo-or-google-ads-new-product/", label: "SEO or Google Ads first for a new product?" },
+    { href: "/how-long-does-seo-take-an-honest-answer-for-australian-businesses/", label: "How Long Does SEO Take? An Honest Answer for Australian Businesses" },
+    { href: "/service-page-seo-the-exact-structure-that-gets-enquiries/", label: "Service Page SEO: The Exact Structure That Gets Enquiries" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

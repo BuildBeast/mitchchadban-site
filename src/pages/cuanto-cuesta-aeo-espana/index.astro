@@ -1,0 +1,220 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>AEO, GEO, SEO para IA, posicionamiento en ChatGPT. Cuatro nombres para un trabajo que se solapa mucho, y presupuestos que no se parecen en nada.</p>
+<p>He abierto las páginas de precios de proveedores que trabajan en España entre el 22 y el 23 de diciembre de 2026 y he anotado qué cobra cada uno, qué entrega y qué dice del IVA. Aviso: yo también vendo una auditoría de este tipo y sale en la tabla. Júzgala con el mismo rasero que las demás.</p>
+`;
+
+const body = String.raw`
+<h2 id="primero-una-advertencia-sobre-los-precios-que-leas-por-ahi">Primero, una advertencia sobre los precios que leas por ahí</h2>
+<p>Este mercado cambia de tarifa en semanas. Una <a href="https://www.esgeo.ai/precio-auditoria-geo">comparativa de esGEO</a>, con precios comprobados el 5 de octubre de 2026, recogía la auditoría de seoparachatgpt a 990 € y la de Citora a 497 €.</p>
+<p>En diciembre, <a href="https://seoparachatgpt.com/">seoparachatgpt</a> anuncia su diagnóstico a 1.500 €. <a href="https://citora.es/">Citora</a> ofrece ahora una auditoría automática gratis y vende un plan de cuatro meses por 4.000 € más IVA. Dos de las seis ofertas de la comparativa ya no coinciden con lo que veo en sus webs, y no han pasado ni tres meses.</p>
+<p>Por eso cada precio de este artículo enlaza a su fuente. Ábrela antes de decidir.</p>
+<h2 id="auditorias-puntuales-de-700-a-2-500">Auditorías puntuales: de 700 € a 2.500 €</h2>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Proveedor</th>
+<th>Precio</th>
+<th>IVA</th>
+<th>Qué recibes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://consultorseogeo.es/">Iván Doral, auditoría SEO</a> (Madrid)</td>
+<td>Desde 700 €</td>
+<td>No se indica</td>
+<td>Rastreo, indexación, contenido, enlaces y cómo te ve la IA. De 2 a 3 semanas</td>
+</tr>
+<tr>
+<td><a href="/precios-y-paquetes/">Mitch Chadban, auditoría SEO + AEO</a> (yo)</td>
+<td>780 €</td>
+<td>No se indica</td>
+<td>Revisión técnica y de estructura, mejoras de contenido, carencias de confianza y plan a 30/60/90 días. Sin redacción, páginas ni seguimiento</td>
+</tr>
+<tr>
+<td><a href="https://www.isocialweb.agency/precios-seo/">iSocialWeb, auditoría SEO + IA</a></td>
+<td>1.200-1.800 €</td>
+<td>No se indica en su web</td>
+<td>Pago único, plazo de 30 días</td>
+</tr>
+<tr>
+<td><a href="https://seoparachatgpt.com/">seoparachatgpt, diagnóstico GEO</a></td>
+<td>1.500 €</td>
+<td>No se indica</td>
+<td>Hasta 50 preguntas en 4 motores, fuentes citadas y plan a 90 días. Entrega en 10 días laborables</td>
+</tr>
+<tr>
+<td><a href="https://seocom.agency/en/services/geo/">SEOCOM, auditoría SEO</a></td>
+<td>Desde 2.500 €</td>
+<td>No se indica</td>
+<td>Auditoría completa que, según su página de GEO, incluye la visibilidad en buscadores con IA</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las cinco suenan parecido y miden cosas distintas. La de seoparachatgpt pregunta a los asistentes y apunta a quién nombran. La mía mira tu web: si los rastreadores entran, si la respuesta está enterrada en el quinto párrafo, si hay pruebas de lo que afirmas. Si lo que quieres es un estudio de 50 preguntas con mapa de fuentes, la mía no es la que buscas.</p>
+<p>Tengo una comparación más larga en <a href="/auditoria-aeo-vs-auditoria-seo/">auditoría AEO o auditoría SEO</a>.</p>
+<h2 id="cuotas-mensuales-casi-nadie-cobra-el-geo-aparte">Cuotas mensuales: casi nadie cobra el GEO aparte</h2>
+<p>Este es el dato que más ahorra: varios proveedores incluyen la visibilidad en IA en la cuota de SEO.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Proveedor</th>
+<th>Cuota mensual</th>
+<th>IVA</th>
+<th>Permanencia y alcance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://dimayou.com/servicios/posicionamiento-google-ia/">Dimayou</a> (Málaga)</td>
+<td>349, 690 o 1.290 €, más 150 € de alta</td>
+<td>No incluido</td>
+<td>Sin permanencia, 30 días de preaviso. Google y asistentes de IA</td>
+</tr>
+<tr>
+<td><a href="https://rodanet.com/agencia-seo/">Rodanet</a> (Barcelona)</td>
+<td>Desde 990 €</td>
+<td>No se indica</td>
+<td>Sin permanencia. GEO entre sus servicios</td>
+</tr>
+<tr>
+<td><a href="https://www.isocialweb.agency/precios-seo/">iSocialWeb</a></td>
+<td>1.000 a 2.200 € para un país</td>
+<td>No se indica en su web</td>
+<td>Mes a mes. GEO incluido en todos los planes</td>
+</tr>
+<tr>
+<td><a href="https://seocom.agency/en/services/geo/">SEOCOM</a></td>
+<td>Desde 1.500 €</td>
+<td>No se indica</td>
+<td>GEO dentro del servicio de SEO, no se vende suelto</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mi <a href="/precios-y-paquetes/">soporte SEO mensual</a> parte de 900 € al mes: hoja de ruta, briefs, mejoras en página, enlazado interno y revisiones técnicas.</p>
+<p>iSocialWeb hace algo poco común y publica las horas. Su plan local son 12-15 horas por 1.000-1.250 €, es decir, unos 83 € la hora. Con esa cifra ya puedes mirar cualquier otra cuota y preguntar cuánto trabajo hay detrás.</p>
+<h2 id="que-dicen-los-pocos-datos-de-mercado-que-existen">Qué dicen los pocos datos de mercado que existen</h2>
+<p>El mejor que he encontrado es de diciembre. iSocialWeb revisó las webs de 316 agencias SEO de sus rankings españoles y <a href="https://marketing4ecommerce.net/cuanto-cuesta-agencia-marketing-digital-seo-geo-ppc-cro/">solo el 14 % publicaba precios</a>. De esas 44, trece aclaraban si el IVA iba incluido.</p>
+<p>Lo firma un directivo de una de esas agencias, que usa sus propias tarifas como referencia. Tenlo en cuenta. Aun así, el mismo artículo reconoce que el GEO todavía no tiene un precio de mercado definido, y eso encaja con lo que he visto yo.</p>
+<p>También circulan rangos altos. Un <a href="https://www.javadex.es/blog/cuanto-cuesta-proyecto-geo-consultor-precios-espana-2026">consultor con proyectos desde 5.000 €</a> sitúa los proyectos cerrados entre 5.000 y 15.000 €. No enlaza las tarifas públicas en las que dice basarse, así que lo leería como su lista de precios más que como un estudio.</p>
+<h2 id="lo-que-hace-subir-o-bajar-el-presupuesto">Lo que hace subir o bajar el presupuesto</h2>
+<p><strong>Cuántas preguntas se prueban.</strong> Diez preguntas en cuatro asistentes son 40 respuestas que leer. Cincuenta son 200. Y como las respuestas cambian de una vez a otra, repetirlas tiene sentido y cuesta horas. Aquí explico <a href="/prompts-seguimiento-visibilidad-ia/">qué prompts conviene seguir</a>.</p>
+<p><strong>Quién arregla lo que se encuentra.</strong> Un informe no reescribe páginas. Pregunta si la ejecución va dentro.</p>
+<p><strong>El trabajo fuera de tu web.</strong> Conseguir que te mencione un medio del sector o una comparativa lleva semanas de contacto. Es lo que encarece un programa mensual.</p>
+<p><strong>Los idiomas.</strong> Si vendes en castellano y catalán, o también en inglés, se multiplican las preguntas y las páginas.</p>
+<div class="img-full-ctm"><img src="/images/pexels/chatgpt-start-screen-on-a-dark-monitor-16027824.jpg" alt="Pantalla de inicio de ChatGPT en un monitor oscuro" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="partidas-que-yo-discutiria-en-un-presupuesto">Partidas que yo discutiría en un presupuesto</h2>
+<p>Google dice en su documentación que para salir en AI Overviews o en el Modo IA <a href="https://developers.google.com/search/docs/appearance/ai-features">no hacen falta marcado especial, llms.txt ni archivos pensados para la IA</a>. La página tiene que estar indexada y poder mostrarse con un fragmento. Si te cobran esas piezas como la llave de entrada, pide la prueba. Lo desarrollo en <a href="/llms-txt-funciona/">si llms.txt funciona</a>.</p>
+<p>Discutiría también cualquier "índice de visibilidad" sin la lista de preguntas detrás, y rechazaría una garantía de aparecer. Google ya avisa de que <a href="https://developers.google.com/search/docs/fundamentals/do-i-need-seo?hl=es">nadie puede garantizarte el primer puesto</a>, y con las respuestas de un chatbot el control del proveedor es todavía menor.</p>
+<p>Hay una comprobación gratis que haría hoy mismo: abre <code>tudominio.es/robots.txt</code> y mira si bloqueas a <code>OAI-SearchBot</code>. Según OpenAI, <a href="https://developers.openai.com/api/docs/bots">las webs que lo bloquean no salen en las respuestas de búsqueda de ChatGPT</a>.</p>
+<h2 id="cuanto-pagarias-de-verdad-un-caso-con-numeros">Cuánto pagarías de verdad: un caso con números</h2>
+<p>Ejemplo ilustrativo con precios publicados. Una clínica de fisioterapia de Valencia, sociedad limitada, con ocho páginas de tratamientos flojas y una ficha de Google cuidada.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Opción</th>
+<th>Coste del primer trimestre</th>
+<th>Qué tendría en abril</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Auditoría y lo ejecuta ella</td>
+<td>780 €</td>
+<td>Un plan ordenado, si encuentra horas para aplicarlo</td>
+</tr>
+<tr>
+<td>B. Auditoría y páginas de tratamiento</td>
+<td>780 € + desde 1.500 € = desde 2.280 €</td>
+<td>Plan y páginas principales rehechas</td>
+</tr>
+<tr>
+<td>C. Cuota SEO + GEO de 690 € más alta de 150 €</td>
+<td>2.220 € + IVA</td>
+<td>Tres meses de trabajo continuo y medición</td>
+</tr>
+</tbody>
+</table></div>
+<p>B y C cuestan parecido. Yo elegiría B si el problema son esas páginas y alguien en la clínica puede mantenerlas. Si nadie va a tocar la web, C es más realista.</p>
+<p>Ojo con el IVA en este caso. <a href="https://dimayou.com/servicios/posicionamiento-google-ia/">La propia Dimayou lo avisa</a>: si tu actividad está exenta, el 21 % es un coste más. Los 2.220 € pasarían a ser 2.686,20 €. Confirma tu situación con tu asesoría.</p>
+<h2 id="correo-para-pedir-presupuesto-sin-sorpresas">Correo para pedir presupuesto sin sorpresas</h2>
+<p>Copia, pega y cambia lo que haga falta.</p>
+<div class="code-pen"><pre><code>Hola:
+
+Queremos saber si aparecemos cuando alguien pregunta a la IA por [servicio] en [zona].
+Antes de reunirnos, ¿me podéis confirmar por escrito?
+
+1. Cuántas preguntas probáis, en qué asistentes y cuántas veces cada una.
+2. Si nos entregáis las preguntas, las respuestas y las URL citadas.
+3. Qué cambios de la web están incluidos y quién los hace.
+4. Horas o entregables de la cuota mensual.
+5. Precio total con IVA y, si facturáis como autónomos, la retención.
+6. Permanencia y preaviso.
+7. Qué resultado os haría recomendarnos parar.
+
+Gracias.
+</code></pre></div>
+<p>Si quieres llegar a la reunión con más detalle, usa <a href="/como-redactar-un-brief-para-un-consultor-seo/">esta guía para redactar un brief SEO</a>.</p>
+<h2 id="cuando-no-gastaria-nada-todavia">Cuándo no gastaría nada todavía</h2>
+<p>Si tu web acaba de nacer, si no recibes visitas de Google o si nadie va a leer el informe, guarda el dinero. Haz dos o tres buenas páginas de servicio, completa tu ficha de Google y vuelve a mirarlo en unos meses. Empieza por <a href="/aeo-espana-como-aparecer-en-respuestas-de-ia/">aparecer en respuestas de IA desde España</a>, que es gratis.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Cuánto cuesta una auditoría AEO o GEO en España?</h3>
+<p>Las que he podido comprobar en diciembre de 2026 parten de 700 y 780 €, siguen por 1.200-1.800 € y 1.500 €, y llegan a 2.500 € o más. También hay revisiones automáticas gratuitas, útiles como primer vistazo. Mira cuántas preguntas prueban y si revisan tu web o solo las respuestas de los asistentes.</p>
+<h3>¿Es lo mismo AEO que GEO a la hora de pagar?</h3>
+<p>En la práctica, sí. En España se vende más con la etiqueta GEO, pero ambas cubren trabajo parecido. Compara la lista de entregables, porque dos servicios con el mismo nombre pueden costar el triple uno que otro por razones legítimas.</p>
+<h3>¿Puedo contratar solo GEO sin SEO?</h3>
+<p>Algunos proveedores lo venden suelto y otros, como SEOCOM o iSocialWeb, lo integran en el SEO. Para una pyme tiene más sentido junto: si Google no indexa bien tus páginas, tampoco pueden salir en sus respuestas con IA.</p>
+<h3>¿Existe alguna ayuda pública para pagarlo?</h3>
+<p>El Kit Digital financió servicios de SEO, pero <a href="https://espanadigital.gob.es/lineas-de-actuacion/programa-kit-digital">el plazo de solicitud terminó a finales de octubre de 2025</a>. Si alguien te lo ofrece ahora como si siguiera abierto, desconfía. Consulta las ayudas de tu comunidad autónoma y de tu cámara de comercio.</p>
+<h3>¿Vale la pena una cuota de 69 € al mes?</h3>
+<p>Existe: Tech Concepts anuncia <a href="https://techconcepts.org/es/local/local-seo-geo">SEO local y visibilidad en IA por 69 € más IVA</a>. Puede servir para mantener una ficha y unos datos básicos. A ese precio no esperes muchas horas de trabajo a medida, y lee la permanencia antes de firmar.</p>
+`;
+
+const faq = [
+  { q: "¿Cuánto cuesta una auditoría AEO o GEO en España?", a: "Las que he podido comprobar en diciembre de 2026 parten de 700 y 780 €, siguen por 1.200-1.800 € y 1.500 €, y llegan a 2.500 € o más. También hay revisiones automáticas gratuitas, útiles como primer vistazo. Mira cuántas preguntas prueban y si revisan tu web o solo las respuestas de los asistentes." },
+  { q: "¿Es lo mismo AEO que GEO a la hora de pagar?", a: "En la práctica, sí. En España se vende más con la etiqueta GEO, pero ambas cubren trabajo parecido. Compara la lista de entregables, porque dos servicios con el mismo nombre pueden costar el triple uno que otro por razones legítimas." },
+  { q: "¿Puedo contratar solo GEO sin SEO?", a: "Algunos proveedores lo venden suelto y otros, como SEOCOM o iSocialWeb, lo integran en el SEO. Para una pyme tiene más sentido junto: si Google no indexa bien tus páginas, tampoco pueden salir en sus respuestas con IA." },
+  { q: "¿Existe alguna ayuda pública para pagarlo?", a: "El Kit Digital financió servicios de SEO, pero el plazo de solicitud terminó a finales de octubre de 2025. Si alguien te lo ofrece ahora como si siguiera abierto, desconfía. Consulta las ayudas de tu comunidad autónoma y de tu cámara de comercio." },
+  { q: "¿Vale la pena una cuota de 69 € al mes?", a: "Existe: Tech Concepts anuncia SEO local y visibilidad en IA por 69 € más IVA. Puede servir para mantener una ficha y unos datos básicos. A ese precio no esperes muchas horas de trabajo a medida, y lee la permanencia antes de firmar." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"¿Cuánto cuesta el AEO en España? Precios publicados y qué incluye cada uno"}
+  metaTitle={"Cuánto cuesta el AEO en España: precios reales 2026"}
+  description={"Precios de AEO y GEO publicados en España en diciembre de 2026: auditorías desde 700 €, cuotas de 349 a 2.200 € al mes, qué incluyen y si llevan IVA o no."}
+  answer={"En diciembre de 2026, los precios de AEO o GEO publicados en España van de 700 € a unos 1.800 € por una auditoría puntual, con casos desde 2.500 €, y de unos 349 € a 2.200 € al mes por trabajo continuo, casi siempre unido al SEO. Pocas agencias publican tarifas y muchas no aclaran el IVA, así que pide siempre el total y el alcance por escrito."}
+  slug="cuanto-cuesta-aeo-espana"
+  alternateSlug="aeo-cost-australia"
+  image="/images/pexels/calculator-coins-glasses-and-a-pen-on-a-7111496.jpg"
+  imageAlt={"Calculadora, monedas, gafas y un bolígrafo sobre un bloc"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "primero-una-advertencia-sobre-los-precios-que-leas-por-ahi", label: "Primero, una advertencia sobre los precios que leas por ahí" },
+    { href: "auditorias-puntuales-de-700-a-2-500", label: "Auditorías puntuales: de 700 € a 2.500 €" },
+    { href: "cuotas-mensuales-casi-nadie-cobra-el-geo-aparte", label: "Cuotas mensuales: casi nadie cobra el GEO aparte" },
+    { href: "que-dicen-los-pocos-datos-de-mercado-que-existen", label: "Qué dicen los pocos datos de mercado que existen" },
+    { href: "lo-que-hace-subir-o-bajar-el-presupuesto", label: "Lo que hace subir o bajar el presupuesto" },
+    { href: "partidas-que-yo-discutiria-en-un-presupuesto", label: "Partidas que yo discutiría en un presupuesto" },
+    { href: "cuanto-pagarias-de-verdad-un-caso-con-numeros", label: "Cuánto pagarías de verdad: un caso con números" },
+    { href: "correo-para-pedir-presupuesto-sin-sorpresas", label: "Correo para pedir presupuesto sin sorpresas" },
+    { href: "cuando-no-gastaria-nada-todavia", label: "Cuándo no gastaría nada todavía" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/precios-y-paquetes/", label: "Precios y Paquetes" },
+    { href: "/auditoria-aeo-vs-auditoria-seo/", label: "Auditoría AEO o auditoría SEO: cuál necesita tu web" },
+    { href: "/aeo-espana-como-aparecer-en-respuestas-de-ia/", label: "AEO en España" },
+    { href: "/cuanto-cuesta-el-seo-en-espana/", label: "¿Cuánto cuesta el SEO en España? Tarifas publicadas, IVA y retención" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

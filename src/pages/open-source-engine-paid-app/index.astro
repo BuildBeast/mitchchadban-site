@@ -1,0 +1,254 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>I made this choice for Digr, my local-first music player. The metadata engine is to be open source. The desktop app around it is proprietary, with a paid tier planned.</p>
+<p>The decision sounds philosophical and turns out to be mostly plumbing. If the boundary is in the wrong place, you either give away the product or publish a repository nobody can use. This is how I would work it out, including the licence terms that decide what is still possible later.</p>
+<p>I am not a lawyer. Licence questions with real money attached deserve one, so check with your adviser before you ship.</p>
+`;
+
+const body = String.raw`
+<h2 id="what-open-source-commits-you-to">What open source commits you to</h2>
+<p>"Open source" has an agreed meaning. The <a href="https://opensource.org/osd">Open Source Definition</a> requires, among other things, that anyone can redistribute and modify the code, and that the licence does not exclude any field of use, business included.</p>
+<p>So a licence that says "free for non-commercial use" is not open source. Neither is one that bans competitors. Those are source-available licences. They can be a sensible choice, but calling them open source will cost you goodwill with exactly the people you hoped to attract.</p>
+<p>The practical test is this: could you accept a stranger selling a product built on your engine? If the answer is no, do not open it. If the answer is "yes, because the engine is not what people pay me for", you have found a candidate.</p>
+<h2 id="a-boundary-test-for-each-component">A boundary test for each component</h2>
+<p>Score each part of your product on four questions.</p>
+<ol>
+<li><strong>Is it useful alone?</strong> A tag parser, a file format library or a sync protocol can live without your app. A settings screen cannot.</li>
+<li><strong>Does openness add trust?</strong> Code that modifies someone's files, handles encryption or talks to the network gains a lot from being readable.</li>
+<li><strong>Would outside contributions help?</strong> Edge cases in file formats are endless, and other people have files you will never see.</li>
+<li><strong>Is it the reason people pay?</strong> If so, keep it closed.</li>
+</ol>
+<p>Applied to an illustrative desktop media app, it comes out like this.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Component</th>
+<th>Useful alone</th>
+<th>Trust gain</th>
+<th>Outside help likely</th>
+<th>Reason to pay</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tag reading and writing</td>
+<td>Yes</td>
+<td>High</td>
+<td>High</td>
+<td>No</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>Matching to public databases</td>
+<td>Yes</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Partly</td>
+<td>Open the interface, consider the ranking logic</td>
+</tr>
+<tr>
+<td>Library database schema</td>
+<td>Partly</td>
+<td>Medium</td>
+<td>Low</td>
+<td>No</td>
+<td>Document it, open if cheap</td>
+</tr>
+<tr>
+<td>Interface and design</td>
+<td>No</td>
+<td>Low</td>
+<td>Low</td>
+<td>Yes</td>
+<td>Closed</td>
+</tr>
+<tr>
+<td>Batch repair workflow</td>
+<td>No</td>
+<td>Medium</td>
+<td>Low</td>
+<td>Yes</td>
+<td>Closed</td>
+</tr>
+<tr>
+<td>Licence checks and payments</td>
+<td>No</td>
+<td>Low</td>
+<td>None</td>
+<td>No</td>
+<td>Closed</td>
+</tr>
+</tbody>
+</table></div>
+<p>The pattern I would look for is verbs in the engine and judgement in the app. The engine reads, writes, compares and reports. The app decides what to show a person, when, and how to make a tedious job pleasant.</p>
+<h2 id="the-licences-compared-by-what-they-do-to-your-app">The licences compared by what they do to your app</h2>
+<p>Because you own the code you wrote, your own licence does not restrict you. You can publish an engine under any of these and still use it in a closed app. The differences affect everyone else, and they affect you the moment you accept outside contributions or use someone else's engine.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Licence</th>
+<th>Can a closed app use it?</th>
+<th>What must be shared</th>
+<th>Good fit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://opensource.org/license/mit">MIT</a></td>
+<td>Yes</td>
+<td>Nothing, just keep the notices</td>
+<td>Widest adoption, small libraries</td>
+</tr>
+<tr>
+<td><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></td>
+<td>Yes</td>
+<td>Nothing, but keep notices and mark changed files</td>
+<td>Same, with an express patent grant and trade mark clause</td>
+</tr>
+<tr>
+<td><a href="https://www.mozilla.org/en-US/MPL/2.0/FAQ/">MPL 2.0</a></td>
+<td>Yes, even statically linked</td>
+<td>Changes to the MPL files themselves</td>
+<td>Engines you want improved in public</td>
+</tr>
+<tr>
+<td><a href="https://opensource.org/license/lgpl-3-0">LGPL 3.0</a></td>
+<td>Yes, with conditions</td>
+<td>Library changes, and users must be able to swap in a modified library</td>
+<td>Shared libraries on systems that allow relinking</td>
+</tr>
+<tr>
+<td><a href="https://opensource.org/license/gpl-3-0">GPL 3.0</a></td>
+<td>Not if combined into one work</td>
+<td>The whole combined work</td>
+<td>Fully open programs</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>MPL 2.0 is the one I would look at first for an engine.</strong> Mozilla describes its copyleft as working at the level of files. New files containing no MPL code can stay closed, and the FAQ confirms that static linking into a larger proprietary program is fine. Someone who fixes your parser and ships it has to share that fix. Someone who builds an app around it does not have to share the app.</p>
+<p><strong>Choose Apache 2.0 or MIT if adoption matters more than getting changes back.</strong> The cost is that a competitor can improve your engine privately. Plausible has explained that it <a href="https://www.plausible.io/blog/open-source-licenses">moved from MIT to AGPL</a> after seeing companies take permissively licensed code, close it and compete.</p>
+<p><strong>LGPL needs engineering care.</strong> Its conditions for combined works include letting users relink with a modified library and not blocking reverse engineering for that purpose. FFmpeg publishes a <a href="https://ffmpeg.org/legal.html">compliance checklist</a> that shows what this means in practice: dynamic linking, matching source, attribution, and EULA wording that does not forbid reverse engineering.</p>
+<div class="img-full-ctm"><img src="/images/pexels/fibre-optic-cables-plugged-into-rows-of-ports-2420212.jpg" alt="Fibre optic cables plugged into rows of ports" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="where-gpl-code-catches-paid-apps-out">Where GPL code catches paid apps out</h2>
+<p>The risk is rarely your own engine. It is a dependency three levels down.</p>
+<p>The Free Software Foundation's position is that linking a program with a GPL library, statically or dynamically, <a href="https://www.gnu.org/licenses/gpl-faq.es.html">creates a combined work that the GPL covers</a>. (I am linking the Spanish edition of its FAQ because it is the one I could open and check.) Programs that merely ship side by side are treated as an aggregate, and the GPL does not extend to the others.</p>
+<p>Not everybody draws the line in the same place. The European Commission's guidance on its own EUPL licence says that linking independent works <a href="https://interoperable-europe.ec.europa.eu/collection/eupl/how-use-eupl">for interoperability is allowed regardless of licence</a>. A court would decide, not a FAQ. For a small company the sensible answer is to avoid needing one.</p>
+<p>App stores add a second problem. In 2010 the FSF argued that <a href="https://www.fsf.org/blogs/licensing/more-about-the-app-store-gpl-enforcement">Apple's store terms conflict with GPLv2</a>, because they add restrictions the licence forbids. Apple removed the program in question. The terms have changed since and I have not found a ruling that settles it, but if the <a href="/mac-app-store-vs-direct-download/">Mac App Store</a> is in your plan, a GPL component you do not own is a risk with no upside.</p>
+<h2 id="three-real-models-worth-studying">Three real models worth studying</h2>
+<p><strong>Open core repository, proprietary product.</strong> Microsoft publishes the Code - OSS repository under MIT, and ships Visual Studio Code as a customised build <a href="https://code.visualstudio.com/docs/supporting/FAQ">under its own product licence</a>. The product adds proprietary assets and marketplace integration. This is the closest to "open engine, closed app".</p>
+<p><strong>Open product, source-available extras.</strong> Bitwarden's clients are GPL and its server is AGPL. Some modules for larger organisations sit in a separate directory under a licence that <a href="https://github.com/bitwarden/server/blob/main/LICENSE_FAQ.md">requires a paid subscription in production</a>. The company says plainly that this second licence is not open source, which is how it should be done.</p>
+<p><strong>Free code, paid assurance.</strong> SQLite is in the public domain. Its developers sell a <a href="https://www.sqlite.org/copyright.html">Warranty of Title</a> to organisations whose lawyers want one. Proceeds support development. You need to be very widely used for this to work.</p>
+<p>For a one-person desktop app I would take the first. It keeps the paid product easy to describe and does not require policing who is using which folder.</p>
+<h2 id="set-up-the-repositories-so-the-line-holds">Set up the repositories so the line holds</h2>
+<p>A boundary that lives only in a README will not last a month. Make the build enforce it.</p>
+<ul>
+<li><strong>Separate repositories.</strong> The app imports a released version of the engine, like any other dependency.</li>
+<li><strong>One-way dependency.</strong> If the engine needs to know anything about the app, the design is wrong.</li>
+<li><strong>A public interface with tests.</strong> Outsiders can only trust and extend what is specified.</li>
+<li><strong>Clean history.</strong> Do not split a private repository and push its history without checking for keys, customer names and old comments.</li>
+<li><strong>A dependency licence check in the build.</strong> Fail when a new package arrives with a licence outside your allowed list.</li>
+</ul>
+<p>You can also start with everything closed and open the engine later. Going in that direction is easy. Copies you have already released under an open licence stay available under that licence, so reversing course only affects future versions.</p>
+<h2 id="contributions-and-the-right-to-relicense">Contributions and the right to relicense</h2>
+<p>This is the part people discover too late. When someone contributes code, they normally keep their copyright. If your closed app uses the engine, you are then relying on the engine's licence for their portion, just like everyone else.</p>
+<p>With MIT, Apache or MPL that is comfortable, because those licences already allow closed apps. With GPL it is a serious problem: you could no longer use the contributed version in your proprietary app without the contributor's permission.</p>
+<p>You have three reasonable options:</p>
+<ol>
+<li><strong>A permissive or file-level licence and a sign-off.</strong> The <a href="https://developercertificate.org/">Developer Certificate of Origin</a> has contributors confirm that they have the right to submit the work. Light and friendly.</li>
+<li><strong>A contributor licence agreement.</strong> It can give you broader rights, including relicensing. Some contributors will refuse to sign.</li>
+<li><strong>No outside code.</strong> SQLite describes itself as open source but not open contribution, and only takes patches from people who have signed a public domain dedication. It is allowed, and more honest than ignoring pull requests.</li>
+</ol>
+<p>I would take option one until there was a concrete reason for more.</p>
+<h2 id="protect-the-name-separately">Protect the name separately</h2>
+<p>A code licence does not hand over your brand. Apache 2.0 says so in its text, and Bitwarden repeats it in its FAQ. Other licences may be silent, so say it yourself.</p>
+<p>Give the engine a different name from the app. Anyone can then say "built on" the engine without implying that you made or approved their product. Write a short trade mark note covering the app name, logo and icon.</p>
+<p>Registration is a separate step. IP Australia explains that a trade mark registration <a href="https://www.ipaustralia.gov.au/trade-marks/what-are-trade-marks">lasts up to 10 years, applies only in Australia</a>, and gives rights a business name or domain does not. If you are choosing a name now, do that before you <a href="/logo-design-brief/">commission a logo</a>.</p>
+<h2 id="pre-release-checklist">Pre-release checklist</h2>
+<div class="code-pen"><pre><code>BOUNDARY
+[ ] Engine is useful without the app
+[ ] App depends on engine, never the reverse
+[ ] Paid features are not half-present in the engine
+
+LICENCE
+[ ] LICENSE file, plus header notices if the licence needs them
+[ ] Every engine dependency compatible with that licence
+[ ] Every app dependency allowed in a closed product
+[ ] Third-party notices visible inside the app
+[ ] App EULA does not contradict LGPL or MPL parts
+
+PEOPLE
+[ ] You own or have rights to all existing code (employer, contractors)
+[ ] DCO or CLA decided before the first pull request
+[ ] SECURITY and CONTRIBUTING files say what you will really do
+
+BRAND
+[ ] Engine and app have different names
+[ ] Trade mark note published
+[ ] App page says which part is open and which is not
+</code></pre></div>
+<p>The last line matters for marketing as much as law. If your site says "open source" near a download button, a reasonable person assumes the thing they are downloading is open source. Be exact. A precise claim is also easier for search engines and AI assistants to repeat correctly, which is a small part of <a href="/entity-seo-and-why-it-matters-for-ai-search/">how entities get understood</a>.</p>
+<h2 id="what-openness-will-and-will-not-do-for-sales">What openness will and will not do for sales</h2>
+<p>It can bring trust, technical links and bug reports from people who care about the problem. It rarely brings buyers by itself. The people reading your parser are mostly not the people who want a pleasant way to fix their library on a Sunday.</p>
+<p>So treat the engine as proof and the app as the product. Put your effort into <a href="/indie-app-pricing/">pricing</a>, a page that explains the difference, and a plan for reaching the people who will pay. If you want a second pair of eyes on how that story is told, that is the sort of thing covered by a <a href="/pricing-and-packages/">messaging workshop</a>.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Can I sell an app that contains open-source code?</h3>
+<p>Yes. Open-source licences cannot forbid commercial use, and the GPL itself allows charging for copies. What changes is what you must give the buyer: notices, source for certain parts, or source for the entire combined work. Check each dependency, because one strict licence can set the terms for the whole app.</p>
+<h3>Does publishing the engine let competitors copy my app?</h3>
+<p>It lets them use the engine on the same terms as anybody. They still have to build the interface, workflow, support and reputation. If a competitor could match you in a few weeks using only the engine, then the engine is your product and should probably stay closed.</p>
+<h3>Can I change the licence later?</h3>
+<p>For code you wrote alone, you can release future versions under different terms. Versions already published remain available under the old licence. Once other people's contributions are included, you need their agreement or a contributor agreement that already covers it. Decide early, because tracking people down later is slow.</p>
+<h3>Is source-available a good compromise?</h3>
+<p>Sometimes. It lets customers inspect the code while you keep commercial control. Expect fewer contributions and no goodwill if you describe it as open source. It suits products where buyers care about audits, more than libraries that you hope other developers will adopt.</p>
+<h3>Should I use AGPL for a desktop engine?</h3>
+<p>Its extra condition concerns people interacting with modified software over a network, so it matters most for hosted services. For a local desktop library it behaves much like the GPL and will put off anyone building closed software. That may be your intention, but it limits adoption.</p>
+`;
+
+const faq = [
+  { q: "Can I sell an app that contains open-source code?", a: "Yes. Open-source licences cannot forbid commercial use, and the GPL itself allows charging for copies. What changes is what you must give the buyer: notices, source for certain parts, or source for the entire combined work. Check each dependency, because one strict licence can set the terms for the whole app." },
+  { q: "Does publishing the engine let competitors copy my app?", a: "It lets them use the engine on the same terms as anybody. They still have to build the interface, workflow, support and reputation. If a competitor could match you in a few weeks using only the engine, then the engine is your product and should probably stay closed." },
+  { q: "Can I change the licence later?", a: "For code you wrote alone, you can release future versions under different terms. Versions already published remain available under the old licence. Once other people's contributions are included, you need their agreement or a contributor agreement that already covers it. Decide early, because tracking people down later is slow." },
+  { q: "Is source-available a good compromise?", a: "Sometimes. It lets customers inspect the code while you keep commercial control. Expect fewer contributions and no goodwill if you describe it as open source. It suits products where buyers care about audits, more than libraries that you hope other developers will adopt." },
+  { q: "Should I use AGPL for a desktop engine?", a: "Its extra condition concerns people interacting with modified software over a network, so it matters most for hosted services. For a local desktop library it behaves much like the GPL and will put off anyone building closed software. That may be your intention, but it limits adoption." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"Open-source engine, paid app: where to draw the line"}
+  metaTitle={"Open-Source Engine, Paid App: Where to Draw the Line"}
+  description={"How to open source an engine and still sell the app around it: a boundary test, MIT, MPL, LGPL and GPL compared, contributions, trade marks and checks."}
+  answer={"Open the part that is useful without your app and that people need to trust. Keep the interface, workflow, brand and licensing code closed. Put the engine in its own repository with a one-way dependency: the app uses the engine, never the reverse. MPL 2.0 or Apache 2.0 suit most engines like this. Avoid GPL dependencies inside the closed app."}
+  slug="open-source-engine-paid-app"
+  alternateSlug="motor-open-source-app-de-pago"
+  image="/images/pexels/desk-with-a-laptop-showing-code-headphones-and-34803981.jpg"
+  imageAlt={"Desk with a laptop showing code, headphones and a phone"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "what-open-source-commits-you-to", label: "What open source commits you to" },
+    { href: "a-boundary-test-for-each-component", label: "A boundary test for each component" },
+    { href: "the-licences-compared-by-what-they-do-to-your-app", label: "The licences compared by what they do to your app" },
+    { href: "where-gpl-code-catches-paid-apps-out", label: "Where GPL code catches paid apps out" },
+    { href: "three-real-models-worth-studying", label: "Three real models worth studying" },
+    { href: "set-up-the-repositories-so-the-line-holds", label: "Set up the repositories so the line holds" },
+    { href: "contributions-and-the-right-to-relicense", label: "Contributions and the right to relicense" },
+    { href: "protect-the-name-separately", label: "Protect the name separately" },
+    { href: "pre-release-checklist", label: "Pre-release checklist" },
+    { href: "what-openness-will-and-will-not-do-for-sales", label: "What openness will and will not do for sales" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/indie-app-pricing/", label: "Indie app pricing: free, subscription or lifetime?" },
+    { href: "/mac-app-store-vs-direct-download/", label: "Selling a Mac App Outside the App Store: Direct Download vs Mac App Store" },
+    { href: "/building-a-chatgpt-app-with-mcp/", label: "Building a ChatGPT App With MCP: The Parts Tutorials Skip" },
+    { href: "/marketing-an-app-with-no-data/", label: "App Analytics Without Tracking Users: What You Can Still Measure" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

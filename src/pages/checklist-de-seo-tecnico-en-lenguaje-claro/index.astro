@@ -11,7 +11,7 @@ const pageContent = `<!--  SCHEMA  -->
     "headline": "Checklist de SEO Técnico en Lenguaje Claro: Velocidad, Indexación y Salud del Sitio",
     "description": "Un checklist de SEO técnico práctico para 2026 que cubre Core Web Vitals, control de rastreo e indexación, y salud del sitio web. Escrito en lenguaje claro para fundadores y marketers que necesitan gestionar el SEO técnico sin depender de un desarrollador.",
     "datePublished": "2025-11-01",
-    "dateModified": "2026-04-05",
+    "dateModified": "2026-12-22",
     "inLanguage": "es-ES",
     "author": {
       "@type": "Person",
@@ -79,14 +79,13 @@ const pageContent = `<!--  SCHEMA  -->
 ]
 </script>
 
-_____________________________________________________
 
 <div class="service-ctm blog-ctm">
   <div class="service-ctm__body">
 
     <!--  BYLINE  -->
     <p style="font-size: 13px; color: #888; margin: 0 0 12px; letter-spacing: 0.02em;">
-Por <strong>Mitch Chadban</strong> — Estratega SEO y Marketing, España  |  <time datetime=\"2026-04-05\">Actualizado abril de 2026</time>
+Por <strong><a href="/acerca-de/">Mitch Chadban</a></strong> | Estrategia SEO y marketing | <time datetime="2026-12-22">Actualizado el 22 de diciembre de 2026</time>
     </p>
 
   <h1>Checklist de SEO Técnico en Lenguaje Claro: Velocidad, Indexación y Salud del Sitio</h1>
@@ -103,24 +102,20 @@ Por <strong>Mitch Chadban</strong> — Estratega SEO y Marketing, España  |  <t
     <li>Salud del sitio (errores, duplicación, higiene técnica)</li>
   </ol>
 
-  <details class="blog-menu" open="">
-  <summary class="blog-menu__header">
-    <span class="blog-menu__title">En esta página</span>
-    <span aria-hidden="true" class="blog-menu__toggle"></span>
-  </summary>
+  <details class="blog-menu" open>
+      <summary class="blog-menu__header"><span class="blog-menu__title">En esta página</span><span aria-hidden="true" class="blog-menu__toggle"></span></summary>
+      <div class="blog-menu__body">
+        <a class="blog-menu__item" href="#triage">El diagnóstico de 10 minutos: qué comprobar primero</a>
+        <a class="blog-menu__item" href="#speed">Parte 1 — Checklist de velocidad</a>
+        <a class="blog-menu__item" href="#indexing">Parte 2 — Checklist de indexación</a>
+        <a class="blog-menu__item" href="#site-health">Parte 3 — Checklist de salud del sitio</a>
+        <a class="blog-menu__item" href="#founder-audit">La auditoría «versión fundador» (30 minutos)</a>
+        <a class="blog-menu__item" href="#que-arreglar-primero">Qué arreglar primero</a>
+        <a class="blog-menu__item" href="#faq">FAQ: Checklist de SEO técnico</a>
+      </div>
+    </details>
 
-  <div class="blog-menu__body">
-    <a class="blog-menu__item" href="#triage" onclick="location.hash='triage'; return false;">El diagnóstico de 10 minutos: qué comprobar primero</a>
-    <a class="blog-menu__item" href="#speed" onclick="location.hash='speed'; return false;">Parte 1 — Checklist de velocidad</a>
-    <a class="blog-menu__item" href="#indexing" onclick="location.hash='indexing'; return false;">Parte 2 — Checklist de indexación</a>
-    <a class="blog-menu__item" href="#site-health" onclick="location.hash='site-health'; return false;">Parte 3 — Checklist de salud del sitio</a>
-    <a class="blog-menu__item" href="#run-this" onclick="location.hash='run-this'; return false;">Puedo hacer esto por ti</a>
-    <a class="blog-menu__item" href="#founder-audit" onclick="location.hash='founder-audit'; return false;">La auditoría «versión fundador» (30 minutos)</a>
-    <a class="blog-menu__item" href="#faq" onclick="location.hash='faq'; return false;">FAQ: Checklist de SEO técnico</a>
-  </div>
-</details>
-
-<h2 id="triage">El diagnóstico de 10 minutos: qué comprobar primero</h2>
+    <h2 id="triage">El diagnóstico de 10 minutos: qué comprobar primero</h2>
 
   <p>Si tienes poco tiempo, hazlo en este orden:</p>
 
@@ -137,122 +132,73 @@ Por <strong>Mitch Chadban</strong> — Estratega SEO y Marketing, España  |  <t
 
   <div class="img-full-ctm">
     <div class="img-full-ctm">
-      <img class="zoomable" src="/images/10-minute-triage--Triage-Clipboard-Panic.jpg" alt="Foto cómica sobre el checklist de diagnóstico técnico SEO" loading="lazy" decoding="async" width="1536" height="1024">
+      <img class="zoomable" src="/images/pexels/handwritten-to-do-list-on-a-clipboard-8580716.jpg" alt="Lista de tareas escrita a mano en un portapapeles" loading="lazy" decoding="async" width="1200" height="800">
     </div>
   </div>
 
   <h2 id="speed">Parte 1 — Checklist de velocidad</h2>
 
-  <p>Los objetivos de Core Web Vitals de Google siguen siendo los puntos de referencia de rendimiento más claros:</p>
+    <p>Google mide la experiencia de carga con tres métricas. Los <a href="https://web.dev/articles/vitals?hl=es">umbrales recomendados</a> se evalúan en el percentil 75, por separado en móvil y escritorio. Dicho de otra forma, al menos tres de cada cuatro visitas deberían cumplirlos.</p>
+    <div class="table-scroll" style="overflow-x:auto"><table class="table-ctm"><thead><tr><th>Métrica</th><th>Qué nota el usuario</th><th>Objetivo</th></tr></thead><tbody>
+    <tr><td>LCP</td><td>Cuánto tarda en verse el contenido principal</td><td>2,5 segundos o menos</td></tr>
+    <tr><td>INP</td><td>Cuánto tarda la página en reaccionar</td><td>200 milisegundos o menos</td></tr>
+    <tr><td>CLS</td><td>Si los elementos se mueven mientras carga</td><td>0,1 o menos</td></tr></tbody></table></div>
+    <h3>1. Mira primero los datos reales</h3>
+    <p>Abre Core Web Vitals en Search Console. Agrupa páginas parecidas, así que un fallo suele señalar una plantilla. PageSpeed Insights sirve después para encontrar la causa.</p>
+    <h3>2. Prueba tus páginas de negocio</h3>
+    <p>Analiza portada, servicio, precios, contacto y una guía. Una portada rápida no compensa un formulario lento.</p>
+    <h3>3. Reduce lo que más pesa</h3>
+    <p>Convierte imágenes grandes a WebP o AVIF y sírvelas al tamaño en que se muestran. No apliques carga diferida a la imagen principal, porque puede retrasar el LCP. Elimina scripts que nadie usa.</p>
+    <h3>4. Evita saltos visuales</h3>
+    <p>Define ancho y alto de imágenes, vídeos y anuncios. Reserva espacio para los avisos en lugar de empujar el contenido.</p>
+    <h3>5. No persigas el 100</h3>
+    <p>Una puntuación de laboratorio no es un objetivo comercial. Si los datos reales son buenos, dedica el tiempo a indexación o contenido.</p>
 
-  <ul>
-    <li>LCP (carga): ≤ 2,5 s</li>
-    <li>INP (interactividad): &lt; 200 ms</li>
-    <li>CLS (estabilidad visual): &lt; 0,1</li>
-  </ul>
+    <h2 id="indexing">Parte 2 — Checklist de indexación</h2>
 
-  <p>El INP sustituyó al FID como métrica de respuesta.</p>
-
-  <h3>Checklist de velocidad (sin necesidad de ser técnico)</h3>
-
-  <p><strong>1) Comprueba los Core Web Vitals en Search Console</strong></p>
-  <p>Aquí encontrarás datos de rendimiento reales de tus usuarios.</p>
-
-  <p><strong>2) Ejecuta PageSpeed Insights en tus 5 páginas más importantes</strong></p>
-  <p>Busca problemas con el elemento LCP, scripts que bloquean el renderizado y fuentes pesadas.</p>
-
-  <p><strong>3) Corrige las 3 grandes causas de sitios lentos</strong></p>
-
-  <ul>
-    <li>Imágenes demasiado grandes (especialmente banners de cabecera)</li>
-    <li>Demasiados scripts de seguimiento</li>
-    <li>Hosting barato o servidores sobrecargados</li>
-  </ul>
-
-  <p><strong>4) Elimina el desplazamiento de diseño (CLS)</strong></p>
-
-  <ul>
-    <li>Define las dimensiones de imágenes y vídeos</li>
-    <li>Evita insertar banners encima del contenido</li>
-    <li>Carga las fuentes correctamente (o usa fuentes del sistema)</li>
-  </ul>
-
-  <p><strong>5) No optimices a ciegas</strong></p>
-  <p>La velocidad se mide página a página. Tu página de precios importa tanto como la portada.</p>
-
-  <h2 id="indexing">Parte 2 — Checklist de indexación</h2>
-
-  <p>Los problemas de indexación suelen ser autoinfligidos:</p>
-
-  <ul>
-    <li>robots.txt bloqueando áreas clave</li>
-    <li>noindex aplicado por error</li>
-    <li>enlazado interno débil</li>
-    <li>etiquetas canonical desordenadas</li>
-    <li>redirecciones rotas</li>
-  </ul>
-
-  <h3>Checklist de indexación</h3>
-
-  <p><strong>6) Confirma que no estás bloqueando a Googlebot (robots.txt)</strong></p>
-
-  <p><strong>7) Usa noindex correctamente</strong></p>
-  <p>El robots.txt no es la forma adecuada de impedir la indexación.</p>
-
-  <p><strong>8) Envía un sitemap</strong></p>
-  <p>Un sitemap ayuda al descubrimiento, pero no garantiza la indexación.</p>
-
-  <p><strong>9) Usa la Inspección de URL en Search Console</strong></p>
-
-  <p><strong>10) Enlaza internamente las páginas importantes</strong></p>
-
-  <p><strong>11) Controla las versiones duplicadas</strong></p>
-
-  <ul>
-    <li>/ e /index</li>
-    <li>http vs https</li>
-    <li>www vs sin www</li>
-    <li>versiones con parámetros UTM</li>
-    <li>archivos de categoría/etiqueta duplicados</li>
-  </ul>
-
-  <p><strong>12) Usa redirecciones 301 correctas al mover URLs</strong></p>
-
-  <div class="img-full-ctm">
+    <p>Rastrear, indexar y posicionar son pasos distintos. Google puede visitar una página y decidir no guardarla. También puede indexarla y no mostrarla para la búsqueda que te interesa.</p>
     <div class="img-full-ctm">
-      <img class="zoomable" src="/images/Indexing--Canonical-Doppelganger.jpg" alt="Foto cómica sobre contenido duplicado y etiquetas canonical" loading="lazy" decoding="async" width="1536" height="1024">
-    </div>
-  </div>
-
-  <h2 id="site-health">Parte 3 — Checklist de salud del sitio</h2>
-
-  <h3>Checklist de salud del sitio</h3>
-
-  <p><strong>13) Corrige los 404 que reciben tráfico o enlaces</strong></p>
-
-  <p><strong>14) Limpia las cadenas de redirecciones</strong></p>
-
-  <p><strong>15) Asegura la consistencia HTTPS</strong></p>
-
-  <p><strong>16) Prioriza la usabilidad en móvil</strong></p>
-
-  <p><strong>17) No indexes páginas delgadas o de utilidad</strong></p>
-
-  <ul>
-    <li>páginas de resultados de búsqueda interna</li>
-    <li>entornos de staging o desarrollo</li>
-    <li>combinaciones de filtros que generan miles de URLs</li>
-  </ul>
-
-  <p><strong>18) Usa los datos estructurados correctamente</strong></p>
-
-  <div class="img-full-ctm">
     <div class="img-full-ctm">
-      <img class="zoomable" src="/images/Speed--Oversized-Hero-Image-Weightlifting.jpg" alt="Foto cómica sobre imágenes demasiado pesadas que ralentizan los sitios web" loading="lazy" decoding="async" width="1536" height="1024">
+    <img class="zoomable" src="/images/pexels/identical-sheets-of-white-paper-stacked-in-20062955.jpg" alt="Hojas de papel idénticas apiladas en capas" loading="lazy" decoding="async" width="1200" height="800">
     </div>
-  </div>
+    </div>
+    <h3>6. Revisa robots.txt</h3>
+    <p>Comprueba que no bloquea servicios, imágenes o archivos necesarios para mostrar la página. Una sola línea <code>Disallow: /</code> heredada del entorno de pruebas puede dejar fuera todo el sitio.</p>
+    <h3>7. No confundas robots.txt con noindex</h3>
+    <p>Robots controla el rastreo. <code>noindex</code> pide que una página no aparezca. Si bloqueas la página, <a href="https://developers.google.com/search/docs/crawling-indexing/block-indexing?hl=es">Google no puede leer la etiqueta noindex</a> y la URL aún puede aparecer si otros la enlazan.</p>
+    <h3>8. Envía un sitemap limpio</h3>
+    <p>Incluye URL canónicas que respondan con 200 y quieras indexar. Comprueba en Search Console la fecha de lectura y las páginas descubiertas. Enviarlo ayuda al descubrimiento, no garantiza la indexación.</p>
+    <h3>9. Inspecciona las páginas importantes</h3>
+    <p>Mira estado, último rastreo y canonical elegida por Google. Compara el último rastreo con la fecha de tu cambio. Si Google aún no ha vuelto, no está evaluando la versión nueva.</p>
+    <h3>10. Enlaza lo que importa</h3>
+    <p>Una página que solo existe en el sitemap parece secundaria. Añade enlaces descriptivos desde contenido relacionado.</p>
+    <h3>11. Unifica duplicados</h3>
+    <p>Prueba http, https, www, sin www y la barra final. Todas las variantes deben llegar a una sola versión. Los parámetros de campaña deben mantener la canonical limpia.</p>
+    <h3>12. Redirige con sentido</h3>
+    <p>Cuando una página cambia de dirección, usa una redirección permanente hacia su equivalente. Enviar todas las URL antiguas a la portada no conserva la intención.</p>
 
-  <h2 id="run-this">Puedo hacer esto por ti</h2>
+    <h2 id="site-health">Parte 3 — Checklist de salud del sitio</h2>
+
+    <p>Estos problemas suelen acumularse sin que nadie los note. Revísalos cada trimestre y después de una migración.</p>
+    <div class="img-full-ctm">
+    <div class="img-full-ctm">
+    <img class="zoomable" src="/images/pexels/close-up-of-a-server-rack-with-17489156.jpg" alt="Primer plano de un servidor con luces azules" loading="lazy" decoding="async" width="1200" height="800">
+    </div>
+    </div>
+    <h3>13. Prioriza los 404 útiles</h3>
+    <p>No todos los 404 son errores. Corrige los que reciben visitas, enlaces externos o enlaces internos. Una página retirada sin sustituto puede seguir devolviendo 404.</p>
+    <h3>14. Elimina cadenas</h3>
+    <p>Si A lleva a B y B lleva a C, enlaza directamente a C y actualiza la redirección. Cada salto añade espera y otro punto de fallo.</p>
+    <h3>15. Revisa HTTPS</h3>
+    <p>Comprueba certificado, redirección desde http y recursos inseguros. El navegador puede bloquear una imagen o un formulario aunque la página parezca correcta.</p>
+    <h3>16. Usa la web desde un móvil real</h3>
+    <p>Abre el menú, rellena el formulario y pulsa el teléfono. Hazlo con datos móviles, no con el wifi de la oficina.</p>
+    <h3>17. Controla páginas sin valor de búsqueda</h3>
+    <p>Los resultados internos, entornos de prueba y combinaciones infinitas de filtros no deberían competir con tus servicios. Los entornos privados necesitan contraseña, no solo <code>noindex</code>.</p>
+    <h3>18. Valida los datos estructurados</h3>
+    <p>Marca solo información visible y correcta. El código puede ser válido y aun así describir algo falso.</p>
+
+    <h2 id="run-this">Puedo hacer esto por ti</h2>
 
   <p>Si prefieres no gestionarlo tú mismo, puedo ejecutar este checklist de SEO técnico para tu sitio e identificar los bloqueos y priorizar las correcciones.</p>
 
@@ -269,13 +215,24 @@ Por <strong>Mitch Chadban</strong> — Estratega SEO y Marketing, España  |  <t
     <li>Ejecuta la Inspección de URL en una página clave con bajo rendimiento</li>
   </ol>
 
-  <h2 id="faq">FAQ: Checklist de SEO técnico</h2>
+  <h2 id="que-arreglar-primero">Qué arreglar primero</h2>
+
+    <p>Usa el efecto sobre el negocio, no el color rojo de la herramienta.</p>
+    <div class="table-scroll" style="overflow-x:auto"><table class="table-ctm"><thead><tr><th>Prioridad</th><th>Ejemplo</th><th>Motivo</th></tr></thead><tbody>
+    <tr><td>Hoy</td><td>Servicio principal con noindex</td><td>No puede aparecer en Google</td></tr>
+    <tr><td>Hoy</td><td>Formulario roto en móvil</td><td>Estás perdiendo consultas</td></tr>
+    <tr><td>Esta semana</td><td>Canonical incorrecta en una plantilla</td><td>Afecta a muchas páginas</td></tr>
+    <tr><td>Este mes</td><td>LCP lento en páginas de servicio</td><td>Empeora visitas valiosas</td></tr>
+    <tr><td>Después</td><td>Descripción larga en una política legal</td><td>Impacto mínimo</td></tr></tbody></table></div>
+    <p>Después de cada cambio, comprueba la página en directo y anota la fecha. Un despliegue correcto no demuestra que Google haya vuelto a rastrearla. Para ordenar problemas técnicos junto con contenido e intención, usa la <a href="/checklist-de-auditoria-seo-para-empresas-en-espana/">auditoría SEO completa</a>.</p>
+
+    <h2 id="faq">FAQ: Checklist de SEO técnico</h2>
 
   <h3>¿Qué es un checklist de SEO técnico?</h3>
-  <p>Un conjunto de comprobaciones que garantizan que tu sitio puede rastrearse, indexarse y cargarse con rapidez.</p>
+  <p>Una lista ordenada de comprobaciones para detectar qué impide que tus páginas se rastreen, se indexen o carguen bien. Reduce errores, pero no garantiza posiciones.</p>
 
   <h3>¿Qué objetivos de Core Web Vitals debo alcanzar?</h3>
-  <p>LCP ≤ 2,5 s, INP &lt; 200 ms, CLS &lt; 0,1.</p>
+  <p>LCP de 2,5 segundos o menos, INP de 200 milisegundos o menos y CLS de 0,1 o menos en el percentil 75 de las visitas.</p>
 
   <h3>¿Por qué mis páginas no se están indexando?</h3>
   <p>Causas habituales: bloqueos en robots.txt, etiquetas noindex, enlaces internos insuficientes o retrasos en el descubrimiento.</p>
@@ -286,7 +243,7 @@ Por <strong>Mitch Chadban</strong> — Estratega SEO y Marketing, España  |  <t
   <h3>¿Qué hago si he cambiado las URLs?</h3>
   <p>Usa redirecciones 301 en el servidor basadas en un mapeo de URLs.</p>
 
-  <h2>Puedo hacer esto por ti</h2>
+  <h2 id="puedo-hacer-esto-por-ti">Puedo hacer esto por ti</h2>
 
   <a href="mailto:mitch.chadban@hotmail.com"><div class="custom-btn"><b>Contáctame</b><br /></div></a>
 
@@ -294,7 +251,7 @@ Por <strong>Mitch Chadban</strong> — Estratega SEO y Marketing, España  |  <t
 
   <div class="img-full-ctm">
     <div class="img-full-ctm">
-      <img class="zoomable" src="/images/CTA--Technical-SEO-Mechanic-Workshop.jpg" alt="Foto cómica sobre un servicio de auditoría de SEO técnico" loading="lazy" decoding="async" width="1536" height="1024">
+      <img class="zoomable" src="/images/pexels/mechanic-s-hands-working-on-an-engine-29181490.jpg" alt="Manos de un mecánico que trabaja en un motor" loading="lazy" decoding="async" width="1200" height="800">
     </div>
   </div>
 
@@ -332,7 +289,10 @@ Por <strong>Mitch Chadban</strong> — Estratega SEO y Marketing, España  |  <t
           De Tráfico a Demos: Un Embudo Práctico para SaaS B2B
         </a>
       </li>
-    </ul>
+      <li class="further-reading-ctm__item"><a class="further-reading-ctm__link" href="/migrar-cargo-a-astro/">Cómo pasar una web de Cargo.site a Astro sin romper las URL</a></li>
+        <li class="further-reading-ctm__item"><a class="further-reading-ctm__link" href="/revisar-seo-codigo-ia-antes-de-publicar/">Cómo revisar el SEO del código hecho con IA antes de publicarlo</a></li>
+        <li class="further-reading-ctm__item"><a class="further-reading-ctm__link" href="/rebranding-sin-perder-seo/">Rebranding sin perder SEO: cómo cambiar de nombre y dominio</a></li>
+      </ul>
   </div>
 
   </div>

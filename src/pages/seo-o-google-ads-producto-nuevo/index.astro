@@ -1,0 +1,168 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Antes de elegir canal, haz una cuenta: cuánto te queda limpio de cada venta y cuántos clics necesitas para conseguirla. Con ese número, la discusión entre SEO y anuncios suele resolverse sola.</p>
+<p>Muchos lanzamientos lo hacen al revés. Contratan una campaña porque "hay que tener visibilidad", o encargan veinte artículos porque "el SEO es gratis". Ninguna de las dos frases dice si alguien va a comprar.</p>
+`;
+
+const body = String.raw`
+<h2 id="primero-el-cpc-maximo-que-te-puedes-permitir">Primero, el CPC máximo que te puedes permitir</h2>
+<p>La fórmula es sencilla:</p>
+<p><strong>CPC máximo = margen por venta x porcentaje de clics que compran</strong></p>
+<p>En España hay un detalle que infla muchas previsiones: si vendes a particulares, el precio que anuncias lleva IVA, y ese dinero no es tuyo. El <a href="https://sede.agenciatributaria.gob.es/Sede/iva/calculo-iva-repercutido-clientes/tipos-impositivos-iva.html">tipo general es del 21 %</a>.</p>
+<p>Ejemplo ilustrativo con un producto digital de 49 €, IVA incluido:</p>
+<ul>
+<li>Precio sin IVA: 49 / 1,21 = 40,50 €.</li>
+<li>Menos 2 € de comisión de cobro (supuesto): quedan 38,50 €.</li>
+<li>Si compran 3 de cada 100 visitas: 38,50 x 0,03 = <strong>1,15 € de CPC máximo</strong>.</li>
+<li>Si compra 1 de cada 100: <strong>0,38 €</strong>.</li>
+</ul>
+<p>Con un servicio de 900 € sin IVA y un margen de 500 €, el mismo 3 % te permitiría pagar hasta 15 € por clic. Es la misma campaña y el mismo Google, pero un negocio totalmente distinto.</p>
+<p>Para saber cuánto cuestan tus palabras, usa el <a href="https://support.google.com/google-ads/answer/7337243">Planificador de palabras clave</a> filtrando por España y por idioma. Te pedirá completar la cuenta y añadir datos de facturación.</p>
+<p>No te fíes de las tablas de "CPC medio en España" que circulan sin método. Busqué una fuente pública sólida y no la encontré. La referencia mejor documentada que he visto es la de <a href="https://www.wordstream.com/blog/2025-google-ads-benchmarks">WordStream, con 16.446 campañas de Estados Unidos</a>: 5,26 dólares por clic. Sirve para recordar que un clic puede ser caro, y para poco más.</p>
+<h2 id="que-te-ensena-cada-canal-y-cuando">Qué te enseña cada canal, y cuándo</h2>
+<p>Google Ads responde a una pregunta comercial: ¿esta persona, que ha escrito esta frase, compra a este precio? Puedes tener una respuesta en unas semanas.</p>
+<p>El SEO responde a otra: ¿merece esta página aparecer aquí? La respuesta tarda más y llega con ruido. La <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">guía de iniciación de Google</a> habla de plazos que van desde unas horas hasta varios meses para que un cambio se note.</p>
+<p>Ahrefs publicó en 2025 un <a href="https://ahrefs.com/blog/how-long-does-it-take-to-rank/">estudio sobre dos millones de páginas en inglés</a>. Solo el 6,11 % llegó al top 10 en su primer año. De las que lo consiguieron, cerca del 41 % lo hizo en el primer mes.</p>
+<p>Las dos cifras juntas dicen algo útil: hay búsquedas abiertas a una web nueva y muchas otras cerradas. No hay datos equivalentes para el español, así que tómalo como orientación. Es razonable pensar que en búsquedas específicas en castellano habrá menos competencia que en inglés, pero compruébalo mirando los resultados reales, no lo des por hecho.</p>
+<h2 id="elige-segun-tu-caso">Elige según tu caso</h2>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Tu producto</th>
+<th>Empieza por</th>
+<th>Presupuesto inicial orientativo</th>
+<th>Señal para cambiar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Servicio o B2B con ventas de cientos de euros</td>
+<td>Google Ads en concordancia exacta</td>
+<td>70 % anuncios, 30 % páginas</td>
+<td>Los clics son buenos, pero el coste por venta supera el margen</td>
+</tr>
+<tr>
+<td>App o producto digital de menos de 50 €</td>
+<td>SEO de búsquedas concretas</td>
+<td>80 % páginas, 20 % prueba de anuncios</td>
+<td>Una búsqueda vende por debajo del CPC máximo</td>
+</tr>
+<tr>
+<td>Tienda con campaña de temporada</td>
+<td>Google Ads con fechas cerradas</td>
+<td>80 % anuncios hasta la fecha</td>
+<td>Pasa la temporada</td>
+</tr>
+<tr>
+<td>Categoría que nadie conoce</td>
+<td>Contacto directo y comunidades</td>
+<td>0 € en anuncios de búsqueda</td>
+<td>Empiezan a buscarte por nombre o por problema</td>
+</tr>
+<tr>
+<td>Negocio local</td>
+<td>Ficha de empresa y página de servicio</td>
+<td>Anuncios limitados a tu zona</td>
+<td>Ya apareces de forma estable en el mapa</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los porcentajes son mi criterio, no un estándar del sector. Si estás en la cuarta fila, te interesa más leer sobre <a href="/seo-producto-que-nadie-busca/">SEO para un producto que nadie busca</a> que abrir una cuenta de Google Ads.</p>
+<h2 id="tres-repartos-posibles-con-1-500">Tres repartos posibles con 1.500 €</h2>
+<p>Son escenarios ilustrativos. Uso como referencia mis <a href="/precios-y-paquetes/">tarifas publicadas</a>: un plan de crecimiento de 90 días cuesta 595 € y el SEO de intención de compra parte de 1.500 €.</p>
+<p><strong>A. Quieres saber si se vende.</strong> 600 € en anuncios durante cuatro semanas, 600 € en una página de venta clara y 300 € de reserva. Es la que yo elegiría si el margen aguanta el clic, porque terminas el mes sabiendo algo.</p>
+<p><strong>B. Sabes que se vende, pero el clic no te sale a cuenta.</strong> Los 1.500 € van a páginas para búsquedas con intención de compra. Con el margen de 38,50 € del ejemplo, necesitas 39 ventas para recuperarlos. Al 3 %, son 1.300 visitas con intención de comprar.</p>
+<p><strong>C. No sabes si resuelve un problema real.</strong> Gasta casi nada. Habla con quince posibles compradores, haz una prueba manual y guarda el dinero. Tienes el proceso en <a href="/validar-idea-de-software/">cómo validar una idea de software</a>.</p>
+<p>En el escenario B, si las páginas llegaran a 130 visitas útiles al mes, tardarías diez meses en recuperar la inversión, contados desde que hay tráfico. Puede tardar más o no llegar nunca. Por eso no pondría ahí el dinero del alquiler.</p>
+<div class="img-full-ctm"><img src="/images/pexels/hand-typing-on-a-laptop-in-an-office-36985767.jpg" alt="Mano escribiendo en un portátil en una oficina" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="como-montar-la-prueba-de-google-ads-sin-regalar-dinero">Cómo montar la prueba de Google Ads sin regalar dinero</h2>
+<p>Esta es la lista que seguiría para la primera campaña:</p>
+<ol>
+<li><strong>Una sola conversión.</strong> Compra o solicitud cualificada. Una visita a la página de precios no cuenta.</li>
+<li><strong>Entre 5 y 15 palabras en concordancia exacta.</strong> La <a href="https://support.google.com/google-ads/answer/2497836">concordancia amplia es la opción predeterminada</a> y puede mostrar tu anuncio en búsquedas que no contienen tus palabras.</li>
+<li><strong>Palabras negativas desde el primer día:</strong> gratis, curso, empleo, segunda mano, plantilla, "qué es".</li>
+<li><strong>Ubicación: personas que están en tu zona de venta.</strong> Si solo vendes en España, no pagues clics de toda Hispanoamérica por compartir idioma.</li>
+<li><strong>Presupuesto diario pensado al mes.</strong> Google puede gastar <a href="https://business.google.com/es/resources/articles/google-ads-cost/">hasta el doble en un día concreto</a>, y el mes se limita a 30,4 veces la media diaria. Con 20 € al día, el máximo mensual es 608 €.</li>
+<li><strong>Revisión semanal de los <a href="https://support.google.com/google-ads/answer/2472708">términos de búsqueda</a>.</strong> Es la parte que vas a reutilizar en SEO.</li>
+<li><strong>Una regla para parar, escrita antes de empezar.</strong></li>
+</ol>
+<p>Para esa regla, usa la probabilidad. Si de verdad comprara el 3 % de los clics, no ver ninguna venta en 100 clics ocurriría menos del 5 % de las veces. Con 100 clics bien dirigidos y cero ventas, lo sensato es parar y mirar la oferta.</p>
+<p>Con pocas ventas tampoco esperes milagros de las pujas automáticas. Google indica que necesitan <a href="https://support.google.com/google-ads/answer/13020501">uno o dos ciclos de conversión</a> y que un presupuesto diario bajo puede frenarlas.</p>
+<h2 id="el-consentimiento-cambia-lo-que-mides">El consentimiento cambia lo que mides</h2>
+<p>El <a href="https://support.google.com/google-ads/answer/1722022?hl=es">seguimiento de conversiones de Google Ads</a> en la web suele registrar la acción mediante una cookie. En España, las cookies publicitarias necesitan consentimiento, y la <a href="https://www.aepd.es/guias/guia-cookies.pdf">guía de la AEPD</a> exige que rechazar esté al mismo nivel y sea tan visible como aceptar.</p>
+<p>La consecuencia es que parte de las ventas no aparecerá en el panel. No ajustes la campaña solo con lo que ves en Google Ads. Compara cada semana el total de pedidos reales con el gasto total y pregunta en el pedido cómo te han encontrado.</p>
+<p>Desactivar el banner para "recuperar datos" no es una solución. Es otro problema, y con sanción posible.</p>
+<h2 id="que-seo-hacer-desde-el-primer-dia">Qué SEO hacer desde el primer día</h2>
+<p>Aunque empieces con anuncios, hay cuatro cosas que no dejaría para después:</p>
+<ul>
+<li>Una página de producto rastreable, con precio, para quién es y qué no hace.</li>
+<li>Una página por cada uso que tenga búsquedas propias.</li>
+<li>Una comparativa con la alternativa que tu cliente ya conoce, aunque sea una hoja de Excel.</li>
+<li>Search Console activado, para tener datos desde el principio.</li>
+</ul>
+<p>Google recomienda contar con ayuda SEO <a href="https://developers.google.com/search/docs/fundamentals/do-i-need-seo">cuando se planifica una web nueva</a>. Tiene lógica: corregir la estructura antes de publicar cuesta una tarde. Si buscas a alguien, llega con <a href="/como-redactar-un-brief-para-un-consultor-seo/">un brief que permita comparar presupuestos</a>.</p>
+<p>Para elegir las primeras búsquedas de una web sin historial, sigue el método de <a href="/posicionar-web-nueva-poca-autoridad/">posicionar una web nueva con poca autoridad</a>.</p>
+<h2 id="al-terminar-el-mes-decide">Al terminar el mes, decide</h2>
+<p><strong>Hay ventas por debajo del margen.</strong> Sube el presupuesto poco a poco y crea páginas SEO para los términos que han vendido. Ya no trabajas con hipótesis.</p>
+<p><strong>Hay ventas, pero demasiado caras.</strong> El SEO gana puntos: la demanda existe y alquilarla no compensa. Revisa también si puedes subir el precio.</p>
+<p><strong>Hay visitas adecuadas y ninguna venta.</strong> No traigas más gente. Revisa la oferta y el mensaje, que muchas veces es <a href="/posicionamiento-vs-mensaje-por-que-tus-anuncios-no-funcionan/">lo que falla cuando los anuncios no funcionan</a>.</p>
+<p><strong>Apenas hay impresiones.</strong> Tu categoría se busca poco o la nombras con palabras que solo usas tú.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Hacer Google Ads mejora mi posición orgánica?</h3>
+<p>No. Google afirma que anunciarse no tiene ningún efecto en la presencia de una web en los resultados de búsqueda. Lo que sí obtienes son datos: qué términos venden y qué mensaje entiende la gente. Eso te ahorra escribir páginas sobre búsquedas que no llevan a nada.</p>
+<h3>¿Cuánto cuesta empezar con Google Ads en España?</h3>
+<p>No hay una tarifa fija. Calcula los clics que necesitas para decidir, por ejemplo 100, y multiplícalos por el CPC que te muestre el Planificador para tus palabras. A 1,50 € serían 150 €, y a 4 €, 400 €. Suma el tiempo de gestión o los honorarios de quien lleve la campaña.</p>
+<h3>¿Puedo empezar con SEO si no tengo presupuesto?</h3>
+<p>Sí, si sabes escribir la página y aceptas esperar. Elige búsquedas muy concretas y publica poco, pero bien. Mientras tanto, habla con posibles clientes. El SEO sin dinero se paga con horas, y conviene contarlas antes de decir que es gratis.</p>
+<h3>¿Y si mi competencia ya domina los anuncios y el SEO?</h3>
+<p>Evita los términos generales. Busca usos concretos, sectores pequeños, integraciones o comparativas en las que tengas una ventaja que puedas demostrar. También puede ser señal de que hay mercado. Lo peligroso es entrar por la misma búsqueda y con el mismo mensaje que una empresa con cien veces tu presupuesto.</p>
+<h3>¿Cuándo dejo de pagar anuncios?</h3>
+<p>Cuando el coste por venta supera tu margen y ya has corregido página, términos y precio. Si además posicionas bien para una búsqueda, prueba a pausar ese anuncio dos o tres semanas y mira las ventas totales. Si no bajan, estabas pagando por visitas que ya eran tuyas.</p>
+`;
+
+const faq = [
+  { q: "¿Hacer Google Ads mejora mi posición orgánica?", a: "No. Google afirma que anunciarse no tiene ningún efecto en la presencia de una web en los resultados de búsqueda. Lo que sí obtienes son datos: qué términos venden y qué mensaje entiende la gente. Eso te ahorra escribir páginas sobre búsquedas que no llevan a nada." },
+  { q: "¿Cuánto cuesta empezar con Google Ads en España?", a: "No hay una tarifa fija. Calcula los clics que necesitas para decidir, por ejemplo 100, y multiplícalos por el CPC que te muestre el Planificador para tus palabras. A 1,50 € serían 150 €, y a 4 €, 400 €. Suma el tiempo de gestión o los honorarios de quien lleve la campaña." },
+  { q: "¿Puedo empezar con SEO si no tengo presupuesto?", a: "Sí, si sabes escribir la página y aceptas esperar. Elige búsquedas muy concretas y publica poco, pero bien. Mientras tanto, habla con posibles clientes. El SEO sin dinero se paga con horas, y conviene contarlas antes de decir que es gratis." },
+  { q: "¿Y si mi competencia ya domina los anuncios y el SEO?", a: "Evita los términos generales. Busca usos concretos, sectores pequeños, integraciones o comparativas en las que tengas una ventaja que puedas demostrar. También puede ser señal de que hay mercado. Lo peligroso es entrar por la misma búsqueda y con el mismo mensaje que una empresa con cien veces tu presupuesto." },
+  { q: "¿Cuándo dejo de pagar anuncios?", a: "Cuando el coste por venta supera tu margen y ya has corregido página, términos y precio. Si además posicionas bien para una búsqueda, prueba a pausar ese anuncio dos o tres semanas y mira las ventas totales. Si no bajan, estabas pagando por visitas que ya eran tuyas." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"¿SEO o Google Ads para lanzar un producto nuevo?"}
+  metaTitle={"SEO o Google Ads para un producto nuevo: qué va antes"}
+  description={"Cuándo empezar por Google Ads, cuándo por SEO y cuándo por ninguno. Con el cálculo del CPC máximo, tres repartos de presupuesto y reglas para parar."}
+  answer={"Si ya hay gente buscando lo que vendes y el margen de una venta cubre los clics, empieza con una prueba corta y limitada en Google Ads mientras publicas las páginas SEO básicas. Si el producto es barato, da prioridad al SEO de búsquedas concretas. Si nadie lo busca todavía, empieza por contacto directo, comunidades y colaboradores."}
+  slug="seo-o-google-ads-producto-nuevo"
+  alternateSlug="seo-or-google-ads-new-product"
+  image="/images/pexels/calculator-notebook-banknotes-and-coins-on-a-table-5466800.jpg"
+  imageAlt={"Calculadora, cuaderno, billetes y monedas sobre una mesa"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "primero-el-cpc-maximo-que-te-puedes-permitir", label: "Primero, el CPC máximo que te puedes permitir" },
+    { href: "que-te-ensena-cada-canal-y-cuando", label: "Qué te enseña cada canal, y cuándo" },
+    { href: "elige-segun-tu-caso", label: "Elige según tu caso" },
+    { href: "tres-repartos-posibles-con-1-500", label: "Tres repartos posibles con 1.500 €" },
+    { href: "como-montar-la-prueba-de-google-ads-sin-regalar-dinero", label: "Cómo montar la prueba de Google Ads sin regalar dinero" },
+    { href: "el-consentimiento-cambia-lo-que-mides", label: "El consentimiento cambia lo que mides" },
+    { href: "que-seo-hacer-desde-el-primer-dia", label: "Qué SEO hacer desde el primer día" },
+    { href: "al-terminar-el-mes-decide", label: "Al terminar el mes, decide" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/seo-producto-que-nadie-busca/", label: "SEO para un producto que nadie busca: cómo encontrar la demanda cercana" },
+    { href: "/posicionar-web-nueva-poca-autoridad/", label: "Qué puede posicionar una web nueva o con poca autoridad" },
+    { href: "/validar-idea-de-software/", label: "Cómo validar una idea de software antes de programarla" },
+    { href: "/lanzar-producto-sin-audiencia/", label: "Cómo lanzar un producto sin audiencia: plan realista de 6 semanas" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

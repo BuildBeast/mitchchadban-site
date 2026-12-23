@@ -13,12 +13,18 @@ type Props = {
   sections: Link[];
   related: Link[];
   updated?: string;
+  /** New articles pass these; older pages fall back to the original behaviour. */
+  published?: string;
+  metaTitle?: string;
+  answer?: string;
+  faq?: { q: string; a: string }[];
   locale?: 'en-AU' | 'es';
   alternateSlug?: string;
 };
-const { title, description, slug, image, imageAlt, imageWidth, imageHeight, sections, related, locale = 'en-AU', alternateSlug } = Astro.props;
+const { title, description, slug, image, imageAlt, imageWidth, imageHeight, sections, related, locale = 'en-AU', alternateSlug, metaTitle, answer, faq = [] } = Astro.props;
 const spanish = locale === 'es';
-const published = spanish ? '2026-11-30' : '2026-11-29';
+const published = Astro.props.published ?? (spanish ? '2026-11-30' : '2026-11-29');
+const longDate = (iso: string) => new Intl.DateTimeFormat(spanish ? 'es-ES' : 'en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
 const updated = Astro.props.updated ?? published;
 const url = `https://mitchchadban.com/${slug}/`;
 const alternateUrl = alternateSlug ? `https://mitchchadban.com/${alternateSlug}/` : null;
@@ -37,22 +43,29 @@ const schema = {
   description,
   datePublished: published,
   dateModified: updated,
+  image: `https://mitchchadban.com${image}`,
   inLanguage: spanish ? 'es-ES' : 'en-AU',
   author: { '@id': 'https://mitchchadban.com/#person' },
   publisher: { '@id': 'https://mitchchadban.com/#person' },
   mainEntityOfPage: { '@id': url }
 };
+const faqSchema = faq.length ? {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+} : null;
 ---
 
-<BaseLayout title={`${title} | Mitch Chadban`} description={description} canonical={url} ogType="article" lang={locale} alternates={alternates}>
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+<BaseLayout title={metaTitle ?? `${title} | Mitch Chadban`} description={description} canonical={url} ogType="article" lang={locale} alternates={alternates}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+  {faqSchema && <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema).replace(/</g, '\\u003c')} />}
   <article class="service-ctm blog-ctm">
     <div class="service-ctm__body">
       <p style="font-size: 13px; color: #888; margin: 0 0 12px; letter-spacing: 0.02em;">
-        {spanish ? <>Por <strong><a href="/acerca-de/">Mitch Chadban</a></strong> — Estrategia SEO y marketing | Publicado <time datetime={published}>30 de noviembre de 2026</time>{updated !== published && <> | Actualizado <time datetime={updated}>{updated}</time></>}</> : <>By <strong><a href="/about/">Mitch Chadban</a></strong> — SEO &amp; Marketing Strategist, Australia | Published <time datetime={published}>29 November 2026</time>{updated !== published && <> | Updated <time datetime={updated}>{updated}</time></>}</>}
+        {spanish ? <>Por <strong><a href="/acerca-de/">Mitch Chadban</a></strong> | Estrategia SEO y marketing | Publicado <time datetime={published}>{longDate(published)}</time>{updated !== published && <> | Actualizado <time datetime={updated}>{longDate(updated)}</time></>}</> : <>By <strong><a href="/about/">Mitch Chadban</a></strong> | SEO &amp; Marketing Strategist, Australia | Published <time datetime={published}>{longDate(published)}</time>{updated !== published && <> | Updated <time datetime={updated}>{longDate(updated)}</time></>}</>}
       </p>
       <h1>{title}</h1>
-      <blockquote><p><strong>{description}</strong></p></blockquote>
+      <blockquote><p><strong>{answer ?? description}</strong></p></blockquote>
       <slot name="intro" />
       <div class="img-full-ctm">
         <img src={image} alt={imageAlt} loading="lazy" decoding="async" width={imageWidth} height={imageHeight} />

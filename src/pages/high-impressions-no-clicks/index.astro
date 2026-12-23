@@ -1,0 +1,240 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>The standard advice is to write better title tags. Sometimes that works. Often the page is sitting at position 38, where the finest title in Australia would earn the same nothing.</p>
+<p>So do the diagnosis first. It takes about 20 minutes, and most of the time it tells you that the title was never the issue.</p>
+`;
+
+const body = String.raw`
+<h2 id="an-impression-is-weaker-evidence-than-it-sounds">An impression is weaker evidence than it sounds</h2>
+<p>Google counts an impression when your result is on the page of results a person loaded, <a href="https://support.google.com/webmasters/answer/7042828">whether or not they scrolled far enough to see it</a>. Somebody can search, tap the first result and leave, and position nine still records an impression.</p>
+<p>Average position needs the same caution. It uses your highest result for each query and averages across every query and searcher. A page with an average of 12 may be third for one phrase and 60th for a dozen others.</p>
+<p>There are two oddities in the recent data as well:</p>
+<ul>
+<li>Google had a <a href="https://support.google.com/webmasters/answer/6211453">logging error that affected impressions from 13 May 2025 to 27 April 2026</a>. Click-through rate and position for that period are affected too. Clicks are not.</li>
+<li>In September 2025 Google stopped supporting a setting that loaded 100 results at once, which some rank-tracking tools relied on. In <a href="https://searchengineland.com/google-num100-impact-data-462231">one analysis of 319 properties, 87.7% lost impressions</a>. Part of what had looked like human interest probably was not.</li>
+</ul>
+<p>If you are comparing this month with last year, compare clicks.</p>
+<h2 id="is-zero-clicks-even-surprising">Is zero clicks even surprising?</h2>
+<p>Before you look for a cause, check that there is something to explain. With no clicks from <em>n</em> impressions, a common statistical shortcut says the true click rate could still be as high as about 3 divided by <em>n</em>.</p>
+<ul>
+<li>100 impressions, 0 clicks: the real rate could be anything up to about 3%. You know almost nothing.</li>
+<li>1,000 impressions, 0 clicks: up to about 0.3%. Now there is a pattern worth explaining.</li>
+</ul>
+<p>Expectations for position one have also dropped. SE Ranking looked at non-branded queries on 33,553 sites in the US and four European countries and found <a href="https://seranking.com/blog/google-organic-ctr-benchmarks/">median click-through rates of 9.0% in first place, 4.0% in second and 3.0% in third</a> for May to August 2026. A year earlier, first place was 15.9%. The periods straddle the logging error above and Australia was not in the sample, so take them as a rough guide.</p>
+<p>If third place earns about 3%, a page at position 15 with 200 impressions and no clicks is behaving normally.</p>
+<h2 id="the-diagnosis-table">The diagnosis table</h2>
+<p>Open the Performance report, set the search type to Web and the country to Australia, and pick the last three months. Click the page you care about, then the Queries tab. Match each important query to a row.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Average position</th>
+<th>Query fits what you sell?</th>
+<th>Likely cause</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Over 20</td>
+<td>Yes</td>
+<td>Google barely considers you</td>
+<td>Improve or merge the page, build internal links</td>
+</tr>
+<tr>
+<td>Over 20</td>
+<td>No</td>
+<td>Accidental match</td>
+<td>Ignore it</td>
+</tr>
+<tr>
+<td>10 to 20</td>
+<td>Yes</td>
+<td>Close, but on page two</td>
+<td>Best use of your time: strengthen the page</td>
+</tr>
+<tr>
+<td>1 to 10</td>
+<td>No</td>
+<td>Right words, wrong searcher</td>
+<td>Clarify the page, or accept it</td>
+</tr>
+<tr>
+<td>1 to 10</td>
+<td>Yes, a quick-fact question</td>
+<td>Answered on the results page</td>
+<td>Add something a summary cannot give</td>
+</tr>
+<tr>
+<td>1 to 10</td>
+<td>Yes, a buying query</td>
+<td>Snippet, ads or map results above you</td>
+<td>Look at the live results, then fix the snippet</td>
+</tr>
+<tr>
+<td>1 to 3</td>
+<td>Your own brand name</td>
+<td>Someone else is taking the click</td>
+<td>Check for ads, directories or an old page</td>
+</tr>
+</tbody>
+</table></div>
+<p>Start with the 10 to 20 row. Google already thinks you are relevant there, and a small move changes the click count. <a href="/why-youre-stuck-on-page-2-the-5-seo-problems-keeping-good-pages-off-page-1/">Why pages get stuck on page two</a> goes through those fixes.</p>
+<h2 id="a-worked-example">A worked example</h2>
+<p>This is an illustrative export for an invented Newcastle bookkeeping firm over three months.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Query</th>
+<th>Impressions</th>
+<th>Clicks</th>
+<th>Position</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bookkeeping software</td>
+<td>3,400</td>
+<td>0</td>
+<td>47</td>
+<td>Wrong intent and too low. Ignore</td>
+</tr>
+<tr>
+<td>what is a BAS agent</td>
+<td>2,900</td>
+<td>6</td>
+<td>5.8</td>
+<td>Quick fact, probably answered on the page</td>
+</tr>
+<tr>
+<td>bookkeeper newcastle</td>
+<td>480</td>
+<td>2</td>
+<td>14.2</td>
+<td>The one that matters</td>
+</tr>
+<tr>
+<td>xero bookkeeper near me</td>
+<td>90</td>
+<td>0</td>
+<td>4.1</td>
+<td>Too few to judge</td>
+</tr>
+<tr>
+<td>harbour ledger (brand)</td>
+<td>60</td>
+<td>31</td>
+<td>1.0</td>
+<td>Healthy</td>
+</tr>
+</tbody>
+</table></div>
+<p>The site total is 6,930 impressions, 39 clicks and a click-through rate of 0.56%. It looks dreadful, and it is also useless as a number, because two queries that will never bring work supply 91% of the impressions.</p>
+<p>The sensible job list has one item: get the Newcastle service page from position 14 onto page one. Rewriting the title on the software article would be time spent on people looking for something the firm does not sell.</p>
+<div class="img-full-ctm"><img src="/images/pexels/close-up-of-a-green-line-graph-on-4604639.jpg" alt="Close-up of a green line graph on a screen" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="when-google-answers-the-question-for-you">When Google answers the question for you</h2>
+<p>Some clicks have gone because the searcher got what they needed on the results page. Ahrefs compared 300,000 keywords and found that an AI Overview <a href="https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/">correlated with a 58% lower click-through rate for the top result</a> in December 2025. That is desktop data and a correlation, and the control group fell as well.</p>
+<p>This also skews your position figures. Links in an AI Overview count as impressions, and all of them take the position of the overview itself. If it sits at the top, a small citation inside it is recorded as position one.</p>
+<p>You can check. Search Console now has a <a href="https://support.google.com/webmasters/answer/16984139">Generative AI report</a> with clicks and impressions from AI Overviews and AI Mode, by page, country and device. If a page has plenty of impressions in there, you have found much of your answer.</p>
+<p>What to do about it depends on the query:</p>
+<ul>
+<li><strong>Pure fact</strong> ("what is a BAS agent"): accept fewer clicks. A mention still puts your name in front of someone. Do not build the business on it.</li>
+<li><strong>Fact with a decision behind it</strong> ("do I need a BAS agent"): offer what a summary cannot, such as a calculator, a checklist, local prices or a clear recommendation by situation.</li>
+<li><strong>Buying query</strong> ("BAS agent newcastle"): put your effort here. People still have to choose someone.</li>
+</ul>
+<p>The mechanics of being cited are a separate topic, covered in <a href="/how-google-ai-overviews-choose-sources/">how Google AI Overviews choose sources</a>.</p>
+<h2 id="fixing-the-snippet-once-you-know-it-is-the-snippet">Fixing the snippet, once you know it is the snippet</h2>
+<p>You are here because the query fits, you are on page one, and there are enough impressions to judge. Search the query yourself in a private window and look at what surrounds your result. Then ask what a stranger would learn from yours.</p>
+<p>Google builds title links from several places and <a href="https://developers.google.com/search/docs/appearance/title-link">replaces titles that are vague, outdated, repetitive or at odds with the page</a>. Descriptions are <a href="https://developers.google.com/search/docs/appearance/snippet">usually pulled from the page to suit the search</a>, with your meta description used when it does the job better. So you influence the snippet, but you do not control it. Improve the title, the visible heading and the opening paragraph together.</p>
+<p>An illustrative before and after:</p>
+<div class="code-pen"><pre><code>BEFORE
+Title: Services | Harbour Ledger
+Description: We are a passionate team offering quality bookkeeping
+solutions tailored to your needs. Contact us today.
+
+AFTER
+Title: Bookkeeper in Newcastle for Trades - From $X/month
+Description: Fixed-price bookkeeping, BAS and payroll for trades with
+1 to 15 staff. Xero or MYOB. See prices and what is not included.
+</code></pre></div>
+<p>The second version says who it is for, what it costs and what you will find after clicking. It will also put some people off, which is fine. Only promise what the page shows: if the title mentions a price, the price must be there.</p>
+<p>If the page itself is vague, no snippet can rescue it. This <a href="/service-page-seo-the-exact-structure-that-gets-enquiries/">service page structure</a> is a good thing to compare it against.</p>
+<h2 id="a-20-minute-routine-to-repeat-each-quarter">A 20-minute routine to repeat each quarter</h2>
+<div class="code-pen"><pre><code>[ ] Performance &gt; Search type: Web &gt; Country: Australia &gt; 3 months
+[ ] Pages tab: sort by impressions, take the top 10
+[ ] For each page, open Queries and note position + fit (yes/no)
+[ ] Cross out queries you would not want a call about
+[ ] Cross out queries under 100 impressions
+[ ] Compare desktop with mobile. A big gap needs a look at both results pages
+[ ] Check the Generative AI report for the same pages
+[ ] Mark each survivor: RANK / INTENT / ANSWERED / SNIPPET
+[ ] Choose ONE page to fix. Log date, old title, new title
+[ ] Review after 4 full weeks, against the same number of weeks before
+</code></pre></div>
+<p>Changing one page at a time matters. If you rewrite 30 titles on a Monday and clicks rise in March, you will not know why, and you will not know what to repeat.</p>
+<h2 id="clicks-you-have-but-cannot-see">Clicks you have but cannot see</h2>
+<p>One more trap: a page can show 40 clicks while its query list adds up to 12. Search Console <a href="https://support.google.com/webmasters/answer/17011259">hides rare queries for privacy but still includes them in the chart totals</a>. Add a query filter and those clicks vanish from the total too.</p>
+<p>This is not a rounding error. Ahrefs found that <a href="https://ahrefs.com/blog/gsc-anonymized-queries/">about 47% of clicks across 887,534 properties came from hidden queries</a> in April 2025. Small sites that rank for long, specific searches can look worse at query level than they are. Always check the page total before declaring that something gets no clicks.</p>
+<h2 id="when-to-leave-it-alone">When to leave it alone</h2>
+<p>Do nothing if the impressions come from countries you do not serve, from queries you cannot help with, or from positions in the forties. None of that is lost business. Judge the site by enquiries from the pages that sell.</p>
+<p>Get help when your main service pages have been stuck between 8 and 20 for months and you have already tried the obvious things. My <a href="/pricing-and-packages/">Buyer-Intent SEO Build</a> starts at $2,500 and concentrates on those pages. If you only want to know what is wrong, an audit is the cheaper first step.</p>
+<h2 id="faq">FAQ</h2>
+<h3>What is a good click-through rate in Search Console?</h3>
+<p>There is no useful single figure, because it depends on position, device, intent and what else is on the results page. Compare a page with itself over time, at a similar position, with branded and non-branded queries separated. A low site-wide rate often just means you appear for many broad searches.</p>
+<h3>Can low clicks hurt my rankings?</h3>
+<p>Do not assume so from Search Console data. A weak click rate and a weak ranking often share a cause, such as a page that does not fit the search. Fix the fit. Paying for clicks or asking friends to search and tap your result will not solve that.</p>
+<h3>Why did impressions jump while clicks stayed flat?</h3>
+<p>You probably started appearing for new, broader queries at low positions, or in an AI feature. Compare the two periods, open the Queries tab and sort by impressions difference. If the new queries are irrelevant or deep in the results, the jump is not a success or a problem.</p>
+<h3>How long after changing a title should I wait?</h3>
+<p>Google may take days or weeks to recrawl and show the change. I would leave it for four full weeks after the new title appears in results, then compare with the four weeks before. Avoid periods with a core update or a public holiday if you can.</p>
+<h3>Does having impressions mean my page is indexed?</h3>
+<p>Yes, in practice: a page has to be in the index to appear as a normal result. It does not mean every page is. If a specific page has no impressions at all, inspect its URL, and read about <a href="/crawled-currently-not-indexed-fix/">pages that are crawled but not indexed</a>.</p>
+`;
+
+const faq = [
+  { q: "What is a good click-through rate in Search Console?", a: "There is no useful single figure, because it depends on position, device, intent and what else is on the results page. Compare a page with itself over time, at a similar position, with branded and non-branded queries separated. A low site-wide rate often just means you appear for many broad searches." },
+  { q: "Can low clicks hurt my rankings?", a: "Do not assume so from Search Console data. A weak click rate and a weak ranking often share a cause, such as a page that does not fit the search. Fix the fit. Paying for clicks or asking friends to search and tap your result will not solve that." },
+  { q: "Why did impressions jump while clicks stayed flat?", a: "You probably started appearing for new, broader queries at low positions, or in an AI feature. Compare the two periods, open the Queries tab and sort by impressions difference. If the new queries are irrelevant or deep in the results, the jump is not a success or a problem." },
+  { q: "How long after changing a title should I wait?", a: "Google may take days or weeks to recrawl and show the change. I would leave it for four full weeks after the new title appears in results, then compare with the four weeks before. Avoid periods with a core update or a public holiday if you can." },
+  { q: "Does having impressions mean my page is indexed?", a: "Yes, in practice: a page has to be in the index to appear as a normal result. It does not mean every page is. If a specific page has no impressions at all, inspect its URL, and read about pages that are crawled but not indexed." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"High Impressions but No Clicks in Search Console: What It Means"}
+  metaTitle={"High Impressions, No Clicks: How to Diagnose It"}
+  description={"Why Search Console shows impressions but no clicks, how to tell a ranking problem from a snippet or intent problem, and the sums to run before editing titles."}
+  answer={"High impressions with no clicks usually means your pages appear too far down the results, or for searches where people do not need your site. Filter to one country and one page, then check average position. Below about position 10, work on ranking. On page one, check whether the query fits your offer, whether an AI answer or ads take the attention, and only then rewrite the title."}
+  slug="high-impressions-no-clicks"
+  alternateSlug="muchas-impresiones-sin-clics"
+  image="/images/pexels/laptop-showing-a-spiky-line-graph-in-an-3861957.jpg"
+  imageAlt={"Laptop showing a spiky line graph in an office"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "an-impression-is-weaker-evidence-than-it-sounds", label: "An impression is weaker evidence than it sounds" },
+    { href: "is-zero-clicks-even-surprising", label: "Is zero clicks even surprising?" },
+    { href: "the-diagnosis-table", label: "The diagnosis table" },
+    { href: "a-worked-example", label: "A worked example" },
+    { href: "when-google-answers-the-question-for-you", label: "When Google answers the question for you" },
+    { href: "fixing-the-snippet-once-you-know-it-is-the-snippet", label: "Fixing the snippet, once you know it is the snippet" },
+    { href: "a-20-minute-routine-to-repeat-each-quarter", label: "A 20-minute routine to repeat each quarter" },
+    { href: "clicks-you-have-but-cannot-see", label: "Clicks you have but cannot see" },
+    { href: "when-to-leave-it-alone", label: "When to leave it alone" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/why-youre-stuck-on-page-2-the-5-seo-problems-keeping-good-pages-off-page-1/", label: "Why You’re Stuck on Page 2" },
+    { href: "/how-google-ai-overviews-choose-sources/", label: "How Google AI Overviews Choose Sources" },
+    { href: "/google-core-update-small-business-recovery/", label: "Google Core Update Recovery for a Small Business Website" },
+    { href: "/crawled-currently-not-indexed-fix/", label: "Crawled - Currently Not Indexed: How to Fix It, and When to Leave It Alone" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

@@ -9,9 +9,9 @@ const pageContent = `<script type="application/ld+json">
     "headline": "Qué Hacer Cuando tus Rankings de Google Caen de Repente",
     "description": "Un plan de diagnóstico para caídas repentinas de rankings: qué revisar primero, cómo separar causas técnicas, updates y competencia, y cómo priorizar la recuperación.",
     "datePublished": "2026-06-28",
-    "dateModified": "2026-06-28",
+    "dateModified": "2026-12-23",
     "inLanguage": "es-ES",
-    "author": { "@type": "Person", "name": "Mitch Chadban" },
+    "author": { "@type": "Person", "name": "Mitch Chadban", "@id": "https://mitchchadban.com/#person", "url": "https://mitchchadban.com/acerca-de/" },
     "mainEntityOfPage": { "@type": "WebPage", "@id": "https://mitchchadban.com/que-hacer-cuando-tus-rankings-de-google-caen-de-repente/" }
   }
 ]
@@ -20,7 +20,7 @@ const pageContent = `<script type="application/ld+json">
 <div class="service-ctm blog-ctm">
   <div class="service-ctm__body">
     <p style="font-size: 13px; color: #888; margin: 0 0 12px; letter-spacing: 0.02em;">
-Por <strong>Mitch Chadban</strong> — Estratega SEO y Marketing, España  |  <time datetime=\"2026-06-28\">Actualizado junio de 2026</time>
+Por <strong><a href="/acerca-de/">Mitch Chadban</a></strong> | Estrategia SEO y marketing | <time datetime="2026-12-23">Actualizado el 23 de diciembre de 2026</time>
     </p>
 
     <h1>Qué Hacer Cuando tus Rankings de Google Caen de Repente</h1>
@@ -29,22 +29,44 @@ Por <strong>Mitch Chadban</strong> — Estratega SEO y Marketing, España  |  <t
       <p>Cuando los rankings caen de golpe, el mayor error es tocar todo a la vez. Primero hay que diagnosticar si el problema es real, técnico, algorítmico, competitivo o de indexación.</p>
     </blockquote>
 
-    <h2>Primero: no toques todo a la vez</h2>
+    <details class="blog-menu" open>
+      <summary class="blog-menu__header"><span class="blog-menu__title">En esta página</span><span aria-hidden="true" class="blog-menu__toggle"></span></summary>
+      <div class="blog-menu__body">
+        <a class="blog-menu__item" href="#primero-no-toques-todo-a-la">Primero: no toques todo a la vez</a>
+        <a class="blog-menu__item" href="#plan-de-revision">Plan de revisión</a>
+        <a class="blog-menu__item" href="#senales-tipicas-segun-la-causa">Señales típicas según la causa</a>
+        <a class="blog-menu__item" href="#la-actualizacion-principal-de-diciembre-de">La actualización principal de diciembre de 2026</a>
+        <a class="blog-menu__item" href="#que-revisar-en-search-console">Qué revisar en Search Console</a>
+        <a class="blog-menu__item" href="#que-hacer-segun-el-diagnostico">Qué hacer según el diagnóstico</a>
+        <a class="blog-menu__item" href="#ejemplo-40-menos-clics-en-una">Ejemplo: 40 % menos clics en una semana</a>
+        <a class="blog-menu__item" href="#checklist-rapido-de-triage">Checklist rápido de triage</a>
+        <a class="blog-menu__item" href="#errores-habituales">Errores habituales</a>
+        <a class="blog-menu__item" href="#g-ha-caido-de-verdad-o-son-cuatro-clics">¿Ha caído de verdad o son cuatro clics?</a>
+        <a class="blog-menu__item" href="#g-arbol-de-decision-para-la-primera-hora">Árbol de decisión para la primera hora</a>
+        <a class="blog-menu__item" href="#g-el-registro-que-te-ahorrara-el-proximo-susto">El registro que te ahorrará el próximo susto</a>
+        <a class="blog-menu__item" href="#g-que-decirle-a-tu-jefe-o-a-tu-cliente">Qué decirle a tu jefe o a tu cliente</a>
+        <a class="blog-menu__item" href="#faq">FAQ</a>
+      </div>
+    </details>
+
+    <h2 id="primero-no-toques-todo-a-la">Primero: no toques todo a la vez</h2>
     <p>Una caída brusca activa el pánico. El pánico genera cambios aleatorios. Los cambios aleatorios complican más el diagnóstico.</p>
 
-    <h2>Plan de revisión</h2>
+    <h2 id="plan-de-revision">Plan de revisión</h2>
+
+    <p>Sigue este orden y anota la fecha de cada comprobación. Está adaptado de la <a href="https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops?hl=es">guía de Google para investigar caídas de tráfico</a>.</p>
     <ol>
-      <li><strong>Confirma que la caída es real.</strong> Revisa varios términos, varias URLs y varias fuentes.</li>
-      <li><strong>Mira si Google está moviendo el tablero.</strong> Si coincide con un core update o cambios de SERP, cambia el contexto.</li>
-      <li><strong>Abre Search Console antes que tus sensaciones.</strong></li>
-      <li><strong>Descarta bloqueos técnicos rápidos.</strong> noindex, robots, canonicals, errores, redirecciones.</li>
-      <li><strong>Revisa si hay acción manual.</strong></li>
-      <li><strong>Comprueba qué cambió en tu propia web.</strong></li>
-      <li><strong>Mira a competencia y cambios de SERP.</strong></li>
-      <li><strong>Separa problema de rankings de problema de indexación.</strong></li>
+    <li><strong>Confirma que la caída es real.</strong> En Search Console, compara el periodo afectado con el anterior y con el mismo del año pasado. Revisa también si Google ha publicado alguna anomalía de datos.</li>
+    <li><strong>Separa clics e impresiones.</strong> Si caen los clics pero no las impresiones, revisa título, fragmento y cambios en la página de resultados. Si caen ambos, sigue.</li>
+    <li><strong>Delimita el alcance.</strong> Filtra por página, consulta, país y dispositivo. Una carpeta afectada cuenta una historia distinta a una caída de todo el sitio.</li>
+    <li><strong>Descarta bloqueos.</strong> Inspecciona tres URL afectadas: <code>noindex</code>, robots, canonical, código HTTP y último rastreo.</li>
+    <li><strong>Revisa acciones manuales y seguridad.</strong> Son dos informes de Search Console y se tarda un minuto.</li>
+    <li><strong>Cruza la fecha con tus cambios.</strong> Despliegues, migraciones, plugins, plantillas, menús y contenido retirado.</li>
+    <li><strong>Cruza la fecha con las actualizaciones de Google.</strong> Usa el <a href="https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history">historial oficial</a>, no un hilo de redes sociales.</li>
+    <li><strong>Mira quién ocupa ahora tu lugar.</strong> Compara el tipo de página, no solo el dominio.</li>
     </ol>
 
-    <h2>Señales típicas según la causa</h2>
+    <h2 id="senales-tipicas-segun-la-causa">Señales típicas según la causa</h2>
     <table class="table-ctm">
       <thead>
         <tr>
@@ -72,7 +94,16 @@ Por <strong>Mitch Chadban</strong> — Estratega SEO y Marketing, España  |  <t
       </tbody>
     </table>
 
-    <h2>Qué revisar en Search Console</h2>
+    <h2 id="la-actualizacion-principal-de-diciembre-de">La actualización principal de diciembre de 2026</h2>
+
+    <p>Si la caída empezó en diciembre de 2026, hay un dato que conviene tener en cuenta. Google publicó una actualización principal el 2 de diciembre y, mientras se desplegaba, lanzó otra contra el spam los días 8 y 9. La coincidencia de fechas no demuestra que sean la causa, pero sí obliga a esperar antes de rehacer la web.</p>
+    <p>Google recomienda <a href="https://developers.google.com/search/docs/appearance/core-updates?hl=es">dejar pasar una semana completa desde que termina el despliegue</a> y comparar entonces con la semana anterior a su inicio. También distingue entre dos situaciones:</p>
+    <ul>
+    <li><strong>Bajada pequeña, por ejemplo del puesto 2 al 4:</strong> no exige medidas drásticas. Tocar una página que todavía funciona puede empeorarla.</li>
+    <li><strong>Bajada grande y sostenida, por ejemplo del 4 al 29:</strong> justifica revisar el sitio en conjunto, empezando por las páginas más afectadas.</li>
+    </ul>
+
+    <h2 id="que-revisar-en-search-console">Qué revisar en Search Console</h2>
     <ul>
       <li>caída por consulta o por URL,</li>
       <li>cobertura e indexación,</li>
@@ -80,20 +111,27 @@ Por <strong>Mitch Chadban</strong> — Estratega SEO y Marketing, España  |  <t
       <li>si afecta a todo el sitio o solo a una parte.</li>
     </ul>
 
-    <h2>Qué hacer según el diagnóstico</h2>
+    <h2 id="que-hacer-segun-el-diagnostico">Qué hacer según el diagnóstico</h2>
+
+    <p>Elige una rama. Si aplicas las cuatro a la vez, no sabrás qué funcionó.</p>
     <h3>Si es técnico</h3>
-    <p>Corrige bloqueo, rastreo, canonical o redirección antes de tocar contenido.</p>
-
-    <h3>Si coincide con un core update</h3>
-    <p>No hagas veinte cambios pequeños sin criterio. Revisa calidad, claridad, foco, prueba y utilidad real frente a lo que ahora gana.</p>
-
+    <p>Corrige la causa en la plantilla o la configuración, comprueba la página en directo y solicita una nueva validación. No reescribas contenido mientras exista un bloqueo.</p>
+    <h3>Si coincide con una actualización principal</h3>
+    <p>Compara tus páginas con las que ahora ocupan los primeros puestos. ¿Aportan experiencia directa, datos, ejemplos o una respuesta más completa? Mejora eso. Google desaconseja los arreglos rápidos y considera el borrado de contenido un último recurso.</p>
     <h3>Si es competencia</h3>
-    <p>Compara páginas concretas. Qué explican mejor, qué prueba enseñan, cómo estructuran intención y autoridad.</p>
-
+    <p>Haz una tabla con tres rivales: intención, formato, profundidad, prueba y fecha. Busca lo que falta en tu página. Copiar su índice solo te convierte en la cuarta versión del mismo artículo.</p>
     <h3>Si es indexación</h3>
-    <p>Detecta por qué Google dejó de tratar esas páginas como válidas o prioritarias.</p>
+    <p>El motivo exacto importa. «Rastreada, actualmente sin indexar» suele requerir más valor o menos duplicación. «Descubierta, actualmente sin indexar» apunta antes al enlazado y al rastreo. En este <a href="/caida-indexacion-diagnostico-no-redirecciones/">caso real de caída de indexación</a> explico cómo separar ambas situaciones.</p>
+    <h3>Si es estacional</h3>
+    <p>Amplía el rango a 16 meses y consulta Google Trends. Un asesor fiscal no debería alarmarse porque las búsquedas de la renta bajen en agosto.</p>
 
-    <h2>Checklist rápido de triage</h2>
+    <h2 id="ejemplo-40-menos-clics-en-una">Ejemplo: 40 % menos clics en una semana</h2>
+
+    <p>Ejemplo ilustrativo: una tienda de mobiliario pierde un 40 % de clics entre dos lunes. El equipo sospecha de una actualización y propone reescribir 60 fichas.</p>
+    <p>El filtro por página muestra otra cosa. El 90 % de la pérdida está en la carpeta de sofás. Las demás categorías siguen estables. La inspección de tres URL encuentra una canonical que apunta a la portada desde el despliegue del jueves anterior.</p>
+    <p>La solución es corregir una línea de la plantilla, no 60 textos. El diagnóstico lleva media hora. La reescritura habría costado semanas y habría dejado el error intacto.</p>
+
+    <h2 id="checklist-rapido-de-triage">Checklist rápido de triage</h2>
     <ul>
       <li>fecha exacta de caída,</li>
       <li>URLs afectadas,</li>
@@ -104,13 +142,73 @@ Por <strong>Mitch Chadban</strong> — Estratega SEO y Marketing, España  |  <t
       <li>plan de recuperación priorizado.</li>
     </ul>
 
-    <h2>Errores habituales</h2>
+    <h2 id="errores-habituales">Errores habituales</h2>
     <ul>
       <li>reescribir todo sin diagnóstico,</li>
       <li>obsesionarse solo con backlinks,</li>
       <li>confundir bajada puntual con desastre estructural,</li>
       <li>medir con datos incompletos.</li>
     </ul>
+
+    <h2 id="g-ha-caido-de-verdad-o-son-cuatro-clics">¿Ha caído de verdad o son cuatro clics?</h2>
+<p>Las webs pequeñas suben y bajan sin motivo. Antes de investigar una causa, comprueba que hay algo que explicar. Hay una prueba sencilla: suma los clics de los dos periodos, saca la raíz cuadrada y multiplícala por dos. Si la caída es menor que ese número, puede ser azar.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th style="text-align: right;">Clics antes</th>
+<th style="text-align: right;">Clics después</th>
+<th style="text-align: right;">Caída</th>
+<th style="text-align: right;">Límite</th>
+<th>Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">25 %</td>
+<td style="text-align: right;">17</td>
+<td>Puede ser azar</td>
+</tr>
+<tr>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">27 %</td>
+<td style="text-align: right;">32</td>
+<td>Es una caída real</td>
+</tr>
+<tr>
+<td style="text-align: right;">600</td>
+<td style="text-align: right;">540</td>
+<td style="text-align: right;">10 %</td>
+<td style="text-align: right;">68</td>
+<td>Puede ser azar</td>
+</tr>
+</tbody>
+</table></div>
+<p>Es una simplificación y no tiene en cuenta la temporada. Aun así, evita rehacer una web por diez clics. Si tienes muy poco tráfico, compara periodos de cuatro semanas en vez de semanas sueltas.</p>
+<h2 id="g-arbol-de-decision-para-la-primera-hora">Árbol de decisión para la primera hora</h2>
+<p>Contesta en orden y detente en la primera respuesta afirmativa.</p>
+<ol>
+<li><strong>¿La web carga y se puede comprar o contactar?</strong> Si no, llama a quien la lleva. Lo demás no importa hoy.</li>
+<li><strong>¿Has perdido también las búsquedas de tu propia marca?</strong> Una actualización rara vez explica eso. Mira indexación, robots.txt, seguridad y acciones manuales.</li>
+<li><strong>¿Solo ha caído la analítica, pero no Search Console?</strong> Probablemente se ha roto la medición o el aviso de cookies, no el posicionamiento.</li>
+<li><strong>¿Se mantienen las impresiones y bajan los clics?</strong> Ha cambiado la página de resultados. Tienes el diagnóstico en <a href="/muchas-impresiones-sin-clics/">muchas impresiones y pocos clics</a>.</li>
+<li><strong>¿Afecta a una sola carpeta o plantilla?</strong> Busca un cambio técnico en esa parte.</li>
+<li><strong>¿Afecta a un tipo de contenido en toda la web?</strong> Compara con quienes te han adelantado y lee la guía sobre <a href="/actualizacion-core-google-pequena-empresa/">cómo actuar tras una core update</a>.</li>
+<li><strong>¿Nada de lo anterior?</strong> Espera una semana, vuelve a medir y no toques nada entretanto.</li>
+</ol>
+<h2 id="g-el-registro-que-te-ahorrara-el-proximo-susto">El registro que te ahorrará el próximo susto</h2>
+<p>La mitad de los diagnósticos se atascan en la misma pregunta: «¿alguien cambió algo?». Lleva una hoja compartida con cinco columnas:</p>
+<div class="code-pen"><pre><code>Fecha | Qué se cambió | En qué páginas | Quién | Cómo deshacerlo
+</code></pre></div>
+<p>Anota también lo que no parece SEO: un plugin nuevo, otro aviso de cookies, un cambio de menú, una traducción, el rediseño del pie. Si usas un asistente de código, apunta qué archivos tocó. Las comprobaciones previas están en <a href="/revisar-seo-codigo-ia-antes-de-publicar/">qué revisar antes de publicar código hecho con IA</a>.</p>
+<h2 id="g-que-decirle-a-tu-jefe-o-a-tu-cliente">Qué decirle a tu jefe o a tu cliente</h2>
+<p>El silencio empeora una caída. Este mensaje sirve para el primer día, cuando aún no sabes la causa:</p>
+<blockquote>
+<p>Hemos detectado una bajada de [X %] en visitas de Google desde el [fecha]. Afecta a [sección] y no a [sección]. Las consultas recibidas [se mantienen / han bajado de A a B]. Hemos descartado [lista]. Hoy estamos comprobando [una cosa]. No vamos a hacer cambios en el contenido hasta tener la causa. Próxima noticia: [día y hora].</p>
+</blockquote>
+<p>Da la cifra de consultas junto a la de visitas. A veces han caído artículos que nadie leía antes de contratarte, y la conversación cambia por completo. Y no prometas una fecha de recuperación, porque ese dato no lo controla nadie fuera de Google.</p>
 
     <h2 id="faq">FAQ</h2>
     <h3>¿Puede un noindex hundir rankings de un día para otro?</h3>
@@ -120,9 +218,12 @@ Por <strong>Mitch Chadban</strong> — Estratega SEO y Marketing, España  |  <t
     <p>Sí. Sobre todo cuando la página pierde comparación frente a otras mejores para esa intención.</p>
 
     <h3>¿Cuánto tarda la recuperación?</h3>
-    <p>Depende de la causa. Lo técnico puede resolverse antes; los problemas de calidad o competencia suelen requerir más tiempo.</p>
+    <p>Depende de la causa. Un bloqueo técnico puede empezar a recuperarse cuando Google vuelve a rastrear la página. Tras una actualización principal, Google advierte de que algunos cambios se notan en días y otros tardan meses, sin garantía de recuperar la posición anterior.</p>
 
-    <h2>¿Quieres un diagnóstico claro en vez de arreglos aleatorios?</h2>
+    <h3>¿Debo borrar contenido antiguo para recuperarme?</h3>
+    <p>No como primera medida. Mejora lo que tenga demanda, une lo duplicado y retira solo lo que no pueda salvarse. Guarda antes un inventario de URL, tráfico y enlaces.</p>
+
+    <h2 id="quieres-un-diagnostico-claro-en-vez">¿Quieres un diagnóstico claro en vez de arreglos aleatorios?</h2>
     <p>Si tus rankings han caído y no quieres perder semanas tocando lo equivocado, puedo ayudarte a separar síntoma de causa real.</p>
 
     <a href="mailto:mitch.chadban@hotmail.com">
@@ -135,6 +236,9 @@ Por <strong>Mitch Chadban</strong> — Estratega SEO y Marketing, España  |  <t
         <li class="further-reading-ctm__item"><a class="further-reading-ctm__link" href="/por-que-estas-atascado-en-la-pagina-2-de-google/">Por Qué Estás Atascado en la Página 2 de Google</a></li>
         <li class="further-reading-ctm__item"><a class="further-reading-ctm__link" href="/checklist-de-auditoria-seo-para-empresas-en-espana/">Checklist de Auditoría SEO para Empresas en España</a></li>
         <li class="further-reading-ctm__item"><a class="further-reading-ctm__link" href="/cuanto-tarda-el-seo-en-dar-resultados-en-espana/">¿Cuánto Tarda el SEO en Dar Resultados en España?</a></li>
+        <li class="further-reading-ctm__item"><a class="further-reading-ctm__link" href="/migrar-cargo-a-astro/">Cómo pasar una web de Cargo.site a Astro sin romper las URL</a></li>
+        <li class="further-reading-ctm__item"><a class="further-reading-ctm__link" href="/rebranding-sin-perder-seo/">Rebranding sin perder SEO: cómo cambiar de nombre y dominio</a></li>
+        <li class="further-reading-ctm__item"><a class="further-reading-ctm__link" href="/actualizacion-core-google-pequena-empresa/">Core update de Google: cómo recuperarse si tienes una pequeña empresa</a></li>
       </ul>
     </div>
   </div>

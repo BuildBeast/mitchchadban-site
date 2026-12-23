@@ -1,0 +1,170 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Mucha gente se entera de que Google cita a un competidor en su resumen de IA y reacciona escribiendo tres artículos. A veces el competidor ni siquiera sale por un artículo: sale por su página de tarifas, o porque un directorio lo incluye en una lista.</p>
+<p>Antes de producir nada conviene saber qué clase de páginas está citando Google para las preguntas que te importan. No existe un informe oficial con ese dato, así que hay que recogerlo. Es un trabajo mecánico, y suele ahorrar bastante más contenido del que genera.</p>
+`;
+
+const body = String.raw`
+<h2 id="que-te-va-a-decir-la-lista-y-que-no">Qué te va a decir la lista, y qué no</h2>
+<p>Te dirá qué páginas aparecen una y otra vez, de qué tipo son y si alguna está a tu alcance. Eso basta para decidir.</p>
+<p>No te dirá por qué Google las elige. Lo que la documentación sí cuenta es que las funciones de IA pueden <a href="https://developers.google.com/search/docs/appearance/ai-features">lanzar varias búsquedas relacionadas a la vez</a> para componer una respuesta. Por eso a menudo se citan páginas que contestan solo a una parte de la pregunta. Si te interesa ese mecanismo, está en <a href="/como-elige-google-ai-overviews-sus-fuentes/">cómo elige Google AI Overviews sus fuentes</a>.</p>
+<h2 id="prepara-entre-20-y-30-preguntas">Prepara entre 20 y 30 preguntas</h2>
+<p>Sácalas de donde hablan tus clientes: correos, llamadas, WhatsApp, reseñas y las consultas largas de Search Console. Complétalas con las preguntas relacionadas que muestra el propio Google.</p>
+<p>Descarta las que nunca acaban en trabajo. Una empresa de reformas gana poco con "historia del azulejo" y mucho con "qué licencia necesito para reformar un baño".</p>
+<p>Lanza cada una y marca si aparece resumen de IA. Google explica que lo muestra <a href="https://support.google.com/websearch/answer/14901683?hl=en">cuando sus sistemas consideran que la IA generativa puede ayudar</a>, así que habrá preguntas sin resumen. En esas sigue mandando el resultado de siempre, y saberlo ya te evita trabajo.</p>
+<h2 id="recoge-los-enlaces-sin-contaminar-la-muestra">Recoge los enlaces sin contaminar la muestra</h2>
+<p>Usa una ventana privada, sin cuenta de Google abierta, y siempre desde la misma ciudad y el mismo dispositivo.</p>
+<p>En el Modo IA es más importante todavía, porque puede <a href="https://support.google.com/websearch/answer/17212611?hl=en">personalizar con tus búsquedas anteriores</a> si tienes activados el historial y la personalización.</p>
+<p>Para cada pregunta:</p>
+<ol>
+<li>Búscala en Google, despliega el resumen completo y copia todos los enlaces.</li>
+<li>Haz la misma pregunta en el Modo IA y copia sus enlaces en filas aparte.</li>
+<li>Apunta si cada URL estaba también en la primera página de resultados normales.</li>
+<li>Clasifica la página: servicio, guía, directorio, organismo oficial, vídeo, foro, prensa, tienda.</li>
+</ol>
+<p>No fusiones las dos superficies. Ahrefs comparó 540.000 pares de consultas y halló que <a href="https://ahrefs.com/blog/es/ai-overviews-y-ai-mode">las URL citadas coincidían el 13,7 % de las veces</a>. Son datos de Estados Unidos de septiembre de 2025, así que en España el número puede ser otro, pero la idea se mantiene: mirar solo una deja fuera buena parte de la otra.</p>
+<p>Esta cabecera cubre lo necesario:</p>
+<div class="code-pen"><pre><code>fecha;pregunta;superficie;hay_resumen;url;dominio;tipo_pagina;en_top_10;somos_nosotros;subpregunta_que_responde
+</code></pre></div>
+<h2 id="tres-rondas-en-dias-distintos">Tres rondas en días distintos</h2>
+<p>Con una sola ronda te llevarás una foto movida. En otro <a href="https://ahrefs.com/blog/ai-overview-change">seguimiento de Ahrefs, con unas 43.000 palabras clave durante un mes</a>, alrededor del 45 % de las fuentes cambiaba entre una observación y la siguiente, aunque el sentido de la respuesta apenas variaba.</p>
+<p>Repite todo dos veces más, con unos días de separación. Después cuenta. Lo que aparece en las tres rondas merece atención; lo que aparece una vez, déjalo al final de la hoja.</p>
+<p>Cuenta también por dominio. Hay webs que entran siempre, cada vez con una página diferente.</p>
+<h2 id="que-suele-citar-google-en-espana">Qué suele citar Google en España</h2>
+<p>Sirve como punto de partida para saber si tu sector es raro o normal.</p>
+<p>En la lista de Ahrefs de <a href="https://ahrefs.com/es/blog/dominios-mas-citados-ai-overviews-espana/">dominios más citados en las AI Overviews en España</a>, publicada en octubre de 2025, los primeros puestos eran para YouTube, Instagram, Facebook, TikTok, la Wikipedia en español y Reddit. La RAE y Tripadvisor también estaban entre los diez primeros.</p>
+<p>En prensa, un <a href="https://ahrefs.com/es/blog/top-medios-citados-ia/">análisis de julio de 2026 sobre medios generalistas</a> situaba a El País en cabeza tanto en AI Overviews como en el Modo IA. En las AI Overviews lo seguían La Vanguardia y El Mundo.</p>
+<p>Esos rankings juntan recetas, fútbol, salud y trámites. Para una asesoría o un estudio de arquitectura dicen poco. Por eso hay que hacer la lista propia.</p>
+<div class="img-full-ctm"><img src="/images/pexels/person-typing-into-a-document-on-a-laptop-5386485.jpg" alt="Persona escribiendo en un documento con el portátil" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="reparte-cada-fuente-mejorar-entrar-citar-o-descartar">Reparte cada fuente: mejorar, entrar, citar o descartar</h2>
+<p>Aquí es donde la hoja se convierte en trabajo. Cada fuente frecuente recibe un solo verbo.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Tipo de fuente</th>
+<th>Verbo</th>
+<th>Primer paso</th>
+<th>Cuándo no compensa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Página de un competidor</td>
+<td>Mejorar</td>
+<td>Escribir una respuesta más completa a esa misma pregunta</td>
+<td>Si la pregunta no trae clientes que quieras</td>
+</tr>
+<tr>
+<td>Directorio, colegio profesional, asociación</td>
+<td>Entrar</td>
+<td>Darte de alta o corregir la ficha</td>
+<td>Si solo cobra por aparecer y no lo visita nadie</td>
+</tr>
+<tr>
+<td>BOE, ayuntamiento, Agencia Tributaria</td>
+<td>Citar</td>
+<td>Enlazarlo y explicar qué supone para tu cliente</td>
+<td>Si pretendías sustituirlo</td>
+</tr>
+<tr>
+<td>Prensa y revistas del sector</td>
+<td>Ofrecer</td>
+<td>Proponer un dato o una opinión experta</td>
+<td>Si no tienes nada nuevo que contar</td>
+</tr>
+<tr>
+<td>YouTube</td>
+<td>Mejorar</td>
+<td>Grabar un vídeo corto de una tarea concreta</td>
+<td>Si se entiende mejor leyendo</td>
+</tr>
+<tr>
+<td>Foros y Reddit</td>
+<td>Escuchar</td>
+<td>Tomar nota de las dudas y del vocabulario</td>
+<td>Si la idea era hacerte pasar por cliente</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para ordenar, puntúa de 1 a 3 la frecuencia con la que aparece y de 1 a 3 lo que depende de ti. Multiplica. Lo que llega a 9 va primero.</p>
+<h2 id="ejemplo-una-empresa-de-reformas-de-zaragoza">Ejemplo: una empresa de reformas de Zaragoza</h2>
+<p>El ejemplo es ilustrativo; la empresa y las cifras son inventadas.</p>
+<p>Prueba 20 preguntas, tres rondas, en las dos superficies: 120 respuestas. Al agrupar, lo que más se repite es esto:</p>
+<ul>
+<li><strong>Web municipal sobre licencias y obra menor</strong>, en 58 respuestas. Depende de ti: 1. Puntuación: 3. Se cita y se explica.</li>
+<li><strong>Portal de presupuestos con una guía de precios por metro cuadrado</strong>, en 52. Depende de ti: 2. Puntuación: 6. Se revisa cómo entran las empresas y qué precios da.</li>
+<li><strong>Página de un competidor titulada "Cuánto cuesta reformar un baño"</strong>, en 41. Depende de ti: 3. Puntuación: 9. Es la primera tarea.</li>
+<li><strong>Vídeo de un particular sobre humedades</strong>, en 17. Depende de ti: 2. Puntuación: 2. Se deja para más adelante.</li>
+</ul>
+<p>La empresa tenía previstos doce artículos de decoración. La hoja le dice que haga una sola página: precios de reforma de baño en Zaragoza, con tres presupuestos desglosados, plazos, qué no incluye y qué permiso hace falta, enlazado a la web del ayuntamiento.</p>
+<h2 id="compara-tu-pagina-con-la-que-ya-citan">Compara tu página con la que ya citan</h2>
+<p>Abre las dos en paralelo y busca diferencias concretas. ¿Da un precio y tú no? ¿Contesta en el primer párrafo? ¿Se sabe quién la firma? ¿Resuelve tres dudas que tú ni mencionas?</p>
+<p>No la reescribas con otras palabras. Google ya tiene esa página. Lo que puedes aportar tú son tus precios, tus plazos, fotos de tus trabajos y las excepciones que te encuentras cada semana. La <a href="/seo-para-paginas-de-servicio-estructura-que-genera-consultas/">estructura de página de servicio que genera consultas</a> te ayuda a colocar todo eso.</p>
+<p>Tampoco pierdas el tiempo con ficheros especiales. La <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">guía de Google para sus funciones de IA</a> dice que no hacen falta archivos para máquinas, ni trocear el texto, ni un marcado específico. La página sí tiene que estar indexada y poder mostrar un fragmento.</p>
+<p>Y no te obsesiones con estar primero. En el <a href="https://ahrefs.com/blog/ai-overview-citations-top-10/">estudio de Ahrefs de 2026</a>, cerca del 38 % de las URL citadas estaba también en el top 10 de esa búsqueda. Posicionar bien ayuda, pero hay mucho citado que viene de más abajo.</p>
+<h2 id="como-comprobar-despues-si-ha-servido">Cómo comprobar después si ha servido</h2>
+<p>Mira dos cosas por separado.</p>
+<p>La primera es el informe de IA generativa de Search Console, con <a href="https://support.google.com/webmasters/answer/16984139">clics e impresiones de AI Overviews y Modo IA</a> de tu propia web. Se puede ver por página, país, fecha y dispositivo. La ayuda de Google no incluye las consultas entre esas dimensiones, así que sabrás qué página sale, pero no con qué pregunta.</p>
+<p>La segunda es repetir tus preguntas cada trimestre, en las mismas condiciones, y comparar recuentos. Si vas a mantenerlo, trátalas como un <a href="/prompts-seguimiento-visibilidad-ia/">conjunto de prompts estable</a>, con su registro de cambios. Para presentar ambos datos sin mezclarlos, mira <a href="/como-medir-visibilidad-busqueda-ia-datos-incompletos/">cómo medir la visibilidad en IA con datos incompletos</a>.</p>
+<p>Hay herramientas que recogen las respuestas por ti. El plan básico de Otterly costaba <a href="https://otterly.ai/pricing">29 € al mes con 16 prompts</a> cuando abrí su página en diciembre de 2026. Yo haría la primera ronda a mano: leer las páginas citadas enseña más que verlas en un gráfico.</p>
+<p>Si quieres ayuda para decidir qué página tocar primero, puedes <a href="/contacto/">escribirme desde el formulario de contacto</a> con tu web y dos o tres preguntas de ejemplo.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Search Console muestra qué otras webs cita Google?</h3>
+<p>No. Solo informa de las propiedades que has verificado, es decir, de tus propias páginas. Para ver a los demás tienes que abrir las respuestas y anotar los enlaces, o contratar una herramienta que las guarde.</p>
+<h3>¿AI Overviews y Modo IA son lo mismo?</h3>
+<p>No. El primero es el resumen que aparece encima de algunos resultados. El segundo es una experiencia aparte en la que conversas y pides más detalle. Comparten buscador, pero citan listas de fuentes bastante distintas, por eso se registran por separado.</p>
+<h3>¿Cuántas preguntas necesito si solo tengo un servicio?</h3>
+<p>Entre 20 y 30 suelen bastar para un servicio en una zona. La señal de que puedes parar es que las preguntas nuevas ya no traen dominios nuevos a la parte alta de la hoja. Si siempre salen distintos, el tema es demasiado amplio.</p>
+<h3>¿Merece la pena escribir a las webs citadas para pedir un enlace?</h3>
+<p>Pedir el enlace sin más, no. Escribir para corregir un dato, completar una ficha o aportar una cifra útil, sí. Tiene que ganar algo su lector, y si no se te ocurre qué, pasa a la siguiente fuente.</p>
+<h3>¿Cambian las fuentes según la ciudad?</h3>
+<p>Pueden cambiar, sobre todo en preguntas con intención local. Trabaja con una ciudad fija para la lista principal y repite solo las preguntas locales si atiendes otras zonas. Guarda esos resultados en una pestaña distinta.</p>
+`;
+
+const faq = [
+  { q: "¿Search Console muestra qué otras webs cita Google?", a: "No. Solo informa de las propiedades que has verificado, es decir, de tus propias páginas. Para ver a los demás tienes que abrir las respuestas y anotar los enlaces, o contratar una herramienta que las guarde." },
+  { q: "¿AI Overviews y Modo IA son lo mismo?", a: "No. El primero es el resumen que aparece encima de algunos resultados. El segundo es una experiencia aparte en la que conversas y pides más detalle. Comparten buscador, pero citan listas de fuentes bastante distintas, por eso se registran por separado." },
+  { q: "¿Cuántas preguntas necesito si solo tengo un servicio?", a: "Entre 20 y 30 suelen bastar para un servicio en una zona. La señal de que puedes parar es que las preguntas nuevas ya no traen dominios nuevos a la parte alta de la hoja. Si siempre salen distintos, el tema es demasiado amplio." },
+  { q: "¿Merece la pena escribir a las webs citadas para pedir un enlace?", a: "Pedir el enlace sin más, no. Escribir para corregir un dato, completar una ficha o aportar una cifra útil, sí. Tiene que ganar algo su lector, y si no se te ocurre qué, pasa a la siguiente fuente." },
+  { q: "¿Cambian las fuentes según la ciudad?", a: "Pueden cambiar, sobre todo en preguntas con intención local. Trabaja con una ciudad fija para la lista principal y repite solo las preguntas locales si atiendes otras zonas. Guarda esos resultados en una pestaña distinta." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"Cómo encontrar las fuentes que citan las AI Overviews de tu sector"}
+  metaTitle={"Qué fuentes citan las AI Overviews en tu sector"}
+  description={"Cómo sacar la lista de webs que citan las AI Overviews y el Modo IA de Google en tu sector, y convertirla en tareas: qué mejorar, dónde darte de alta."}
+  answer={"Busca en Google entre 20 y 30 preguntas reales de tus clientes, abre todos los enlaces de cada resumen de IA y repite las mismas preguntas en el Modo IA. Apunta cada URL, vuelve a hacerlo otros dos días y agrupa por dominio y tipo de página. Las fuentes que se repiten te dicen qué página mejorar, en qué directorio entrar y qué descartar."}
+  slug="fuentes-que-citan-ai-overviews"
+  alternateSlug="find-sources-ai-overviews-cite"
+  image="/images/pexels/row-of-old-hardback-reference-books-on-a-990432.jpg"
+  imageAlt={"Fila de libros de consulta antiguos en una biblioteca"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "que-te-va-a-decir-la-lista-y-que-no", label: "Qué te va a decir la lista, y qué no" },
+    { href: "prepara-entre-20-y-30-preguntas", label: "Prepara entre 20 y 30 preguntas" },
+    { href: "recoge-los-enlaces-sin-contaminar-la-muestra", label: "Recoge los enlaces sin contaminar la muestra" },
+    { href: "tres-rondas-en-dias-distintos", label: "Tres rondas en días distintos" },
+    { href: "que-suele-citar-google-en-espana", label: "Qué suele citar Google en España" },
+    { href: "reparte-cada-fuente-mejorar-entrar-citar-o-descartar", label: "Reparte cada fuente: mejorar, entrar, citar o descartar" },
+    { href: "ejemplo-una-empresa-de-reformas-de-zaragoza", label: "Ejemplo: una empresa de reformas de Zaragoza" },
+    { href: "compara-tu-pagina-con-la-que-ya-citan", label: "Compara tu página con la que ya citan" },
+    { href: "como-comprobar-despues-si-ha-servido", label: "Cómo comprobar después si ha servido" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/como-elige-google-ai-overviews-sus-fuentes/", label: "Cómo Elige Google AI Overviews sus Fuentes" },
+    { href: "/que-fuentes-cita-chatgpt-en-tu-sector/", label: "Qué fuentes cita ChatGPT en tu sector y cómo averiguarlo" },
+    { href: "/aparecer-fuente-ai-overviews-despacho/", label: "Cómo conseguir que tu despacho aparezca como fuente en AI Overviews" },
+    { href: "/seo-para-paginas-de-servicio-estructura-que-genera-consultas/", label: "SEO para Páginas de Servicio: La Estructura que Genera Consultas" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

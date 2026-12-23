@@ -1,0 +1,246 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>You type your product's description into a keyword tool and it returns a row of dashes. The usual reaction is to decide that SEO won't work, or to write twelve posts explaining a category you invented last month.</p>
+<p>There is a third option. People rarely search for a product they don't know exists, but they do search about the situation it fits into. That's adjacent demand, and you can map it in an afternoon.</p>
+`;
+
+const body = String.raw`
+<h2 id="first-check-what-zero-really-means">First, check what zero really means</h2>
+<p>A blank in a keyword tool is weak evidence. Google says Keyword Planner's average is <a href="https://support.google.com/google-ads/answer/3022575?hl=en">rounded and grouped with close variants</a>. Google Trends shows <a href="https://support.google.com/trends/answer/4365533">0 when a term has too few searches to display</a>, which doesn't mean nobody typed it.</p>
+<p>Small numbers are also normal. Ahrefs reports that <a href="https://ahrefs.com/blog/long-tail-keywords/">almost 93% of the keywords in its US database</a> get fewer than 10 searches a month. That's one vendor's database, so treat it as a sense of scale.</p>
+<p>Three different situations hide behind "no volume":</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>What you see</th>
+<th>Likely meaning</th>
+<th>Best response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Your category name has no searches, but the problem does</td>
+<td>People don't use your words</td>
+<td>Rename the page in their words</td>
+</tr>
+<tr>
+<td>The problem has no searches, but related tools or tasks do</td>
+<td>Demand exists one step away</td>
+<td>Use the map below</td>
+</tr>
+<tr>
+<td>Nothing nearby has searches, and forums are silent</td>
+<td>The need may be rare, or solved in person</td>
+<td>Go to people directly, or test the idea again</td>
+</tr>
+</tbody>
+</table></div>
+<p>The third row isn't an SEO problem. No amount of content creates a need, so <a href="/validate-software-idea/">validate the idea</a> before building a blog around it.</p>
+<h2 id="the-five-places-demand-hides">The five places demand hides</h2>
+<p>Start from a person's week, not from your feature list. For each group, write searches the way somebody would type them while annoyed.</p>
+<ol>
+<li><strong>The problem.</strong> What goes wrong, in plain words. "Two versions of the same invoice" beats "document reconciliation".</li>
+<li><strong>The workaround.</strong> The spreadsheet, script or manual routine they use now. Somebody who searches for a template has already accepted that the job needs doing.</li>
+<li><strong>The tool they are leaving.</strong> Alternatives, missing features, price changes and end-of-life notices.</li>
+<li><strong>The object.</strong> A file type, device, form, standard or regulation involved in the task.</li>
+<li><strong>The trigger.</strong> The event that makes the problem urgent: a new computer, a new hire, an audit, a move.</li>
+</ol>
+<p>Triggers are the most neglected. The searches can be small, but the person has a reason to act this week.</p>
+<h2 id="worked-example-a-music-player-for-people-who-own-files">Worked example: a music player for people who own files</h2>
+<p><a href="/digr/">Digr</a> is my local-first desktop music player, currently in public alpha. It plays files people already own, with no account and no upload. <a href="https://getdigr.app/">Its site</a> describes scanning folders you choose, keeping the index on your computer and playing to Google Cast devices.</p>
+<p>"Local-first desktop music player" is an accurate phrase. I wouldn't expect many people to type it. They would describe a folder of FLACs, a speaker or a player they miss.</p>
+<p>The searches below are illustrative ideas for the method. They are not measured keywords, and I haven't attached any volumes.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Place</th>
+<th>Possible search</th>
+<th>What the person needs</th>
+<th>Can Digr help today?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problem</td>
+<td>organise a large folder of music files</td>
+<td>A way to see and browse what they have</td>
+<td>Partly, by scanning and browsing</td>
+</tr>
+<tr>
+<td>Workaround</td>
+<td>play music from an external hard drive on a laptop</td>
+<td>Something that reads folders</td>
+<td>Yes, if the formats and system fit</td>
+</tr>
+<tr>
+<td>Tool being left</td>
+<td>desktop music player with no account</td>
+<td>A replacement that respects their files</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Object</td>
+<td>play FLAC files to a Chromecast from a computer</td>
+<td>A route from file to speaker</td>
+<td>Yes, through its Cast feature</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>move a music collection to a new computer</td>
+<td>Safe steps for copying the files</td>
+<td>Only at the end of the task</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last column prevents bad content. If a search needs something the product doesn't do, say so on the page or leave the topic alone. Digr's alpha needs Apple silicon on a Mac, for instance, so a page for owners of older Intel Macs would have to say that near the top.</p>
+<h2 id="the-worksheet">The worksheet</h2>
+<p>Copy this into a spreadsheet. One row per search idea, 20 to 30 rows at most.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Column</th>
+<th>What to write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Search</td>
+<td>The words a person would type</td>
+</tr>
+<tr>
+<td>Place</td>
+<td>Problem, workaround, tool, object or trigger</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>A link to a forum post, review, support message or autocomplete result</td>
+</tr>
+<tr>
+<td>Results page</td>
+<td>What ranks now: guides, tools, videos, shops, forums</td>
+</tr>
+<tr>
+<td>Fit (0-3)</td>
+<td>How directly the product solves it today</td>
+</tr>
+<tr>
+<td>Usefulness (0-3)</td>
+<td>How much better your page can be than what ranks</td>
+</tr>
+<tr>
+<td>Reach (0-3)</td>
+<td>Whether a site like yours can compete</td>
+</tr>
+<tr>
+<td>Next step</td>
+<td>What the reader would sensibly do after the page</td>
+</tr>
+<tr>
+<td>Decision</td>
+<td>Write, merge, wait or drop</td>
+</tr>
+</tbody>
+</table></div>
+<p>Add the three scores, then apply one veto: any row with a fit of 0 is dropped, whatever its total. A page that attracts people you can't help is a cost.</p>
+<p>Evidence deserves a rule of its own. No link, no row. It stops you from filling the sheet with phrases that only you would type.</p>
+<p>For the reach score, look at who ranks now. If the first page is all large publishers and official documentation, a new site will struggle. If you see old forum threads and thin lists, there's room. I go through this in <a href="/what-low-dr-sites-can-rank-for/">what low-authority sites can rank for</a>.</p>
+<div class="img-full-ctm"><img src="/images/pexels/woman-browsing-a-book-between-library-shelves-11369534.jpg" alt="Woman browsing a book between library shelves" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="turn-rows-into-pages-not-a-page-per-phrase">Turn rows into pages, not a page per phrase</h2>
+<p>Group rows that need the same answer. Ahrefs makes a useful distinction between <a href="https://ahrefs.com/blog/long-tail-keywords/">supporting phrases, which one broader page can cover, and topical ones</a>, which deserve their own page. Check the results: if the same pages rank for two phrases, write one page.</p>
+<p>This matters for more than tidiness. Google's spam policies describe <a href="https://developers.google.com/search/docs/essentials/spam-policies">doorway pages</a> as pages made for similar searches that funnel people to a less helpful middle step. Thirty near-identical "music player for X" pages would be heading that way.</p>
+<p>A sensible first set for a new product is five pages:</p>
+<ul>
+<li><strong>One problem guide</strong> that works even for readers who never buy.</li>
+<li><strong>One task tutorial</strong> built around the object, with screenshots and limits.</li>
+<li><strong>One comparison or alternatives page</strong> that says when the other option is better. Here's <a href="/honest-comparison-page/">how to write one people believe</a>.</li>
+<li><strong>One trigger checklist</strong> that can be saved or printed.</li>
+<li><strong>One plain product page</strong> that says what it is, who it suits and what it lacks.</li>
+</ul>
+<p>Publish them, link them together, and stop. Ten more posts won't tell you anything until these have been seen.</p>
+<h3>A page outline for adjacent demand</h3>
+<div class="code-pen"><pre><code>Title: the task, in the reader's words
+Opening: the answer or the shortest safe method
+Section 1: what you need before starting
+Section 2: steps that work without the product
+Section 3: where that method gets slow or risky
+Section 4: other ways to do it, including the product, with limits
+Section 5: common faults and fixes
+Next step: one relevant action
+</code></pre></div>
+<p>The order is deliberate. The product appears after the reader has been helped, at the point where they can see why it exists. If the page is no use without the product, it's a sales page. Label it as one.</p>
+<h2 id="give-the-category-a-name-slowly">Give the category a name slowly</h2>
+<p>You can still teach people your term. Put the plain description first and the category name second: "a music player for files you own (local-first)". Use the same wording on your site, store listings and profiles, so that people and machines meet one consistent description.</p>
+<p>Don't build the plan on the new term catching on. Most coined categories never do, and yours isn't owed an exception.</p>
+<p>AI assistants make this approach more useful. Someone can describe a situation in a full sentence and get product suggestions back. No page is guaranteed a mention, but clear statements about who a product suits, what it runs on and what it can't do are easy to quote correctly. The <a href="/aeo-explained-how-to-rank-in-ai-answers/">AEO guide</a> covers that side.</p>
+<h2 id="measure-the-step-after-the-visit">Measure the step after the visit</h2>
+<p>Traffic is a poor score for this kind of work, because the topics sit one step away from the product. Set up a short chain instead:</p>
+<ol>
+<li>Did the page get impressions for the problem you meant?</li>
+<li>Did readers reach the product page?</li>
+<li>Did any of them download, sign up or try it?</li>
+<li>Did those people use it more than once?</li>
+</ol>
+<p>If step one works and step two fails, the topic is too far from the product or the link between them is unclear. If step two works and step three fails, look at the product page. If you see no impressions at all after a few months, check that the page is indexed, then reconsider the reach score.</p>
+<p>Your product may collect no usage data, by design. Then the later steps come from downloads, support messages and asking people directly. I cover that in <a href="/marketing-an-app-with-no-data/">marketing an app with no data</a>.</p>
+<h2 id="when-seo-is-the-wrong-first-job">When SEO is the wrong first job</h2>
+<p>Skip it for now if you need customers this month, if only a few hundred companies in the world could buy, or if buyers choose through a tender or a personal recommendation. Direct contact will be faster in each case, and <a href="/launch-without-an-audience/">launching without an audience</a> sets out a plan.</p>
+<p>SEO suits you when the problem comes up again and again, the people affected look for answers alone, and you can explain the task better than what ranks. If that sounds right and you'd like the map done with you, my <a href="/pricing-and-packages/">Buyer-Intent SEO Build starts at $2,500</a>. Smaller questions can go through the <a href="/contact-form/">contact form</a>.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Can SEO create demand for a new product?</h3>
+<p>Rarely by itself. Search is good at meeting people who already have a question. You can introduce a product to them at that moment, but the interest has to exist first. Creating a new category usually takes word of mouth, partners, press, demonstrations and patience.</p>
+<h3>Should I target keywords with zero search volume?</h3>
+<p>Yes, when you have independent evidence that people ask the question, such as forum threads or support emails. Without that evidence, a zero may be accurate. A low-volume page with a strong fit can be more valuable than a popular topic your product can't help with.</p>
+<h3>How many pages should I start with?</h3>
+<p>About five. That's enough to cover the main types of adjacent demand and see which one brings the right people. Improve the page that gets early impressions before you expand, and merge any two that answer the same question.</p>
+<h3>Is it worth writing about competitors?</h3>
+<p>Yes, if people compare you with them and you can be fair. Someone looking for an alternative already understands the job. State facts with a date, link to the other product's own pages, and say who should stay with it.</p>
+<h3>What if my product solves several unrelated problems?</h3>
+<p>Choose the one with the clearest evidence and the strongest current users. Build the first set of pages around it. Spreading five pages across five audiences leaves each group with one thin page and gives you nothing to learn from.</p>
+`;
+
+const faq = [
+  { q: "Can SEO create demand for a new product?", a: "Rarely by itself. Search is good at meeting people who already have a question. You can introduce a product to them at that moment, but the interest has to exist first. Creating a new category usually takes word of mouth, partners, press, demonstrations and patience." },
+  { q: "Should I target keywords with zero search volume?", a: "Yes, when you have independent evidence that people ask the question, such as forum threads or support emails. Without that evidence, a zero may be accurate. A low-volume page with a strong fit can be more valuable than a popular topic your product can't help with." },
+  { q: "How many pages should I start with?", a: "About five. That's enough to cover the main types of adjacent demand and see which one brings the right people. Improve the page that gets early impressions before you expand, and merge any two that answer the same question." },
+  { q: "Is it worth writing about competitors?", a: "Yes, if people compare you with them and you can be fair. Someone looking for an alternative already understands the job. State facts with a date, link to the other product's own pages, and say who should stay with it." },
+  { q: "What if my product solves several unrelated problems?", a: "Choose the one with the clearest evidence and the strongest current users. Build the first set of pages around it. Spreading five pages across five audiences leaves each group with one thin page and gives you nothing to learn from." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"SEO for a product nobody searches for: use adjacent demand"}
+  metaTitle={"SEO for a product nobody searches for"}
+  description={"No search volume for your product? Map the problems, workarounds and tools people already search for, score each one, and build a small set of useful pages."}
+  answer={"If nobody searches for your product, target what the same people search for just before they would need it: the problem, the workaround, the tool they want to replace, the file or format they are stuck on, and the event that triggers the need. Pick queries your product can truly help with, publish one useful page for each, and judge them by product use as well as visits."}
+  slug="seo-for-product-nobody-searches"
+  alternateSlug="seo-producto-que-nadie-busca"
+  image="/images/pexels/headphones-on-a-desk-in-front-of-a-353643.jpg"
+  imageAlt={"Headphones on a desk in front of a computer screen"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "first-check-what-zero-really-means", label: "First, check what zero really means" },
+    { href: "the-five-places-demand-hides", label: "The five places demand hides" },
+    { href: "worked-example-a-music-player-for-people-who-own-files", label: "Worked example: a music player for people who own files" },
+    { href: "the-worksheet", label: "The worksheet" },
+    { href: "turn-rows-into-pages-not-a-page-per-phrase", label: "Turn rows into pages, not a page per phrase" },
+    { href: "give-the-category-a-name-slowly", label: "Give the category a name slowly" },
+    { href: "measure-the-step-after-the-visit", label: "Measure the step after the visit" },
+    { href: "when-seo-is-the-wrong-first-job", label: "When SEO is the wrong first job" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/launch-without-an-audience/", label: "How to launch a product without an audience: a 6-week plan" },
+    { href: "/what-low-dr-sites-can-rank-for/", label: "What can a low-DR site realistically rank for?" },
+    { href: "/seo-for-web-apps/", label: "SEO for Web Apps: What to Index and What to Hide" },
+    { href: "/seo-for-saas-startups/", label: "SaaS SEO Consultant in Australia" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

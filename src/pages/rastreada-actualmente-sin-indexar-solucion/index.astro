@@ -1,0 +1,221 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Abres Search Console, ves una columna gris con decenas de URL y piensas que la web está rota. Casi nunca lo está. Pero en esa lista suele haber dos o tres páginas que sí te cuestan clientes, mezcladas con mucha morralla que no debería preocuparte.</p>
+<p>El trabajo consiste en encontrar esas dos o tres.</p>
+`;
+
+const body = String.raw`
+<h2 id="que-ha-pasado-con-esa-pagina">Qué ha pasado con esa página</h2>
+<p>Google sabe que existe, la ha descargado y no la ha incluido. Search Console no te dice el motivo, así que desconfía de quien lo deduzca con una captura de pantalla.</p>
+<p>La <a href="https://support.google.com/webmasters/answer/7440203">ayuda oficial del informe de indexación</a> presenta este estado como algo habitual, que no siempre indica un problema. También aclara que no debes aspirar a tener el 100 % de las URL indexadas: importa que esté la versión canónica de tus páginas relevantes.</p>
+<p>No la confundas con "Descubierta: actualmente sin indexar". En ese caso Google conoce la dirección, pero todavía no ha entrado. Ahí miraría el servidor y los enlaces internos. Cuando ya ha entrado y se ha marchado sin guardarla, miraría la página.</p>
+<h2 id="es-grave-depende-de-cuales-sean">¿Es grave? Depende de cuáles sean</h2>
+<p>El número total no te dice nada útil. John Mueller, de Google, lo resumió así hace años: <a href="https://www.seroundtable.com/percentage-not-indexed-google-seo-34120.html">no existe un porcentaje malo</a> de páginas sin indexar, y lo que hay que preguntarse es cuáles están dentro y cuáles fuera.</p>
+<p>Exporta la lista y reparte las URL en tres montones:</p>
+<ul>
+<li><strong>Las que venden:</strong> servicios, productos, zonas donde trabajas, casos de éxito. Si falta una, es prioridad.</li>
+<li><strong>Las que ayudan a vender:</strong> guías y artículos. Busca patrones, por ejemplo que todas usen la misma plantilla o se publicaran en la misma tanda.</li>
+<li><strong>Las de relleno técnico:</strong> feeds, etiquetas, filtros de la tienda, buscador interno, versiones con parámetros. Lo normal es que estén fuera.</li>
+</ul>
+<p>La cosa cambia si Google deja fuera casi toda la web. En noviembre de 2026, Mueller explicó que eso <a href="https://www.seroundtable.com/google-crawled-discovered-currently-not-indexed-42507.html">suele indicar que los sistemas de calidad no están convencidos con el sitio</a>. Fue más prudente en un pódcast de julio: cuando Martin Splitt le preguntó si este estado apunta a un problema de calidad, respondió que <a href="https://searchenginejournal.com/google-explains-seo-connection-of-site-quality-to-non-indexed-pages/582683">a veces</a>. Diez páginas de etiquetas sin indexar no son un veredicto sobre tu negocio.</p>
+<h2 id="primero-descarta-lo-tecnico">Primero, descarta lo técnico</h2>
+<p>Hazlo solo con las páginas del primer montón. Diez minutos por URL bastan.</p>
+<ol>
+<li>Inspecciona la URL en Search Console. Apunta la fecha del último rastreo y qué canónica ha elegido Google, si aparece.</li>
+<li>Lanza la prueba en vivo y mira la captura. ¿Está tu texto o solo se ve el aviso de cookies sobre un fondo blanco?</li>
+<li>Comprueba que hablas de la dirección exacta. Con barra final y sin ella, con <code>www</code> y sin <code>www</code>, o con <code>ñ</code> y tildes codificadas de otra forma, son URL distintas.</li>
+<li>Intenta llegar a la página desde el menú o desde otro artículo. Si solo está en el sitemap, nadie la recomienda, ni siquiera tú.</li>
+<li>Busca en Google una frase literal y poco común de la página, entre comillas. Si sale otra URL de tu web, tienes contenido repetido.</li>
+</ol>
+<p>Ojo con el visto bueno de la prueba en vivo. Según la <a href="https://support.google.com/webmasters/answer/9012289">documentación de la herramienta</a>, esa prueba no evalúa duplicados, ni canónicas, ni calidad. Te confirma que la página se puede indexar, que es bastante menos que decir que se va a indexar.</p>
+<p>Si encuentras un <code>noindex</code> olvidado, redirecciones raras o páginas vacías, sigue la <a href="/checklist-de-seo-tecnico-en-lenguaje-claro/">checklist de SEO técnico</a> antes de tocar los textos.</p>
+<h2 id="cuatro-salidas-posibles">Cuatro salidas posibles</h2>
+<p>Con el fallo técnico descartado, cada página tiene una de estas cuatro salidas. Lee la tabla de arriba abajo y quédate con la primera que encaje.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Situación de la página</th>
+<th>Decisión</th>
+<th>Qué haces en la práctica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nunca debió salir en Google (gracias por tu compra, filtros, buscador)</td>
+<td>Dejarla</td>
+<td>Nada, o <code>noindex</code> si te perjudica que aparezca</td>
+</tr>
+<tr>
+<td>Otra página tuya responde mejor a la misma búsqueda</td>
+<td>Fusionar</td>
+<td>Pasas lo aprovechable y haces una redirección 301</td>
+</tr>
+<tr>
+<td>No la visita nadie, no tiene enlaces y no la echarías de menos</td>
+<td>Eliminar</td>
+<td>Devuelves un 404 o un 410</td>
+</tr>
+<tr>
+<td>Hace falta, pero no en buscadores (aviso legal, política de cookies)</td>
+<td>Dejarla</td>
+<td>Nada</td>
+</tr>
+<tr>
+<td>Responde a una búsqueda real y puedes hacerlo mejor que los que ya salen</td>
+<td>Mejorar</td>
+<td>La trabajas a fondo, una sola vez</td>
+</tr>
+<tr>
+<td>Es buena y la publicaste hace poco</td>
+<td>Esperar</td>
+<td>La enlazas bien y pones fecha de revisión</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para elegir "mejorar" exige una condición: abre los resultados actuales y escribe en una frase qué tendrá tu página que las demás no tienen. Si la frase no te sale, fusiona.</p>
+<div class="img-full-ctm"><img src="/images/pexels/hands-placing-paper-files-into-a-cardboard-archive-8371705.jpg" alt="Manos colocando expedientes en una caja de archivo" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="mejorar-no-es-alargar">Mejorar no es alargar</h2>
+<p>Piensa en la típica página de "reformas integrales en" seguida de una ciudad, idéntica a la de la ciudad de al lado. Google ya tiene esa página. No necesita la tuya, tenga 400 palabras o 1.400.</p>
+<p>Lo que sí puede distinguirte:</p>
+<ul>
+<li><strong>Datos tuyos.</strong> Tarifas orientativas con IVA o sin él, plazos, qué incluye y qué no, zonas a las que no vas.</li>
+<li><strong>Pruebas.</strong> Fotos de trabajos propios, número de colegiado si lo tienes, nombre y cara de quien firma. En la <a href="/checklist-eeat-paginas-servicios-espana/">checklist de E-E-A-T para páginas de servicios</a> tienes la lista completa.</li>
+<li><strong>La respuesta arriba.</strong> En aquel mismo pódcast, Mueller puso como mal ejemplo las páginas que entierran lo útil bajo anuncios, ventanas emergentes o una introducción eterna.</li>
+<li><strong>Una sola intención.</strong> "Cuánto cuesta un cambio de titular de la luz" y "contratar electricista" son dos páginas.</li>
+<li><strong>Enlaces desde páginas con vida.</strong> Dos menciones dentro del texto de páginas relacionadas valen más que un enlace perdido en el pie.</li>
+</ul>
+<p>Si es una página comercial, contrástala con esta <a href="/seo-para-paginas-de-servicio-estructura-que-genera-consultas/">estructura para páginas de servicio</a>.</p>
+<h2 id="fusionar-sin-dejar-cabos-sueltos">Fusionar sin dejar cabos sueltos</h2>
+<p>Conserva la URL con más enlaces externos o más clics. Traslada a ella lo que valga la pena de la otra, redirige con un 301, cambia los enlaces internos para que apunten al destino final y saca la vieja del sitemap.</p>
+<p>Para Google, <a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls">la redirección y la etiqueta canonical son señales fuertes; estar en el sitemap es una señal débil</a>. Esa misma guía desaconseja usar <code>noindex</code> para elegir entre duplicados de tu propia web, porque hace desaparecer la página en lugar de unificar.</p>
+<p>Y redirige solo a algo equivalente. Quien pincha en "precio de una caldera de condensación" y acaba en tu portada se va.</p>
+<h2 id="plantilla-para-decidir-en-una-tarde">Plantilla para decidir en una tarde</h2>
+<p>Copia esta tabla en una hoja de cálculo. Los datos son un ejemplo ilustrativo de una clínica dental inventada en Sevilla.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>URL</th>
+<th>¿Pensada para Google?</th>
+<th>¿Repite otra?</th>
+<th>Qué aporta que no tengan los demás</th>
+<th>Decisión</th>
+<th>Revisar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/ortodoncia-invisible-sevilla/</td>
+<td>Sí</td>
+<td>No</td>
+<td>De momento, nada</td>
+<td>Mejorar: precio desde, duración, casos con permiso</td>
+<td>6 semanas tras el cambio</td>
+</tr>
+<tr>
+<td>/blog/que-es-la-ortodoncia-invisible/</td>
+<td>Sí</td>
+<td>Sí, la anterior</td>
+<td>Una buena tabla comparativa</td>
+<td>Fusionar con 301</td>
+<td>6 semanas tras el 301</td>
+</tr>
+<tr>
+<td>/etiqueta/sonrisa/</td>
+<td>No</td>
+<td>Sí</td>
+<td>Nada</td>
+<td>Dejar o <code>noindex</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>/blog/feliz-navidad-2018/</td>
+<td>No</td>
+<td>No</td>
+<td>Nada</td>
+<td>Eliminar</td>
+<td>No</td>
+</tr>
+<tr>
+<td>/aviso-legal/</td>
+<td>No</td>
+<td>No</td>
+<td>No hace falta</td>
+<td>Dejar</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<p>Empieza por un máximo de diez mejoras. Si funcionan, repites con otras diez. Si no, habrás perdido una semana y no un trimestre.</p>
+<h2 id="lo-que-te-hara-perder-el-tiempo">Lo que te hará perder el tiempo</h2>
+<p><strong>Pulsar "Solicitar indexación" cada mañana.</strong> Google avisa de que <a href="https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl">insistir con la misma URL no acelera el rastreo</a> y de que hay un cupo. Una vez, después de un cambio de verdad, y listo.</p>
+<p><strong>Borrar en masa para "ganar calidad".</strong> Mueller lo descartó en noviembre: hacer la web más pequeña no la mejora demasiado por sí solo.</p>
+<p><strong>Cambiar la fecha de publicación.</strong> Aparentar frescura sin tocar el contenido figura entre las <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">señales de alarma de la guía de contenido útil</a>.</p>
+<p><strong>Bloquear en robots.txt.</strong> Google dejaría de ver tus mejoras, y además <a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro">una URL bloqueada puede seguir saliendo</a> si alguien la enlaza.</p>
+<p><strong>Contratar indexación garantizada.</strong> Mueller ya advirtió en 2023 de que <a href="https://seroundtable.com/google-high-quality-pages-can-not-indexed-36135.html">forzar una página con herramientas no asegura que entre ni que se quede</a>.</p>
+<h2 id="cuanto-esperar">Cuánto esperar</h2>
+<p>Solo el nuevo rastreo puede tardar <a href="https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl">entre unos días y unas semanas</a>. Yo pondría la revisión a las seis semanas y no tocaría nada entretanto. Es un criterio mío, no un plazo oficial.</p>
+<p>Ese día anota si Google ha vuelto a pasar, si la página ha entrado y si tiene impresiones. Si ha visto la versión nueva y la sigue dejando fuera, vuelve a la tabla: quizá tocaba fusionar.</p>
+<p>Cuando las páginas ausentes son justo las que facturan y no das con la causa, puede compensar una revisión externa. Mi <a href="/precios-y-paquetes/">auditoría técnica SEO cuesta 475 €</a> e incluye rastreo, indexación y canónicas. No garantiza que Google indexe nada, porque eso no lo puede garantizar nadie. Si quieres ajustar expectativas antes, aquí explico <a href="/cuanto-tarda-el-seo-en-dar-resultados-en-espana/">cuánto tarda el SEO en España</a>.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Rastreada sin indexar es una penalización?</h3>
+<p>No. Las penalizaciones son acciones manuales y tienen su propio informe en Search Console. Aquí Google solo te informa de que visitó la página y no la guardó. Puede haber dudas de calidad detrás, pero no existe ningún recurso ni solicitud de reconsideración que presentar.</p>
+<h3>¿Se puede solucionar sola?</h3>
+<p>A veces. Google vuelve a visitar las páginas y su opinión sobre un sitio cambia. Con una página nueva en una web con pocos enlaces, dale margen. Si es una página importante y lleva dos meses así después de varios rastreos, yo dejaría de esperar.</p>
+<h3>¿Por qué una página que estaba indexada ha salido del índice?</h3>
+<p>Google puede retirar páginas que había aceptado. Martin Splitt comentó en 2025 que ocurre cuando <a href="https://www.seroundtable.com/google-user-pages-used-deindex-39098.html">los usuarios apenas las usan en los resultados</a>. Antes de reescribir, comprueba que nadie haya tocado la plantilla, la canónica o las redirecciones.</p>
+<h3>¿Tengo que indexar el aviso legal y la política de cookies?</h3>
+<p>No necesitas que posicionen. Lo importante es que el visitante las encuentre desde el pie de la web. Si Google las deja fuera, no pierdes nada, y tampoco hace falta que les pongas <code>noindex</code> salvo que estorben en las búsquedas de tu marca.</p>
+<h3>¿En una tienda online es normal tener muchas?</h3>
+<p>Sí, sobre todo por filtros, tallas, colores y ordenaciones que generan direcciones casi iguales. Separa esas URL de las fichas de producto y de las categorías. Si faltan fichas que vendes, revisa si has copiado la descripción del fabricante, porque la misma ficha estará en muchas otras tiendas.</p>
+<h3>¿Una web pequeña necesita mirar este informe?</h3>
+<p>Google sugiere que, con menos de unas 500 páginas, te basta con buscar tus páginas clave mediante el operador <code>site:</code>. Yo añadiría la inspección manual de las diez más importantes: tardas un rato y sales de dudas con cada una.</p>
+`;
+
+const faq = [
+  { q: "¿Rastreada sin indexar es una penalización?", a: "No. Las penalizaciones son acciones manuales y tienen su propio informe en Search Console. Aquí Google solo te informa de que visitó la página y no la guardó. Puede haber dudas de calidad detrás, pero no existe ningún recurso ni solicitud de reconsideración que presentar." },
+  { q: "¿Se puede solucionar sola?", a: "A veces. Google vuelve a visitar las páginas y su opinión sobre un sitio cambia. Con una página nueva en una web con pocos enlaces, dale margen. Si es una página importante y lleva dos meses así después de varios rastreos, yo dejaría de esperar." },
+  { q: "¿Por qué una página que estaba indexada ha salido del índice?", a: "Google puede retirar páginas que había aceptado. Martin Splitt comentó en 2025 que ocurre cuando los usuarios apenas las usan en los resultados. Antes de reescribir, comprueba que nadie haya tocado la plantilla, la canónica o las redirecciones." },
+  { q: "¿Tengo que indexar el aviso legal y la política de cookies?", a: "No necesitas que posicionen. Lo importante es que el visitante las encuentre desde el pie de la web. Si Google las deja fuera, no pierdes nada, y tampoco hace falta que les pongas noindex salvo que estorben en las búsquedas de tu marca." },
+  { q: "¿En una tienda online es normal tener muchas?", a: "Sí, sobre todo por filtros, tallas, colores y ordenaciones que generan direcciones casi iguales. Separa esas URL de las fichas de producto y de las categorías. Si faltan fichas que vendes, revisa si has copiado la descripción del fabricante, porque la misma ficha estará en muchas otras tiendas." },
+  { q: "¿Una web pequeña necesita mirar este informe?", a: "Google sugiere que, con menos de unas 500 páginas, te basta con buscar tus páginas clave mediante el operador site:. Yo añadiría la inspección manual de las diez más importantes: tardas un rato y sales de dudas con cada una." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"Rastreada: actualmente sin indexar. Qué significa y cómo solucionarlo"}
+  metaTitle={"Rastreada: actualmente sin indexar, cómo actuar"}
+  description={"Qué quiere decir rastreada: actualmente sin indexar en Search Console, qué páginas conviene mejorar, fusionar, borrar o dejar como están y qué no hacer."}
+  answer={"Rastreada: actualmente sin indexar significa que Google ha visitado la página y ha decidido no guardarla en su índice. Descarta primero un fallo técnico. Después decide página a página: mejórala si merece posicionar, fusiónala si repite lo que ya cuenta otra, elimínala si no le sirve a nadie y déjala en paz si nunca debió aparecer en Google. Pedir la indexación una y otra vez no lo arregla."}
+  slug="rastreada-actualmente-sin-indexar-solucion"
+  alternateSlug="crawled-currently-not-indexed-fix"
+  image="/images/pexels/five-vintage-metal-filing-drawers-stacked-in-two-38666630.jpg"
+  imageAlt={"Cinco archivadores metálicos antiguos apilados en dos filas"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "que-ha-pasado-con-esa-pagina", label: "Qué ha pasado con esa página" },
+    { href: "es-grave-depende-de-cuales-sean", label: "¿Es grave? Depende de cuáles sean" },
+    { href: "primero-descarta-lo-tecnico", label: "Primero, descarta lo técnico" },
+    { href: "cuatro-salidas-posibles", label: "Cuatro salidas posibles" },
+    { href: "mejorar-no-es-alargar", label: "Mejorar no es alargar" },
+    { href: "fusionar-sin-dejar-cabos-sueltos", label: "Fusionar sin dejar cabos sueltos" },
+    { href: "plantilla-para-decidir-en-una-tarde", label: "Plantilla para decidir en una tarde" },
+    { href: "lo-que-te-hara-perder-el-tiempo", label: "Lo que te hará perder el tiempo" },
+    { href: "cuanto-esperar", label: "Cuánto esperar" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/checklist-de-seo-tecnico-en-lenguaje-claro/", label: "Checklist de SEO Técnico en Lenguaje Claro" },
+    { href: "/por-que-estas-atascado-en-la-pagina-2-de-google/", label: "Por qué estás atascado en la página 2 de Google" },
+    { href: "/actualizacion-core-google-pequena-empresa/", label: "Core update de Google: cómo recuperarse si tienes una pequeña empresa" },
+    { href: "/muchas-impresiones-sin-clics/", label: "Muchas impresiones y ningún clic en Search Console: qué está pasando" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

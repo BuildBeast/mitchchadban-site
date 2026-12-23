@@ -1,0 +1,212 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Until this year, a software company could spread its risk by buying from two rival directory groups. That has changed. G2 announced a deal in January 2026 to <a href="https://company.g2.com/news/g2-acquires-capterra-software-advice-getapp">buy Capterra, Software Advice and GetApp from Gartner</a>, and the sale <a href="https://thenextweb.com/news/gartner-110m-sale-of-digital-markets-division-in-latest-sec-filing">closed on 5 February for about US$110 million</a>, according to reporting on Gartner's annual filing.</p>
+<p>Four of the best-known names now have one owner. If you pay for clicks on Capterra, leads from Software Advice and a profile on G2, you have three line items and a single supplier.</p>
+<p>I am not suggesting you leave. Directories reach people who are ready to compare, which is valuable. The risk is needing them.</p>
+`;
+
+const body = String.raw`
+<h2 id="how-directories-make-their-money">How directories make their money</h2>
+<p>They charge vendors for position, clicks, leads and data. Knowing which one you are buying tells you what you lose when you stop.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Model</th>
+<th>How it works</th>
+<th>What you keep if you stop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paid plan</td>
+<td>G2's guide lists a free tier and a <a href="https://sell.g2.com/hubfs/G2-External-Pricing-Guide-PDF-FY26.pdf?hsLang=en">Starter plan at US$299 a month</a> for eligible new customers. Higher plans are quoted</td>
+<td>Your reviews and a basic profile</td>
+</tr>
+<tr>
+<td>Pay per click</td>
+<td>G2 bills monthly for <a href="https://legal.g2.com/g2-pay-per-click-service-description?hsLang=en">clicks on your call-to-action button</a>, with a cap you set. Capterra sells clicks too</td>
+<td>Whatever those visitors did on your site</td>
+</tr>
+<tr>
+<td>Pay per lead</td>
+<td>Software Advice advisers <a href="https://www.softwareadvice.com/legal-page/ppl-service-description">qualify buyers and pass them on</a>, and vendors can bid by market and size</td>
+<td>The contacts you bought</td>
+</tr>
+<tr>
+<td>Intent data and promotions</td>
+<td>Add-ons, priced on request</td>
+<td>Very little</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sponsored listings can also sit above unpaid ones. Capterra's Spanish site says plainly that <a href="https://www.capterra.es/blog/7595/capterra-espana-garantiza-la-transparencia">sponsored profiles take the first positions</a>, while buyers can re-sort the list.</p>
+<p>Check the notice period before you plan a cut. Capterra's terms say <a href="https://www.capterra.com/legal/ppc-service-description/">budget changes and pauses start the following month</a>, and disputes must be raised within 60 days of the invoice.</p>
+<h2 id="work-out-whether-a-listing-pays">Work out whether a listing pays</h2>
+<p>Cost per click tells you nothing about whether the channel works. Follow the money to a customer:</p>
+<div class="code-pen"><pre><code>A. Directory spend in the period, fees included      $______
+B. Customers whose first touch was that directory     ______
+C. Cost per customer = A / B                         $______
+D. Gross profit from one customer over 12 months     $______
+E. Months to earn it back = C / (D / 12)              ______
+</code></pre></div>
+<p>An illustrative example: $6,000 over a quarter brings 40 demos and five customers. That is $1,200 a customer. If each leaves $2,400 of gross profit a year, you wait six months to break even. Fine for a product people keep, painful for one they leave in month four.</p>
+<p>Run it separately for each directory and category. One category often carries the rest, and that is the first thing to find out before you cut or increase anything.</p>
+<h2 id="is-directory-traffic-falling-the-evidence-is-mixed">Is directory traffic falling? The evidence is mixed</h2>
+<p>SE Ranking estimated US organic search visits to 23 review platforms from January 2024 to December 2025. It found <a href="https://seranking.com/blog/review-platforms-in-ai-overviews/">falls of roughly 84% for G2 and 89% for Capterra</a>. Those are third-party estimates for one country and one source of traffic.</p>
+<p>G2 tells a different story about itself. In January 2026 it said <a href="https://learn.g2.com/g2-traffic-momentum">annual traffic was more than 20% ahead of target</a> and that visits from AI assistants had grown tenfold in a year. It gave no totals.</p>
+<p>Both can be true, since one looks at organic search and the other at all traffic. Neither tells you about your category. Your own click and demo numbers do, so use them.</p>
+<p>The same SE Ranking study found a review platform cited in 34.5% of the AI Overviews it checked, across 30,000 US commercial keywords. That supports keeping a good free profile, whatever happens to the paid budget.</p>
+<h2 id="calculate-your-dependence-with-three-percentages">Calculate your dependence with three percentages</h2>
+<p>Pull the last six months from your CRM. Use the original source for each deal, and check it against what buyers say on calls. Then fill this in.</p>
+<div class="code-pen"><pre><code>A. Demo share      = directory demos / all demos
+B. Customer share  = directory customers / all new customers
+C. Spend share     = directory spend / all acquisition spend
+
+Cost per directory customer = directory spend / directory customers
+Shock test = customers lost if directory demos halve next month
+</code></pre></div>
+<p>An illustrative example, with invented monthly numbers:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th></th>
+<th>Directories</th>
+<th>Everything else</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Demos</td>
+<td>22</td>
+<td>18</td>
+<td>40</td>
+</tr>
+<tr>
+<td>New customers</td>
+<td>6</td>
+<td>6</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Spend</td>
+<td>$9,900</td>
+<td>$5,100</td>
+<td>$15,000</td>
+</tr>
+<tr>
+<td>Cost per customer</td>
+<td>$1,650</td>
+<td>$850</td>
+<td>$1,250</td>
+</tr>
+</tbody>
+</table></div>
+<p>Demo share is 55%, customer share 50% and spend share 66%. If directory demos halve, this company loses about three customers a month, a quarter of its new business.</p>
+<p>Look at quality too. Directories produce 27% of demos to customers here (6 of 22), while the other channels manage 33% (6 of 18). It does not follow that the next dollar in the other channels will perform the same way. Referrals are cheap and hard to buy more of.</p>
+<p>My own thresholds, which are judgement and not an industry standard:</p>
+<ul>
+<li><strong>Under 25% customer share:</strong> healthy. Leave it alone.</li>
+<li><strong>25% to 40%:</strong> start building replacements.</li>
+<li><strong>Over 40%:</strong> treat it as a business risk and report it to whoever owns the budget.</li>
+</ul>
+<h2 id="you-can-fix-the-ratio-in-two-ways-and-one-is-a-trick">You can fix the ratio in two ways, and one is a trick</h2>
+<p>Say the company above wants directories at 30% of demos.</p>
+<p>It could cut directory demos from 22 to about 8. The ratio looks great, since 8 of 26 is roughly 31%, but total demos fall by more than a third. The board will notice.</p>
+<p>Or it could hold directories at 22 and grow everything else until the total reaches 73. That takes 51 demos from other sources, up from 18. Healthy, and slow.</p>
+<p>A realistic target sits between them: directories down to 14, other channels up to 32. Total demos rise to 46 and the share drops to 30%. Write your own version of that line before you touch a bid.</p>
+<div class="img-full-ctm"><img src="/images/pexels/businesswoman-reading-a-tablet-in-an-office-9304669.jpg" alt="Businesswoman reading a tablet in an office" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="a-replacement-plan-by-quarter">A replacement plan by quarter</h2>
+<p>Each quarter adds a source before it removes one.</p>
+<p><strong>Quarter 1: measure, and stop paying for waste.</strong>
+Fix source tracking and add a <a href="/enquiry-form-ai-attribution/">"how did you hear about us" question</a>. Review directory spend by category and country. Pause the segments that have produced no customers in six months. Send paid clicks to a page that matches the category, and never to the homepage. Interview ten customers who came through a directory and ask what they were comparing.</p>
+<p><strong>Quarter 2: own the comparison.</strong>
+Publish pages for the choices people were already making: you against each main rival, alternatives to the market leader, and your category for a specific industry. Use the interviews for wording. This is where directory visitors were heading next, so meet them earlier.</p>
+<p><strong>Quarter 3: reach them before the shortlist.</strong>
+Cover the problem, the spreadsheet or tool they are using now, integrations and pricing questions. Build one partner route, such as an integration marketplace or consultants who recommend software. Start an email list with something practical. Begin lowering bids in categories where your pages now bring demos.</p>
+<p><strong>Quarter 4: renegotiate from strength.</strong>
+Repeat the calculation. Cut or keep each paid product on cost per customer. Before any annual renewal, ask for the terms you want, because you can now walk away.</p>
+<p>SEO needs lead time, so do not schedule a directory cut for the week you publish. My guide to <a href="/seo-for-saas-australia-what-works-in-2026/">SaaS SEO in Australia</a> goes through the page types, and the <a href="/best-demand-gen-content-for-2026/">demand generation content guide</a> helps with quarter three.</p>
+<h2 id="comparison-pages-do-them-fairly-or-skip-them">Comparison pages: do them fairly or skip them</h2>
+<p>The lazy version is a "10 best tools" post with your product at number one. Search Engine Land reported in February 2026 on SaaS sites whose <a href="https://searchengineland.com/google-cracking-down-self-promotional-best-of-listicles-468227">visibility dropped 30% to 50% after heavy use of self-promotional lists</a>. Google had not confirmed a cause, and other factors were in play. It is still a poor bet, and buyers can see through it.</p>
+<p>Google's advice for review content is to <a href="https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews">show evidence of first-hand use, cover drawbacks and explain which option suits whom</a>. For a vendor, I would translate that into six rules:</p>
+<ol>
+<li>State at the top that you make one of the products.</li>
+<li>Name the buyers who should choose the competitor.</li>
+<li>Date every competitor price and feature, and link to its source.</li>
+<li>Show screenshots from your own trial account.</li>
+<li>Describe your weakest area in one clear sentence.</li>
+<li>Recheck quarterly or take the page down.</li>
+</ol>
+<p>I have written such a page for my own travel planner. The <a href="https://gosortie.app/blog/sortie-vs-wanderlog">Sortie and Wanderlog comparison</a> calls Wanderlog the broader product and the better choice for group trips and budgeting. It also breaks rule three, because its competitor claims carry no check date. That is the flaw I would fix first on any page like it.</p>
+<p>More on this in <a href="/how-comparison-content-affects-aeo-rankings/">how comparison content affects AI answers</a>.</p>
+<h2 id="what-to-keep-doing-on-directories">What to keep doing on directories</h2>
+<p>Cutting paid spend and abandoning the profile are separate decisions. I would keep a short monthly routine:</p>
+<ul>
+<li>Update the description, screenshots, pricing and integrations.</li>
+<li>Ask for reviews at a set moment, such as 60 days after launch, from all customers and not just the happy ones.</li>
+<li>Reply to critical reviews with facts.</li>
+<li>Export your reviews and look for phrases customers repeat. They belong on your site.</li>
+<li>Search your brand and category, and see which profile appears.</li>
+</ul>
+<p>Copying reviews to your site may be restricted by the platform's terms or need a paid licence, so check. Better still, ask customers for a testimonial directly.</p>
+<p>If you would like the first quarter mapped out, <a href="/pricing-and-packages/">my packages</a> include funnel mapping at $790 and a 90-day growth plan at $990. If your calculation came out under 25%, spend the money on your product.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Should we stop paying for Capterra or G2 altogether?</h3>
+<p>Only if the cost per customer is worse than your alternatives and you can absorb the loss. Test it first. Pause one category or country for a full sales cycle, then compare total demos, not just directory demos. Some buyers will find you another way.</p>
+<h3>Are free directory profiles worth the effort?</h3>
+<p>Usually, for categories where buyers compare tools. A complete profile with recent reviews supports people who already have your name and are checking. It can also be a source for AI answers. Keep two or three up to date and ignore the long tail of small directories.</p>
+<h3>How long does it take to replace directory leads?</h3>
+<p>Plan for a year, with checkpoints each quarter. Partner and outbound work can produce conversations within weeks, while search pages generally take months. Timing depends on your site's authority, your category and sales cycle. Keep the paid budget until the new source has produced customers for a full quarter.</p>
+<h3>Do directories hurt our own SEO?</h3>
+<p>They compete for the same searches, but having a profile does not harm your site. They often rank for "best" and "alternatives" queries. Target specific comparisons, industries, integrations and problems where first-hand detail matters, and let the directories have the broad category phrase at first.</p>
+<h3>What is a safe share of leads from one source?</h3>
+<p>There is no official figure. I use 40% of new customers from a single owner as the point where it becomes a business risk. Count G2, Capterra, Software Advice and GetApp together, since they now belong to the same company.</p>
+`;
+
+const faq = [
+  { q: "Should we stop paying for Capterra or G2 altogether?", a: "Only if the cost per customer is worse than your alternatives and you can absorb the loss. Test it first. Pause one category or country for a full sales cycle, then compare total demos, not just directory demos. Some buyers will find you another way." },
+  { q: "Are free directory profiles worth the effort?", a: "Usually, for categories where buyers compare tools. A complete profile with recent reviews supports people who already have your name and are checking. It can also be a source for AI answers. Keep two or three up to date and ignore the long tail of small directories." },
+  { q: "How long does it take to replace directory leads?", a: "Plan for a year, with checkpoints each quarter. Partner and outbound work can produce conversations within weeks, while search pages generally take months. Timing depends on your site's authority, your category and sales cycle. Keep the paid budget until the new source has produced customers for a full quarter." },
+  { q: "Do directories hurt our own SEO?", a: "They compete for the same searches, but having a profile does not harm your site. They often rank for \"best\" and \"alternatives\" queries. Target specific comparisons, industries, integrations and problems where first-hand detail matters, and let the directories have the broad category phrase at first." },
+  { q: "What is a safe share of leads from one source?", a: "There is no official figure. I use 40% of new customers from a single owner as the point where it becomes a business risk. Count G2, Capterra, Software Advice and GetApp together, since they now belong to the same company." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"Are G2 and Capterra Worth It for SaaS Vendors? How to Depend on Them Less"}
+  metaTitle={"Are G2 and Capterra Worth It for SaaS Vendors?"}
+  description={"Are G2 and Capterra worth paying for? How they charge vendors, how to work out your cost per customer, and a four-quarter plan to depend on them less."}
+  answer={"G2 and Capterra are worth paying for while the customers they send cost less than you can earn from them, and worth a free profile either way. Work out cost per customer, not cost per click or lead. If they bring most of your demand, build comparison pages, search content, email and partners first, then lower the bids once those produce customers."}
+  slug="less-reliance-on-software-directories"
+  alternateSlug="depender-menos-de-directorios-software"
+  image="/images/pexels/person-reviewing-a-chart-on-a-laptop-beside-7947638.jpg"
+  imageAlt={"Person reviewing a chart on a laptop beside printed reports"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "how-directories-make-their-money", label: "How directories make their money" },
+    { href: "work-out-whether-a-listing-pays", label: "Work out whether a listing pays" },
+    { href: "is-directory-traffic-falling-the-evidence-is-mixed", label: "Is directory traffic falling? The evidence is mixed" },
+    { href: "calculate-your-dependence-with-three-percentages", label: "Calculate your dependence with three percentages" },
+    { href: "you-can-fix-the-ratio-in-two-ways-and-one-is-a-trick", label: "You can fix the ratio in two ways, and one is a trick" },
+    { href: "a-replacement-plan-by-quarter", label: "A replacement plan by quarter" },
+    { href: "comparison-pages-do-them-fairly-or-skip-them", label: "Comparison pages: do them fairly or skip them" },
+    { href: "what-to-keep-doing-on-directories", label: "What to keep doing on directories" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/from-traffic-to-demos-a-practical-funnel-for-b2b-saas/", label: "From Organic Traffic to SaaS Demos: The Practical B2B Funnel" },
+    { href: "/seo-for-saas-australia-what-works-in-2026/", label: "SEO for SaaS in Australia: What Actually Works in 2026" },
+    { href: "/saas-content-brief-to-qualified-demo/", label: "SaaS Content Brief to Qualified Demo" },
+    { href: "/how-comparison-content-affects-aeo-rankings/", label: "How Comparison Content Affects AEO Rankings" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

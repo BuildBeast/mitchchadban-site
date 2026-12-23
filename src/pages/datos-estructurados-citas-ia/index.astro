@@ -1,0 +1,170 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>En muchos presupuestos de posicionamiento en IA aparece la misma línea: "implementación de schema para que ChatGPT te cite". Suena técnico, se entrega rápido y casi nadie pregunta en qué se basa.</p>
+<p>Yo lo preguntaría. Esto es lo que se puede sostener con documentos y experimentos en la mano a finales de 2026, y lo que no.</p>
+`;
+
+const body = String.raw`
+<h2 id="tres-afirmaciones-que-conviene-separar">Tres afirmaciones que conviene separar</h2>
+<p>Casi toda la confusión viene de mezclar estas frases:</p>
+<ol>
+<li><strong>"Google usa los datos estructurados."</strong> Cierto. Lo explica en su <a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data">introducción oficial</a>: le sirven para entender la página y para mostrar resultados enriquecidos.</li>
+<li><strong>"La IA entiende mejor una página con schema."</strong> Microsoft lo afirma de sus propios sistemas. Es razonable, pero no ha publicado cuánto influye.</li>
+<li><strong>"Si añado schema, me citarán más."</strong> Esto es lo que se vende, y es justo lo que no está demostrado.</li>
+</ol>
+<p>Pasar de la primera a la tercera es un salto. Los experimentos que siguen intentan medir ese salto.</p>
+<h2 id="la-postura-de-google-y-la-de-microsoft">La postura de Google y la de Microsoft</h2>
+<p>Google lo deja por escrito en su página sobre <a href="https://developers.google.com/search/docs/appearance/ai-features">funciones de IA en la Búsqueda</a>: los datos estructurados no son un requisito y no existe ningún marcado especial para la IA generativa. Lo que pide es que la página esté indexada, que pueda mostrarse con un fragmento y que el sitio esté incluido en esas funciones desde Search Console. Aun así, recomienda mantenerlos como parte del SEO normal.</p>
+<p>En Microsoft el tono cambia. Según <a href="https://www.seroundtable.com/schema-llms-copilot-bing-microsoft-39093.html">recogió Search Engine Roundtable en marzo de 2025</a>, Fabrice Canel, de Bing, confirmó en un congreso que el schema ayuda a sus modelos a comprender el contenido. La fuente es la publicación de un asistente en LinkedIn, a la que Canel respondió sin desmentirla. Meses después, la empresa publicó una <a href="https://about.ads.microsoft.com/en/blog/post/october-2025/optimizing-your-content-for-inclusion-in-ai-search-answers">guía sobre inclusión en respuestas de IA</a> que va en la misma línea y avisa de que nada garantiza que te elijan.</p>
+<p>De OpenAI, Anthropic y Perplexity no he encontrado ninguna declaración pública que diga que el marcado influye en sus citas. Si te lo aseguran en una reunión, pide el enlace.</p>
+<h2 id="los-experimentos-uno-a-uno">Los experimentos, uno a uno</h2>
+<p><strong>Ahrefs, mayo de 2026.</strong> Es el más serio. Siguió <a href="https://ahrefs.com/blog/schema-ai-citations/">1.885 páginas que añadieron JSON-LD</a> y las comparó con unas 4.000 parecidas que no lo hicieron, treinta días antes y treinta después. En AI Mode la diferencia fue del +2,4 % y en ChatGPT del +2,2 %, valores que no se distinguen de cero. En AI Overviews bajó un 4,6 %, y los autores reconocen que no saben por qué.</p>
+<p>El mismo artículo incluye otro dato que explica el mito. Al mirar seis millones de URL, las páginas citadas tenían JSON-LD casi tres veces más a menudo. Es una correlación. Las webs bien cuidadas suelen tener schema, buenos textos y enlaces, todo a la vez.</p>
+<p><strong>searchVIU, octubre de 2025.</strong> Puso ocho productos inventados en una página, cada uno con el precio en un sitio distinto del código, y <a href="https://www.searchviu.com/en/schema-markup-and-ai-in-2025-what-chatgpt-claude-perplexity-gemini-really-see/">preguntó a cinco asistentes</a>. Ninguno dio un precio que solo estuviera en el JSON-LD. Es una prueba ingeniosa y muy pequeña: una página, un día.</p>
+<p><strong>OtterlyAI, de diciembre de 2025 a marzo de 2026.</strong> Añadió cinco tipos de marcado a su propia web y <a href="https://otterly.ai/blog/schema-markup-real-impact-ai-search/">siguió 319 consultas</a>. La presencia subió un poco, pero la de sus competidores, que no habían tocado nada, se movió igual. Tampoco apareció en ninguna plataforma un dato que habían colocado solo en el marcado de preguntas frecuentes. Ojo, porque la empresa vende software de seguimiento.</p>
+<div class="img-full-ctm"><img src="/images/pexels/catalogued-books-on-the-shelves-of-a-modern-256374.jpg" alt="Libros catalogados en las estanterías de una biblioteca moderna" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="lo-que-nadie-ha-demostrado-todavia">Lo que nadie ha demostrado todavía</h2>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Qué se sabe</th>
+<th>Mi forma de actuar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Sirve en páginas que aún no cita nadie?</td>
+<td>Sin datos. Ahrefs solo estudió páginas con más de 100 citas previas</td>
+<td>No prometerlo ni descartarlo</td>
+</tr>
+<tr>
+<td>¿Hay efecto a seis meses?</td>
+<td>Sin datos. Se midieron 30 días</td>
+<td>Poner el marcado básico y olvidarse</td>
+</tr>
+<tr>
+<td>¿Funciona mejor algún tipo concreto?</td>
+<td>Se analizaron todos juntos</td>
+<td>Elegir el que describa la página</td>
+</tr>
+<tr>
+<td>¿Influye en el entrenamiento de los modelos?</td>
+<td>No se puede ver desde fuera</td>
+<td>No pagar por ello</td>
+</tr>
+<tr>
+<td>¿Perjudica en AI Overviews?</td>
+<td>Bajada pequeña y sin explicación</td>
+<td>No quitar un marcado correcto</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hay además un desacuerdo entre las pruebas pequeñas. En la de OtterlyAI, Gemini fue capaz de devolver el JSON-LD cuando se lo pidieron. En la de searchVIU ningún asistente usó el precio escondido ahí. Cambian la página, la pregunta y el mes, así que ninguna de las dos zanja el asunto.</p>
+<h2 id="el-dato-primero-en-el-texto">El dato, primero en el texto</h2>
+<p>De todo lo anterior saco una regla sencilla: lo que quieras que se cite tiene que poder leerse en la página.</p>
+<p>Un ejemplo ilustrativo, con una clínica veterinaria inventada:</p>
+<ul>
+<li><strong>Antes.</strong> El texto dice "consulta nuestras tarifas sin compromiso" y el código lleva <code>"priceRange": "€€"</code>.</li>
+<li><strong>Después.</strong> El texto dice "La primera consulta cuesta 42 € con IVA incluido y dura unos 30 minutos. Atendemos en Getafe de lunes a sábado". El marcado repite el horario y la dirección.</li>
+</ul>
+<p>La segunda versión le sirve a una persona con prisa. También es la única que da a una máquina una frase completa que reutilizar.</p>
+<p>Google, por su parte, prohíbe <a href="https://developers.google.com/search/docs/appearance/structured-data/sd-policies">marcar contenido que el visitante no puede ver</a>. Saltarse las directrices puede acabar en una acción manual que te deje sin resultados enriquecidos.</p>
+<h2 id="que-marcado-pondria-en-una-pyme">Qué marcado pondría en una pyme</h2>
+<p>Pondría poco y bien hecho:</p>
+<ul>
+<li><strong>Organization o un subtipo de LocalBusiness</strong> en la portada o en la página de empresa. Google explica que le ayuda a <a href="https://developers.google.com/search/docs/appearance/structured-data/organization">distinguir tu organización de otras</a> y admite <code>vatID</code> y <code>taxID</code>. Para una empresa española tiene sentido, porque el NIF ya <a href="https://www.conceptosjuridicos.com/articulos/ley-servicios-sociedad-informacion-articulo-10/">debe figurar en la web según la LSSI</a>.</li>
+<li><strong>Article con autor real</strong>, enlazado a una página que explique quién es.</li>
+<li><strong>Breadcrumb</strong>, que es sencillo y sigue activo.</li>
+<li><strong>Product, Event o JobPosting</strong>, solo si vendes, organizas o contratas de verdad. La <a href="https://developers.google.com/search/docs/appearance/structured-data/search-gallery">galería oficial</a> indica qué tipos siguen vigentes.</li>
+</ul>
+<p>El marcado de preguntas frecuentes ya no está en la galería: Google <a href="https://developers.google.com/search/docs/appearance/structured-data/faqpage">dejó de mostrar ese resultado en mayo de 2026</a>. Las preguntas pueden quedarse en la página si ayudan al lector.</p>
+<p>Plantilla para copiar, con datos ilustrativos que debes cambiar:</p>
+<div class="code-pen"><pre><code>{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;ProfessionalService&quot;,
+  &quot;@id&quot;: &quot;https://ejemplo.es/#empresa&quot;,
+  &quot;name&quot;: &quot;Topografía Ejemplo&quot;,
+  &quot;legalName&quot;: &quot;Topografía Ejemplo, S.L.&quot;,
+  &quot;url&quot;: &quot;https://ejemplo.es/&quot;,
+  &quot;description&quot;: &quot;Topografía para constructoras y estudios de arquitectura en Murcia.&quot;,
+  &quot;telephone&quot;: &quot;+34 900 000 000&quot;,
+  &quot;vatID&quot;: &quot;ESB00000000&quot;,
+  &quot;address&quot;: {
+    &quot;@type&quot;: &quot;PostalAddress&quot;,
+    &quot;addressLocality&quot;: &quot;Murcia&quot;,
+    &quot;postalCode&quot;: &quot;30001&quot;,
+    &quot;addressCountry&quot;: &quot;ES&quot;
+  },
+  &quot;sameAs&quot;: [&quot;https://www.linkedin.com/company/ejemplo&quot;]
+}
+</code></pre></div>
+<h2 id="como-leer-un-presupuesto-que-incluye-schema">Cómo leer un presupuesto que incluye schema</h2>
+<p>Cuatro preguntas ayudan a separar lo útil del relleno:</p>
+<ol>
+<li>¿Qué tipos vais a añadir y en qué páginas?</li>
+<li>¿Qué resultado visible de Google desbloquea cada uno?</li>
+<li>¿Qué cambiaréis en el texto que se lee, además del código?</li>
+<li>¿Cómo mediréis las citas antes y después, y con qué páginas vais a comparar?</li>
+</ol>
+<p>La cuarta es la que más retrata. Sin un grupo de páginas que no se toque, cualquier subida puede deberse a que la plataforma ha cambiado. Para medirlo por tu cuenta, separa veinte páginas parecidas en dos grupos, marca solo uno, no toques nada más durante seis semanas y repite las mismas consultas varias veces. En <a href="/seguimiento-de-citas-de-ia-para-pequenas-empresas/">seguimiento de citas de IA para pequeñas empresas</a> hay un método para registrarlo.</p>
+<p>Si tuviera que ordenar el gasto, primero iría la indexación, después las respuestas directas, luego las pruebas propias y las menciones en otras webs. El marcado, al final. Lo desarrollo en <a href="/como-elige-google-ai-overviews-sus-fuentes/">cómo elige AI Overviews sus fuentes</a> y en <a href="/como-elige-chatgpt-sus-fuentes/">cómo elige ChatGPT las suyas</a>.</p>
+<p>Mi <a href="/precios-y-paquetes/">auditoría SEO + AEO</a> cuesta 780 € y revisa estructura, contenido extraíble y falta de pruebas. El schema se comprueba, pero no es lo que justifica el precio. Si dudas de cuál necesitas, compara antes <a href="/auditoria-aeo-vs-auditoria-seo/">auditoría AEO y auditoría SEO</a>.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿ChatGPT lee el JSON-LD de mi web?</h3>
+<p>No hay confirmación pública de que lo use para elegir a quién cita. En la prueba de searchVIU solo devolvió precios visibles. En el estudio de Ahrefs, sus citas variaron un 2,2 % tras añadir el marcado, una cifra que no se distingue del azar.</p>
+<h3>¿Quito el marcado de preguntas frecuentes?</h3>
+<p>No hace falta si coincide con lo que se ve en la página. Google ya no muestra ese resultado enriquecido, así que tampoco merece la pena pagar por añadirlo. Dedica ese rato a que las respuestas sean más concretas, con cifras y plazos.</p>
+<h3>¿Mi plugin de WordPress ya pone schema suficiente?</h3>
+<p>Muchos plugins de SEO generan los tipos básicos. Compruébalo con la prueba de resultados enriquecidos de Google y mira que el nombre, la dirección y el autor sean correctos. El fallo típico es un marcado duplicado o con datos de la plantilla, y eso se arregla antes de añadir nada.</p>
+<h3>¿Y en una tienda online?</h3>
+<p>Ahí Product sí tiene una función clara, porque permite mostrar precio y disponibilidad en Google. Para la parte de IA, Google remite sobre todo a los feeds de Merchant Center. Cuida que el precio del feed, el del marcado y el que ve el cliente sean el mismo.</p>
+<h3>¿El schema mejora mi posición en Google?</h3>
+<p>Por sí solo, no cuentes con ello. Google lo presenta como una vía para entender la página y optar a resultados más vistosos, que pueden atraer más clics. No garantiza que aparezcan. Una página floja con marcado perfecto sigue siendo floja.</p>
+`;
+
+const faq = [
+  { q: "¿ChatGPT lee el JSON-LD de mi web?", a: "No hay confirmación pública de que lo use para elegir a quién cita. En la prueba de searchVIU solo devolvió precios visibles. En el estudio de Ahrefs, sus citas variaron un 2,2 % tras añadir el marcado, una cifra que no se distingue del azar." },
+  { q: "¿Quito el marcado de preguntas frecuentes?", a: "No hace falta si coincide con lo que se ve en la página. Google ya no muestra ese resultado enriquecido, así que tampoco merece la pena pagar por añadirlo. Dedica ese rato a que las respuestas sean más concretas, con cifras y plazos." },
+  { q: "¿Mi plugin de WordPress ya pone schema suficiente?", a: "Muchos plugins de SEO generan los tipos básicos. Compruébalo con la prueba de resultados enriquecidos de Google y mira que el nombre, la dirección y el autor sean correctos. El fallo típico es un marcado duplicado o con datos de la plantilla, y eso se arregla antes de añadir nada." },
+  { q: "¿Y en una tienda online?", a: "Ahí Product sí tiene una función clara, porque permite mostrar precio y disponibilidad en Google. Para la parte de IA, Google remite sobre todo a los feeds de Merchant Center. Cuida que el precio del feed, el del marcado y el que ve el cliente sean el mismo." },
+  { q: "¿El schema mejora mi posición en Google?", a: "Por sí solo, no cuentes con ello. Google lo presenta como una vía para entender la página y optar a resultados más vistosos, que pueden atraer más clics. No garantiza que aparezcan. Una página floja con marcado perfecto sigue siendo floja." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"¿Los datos estructurados ayudan a que te cite la IA?"}
+  metaTitle={"Datos estructurados y citas en la IA: la evidencia"}
+  description={"Qué dicen Google, Microsoft y los experimentos sobre schema y citas en ChatGPT o AI Overviews, qué falta por demostrar y qué marcado merece la pena."}
+  answer={"No hay pruebas de que añadir datos estructurados consiga más citas en la IA. Google afirma que no son obligatorios para sus funciones generativas y el mayor estudio controlado, de Ahrefs en 2026, no encontró una mejora apreciable. Microsoft dice que ayudan a sus sistemas a entender el contenido. Siguen siendo útiles para los resultados enriquecidos y para identificar tu empresa."}
+  slug="datos-estructurados-citas-ia"
+  alternateSlug="does-schema-help-ai-citations"
+  image="/images/pexels/hand-on-a-laptop-keyboard-with-html-code-574069.jpg"
+  imageAlt={"Mano sobre el teclado de un portátil con código HTML en pantalla"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "tres-afirmaciones-que-conviene-separar", label: "Tres afirmaciones que conviene separar" },
+    { href: "la-postura-de-google-y-la-de-microsoft", label: "La postura de Google y la de Microsoft" },
+    { href: "los-experimentos-uno-a-uno", label: "Los experimentos, uno a uno" },
+    { href: "lo-que-nadie-ha-demostrado-todavia", label: "Lo que nadie ha demostrado todavía" },
+    { href: "el-dato-primero-en-el-texto", label: "El dato, primero en el texto" },
+    { href: "que-marcado-pondria-en-una-pyme", label: "Qué marcado pondría en una pyme" },
+    { href: "como-leer-un-presupuesto-que-incluye-schema", label: "Cómo leer un presupuesto que incluye schema" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/como-elige-google-ai-overviews-sus-fuentes/", label: "Cómo Elige Google AI Overviews sus Fuentes" },
+    { href: "/como-elige-chatgpt-sus-fuentes/", label: "Cómo elige ChatGPT sus fuentes" },
+    { href: "/seo-de-entidades-y-por-que-importa-en-la-busqueda-con-ia/", label: "SEO de Entidades y Por Qué Importa en la Búsqueda con IA" },
+    { href: "/llms-txt-funciona/", label: "¿Funciona llms.txt? Lo que dicen los datos" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

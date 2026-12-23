@@ -1,0 +1,192 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>I publish mine. A technical SEO audit is $790, a logo with proper files is $1,200 and a full brand identity starts at $5,000. You can see the lot on my <a href="/pricing-and-packages/">pricing page</a>.</p>
+<p>I'm not going to tell you it improved my enquiries, because I haven't run a test that could show that. What I can give you is the evidence that exists, the rules in Australia and a way to choose the right kind of price for each service.</p>
+`;
+
+const body = String.raw`
+<h2 id="what-the-evidence-says-and-where-it-stops">What the evidence says, and where it stops</h2>
+<p><strong>Buyers say they want prices.</strong> In a TrustRadius survey of 2,058 business technology buyers, <a href="https://www.emarketer.com/content/b2b-tech-buyers-crave-pricing-transparency">reported by EMARKETER</a>, 45% named pricing transparency as the top change they wanted from vendors. That is a stated preference, from people buying technology, collected by a review platform. It isn't proof that a bookkeeper with prices gets more calls.</p>
+<p><strong>People leave when they can't find them.</strong> Nielsen Norman Group watched business customers use supplier websites and <a href="https://www.nngroup.com/articles/show-price/">reported that participants left sites that hid pricing</a> for sites that showed it. The article is from 2013 and gives no sample sizes. I still find it useful, because it describes behaviour and not opinion.</p>
+<p><strong>Explaining costs can help too, in some settings.</strong> Researchers found that showing what a product cost to make <a href="https://informs.org/News-Room/INFORMS-Releases/News-Releases/New-Research-Finds-Cost-Transparency-Can-Increase-Sales-20">raised sales of soup and wallets</a> by about a fifth. This study gets quoted in arguments about price transparency, but it tested the seller's costs, not whether a price was visible. Soup isn't consulting.</p>
+<p><strong>One large experiment points the other way.</strong> StubHub hid its ticket fees until checkout for half its US users. <a href="https://faculty.haas.berkeley.edu/stadelis/AIP.pdf">Those users spent about 21% more</a> over ten days than people shown the full price at the start. So openness can cost a seller money in the short term. It doesn't make hiding fees acceptable, and in Australia it can break the law, as you'll see below.</p>
+<p>My reading: publishing prices is a good default for the buyer's sake and for the hours it saves you. Treat any promised percentage uplift with suspicion.</p>
+<h2 id="choose-a-price-format-for-each-service">Choose a price format for each service</h2>
+<p>This decision belongs to each service, not to your whole business. Most service firms need two or three formats on the same page.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>How the work behaves</th>
+<th>Format</th>
+<th>Example wording</th>
+<th>Main risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Same scope every time</td>
+<td>Fixed price</td>
+<td>"$600. One site, one written report."</td>
+<td>Scope creep if exclusions are vague</td>
+</tr>
+<tr>
+<td>Clear minimum, variable extras</td>
+<td>From price</td>
+<td>"From $1,600. Extra page templates add to this."</td>
+<td>A "from" nobody ever pays</td>
+</tr>
+<tr>
+<td>Varies within known limits</td>
+<td>Range</td>
+<td>"Most projects cost $4,000 to $7,000."</td>
+<td>Range too wide to help</td>
+</tr>
+<tr>
+<td>Every job is unlike the last</td>
+<td>Worked example</td>
+<td>"A 12-person firm with two offices paid for..."</td>
+<td>Example read as a quote</td>
+</tr>
+<tr>
+<td>Ongoing work</td>
+<td>Monthly minimum</td>
+<td>"From $1,000 a month for up to 10 hours."</td>
+<td>Buyer can't tell what a month includes</td>
+</tr>
+<tr>
+<td>Price depends on risk or regulation</td>
+<td>Method, no number</td>
+<td>"Fixed fee quoted after a 20-minute call."</td>
+<td>Reader assumes the worst</td>
+</tr>
+</tbody>
+</table></div>
+<p>The figures in the table are illustrative. My own page uses the first, second and fifth formats. The SEO + AEO audit has one price because the output is fixed: a review, prioritised fixes and a 30/60/90 day plan. A landing page starts at a number because one page with supplied copy is a different job from one with five sections and custom illustration.</p>
+<p>If more than half your recent jobs came in well above your "from" price, it's the wrong number. Raise it, or show the range people actually pay.</p>
+<h2 id="say-what-the-price-leaves-out">Say what the price leaves out</h2>
+<p>A number without a scope starts arguments. The $400 simple logo on my page is one PNG and excludes vector files, variations and guidelines. That sentence sends some people straight to the $1,200 option, which is the right outcome for anyone who needs signage. I explain the difference in <a href="/logo-design-cost-in-australia-what-you-actually-get/">what logo design costs in Australia</a>.</p>
+<p>For every price, write four things:</p>
+<ol>
+<li>What the client receives.</li>
+<li>What it doesn't include.</li>
+<li>What makes it cost more.</li>
+<li>How many rounds, pages, hours or people it assumes.</li>
+</ol>
+<p>The third is the one people skip. "From $2,500" is a shrug. "From $2,500 for up to five pages, more if we also write the copy" lets someone estimate their own job.</p>
+<div class="img-full-ctm"><img src="/images/pexels/laptop-showing-a-services-website-on-an-office-16675632.jpg" alt="Laptop showing a services website on an office table" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="follow-australian-price-display-rules">Follow Australian price display rules</h2>
+<p>The <a href="https://www.accc.gov.au/business/pricing/price-displays">ACCC's price display guidance</a> covers services as well as goods. The parts that matter on a services page:</p>
+<ul>
+<li><strong>Show a total, single figure.</strong> It should be the minimum a customer could pay, including taxes and unavoidable fees.</li>
+<li><strong>Include GST if consumers see the price.</strong> Prices displayed only to other businesses don't need it included. If your page is public and sole traders, landlords or homeowners use it, a GST-inclusive figure is the safer choice.</li>
+<li><strong>Don't let a part-price dominate.</strong> If you advertise a monthly amount for something with a fixed total, the total must be at least as prominent.</li>
+<li><strong>Disclose fees at the start.</strong> Adding a compulsory "admin fee" at the end is drip pricing, the practice StubHub was testing.</li>
+<li><strong>Fix conflicting prices.</strong> If two prices are displayed for the same thing, charge the lower one or stop selling it until it is corrected.</li>
+</ul>
+<p>That last rule catches out old PDFs and forgotten landing pages. Search your site for the dollar sign after every price change.</p>
+<p>Not registered for GST? The <a href="https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/registering-for-gst">ATO threshold</a> is $75,000 in GST turnover for most businesses. Whatever your status, write one line that settles it: "Prices include GST" or "No GST is charged".</p>
+<p>One more trap: looking at a competitor's public prices is fine, agreeing on prices with them isn't. The <a href="https://www.accc.gov.au/business/competition-and-exemptions/cartels">ACCC's cartel guidance</a> advises against discussing prices with competitors at all. Licensed professions may have extra advertising rules, so check with your adviser.</p>
+<h2 id="answer-the-usual-objections">Answer the usual objections</h2>
+<p><strong>"Competitors will undercut me."</strong> They can already ask a friend to request a quote. If someone wins purely by being $50 cheaper, that buyer was shopping on price. The <a href="/how-to-choose-the-right-freelancer-vs-agency/">freelancer versus agency comparison</a> covers what else people weigh up.</p>
+<p><strong>"I'll scare people off."</strong> Some of them, yes. The useful question is whether they would have paid after a call. A person with $500 who leaves a $5,000 service page has saved both of you an hour.</p>
+<p><strong>"Every job is different."</strong> Then show three jobs. Nielsen Norman Group recommended <a href="https://www.nngroup.com/articles/show-prices-for-common-scenarios/">sample prices for common scenarios</a> back in 2006, after watching people struggle with a complicated calculator.</p>
+<p><strong>"The value needs explaining first."</strong> Sometimes true. Forrester analyst Lisa Singer <a href="https://www.forrester.com/blogs/prices-public-on-website">argued in 2019</a> that new, complex or heavily customised offers can suffer when cost comes up before value. Her piece is experienced opinion without data, but the caution is sensible. For those services, publish the method and a typical range.</p>
+<p>There are fair reasons to hold a number back: the cost depends on a risk assessment, public tenders ask for confidential pricing, or you're still learning what the work takes. "We'd rather get you on the phone" isn't one of them.</p>
+<h2 id="worked-example-a-bookkeeping-page">Worked example: a bookkeeping page</h2>
+<p>The business and figures below are illustrative, not market rates.</p>
+<p><strong>Before:</strong> "Contact us for a tailored quote."</p>
+<p><strong>After:</strong></p>
+<div class="code-pen"><pre><code>MONTHLY BOOKKEEPING
+From $420 a month, including GST
+
+Suits: sole traders and companies with up to 80 transactions
+a month and no employees.
+
+Includes: bank reconciliation, quarterly BAS preparation,
+one 20-minute call each quarter.
+
+Costs more if: you have payroll, more than one bank feed,
+or records that are over three months behind.
+
+Not included: tax returns, software subscription, catch-up work.
+
+TYPICAL JOBS
+Cafe, 6 staff, weekly payroll ............ $890 a month
+Consultant, 25 transactions, no staff .... $420 a month
+Tradie, 9 months behind .................. $1,900 once, then
+                                           $520 a month
+
+Not sure? Send your transaction count and number of staff.
+You'll get a fixed quote within two working days.
+</code></pre></div>
+<p>The page now does part of the first phone call. The tradie with nine months of receipts in a shoebox can see that catch-up is separate, and knows roughly what it costs before feeling embarrassed about it.</p>
+<p>Put this block where a buyer looks for it, after the scope and before the form. <a href="/service-page-seo-the-exact-structure-that-gets-enquiries/">Service page structure</a> shows how the pieces fit together.</p>
+<h2 id="test-it-without-fooling-yourself">Test it without fooling yourself</h2>
+<p>Counting enquiries alone will mislead you. Prices can cut the total while improving the ones that remain. Track four numbers for at least two months before the change and two after:</p>
+<ul>
+<li>Enquiries per 100 visits to that page.</li>
+<li>Share of enquiries whose budget fits.</li>
+<li>Share that become paid work.</li>
+<li>Hours spent on quotes that went nowhere.</li>
+</ul>
+<p>Seasonality, ads and plain luck will muddy a small sample. With six enquiries a month, a shift from six to nine means almost nothing. Look for a change in the kind of conversations you have, and be careful about calling it proof.</p>
+<p>Start with one service, the one you quote most often and could price in your sleep. Publish it, note the date, and review it when your costs change.</p>
+<p>If your prices are fine but the page still doesn't explain what people are paying for, that is a messaging problem. My $1,490 messaging workshop deals with it, and <a href="/positioning-vs-messaging-why-your-ads-arent-working/">positioning versus messaging</a> will help you work out whether you need it.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Do prices on a page help SEO?</h3>
+<p>They help you answer queries that include "cost" or "price", because a page with no figures can't satisfy those well. That is a content benefit, not a known ranking switch. Give the scope, date and conditions with the figure so the answer stays useful when read alone.</p>
+<h3>Should I use "from" prices?</h3>
+<p>Yes, if real customers sometimes pay that amount and you explain what raises it. A "from" price that only applies to a job nobody orders is bait. Check your last ten invoices. If the starting price doesn't appear among them, choose a more typical figure.</p>
+<h3>Is it legal in Australia to show no prices at all?</h3>
+<p>The ACCC guidance I've linked covers how a price must be shown once you display it, and says prices must be clear before a customer commits. Some industries have their own disclosure duties. If you work in a regulated profession, confirm the position with your adviser or professional body.</p>
+<h3>How often should I update published prices?</h3>
+<p>Review them at least once a year and whenever your costs or scope change. Update every page, PDF and profile on the same day, because conflicting prices can oblige you to honour the lower one. Put a "prices current as of" date on the page if you change them often.</p>
+<h3>What if I charge different clients different prices?</h3>
+<p>Publish the standard scope and price, then explain what changes it: urgency, size, travel, risk or extra rounds. Different work can cost different amounts. If two clients would be annoyed to compare invoices for identical work, fix the pricing before you publish anything.</p>
+`;
+
+const faq = [
+  { q: "Do prices on a page help SEO?", a: "They help you answer queries that include \"cost\" or \"price\", because a page with no figures can't satisfy those well. That is a content benefit, not a known ranking switch. Give the scope, date and conditions with the figure so the answer stays useful when read alone." },
+  { q: "Should I use \"from\" prices?", a: "Yes, if real customers sometimes pay that amount and you explain what raises it. A \"from\" price that only applies to a job nobody orders is bait. Check your last ten invoices. If the starting price doesn't appear among them, choose a more typical figure." },
+  { q: "Is it legal in Australia to show no prices at all?", a: "The ACCC guidance I've linked covers how a price must be shown once you display it, and says prices must be clear before a customer commits. Some industries have their own disclosure duties. If you work in a regulated profession, confirm the position with your adviser or professional body." },
+  { q: "How often should I update published prices?", a: "Review them at least once a year and whenever your costs or scope change. Update every page, PDF and profile on the same day, because conflicting prices can oblige you to honour the lower one. Put a \"prices current as of\" date on the page if you change them often." },
+  { q: "What if I charge different clients different prices?", a: "Publish the standard scope and price, then explain what changes it: urgency, size, travel, risk or extra rounds. Different work can cost different amounts. If two clients would be annoyed to compare invoices for identical work, fix the pricing before you publish anything." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"Should You List Prices on Your Services Page?"}
+  metaTitle={"Should You List Prices on Your Services Page?"}
+  description={"When to publish service prices, when a range is better, what the research can and can't tell you, ACCC total price rules, and price wording you can copy."}
+  answer={"List a fixed price when the scope is the same each time, a starting price or range when it varies, and worked examples when every job is different. Keep prices private only if a number would mislead people more than it helps. Buyers say they want pricing up front, but I found no solid study proving that publishing it lifts enquiries for service businesses."}
+  slug="should-you-list-prices"
+  alternateSlug="poner-precios-en-la-web"
+  image="/images/pexels/blank-white-price-tag-on-beige-fabric-11417942.jpg"
+  imageAlt={"Blank white price tag on beige fabric"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "what-the-evidence-says-and-where-it-stops", label: "What the evidence says, and where it stops" },
+    { href: "choose-a-price-format-for-each-service", label: "Choose a price format for each service" },
+    { href: "say-what-the-price-leaves-out", label: "Say what the price leaves out" },
+    { href: "follow-australian-price-display-rules", label: "Follow Australian price display rules" },
+    { href: "answer-the-usual-objections", label: "Answer the usual objections" },
+    { href: "worked-example-a-bookkeeping-page", label: "Worked example: a bookkeeping page" },
+    { href: "test-it-without-fooling-yourself", label: "Test it without fooling yourself" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/pricing-and-packages/", label: "Pricing and Packages" },
+    { href: "/service-page-seo-the-exact-structure-that-gets-enquiries/", label: "Service Page SEO: The Exact Structure That Gets Enquiries" },
+    { href: "/logo-design-cost-in-australia-what-you-actually-get/", label: "Logo Design Cost in Australia: What You Actually Get" },
+    { href: "/how-to-choose-the-right-freelancer-vs-agency/", label: "How to Choose the Right Freelancer vs Agency (Cost, Speed, Quality)" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

@@ -1,0 +1,165 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>En el Mac puedes vender un programa desde tu propia web y nadie lo verá raro. Esa libertad tiene un precio: te encargas tú de los cobros, el IVA, las actualizaciones y las claves. La tienda de Apple te quita ese trabajo y a cambio se lleva una parte y pone normas.</p>
+<p>Con <a href="/digr/">Digr</a>, mi reproductor de música, el plan es usar las dos vías. Hoy está en alfa pública y se descarga desde su web. No tengo ventas en la App Store que enseñar, así que esto es una guía para decidir, con las normas y tarifas publicadas a diciembre de 2026.</p>
+`;
+
+const body = String.raw`
+<h2 id="la-cuenta-en-euros">La cuenta en euros</h2>
+<p>Ejemplo ilustrativo de una licencia de 39 € con IVA, vendida a un particular en España. La base sin impuesto es de 32,23 €.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Vía</th>
+<th>Tarifa publicada</th>
+<th style="text-align: right;">Te quedan</th>
+<th style="text-align: right;">Ventas extra para igualar a Paddle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web con Stripe</td>
+<td>1,5 % + 0,25 €</td>
+<td style="text-align: right;">31,40 €</td>
+<td style="text-align: right;">Ya lo supera</td>
+</tr>
+<tr>
+<td>Web con Paddle</td>
+<td>5 % + 0,50</td>
+<td style="text-align: right;">29,78 €</td>
+<td style="text-align: right;">-</td>
+</tr>
+<tr>
+<td>App Store, pequeñas empresas</td>
+<td>15 %</td>
+<td style="text-align: right;">27,40 €</td>
+<td style="text-align: right;">9 %</td>
+</tr>
+<tr>
+<td>App Store en la UE, compras integradas</td>
+<td>26 %</td>
+<td style="text-align: right;">23,85 €</td>
+<td style="text-align: right;">25 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>He aplicado la comisión de Apple a la base sin IVA y las demás al importe cobrado. Paddle publica su parte fija en dólares y aquí la trato como euros. Fuentes: <a href="https://stripe.com/es/pricing">Stripe</a>, <a href="https://www.paddle.com/pricing">Paddle</a> y <a href="https://developer.apple.com/support/dma-and-apps-in-the-eu/">Apple</a>.</p>
+<p>Stripe parece ganar, pero esa fila no incluye el trabajo del IVA de otros países. Paddle es el vendedor legal y se ocupa de él. Si vendes fuera de España, lee antes la parte fiscal de <a href="/precios-app-independiente/">cómo poner precio a una app</a>.</p>
+<p>La columna de la derecha es la que me importa. Con la tarifa reducida, la App Store compensa si te trae una venta nueva por cada once que ya harías en tu web. Con la general, una por cada cuatro.</p>
+<h2 id="que-tarifa-de-apple-te-toca">Qué tarifa de Apple te toca</h2>
+<p>Las condiciones para la Unión Europea cambiaron el 1 de octubre de 2026. Apple indica un 26 % en compras integradas y un 15 % para quienes están en su programa de pequeñas empresas. La página incluye macOS entre las plataformas afectadas. Fuera de la UE, la referencia sigue siendo <a href="https://www.apple.com/newsroom/2020/11/apple-announces-app-store-small-business-program/">30 % o 15 %</a>.</p>
+<p>Para entrar en el <a href="https://developer.apple.com/app-store/small-business-program/">programa de pequeñas empresas</a> debes ser desarrollador nuevo o no haber pasado de un millón de dólares de ingresos el año natural anterior. Hay que solicitarlo. Se suman las cuentas de desarrollador que controles, y la rebaja no empieza el día que te aprueban, sino 15 días después del cierre de ese mes fiscal.</p>
+<p>Un detalle que se confunde a menudo: los <em>marketplaces</em> alternativos y la distribución web de los que se habla en Europa son para <a href="https://developer.apple.com/support/alternative-app-marketplace-in-the-eu/">iPhone y iPad</a>. En el Mac, la descarga directa ya existía y no depende de esas normas.</p>
+<h2 id="comprueba-si-tu-app-cabe-en-la-tienda">Comprueba si tu app cabe en la tienda</h2>
+<p>El apartado 2.4.5 de las <a href="https://developer.apple.com/app-store/review/guidelines/">directrices de revisión</a> recoge requisitos propios del Mac. Marca los que tu app no puede cumplir:</p>
+<div class="code-pen"><pre><code>[ ] Funciona dentro del sandbox
+[ ] Es un único paquete, sin instalador de terceros
+[ ] No pide permisos de administrador (root)
+[ ] No descarga código que cambie la app revisada
+[ ] No arranca con el sistema sin consentimiento
+[ ] No deja procesos activos al cerrarla sin consentimiento
+[ ] No usa claves de licencia ni protección de copia propia
+[ ] Se actualiza solo a través de la Mac App Store
+</code></pre></div>
+<p>Si una casilla se queda vacía y no tiene arreglo, ya tienes la respuesta: descarga directa. Suele pasar con copias de seguridad, utilidades de sistema y programas que instalan controladores.</p>
+<h2 id="el-sandbox-explicado-con-una-carpeta-de-musica">El sandbox, explicado con una carpeta de música</h2>
+<p>El sandbox limita la app a <a href="https://developer.apple.com/documentation/security/app-sandbox.md">los recursos que solicita mediante permisos</a>: red, cámara, micrófono, ciertas carpetas. En la tienda es obligatorio.</p>
+<p>Piensa en un reproductor. El usuario tiene su música en un disco externo. Según la <a href="https://developer.apple.com/documentation/security/accessing-files-from-the-macos-app-sandbox.md">guía de Apple sobre archivos</a>, esto es lo que ocurre:</p>
+<ol>
+<li>El usuario elige la carpeta en el panel habitual y la app obtiene acceso a ella y a sus subcarpetas.</li>
+<li>Al cerrar la app, ese acceso no se conserva por sí solo. Hay que guardar un marcador de seguridad (<em>security-scoped bookmark</em>).</li>
+<li>Si una lista de reproducción apunta a un archivo de otra carpeta, la app no puede abrirlo sin más.</li>
+<li>El acceso total al disco no se puede activar por código. Lo decide el usuario en los Ajustes del Sistema.</li>
+</ol>
+<p>Nada de esto impide hacer un buen programa. Sí obliga a diseñar la primera pantalla de otra manera y a explicar por qué pides una carpeta.</p>
+<p>Mi consejo es probar cuanto antes la operación más delicada de tu app con el sandbox activado. Un prototipo feo te dirá más que una semana de lecturas.</p>
+<div class="img-full-ctm"><img src="/images/pexels/laptop-on-a-wooden-desk-between-a-camera-265144.jpg" alt="Portátil en una mesa de madera entre una cámara y un café" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="la-notarizacion-no-es-la-revision-de-la-app-store">La notarización no es la revisión de la App Store</h2>
+<p>Si distribuyes desde tu web, firmas la app con un certificado Developer ID y la envías al servicio de notarización de Apple. Es un <a href="https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution.md">análisis automático</a> que busca código malicioso y errores de firma, y suele tardar menos de una hora. Nadie opina sobre tu diseño ni sobre tu precio.</p>
+<p>Necesitas firmas válidas, el entorno de ejecución reforzado (<em>hardened runtime</em>) y una marca de tiempo segura. Al terminar, adjuntas el comprobante a la app.</p>
+<p>No te lo saltes. Con una app sin notarizar, macOS avisa de que <a href="https://support.apple.com/en-au/102445">no puede comprobar si contiene software malicioso</a>. Para abrirla, el usuario tiene que ir a los ajustes de privacidad y autorizarla. Pedirle eso a alguien que acaba de conocerte es mucho pedir.</p>
+<p>En ambos casos hace falta <a href="https://developer.apple.com/support/compare-memberships/">inscribirse en el Apple Developer Program</a>, así que esa cuota no inclina la balanza.</p>
+<h2 id="lo-que-tendras-que-montar-en-tu-web">Lo que tendrás que montar en tu web</h2>
+<p><strong>Pago y factura.</strong> Con un vendedor legal externo, él cobra y gestiona el impuesto. Con una pasarela normal, te toca a ti.</p>
+<p><strong>Actualizaciones.</strong> <a href="https://sparkle-project.github.io/documentation/">Sparkle</a> es una opción muy conocida. Lee un archivo con las versiones disponibles, comprueba la firma y, por defecto, busca novedades cada 24 horas tras pedir permiso en el segundo arranque. Esa pieza tiene que desaparecer de la compilación para la tienda.</p>
+<p><strong>Claves de licencia.</strong> Decide cuántos equipos cubre cada una, si funciona sin conexión y cómo se recupera si se pierde. Una clave firmada que se verifica sin conexión encaja mejor con una app que presume de privacidad que una consulta al servidor en cada arranque.</p>
+<p><strong>Condiciones y reembolsos.</strong> Vendes a consumidores, así que necesitas información precontractual clara y una casilla para el inicio inmediato de la descarga. Consulta los textos con tu asesor.</p>
+<p>Si todo esto te suena a trabajo, lo es. Resta esas horas al beneficio de la descarga directa.</p>
+<h2 id="que-cambia-en-el-marketing">Qué cambia en el marketing</h2>
+<p>Estar en la tienda no crea demanda. Te da una ficha, un botón de compra conocido y algo de visibilidad. Si nadie sabe que existe tu app, seguirá sin saberlo, y necesitarás un plan para <a href="/lanzar-producto-sin-audiencia/">lanzar sin audiencia</a> elijas la vía que elijas.</p>
+<p>En tu web controlas la explicación: comparativas, documentación, casos de uso, precio y soporte. También es donde puede encontrarte un buscador cuando alguien describe su problema sin conocer tu nombre. Por eso haría la web aunque todas las compras terminaran en la App Store.</p>
+<p>Para una app con versión en español, no te limites a traducir la ficha. Usa las palabras con las que se busca aquí. "Programa para organizar música en Mac" y "gestor de biblioteca musical" pueden atraer a personas distintas, y conviene comprobarlo. Las bases están en <a href="/seo-para-saas-en-espana-que-funciona-en-2026/">SEO para SaaS en España</a>.</p>
+<h2 id="tres-perfiles-y-mi-recomendacion">Tres perfiles y mi recomendación</h2>
+<p><strong>Utilidad pequeña, público general, 15 a 40 €.</strong> Si pasa el filtro del sandbox, empezaría por la tienda. Te ahorra pagos, claves y actualizador, y la comisión reducida es asumible.</p>
+<p><strong>Herramienta profesional con acceso a muchos archivos o complementos.</strong> Descarga directa. Tus clientes ya están acostumbrados y agradecerán las correcciones rápidas.</p>
+<p><strong>App en fase alfa.</strong> Descarga directa, notarizada y gratuita. Vas a cambiar demasiadas cosas como para añadir una revisión a cada versión.</p>
+<p>En los tres casos, añade la segunda vía solo cuando lleves dos o tres versiones tranquilas. Mantener dos compilaciones inestables es la mejor forma de no terminar ninguna.</p>
+<h2 id="si-vendes-en-los-dos-sitios">Si vendes en los dos sitios</h2>
+<ul>
+<li>Usa el mismo número de versión y las mismas notas.</li>
+<li>Publica una frase clara: "La versión de la web incluye X; la de la App Store se actualiza sola".</li>
+<li>Avisa de si una licencia sirve o no para la otra versión.</li>
+<li>Prueba cada compilación en un Mac limpio, descargándola como lo haría un cliente.</li>
+<li>Compara cada seis meses ingresos netos, horas de soporte y reembolsos por vía.</li>
+</ul>
+<p>Si después de medio año una de las dos solo da trabajo, ciérrala con aviso y sin drama. Para ordenar el mensaje de lanzamiento o la página de descarga, tienes mis <a href="/precios-y-paquetes/">servicios y precios</a>.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Puedo vender una app para Mac sin pasar por la App Store?</h3>
+<p>Sí. Firma la app con un certificado Developer ID, envíala a notarizar y ofrécela en tu web. macOS comprobará la firma y el resultado al abrirla. Tú te encargas de cobrar, entregar la licencia, publicar actualizaciones y atender al cliente.</p>
+<h3>¿La comisión reducida del 15 % es automática?</h3>
+<p>No. Tienes que solicitar la entrada en el programa, aceptar el contrato de apps de pago y declarar las cuentas asociadas. La nueva tarifa empieza a aplicarse 15 días después de que acabe el mes fiscal en el que te aprueban. Si superas el millón de dólares durante el año, vuelves a la general.</p>
+<h3>¿Puedo ofrecer una prueba gratuita en la Mac App Store?</h3>
+<p>Sí. Las directrices permiten un periodo de prueba en apps sin suscripción mediante una compra integrada de precio cero. Debes indicar cuánto dura, qué dejará de funcionar al terminar y cuánto costará seguir. En tu web puedes diseñar la prueba como prefieras.</p>
+<h3>¿El sandbox hace que mi app sea peor?</h3>
+<p>No por fuerza. Limita el daño si algo falla y obliga a pedir solo lo necesario. Molesta cuando la app tiene que recorrer muchas ubicaciones o hablar con otros programas. Puedes activarlo también en la versión directa y mantener así un único comportamiento.</p>
+<h3>¿Las normas europeas me obligan a usar la App Store en el Mac?</h3>
+<p>No. La descarga directa en macOS sigue disponible con Developer ID y notarización. Las condiciones europeas afectan a lo que pagas y a las opciones de cobro si distribuyes a través de la tienda en la UE. Revisa la página de Apple antes de enviar la app, porque cambian con frecuencia.</p>
+`;
+
+const faq = [
+  { q: "¿Puedo vender una app para Mac sin pasar por la App Store?", a: "Sí. Firma la app con un certificado Developer ID, envíala a notarizar y ofrécela en tu web. macOS comprobará la firma y el resultado al abrirla. Tú te encargas de cobrar, entregar la licencia, publicar actualizaciones y atender al cliente." },
+  { q: "¿La comisión reducida del 15 % es automática?", a: "No. Tienes que solicitar la entrada en el programa, aceptar el contrato de apps de pago y declarar las cuentas asociadas. La nueva tarifa empieza a aplicarse 15 días después de que acabe el mes fiscal en el que te aprueban. Si superas el millón de dólares durante el año, vuelves a la general." },
+  { q: "¿Puedo ofrecer una prueba gratuita en la Mac App Store?", a: "Sí. Las directrices permiten un periodo de prueba en apps sin suscripción mediante una compra integrada de precio cero. Debes indicar cuánto dura, qué dejará de funcionar al terminar y cuánto costará seguir. En tu web puedes diseñar la prueba como prefieras." },
+  { q: "¿El sandbox hace que mi app sea peor?", a: "No por fuerza. Limita el daño si algo falla y obliga a pedir solo lo necesario. Molesta cuando la app tiene que recorrer muchas ubicaciones o hablar con otros programas. Puedes activarlo también en la versión directa y mantener así un único comportamiento." },
+  { q: "¿Las normas europeas me obligan a usar la App Store en el Mac?", a: "No. La descarga directa en macOS sigue disponible con Developer ID y notarización. Las condiciones europeas afectan a lo que pagas y a las opciones de cobro si distribuyes a través de la tienda en la UE. Revisa la página de Apple antes de enviar la app, porque cambian con frecuencia." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"Vender una app para Mac fuera de la App Store: descarga directa o Mac App Store"}
+  metaTitle={"Vender una app para Mac fuera de la App Store"}
+  description={"Compara vender tu app en la Mac App Store o desde tu web: comisiones en la UE, sandbox, notarización, actualizaciones y ventas extra que necesitas."}
+  answer={"Elige descarga directa si tu app necesita acceso amplio al sistema, claves de licencia propias o correcciones rápidas. Elige la Mac App Store si puede funcionar dentro del sandbox de Apple y tu público prefiere comprar y actualizar sin complicaciones. Puedes usar ambas, pero empieza por una: cada vía exige su propia compilación, sus pruebas y su soporte."}
+  slug="mac-app-store-vs-descarga-directa"
+  alternateSlug="mac-app-store-vs-direct-download"
+  image="/images/pexels/laptop-with-a-code-editor-notebook-and-water-34803967.jpg"
+  imageAlt={"Portátil con un editor de código, un cuaderno y una botella"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "la-cuenta-en-euros", label: "La cuenta en euros" },
+    { href: "que-tarifa-de-apple-te-toca", label: "Qué tarifa de Apple te toca" },
+    { href: "comprueba-si-tu-app-cabe-en-la-tienda", label: "Comprueba si tu app cabe en la tienda" },
+    { href: "el-sandbox-explicado-con-una-carpeta-de-musica", label: "El sandbox, explicado con una carpeta de música" },
+    { href: "la-notarizacion-no-es-la-revision-de-la-app-store", label: "La notarización no es la revisión de la App Store" },
+    { href: "lo-que-tendras-que-montar-en-tu-web", label: "Lo que tendrás que montar en tu web" },
+    { href: "que-cambia-en-el-marketing", label: "Qué cambia en el marketing" },
+    { href: "tres-perfiles-y-mi-recomendacion", label: "Tres perfiles y mi recomendación" },
+    { href: "si-vendes-en-los-dos-sitios", label: "Si vendes en los dos sitios" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/precios-app-independiente/", label: "Cómo poner precio a una app de escritorio independiente" },
+    { href: "/motor-open-source-app-de-pago/", label: "Motor open source y app de pago: cómo separar las dos cosas" },
+    { href: "/marketing-app-sin-datos/", label: "Analítica de apps sin rastrear usuarios" },
+    { href: "/lanzar-producto-sin-audiencia/", label: "Cómo lanzar un producto sin audiencia: plan realista de 6 semanas" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

@@ -1,0 +1,213 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Google will not give you a report of the sites it cites for your topic. Search Console covers your own pages only. To see everyone else, you have to look at the answers and write down what is there.</p>
+<p>That is tedious for an afternoon and then useful for months, because the list tells you what kind of page Google is willing to link to for each question. Sometimes it is a blog post. Often it is a government page, a video or a directory, and no blog post of yours was going to take that spot.</p>
+`;
+
+const body = String.raw`
+<h2 id="pick-questions-where-the-answer-is-worth-having">Pick questions where the answer is worth having</h2>
+<p>Start with 20 to 30 questions, drawn from three places: queries in your Search Console, questions from sales calls or emails, and the "People also ask" box for your main terms.</p>
+<p>Keep the ones with a commercial thread. A question can be informational and still sit one step before an enquiry, such as "do I need a building inspection for a new build".</p>
+<p>Then test each one in Google. An AI Overview does not appear every time. Google says it shows one <a href="https://support.google.com/websearch/answer/14901683?hl=en">when its systems decide generative AI can help</a>. Record the questions with no overview as well. For those, ordinary rankings still carry the weight, and that is a finding in itself.</p>
+<h2 id="take-personalisation-out-of-it">Take personalisation out of it</h2>
+<p>Use a private browser window with no Google account signed in, and set the same city for every check.</p>
+<p>This matters most in AI Mode. Google says it can <a href="https://support.google.com/websearch/answer/17212611?hl=en">personalise responses from past searches and saved activity</a> when history and personalisation are on. If you must stay signed in, look for the "Personalized for you" icon under a response and choose the option to try again without personalisation.</p>
+<p>Note the device too. Desktop and mobile can show different layouts, so choose one and keep it.</p>
+<h2 id="collect-from-ai-overviews-and-ai-mode-separately">Collect from AI Overviews and AI Mode separately</h2>
+<p>Run each question in normal search first, expand the overview fully and copy every link. Then open <a href="https://support.google.com/websearch/answer/16011537?hl=en&amp;co=GENIE.Platform%3DDesktop">google.com/ai</a>, ask the same thing and copy those links into different rows.</p>
+<p>They are two surfaces with two source lists. Ahrefs compared 540,000 pairs of US queries from September 2025 and found that <a href="https://ahrefs.com/blog/ai-overviews-vs-ai-mode">the cited URLs overlapped 13.7% of the time</a>. The authors note they compared single generations, so the true overlap could be higher. Even so, a list built from one will miss much of the other.</p>
+<p>A log with these columns is enough:</p>
+<div class="code-pen"><pre><code>date,question,surface,overview_shown,cited_url,domain,page_type,also_in_top_10,our_site_cited,notes
+</code></pre></div>
+<p>Two of those columns do most of the work later. <code>page_type</code> is what the page is: service page, guide, directory, forum thread, video, government page, product page. <code>also_in_top_10</code> records whether the same URL ranked on the first page of normal results for that question.</p>
+<h2 id="repeat-on-different-days">Repeat on different days</h2>
+<p>Run the full set at least three times, a few days apart.</p>
+<p>Ahrefs tracked about 43,000 keywords for a month and found that, between one observation and the next, <a href="https://ahrefs.com/blog/ai-overview-change">around 45% of the cited sources in AI Overviews had changed</a> while the meaning of the answer barely moved. AI Mode shuffles too: SE Ranking ran 10,000 keywords three times in one day and reported an <a href="https://www.searchenginejournal.com/study-google-ai-mode-returns-largely-different-results-across-sessions/550249">average exact-URL overlap of 9.2%</a>. Those studies are from 2025 and Google has changed models since, so take the direction rather than the decimals.</p>
+<p>In practice, a URL you saw once may be noise. A URL you saw in three out of three checks is part of the furniture. Count domains as well as pages, since a site may be cited every time through a different article.</p>
+<h2 id="look-for-the-questions-behind-the-question">Look for the questions behind the question</h2>
+<p>Some cited pages will seem off-topic. They usually answer a smaller question hiding inside yours.</p>
+<p>Google calls this query fan-out: the system <a href="https://developers.google.com/search/docs/appearance/ai-features">runs several related searches at once</a> to build one response. Its own example starts from a lawn full of weeds and branches into herbicides and chemical-free removal.</p>
+<p>It may also explain why ranking first is not a ticket in. In Ahrefs' 2026 study of 863,000 results pages, <a href="https://ahrefs.com/blog/ai-overview-citations-top-10/">about 38% of cited URLs also ranked in the top 10</a> for the original query. The earlier figure was 76%, but the measuring method improved between the two, so do not read that as a clean fall. Fan-out is the authors' likely explanation and Google does not publish the sub-queries.</p>
+<p>So when a cited page looks odd, write down the narrower question it answers. After 25 searches you will have a list of sub-questions you did not have before. If your own page skips them, that is your edit list.</p>
+<div class="img-full-ctm"><img src="/images/pexels/person-typing-into-a-document-on-a-laptop-5386485.jpg" alt="Person typing into a document on a laptop" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="sort-the-list-into-four-piles">Sort the list into four piles</h2>
+<p>Group by domain, count appearances, then give each source a job. This is the step that turns research into work.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Source type</th>
+<th>Realistic move</th>
+<th>Effort</th>
+<th>Skip it when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Government, regulator, standards body</td>
+<td>Cite it yourself and explain what it means for your customer</td>
+<td>Low</td>
+<td>You hoped to replace it. You will not</td>
+</tr>
+<tr>
+<td>Directory, association or "best of" list</td>
+<td>Get listed, or correct your entry</td>
+<td>Low to medium</td>
+<td>It is pay-to-play with no real readers</td>
+</tr>
+<tr>
+<td>Competitor or peer business page</td>
+<td>Publish a better answer to that exact question</td>
+<td>Medium</td>
+<td>The question never leads to work you want</td>
+</tr>
+<tr>
+<td>News site or trade publication</td>
+<td>Offer data or comment for a future story</td>
+<td>High, uncertain</td>
+<td>You have nothing new to tell them</td>
+</tr>
+<tr>
+<td>YouTube video</td>
+<td>Make a short, specific video if the task is visual</td>
+<td>Medium to high</td>
+<td>The topic is easier to read than to watch</td>
+</tr>
+<tr>
+<td>Forum or Reddit thread</td>
+<td>Read it for wording and objections. Answer openly as yourself if you can help</td>
+<td>Low</td>
+<td>You were planning to post as a happy customer</td>
+</tr>
+</tbody>
+</table></div>
+<p>Do not treat the video row as an afterthought. In the same Ahrefs study, YouTube was the most-cited domain in AI Overviews overall. Your niche may differ, which is the reason to count it yourself.</p>
+<p>To choose the order, give each source two scores from 1 to 3: how often it appeared, and how much influence you have over it. Multiply them. A directory seen in nine checks that accepts free listings scores 9. A national newspaper seen in nine checks scores 3. Start with the nines.</p>
+<h2 id="a-worked-example">A worked example</h2>
+<p>This one is illustrative. The business and the counts are invented to show the arithmetic.</p>
+<p>A conveyancer in Newcastle checks 20 questions, three times each, on both surfaces. That is 120 answers. After grouping by domain, the top of the sheet looks like this:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Source</th>
+<th>Seen in</th>
+<th>Influence (1-3)</th>
+<th>Score</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>State government property pages</td>
+<td>71 of 120</td>
+<td>1</td>
+<td>3</td>
+<td>Link to them, explain the steps in plain words</td>
+</tr>
+<tr>
+<td>A comparison site's fee guide</td>
+<td>48 of 120</td>
+<td>2</td>
+<td>6</td>
+<td>Ask how firms are included, check the fee range</td>
+</tr>
+<tr>
+<td>A competitor's "what does conveyancing cost" page</td>
+<td>39 of 120</td>
+<td>3</td>
+<td>9</td>
+<td>Write a clearer one with real fees and exclusions</td>
+</tr>
+<tr>
+<td>Professional body's find-a-member page</td>
+<td>22 of 120</td>
+<td>3</td>
+<td>6</td>
+<td>Complete the profile</td>
+</tr>
+<tr>
+<td>Two news articles from 2024</td>
+<td>15 of 120</td>
+<td>1</td>
+<td>1</td>
+<td>Ignore</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first job is one page about fees, followed by a profile that takes an hour to complete. Neither of those would have come out of a keyword tool export. That is a typical result: the list tends to shrink a content plan.</p>
+<h2 id="study-the-pages-you-intend-to-beat">Study the pages you intend to beat</h2>
+<p>Open the two or three competing pages that appear most and compare them with yours, side by side. Look at specifics:</p>
+<ul>
+<li>Does the page answer the question in the first few lines, or after a preamble?</li>
+<li>Does it give a number, a time frame or a condition that yours leaves out?</li>
+<li>Who wrote it, and can you tell why they would know?</li>
+<li>When was it last updated, and did anything actually change?</li>
+<li>Which sub-questions does it cover that yours does not?</li>
+</ul>
+<p>Then write something that adds to it. A rewrite of the page Google already cites gives nobody a reason to swap. Your own prices, your process, photos of your work and the exceptions you deal with every week are things that competitor cannot copy. <a href="/how-google-ai-overviews-choose-sources/">How AI Overviews choose sources</a> covers the page-level side in detail, and my <a href="/service-page-seo-the-exact-structure-that-gets-enquiries/">service page structure guide</a> shows where those details go.</p>
+<p>You can skip the technical folklore. Google's guide to optimising for its AI features says <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">special files, content chunking and special markup are not required</a>. Your page does need to be indexed and able to show a snippet.</p>
+<h2 id="check-whether-any-of-it-worked">Check whether any of it worked</h2>
+<p>Use two checks, because they answer different questions.</p>
+<p>Search Console's generative AI report shows <a href="https://support.google.com/webmasters/answer/16984139">clicks and impressions from AI Overviews and AI Mode</a> for your own site, by page, country, date and device. Google's help page does not list queries among those dimensions, so it can tell you a page is being shown but not for which question. If the report is missing, the site may simply have too few impressions.</p>
+<p>For the question level, rerun your original set each quarter under the same conditions and compare counts. If you plan to keep it going, set it up as a proper <a href="/prompts-to-track-ai-visibility/">prompt set</a> with a change log. My guide to <a href="/measuring-ai-search-visibility-with-incomplete-data/">measuring AI visibility with incomplete data</a> explains how to report the two side by side without adding them together.</p>
+<p>Paid trackers do the collecting for you. Otterly's entry plan, for example, was <a href="https://otterly.ai/pricing">€29 a month for 16 prompts</a> when I opened its pricing page in December 2026. Do one round by hand first. You will know what to ask the tool for, and you will have read the pages, which no dashboard does on your behalf.</p>
+<p>If you would rather have the page side diagnosed for you, that is what the <a href="/aeo-audit-australia/">SEO + AEO audit</a> is for. It can show why a page is a poor candidate. It cannot make Google pick it.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Can I see which sites AI Overviews cite in Search Console?</h3>
+<p>No. Search Console reports on properties you have verified, so it can show your own clicks and impressions from generative AI features. To see competing sources, you need to open the answers yourself or use a third-party tracker that stores them.</p>
+<h3>How many questions do I need for a useful list?</h3>
+<p>Twenty to thirty is enough for one service in one market. You have enough when new questions stop adding new domains to the top of the sheet. If every question brings different sources, your topic is too broad, so split it by service.</p>
+<h3>Are the sources the same in every city?</h3>
+<p>Not necessarily. Location can change results, especially for questions with local intent. Keep one city fixed for your main list. If you serve several regions, repeat only the local questions from each one and record them separately.</p>
+<h3>Is it worth contacting the sites that get cited?</h3>
+<p>It is worth it when you have something useful for their readers: a correction, a missing entry, a figure or an expert comment. A template email asking for a link because Google cites them will be ignored, and it should be.</p>
+<h3>Should I copy the format of the most-cited page?</h3>
+<p>Copy the reader's need and leave the layout. If cited pages all include a price range, readers want a price range. Matching the headings one by one only produces a second version of a page Google already has.</p>
+`;
+
+const faq = [
+  { q: "Can I see which sites AI Overviews cite in Search Console?", a: "No. Search Console reports on properties you have verified, so it can show your own clicks and impressions from generative AI features. To see competing sources, you need to open the answers yourself or use a third-party tracker that stores them." },
+  { q: "How many questions do I need for a useful list?", a: "Twenty to thirty is enough for one service in one market. You have enough when new questions stop adding new domains to the top of the sheet. If every question brings different sources, your topic is too broad, so split it by service." },
+  { q: "Are the sources the same in every city?", a: "Not necessarily. Location can change results, especially for questions with local intent. Keep one city fixed for your main list. If you serve several regions, repeat only the local questions from each one and record them separately." },
+  { q: "Is it worth contacting the sites that get cited?", a: "It is worth it when you have something useful for their readers: a correction, a missing entry, a figure or an expert comment. A template email asking for a link because Google cites them will be ignored, and it should be." },
+  { q: "Should I copy the format of the most-cited page?", a: "Copy the reader's need and leave the layout. If cited pages all include a price range, readers want a price range. Matching the headings one by one only produces a second version of a page Google already has." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"How to Find the Sources AI Overviews Cite in Your Niche"}
+  metaTitle={"How to Find the Sources AI Overviews Cite"}
+  description={"Build a list of the sites Google AI Overviews and AI Mode cite in your niche, then sort it into pages to beat, listings to join and sources to ignore."}
+  answer={"Search 20 to 30 real customer questions in Google, open every link shown in the AI Overview, then run the same questions in AI Mode. Log each cited URL, repeat on two other days, and group the results by domain and page type. The sources that keep returning show you which pages to improve on, which listings to join and which to leave alone."}
+  slug="find-sources-ai-overviews-cite"
+  alternateSlug="fuentes-que-citan-ai-overviews"
+  image="/images/pexels/row-of-old-hardback-reference-books-on-a-990432.jpg"
+  imageAlt={"Row of old hardback reference books on a library shelf"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "pick-questions-where-the-answer-is-worth-having", label: "Pick questions where the answer is worth having" },
+    { href: "take-personalisation-out-of-it", label: "Take personalisation out of it" },
+    { href: "collect-from-ai-overviews-and-ai-mode-separately", label: "Collect from AI Overviews and AI Mode separately" },
+    { href: "repeat-on-different-days", label: "Repeat on different days" },
+    { href: "look-for-the-questions-behind-the-question", label: "Look for the questions behind the question" },
+    { href: "sort-the-list-into-four-piles", label: "Sort the list into four piles" },
+    { href: "a-worked-example", label: "A worked example" },
+    { href: "study-the-pages-you-intend-to-beat", label: "Study the pages you intend to beat" },
+    { href: "check-whether-any-of-it-worked", label: "Check whether any of it worked" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/how-google-ai-overviews-choose-sources/", label: "How Google AI Overviews Choose Sources" },
+    { href: "/sources-chatgpt-cites-in-your-industry/", label: "How to Find Which Sources ChatGPT Cites in Your Industry" },
+    { href: "/get-your-practice-cited-ai-overviews/", label: "How to get your practice cited in AI Overviews without breaching advertising rules" },
+    { href: "/prompts-to-track-ai-visibility/", label: "Which Prompts to Track for AI Visibility (and How Many)" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

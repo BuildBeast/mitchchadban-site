@@ -1,0 +1,404 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>There is no single correct slide order. There are a few published ones, from people who read decks for a living, and they agree more than they differ.</p>
+<p>So the useful question is where they differ, and what that means for your company. That comparison is first. After it you will find a slide-by-slide table, a text template you can write into, and the layout rules that matter once the words are right.</p>
+`;
+
+const body = String.raw`
+<h2 id="what-the-published-guides-say-about-order">What the published guides say about order</h2>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Position</th>
+<th><a href="https://sequoiacap.com/article/writing-a-business-plan">Sequoia</a></th>
+<th><a href="https://blog.ycombinator.com/intro-to-the-yc-seed-deck?ref=refind">Y Combinator seed template</a></th>
+<th><a href="https://www.docsend.com/blog/what-vcs-really-want-to-see-inside-your-seed-deck/">DocSend, seed</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Company purpose</td>
+<td>Title and one-liner</td>
+<td>Company purpose</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Problem</td>
+<td>Problem</td>
+<td>Problem</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Solution</td>
+<td>Solution</td>
+<td>Solution</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Why now</td>
+<td>Traction</td>
+<td>Market size</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Market</td>
+<td>A second metric</td>
+<td>Why now (optional)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Competition</td>
+<td>Unique insight</td>
+<td>Product</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Business model</td>
+<td>Business model</td>
+<td>Competition</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Team</td>
+<td>Market</td>
+<td>Traction</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Financials</td>
+<td>Team</td>
+<td>Team</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Vision</td>
+<td>The ask</td>
+<td>Business model, financials, ask</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first three rows are the same. That is your opening, whoever you are pitching.</p>
+<p>After that, the difference is about evidence. Y Combinator moves traction to fourth. Sequoia's outline has no traction section at all and asks "why now" in that position. DocSend's order builds the market first.</p>
+<p>I read that as a simple rule: <strong>your strongest evidence goes in slot four.</strong> Revenue or retention, if you have it. A change in law, cost or technology, if you are early and the timing is the argument.</p>
+<p>Blackbird, the Australian venture firm, comes at it from another angle. Its <a href="https://medium.com/blackbird-ventures/a-pitch-deck-masterclass-d6b682857a1">pitch deck masterclass by Samantha Wong</a> suggests choosing three points you want remembered and building only around those. It also argues against the standard competitor slide, where Sequoia and DocSend both include competition. When good sources disagree like this, read the guidance of the investor you are about to email.</p>
+<h2 id="how-long-investors-spend-on-a-deck">How long investors spend on a deck</h2>
+<p>DocSend, which hosts decks and measures how they are viewed, reports an average of <a href="https://www.docsend.com/blog/what-vcs-really-want-to-see-inside-your-seed-deck/">3 minutes 44 seconds on a seed deck, with 58% viewed to the end</a>. For pre-seed it reports <a href="https://www.docsend.com/blog/what-to-include-when-building-your-pre-seed-pitch-deck">4 minutes 10 seconds across about 18 pages</a>.</p>
+<p>Treat those as indicative. The pages do not give a sample size, and they were first published in 2022 and updated in 2026. DocSend also notes patterns between section order and funding, which is correlation. A good company makes an easier deck to order.</p>
+<p>The business model section gets the most time in both reports: 64 seconds at seed and 83 at pre-seed. Many founders give it one vague slide with a price on it. That is worth fixing before you touch the fonts.</p>
+<h2 id="slide-by-slide-the-job-the-headline-the-common-mistake">Slide by slide: the job, the headline, the common mistake</h2>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Slide</th>
+<th>Question it answers</th>
+<th>Headline pattern</th>
+<th>Common mistake</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Title</td>
+<td>What is this?</td>
+<td>[Company] helps [who] do [what]</td>
+<td>A slogan nobody can decode</td>
+</tr>
+<tr>
+<td>Problem</td>
+<td>Who hurts, and how much?</td>
+<td>[Who] loses [amount] every [period] because [cause]</td>
+<td>Describing an industry instead of a person</td>
+</tr>
+<tr>
+<td>Solution</td>
+<td>What changes for them?</td>
+<td>They now do [task] in [new way]</td>
+<td>A feature list</td>
+</tr>
+<tr>
+<td>Proof</td>
+<td>Is it working?</td>
+<td>[Metric] went from [A] to [B] in [time]</td>
+<td>Cumulative charts that can only go up</td>
+</tr>
+<tr>
+<td>Why now</td>
+<td>Why has this not been done?</td>
+<td>[Change] made this possible in [year]</td>
+<td>"AI is growing fast"</td>
+</tr>
+<tr>
+<td>Product</td>
+<td>What do people actually use?</td>
+<td>Three steps from [start] to [result]</td>
+<td>A full screenshot at an unreadable size</td>
+</tr>
+<tr>
+<td>Market</td>
+<td>How big if it works?</td>
+<td>[Number of customers] x [price] = [total]</td>
+<td>A huge figure from an analyst report</td>
+</tr>
+<tr>
+<td>Competition</td>
+<td>What do they use today?</td>
+<td>Today they use [alternative] and accept [cost]</td>
+<td>A grid where you win every row</td>
+</tr>
+<tr>
+<td>Business model</td>
+<td>How does money arrive?</td>
+<td>[Customer] pays [price] for [unit]</td>
+<td>No cost to acquire or serve</td>
+</tr>
+<tr>
+<td>Team</td>
+<td>Why you?</td>
+<td>We have already [relevant thing]</td>
+<td>A wall of advisors</td>
+</tr>
+<tr>
+<td>Ask</td>
+<td>What happens next?</td>
+<td>We are raising [amount] to reach [milestone] by [date]</td>
+<td>An amount with no milestone</td>
+</tr>
+</tbody>
+</table></div>
+<p>Eleven slides. If you need more, split the ones that carry your evidence. Y Combinator's guide says most sections fit on a single slide and none should go past three.</p>
+<h2 id="write-the-deck-before-you-design-it">Write the deck before you design it</h2>
+<p>Fill this in as plain text. Read only the headlines aloud. If they tell the story in under a minute, you are ready for layout.</p>
+<div class="code-pen"><pre><code>PITCH DECK COPY
+
+Audience for this version:
+Will it be emailed, presented, or both:
+The three things they must remember:
+1.
+2.
+3.
+
+SLIDE 1 TITLE
+Company:
+One-liner (what, for whom):
+
+SLIDE 2 PROBLEM
+Headline (full sentence):
+One fact that proves it, and its source:
+
+SLIDE 3 SOLUTION
+Headline:
+Before / after in two lines:
+
+SLIDE 4 STRONGEST EVIDENCE
+Headline with a number:
+Chart or image needed:
+Definition of the metric:
+
+SLIDES 5 TO 9 (market, product, competition, model, team)
+Headline for each:
+One proof point for each:
+
+SLIDE 10 ASK
+Amount:
+What it pays for:
+Where you will be in 12 to 18 months:
+
+APPENDIX
+Questions we get asked, one slide each:
+</code></pre></div>
+<p>If the one-liner takes more than a day, the trouble is upstream of the deck. It is usually a positioning problem, and <a href="/positioning-vs-messaging-why-your-ads-arent-working/">positioning versus messaging</a> explains how to tell.</p>
+<h3>One company, written out in ten headlines</h3>
+<p>This is illustrative. The company, numbers and names are invented. Read only the headlines, in order. They should tell the story without a single chart.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Slot</th>
+<th>Headline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Title</td>
+<td>Rosterly helps independent cafes fill shifts without phoning around</td>
+</tr>
+<tr>
+<td>Problem</td>
+<td>A cafe manager spends six hours a week chasing staff to cover gaps</td>
+</tr>
+<tr>
+<td>Solution</td>
+<td>Staff claim open shifts from a text message, and the roster updates itself</td>
+</tr>
+<tr>
+<td>Proof</td>
+<td>42 cafes pay today, and 38 of the first 40 are still here after a year</td>
+</tr>
+<tr>
+<td>Why now</td>
+<td>Shift apps now plug straight into the payroll tools cafes already use</td>
+</tr>
+<tr>
+<td>Market</td>
+<td>9,000 similar venues x $79 a month is $8.5 million a year</td>
+</tr>
+<tr>
+<td>Competition</td>
+<td>Today they use a group chat, and accept that nobody knows who said yes</td>
+</tr>
+<tr>
+<td>Business model</td>
+<td>$79 a month per venue, with set-up done by the manager in one sitting</td>
+</tr>
+<tr>
+<td>Team</td>
+<td>One of us ran four cafes, the other built payroll software</td>
+</tr>
+<tr>
+<td>Ask</td>
+<td>We are raising $600,000 to reach 300 venues in 18 months</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notice slot four. This company has retention, so proof goes there. Remove that row and "why now" would move up, because it would be the strongest thing left.</p>
+<p><strong>The test:</strong> send only the ten headlines to somebody outside your industry. Ask them what you sell, who pays and why you might win. If they cannot answer all three, the design is not the problem yet.</p>
+<h3>A rewritten slide</h3>
+<p>An illustrative example, for an invented company that sells scheduling software to physiotherapy clinics.</p>
+<p><strong>Before.</strong> Headline: "Problem". Five bullets, including "Inefficient processes" and "High administrative burden".</p>
+<p><strong>After.</strong> Headline: "A four-person clinic loses six appointments a week to late cancellations". Below it, one bar chart with two bars: booked and attended. One line of small text gives the source and the number of clinics measured.</p>
+<p>The second version can be repeated by someone who has left the room. That is the test for every headline in the deck.</p>
+<div class="img-full-ctm"><img src="/images/pexels/speaker-presenting-to-a-small-audience-in-an-28683723.jpg" alt="Speaker presenting to a small audience in an office" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="layout-rules-that-hold-up-in-a-meeting-and-in-an-inbox">Layout rules that hold up in a meeting and in an inbox</h2>
+<p>Y Combinator's Kevin Hale sums up good slides as <a href="https://www.ycombinator.com/blog/how-to-design-a-better-pitch-deck">legible, simple and obvious</a>. He was writing about Demo Day, where people sit at the back of a hall, but it survives the move to a laptop.</p>
+<p><strong>Headline at the top, always in the same place.</strong> Eyes learn the position by slide three.</p>
+<p><strong>Large type.</strong> I would keep headlines at 32 points or more and body text above 18 on a 16:9 slide. If it will not fit, there are two slides in there.</p>
+<p><strong>One chart per slide, with the point written above it.</strong> Label the line directly and delete the legend. Start bar charts at zero.</p>
+<p><strong>Crop screenshots hard.</strong> Hale is wary of them because the text is too small and too much happens at once. Show the one panel that matters, enlarged, with everything else gone.</p>
+<p><strong>Two typefaces at most, and one accent colour</strong> kept for the number or bar you want seen. If your brand has no settled fonts and colours, run the <a href="/the-12-point-brand-consistency-checklist/">brand consistency checklist</a> first.</p>
+<p><strong>High contrast.</strong> Projectors wash out pale grey. So do cheap monitors.</p>
+<p><strong>No animation in a deck you email.</strong> It becomes a stack of overlapping objects in the PDF.</p>
+<p><strong>Page numbers.</strong> On a call, "can you go back to slide seven" saves everyone time.</p>
+<h2 id="email-version-and-presented-version">Email version and presented version</h2>
+<p>They are different documents, and most founders send the wrong one.</p>
+<p>The <strong>presented</strong> deck has very few words, because you are supplying the rest. The <strong>emailed</strong> deck has to survive without you, so each slide needs its headline plus one or two sentences of explanation.</p>
+<p>Build the emailed one first. Then duplicate it and delete text for the live version. Going the other way means inventing words in a hurry.</p>
+<p>Send a PDF, name it with the company and month, and keep it small enough for email. Put live links in for a demo, and make sure the deck still makes sense if nobody clicks.</p>
+<p>In Australia, business.gov.au suggests <a href="https://business.gov.au/finance/funding/pitch-for-venture-capital">building a set of materials around the pitch</a>, including a one-page description and follow-up documents. A deck rarely travels alone for long.</p>
+<h2 id="an-investor-deck-and-a-sales-deck-are-different-jobs">An investor deck and a sales deck are different jobs</h2>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th></th>
+<th>Investor deck</th>
+<th>Sales deck</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reader wants to know</td>
+<td>Could this become large?</td>
+<td>Will this fix my problem safely?</td>
+</tr>
+<tr>
+<td>Opens with</td>
+<td>What the company is</td>
+<td>The customer's situation</td>
+</tr>
+<tr>
+<td>Hero of the story</td>
+<td>The company</td>
+<td>The customer</td>
+</tr>
+<tr>
+<td>Best evidence</td>
+<td>Growth and retention</td>
+<td>A similar customer's result</td>
+</tr>
+<tr>
+<td>Market size</td>
+<td>Needed</td>
+<td>Leave it out</td>
+</tr>
+<tr>
+<td>Team</td>
+<td>Why these founders</td>
+<td>Who will look after us</td>
+</tr>
+<tr>
+<td>Price</td>
+<td>Business model</td>
+<td>Options and what is included</td>
+</tr>
+<tr>
+<td>Ends with</td>
+<td>Amount and milestone</td>
+<td>A dated next step</td>
+</tr>
+</tbody>
+</table></div>
+<p>Do not recycle one as the other. A buyer who is shown your total addressable market learns that they are a small part of it.</p>
+<p>If the audience is a government or construction buyer, neither is right. They usually want a <a href="/capability-statement-design/">capability statement</a>. If the deck is supposed to support a software sales process, work out where it sits in the <a href="/from-traffic-to-demos-a-practical-funnel-for-b2b-saas/">path from traffic to demo</a> before you design it.</p>
+<h2 id="when-to-pay-a-designer">When to pay a designer</h2>
+<p>Do it yourself while the story is changing weekly. A plain deck with clear headlines beats a polished one with vague ones, and you will rewrite it several times after the first meetings.</p>
+<p>Bring in a designer when the content has settled and the deck is about to go to people you cannot approach twice. Ask for an editable master in the software your team uses, a small set of layouts, chart styles and a PDF export. My <a href="/pricing-and-packages/">collateral pack starts at $1,500</a> and includes a slide deck template along with a one-pager and proposal. If your messaging needs work first, start with that and spend the design money later.</p>
+<h2 id="faq">FAQ</h2>
+<h3>How many slides should a pitch deck have?</h3>
+<p>Ten to twelve core slides is a sensible target, with an appendix for detail. DocSend's guides suggest 18 to 20 pages including split sections. Count ideas, since a deck of 16 light slides can read faster than 10 crowded ones.</p>
+<h3>Should I use a template from Canva, PowerPoint or Google Slides?</h3>
+<p>Yes, for structure. Then change the type, colours and layouts so it matches your product and website. The bigger risk is template thinking, where you fill a slide because it exists and you have nothing to say on it.</p>
+<h3>Do I need a confidentiality agreement before sending a deck?</h3>
+<p>Many investors will not sign one for a first look, so assume the deck may be forwarded. Leave out anything that would hurt you if it spread, such as unfiled inventions or customer names under contract. Your lawyer can advise on what counts.</p>
+<h3>Where should the competition slide go?</h3>
+<p>After the product or market, once the reader understands what you do. Name what customers use now, including spreadsheets and doing nothing. Blackbird's published advice is to skip the standard comparison grid, so check what your target investor prefers.</p>
+<h3>Can I raise money without traction?</h3>
+<p>Some early companies do. Fill slot four with the strongest thing you have instead: a letter of intent, a waiting pilot customer, unusual founder experience or a change in the market. Say plainly what is not proven yet, because it will be asked.</p>
+<h3>What should the last slide say?</h3>
+<p>Your ask and the milestone it buys, or your best piece of evidence. It often stays on screen during questions, so "Thank you" wastes the longest view any slide will get.</p>
+`;
+
+const faq = [
+  { q: "How many slides should a pitch deck have?", a: "Ten to twelve core slides is a sensible target, with an appendix for detail. DocSend's guides suggest 18 to 20 pages including split sections. Count ideas, since a deck of 16 light slides can read faster than 10 crowded ones." },
+  { q: "Should I use a template from Canva, PowerPoint or Google Slides?", a: "Yes, for structure. Then change the type, colours and layouts so it matches your product and website. The bigger risk is template thinking, where you fill a slide because it exists and you have nothing to say on it." },
+  { q: "Do I need a confidentiality agreement before sending a deck?", a: "Many investors will not sign one for a first look, so assume the deck may be forwarded. Leave out anything that would hurt you if it spread, such as unfiled inventions or customer names under contract. Your lawyer can advise on what counts." },
+  { q: "Where should the competition slide go?", a: "After the product or market, once the reader understands what you do. Name what customers use now, including spreadsheets and doing nothing. Blackbird's published advice is to skip the standard comparison grid, so check what your target investor prefers." },
+  { q: "Can I raise money without traction?", a: "Some early companies do. Fill slot four with the strongest thing you have instead: a letter of intent, a waiting pilot customer, unusual founder experience or a change in the market. Say plainly what is not proven yet, because it will be asked." },
+  { q: "What should the last slide say?", a: "Your ask and the milestone it buys, or your best piece of evidence. It often stays on screen during questions, so \"Thank you\" wastes the longest view any slide will get." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"Pitch deck design: slide order, layout and what each slide has to prove"}
+  metaTitle={"Pitch deck design: slide order and layout guide"}
+  description={"Compare the slide orders published by Sequoia, Y Combinator and DocSend, then use a slide-by-slide table, copy template and layout rules for your pitch deck."}
+  answer={"A pitch deck should open with what the company does, then the problem, the solution and early proof, followed by market, business model, team and the ask. Published guides from Sequoia, Y Combinator and DocSend agree on those opening slides and differ on the rest. Put one idea on each slide and write it as a full-sentence headline."}
+  slug="pitch-deck-design"
+  alternateSlug="diseno-pitch-deck"
+  image="/images/pexels/team-applauding-a-colleague-after-a-presentation-5716026.jpg"
+  imageAlt={"Team applauding a colleague after a presentation"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "what-the-published-guides-say-about-order", label: "What the published guides say about order" },
+    { href: "how-long-investors-spend-on-a-deck", label: "How long investors spend on a deck" },
+    { href: "slide-by-slide-the-job-the-headline-the-common-mistake", label: "Slide by slide: the job, the headline, the common mistake" },
+    { href: "write-the-deck-before-you-design-it", label: "Write the deck before you design it" },
+    { href: "layout-rules-that-hold-up-in-a-meeting-and-in-an-inbox", label: "Layout rules that hold up in a meeting and in an inbox" },
+    { href: "email-version-and-presented-version", label: "Email version and presented version" },
+    { href: "an-investor-deck-and-a-sales-deck-are-different-jobs", label: "An investor deck and a sales deck are different jobs" },
+    { href: "when-to-pay-a-designer", label: "When to pay a designer" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/positioning-vs-messaging-why-your-ads-arent-working/", label: "Positioning vs Messaging" },
+    { href: "/capability-statement-design/", label: "What to Include in a Capability Statement: Australian Layout and Template" },
+    { href: "/the-marketing-collateral-checklist-what-you-need/", label: "Marketing Collateral Checklist: The 10 Must-Have Assets (2026 Guide)" },
+    { href: "/from-traffic-to-demos-a-practical-funnel-for-b2b-saas/", label: "From Organic Traffic to SaaS Demos: The Practical B2B Funnel" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

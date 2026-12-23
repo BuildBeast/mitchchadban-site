@@ -1,0 +1,194 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Typing your own business name into Perplexity and getting a flattering paragraph back proves very little. You handed it the answer. The check that matters is whether your name turns up when a stranger describes their problem and has never heard of you.</p>
+<p>You can run that check in an afternoon with a spreadsheet and no paid tool. The hard part is keeping the conditions the same each time, so that next month's number means something.</p>
+`;
+
+const body = String.raw`
+<h2 id="decide-what-counts-as-a-mention">Decide what counts as a mention</h2>
+<p>Perplexity can show your brand in two separate places, and they need separate columns.</p>
+<p>A <strong>mention</strong> is your name in the written answer. A <strong>citation</strong> is your page behind one of the numbered links. Perplexity says <a href="https://www.perplexity.ai/help-center/en/articles/10352895-how-does-perplexity-work">each answer carries numbered citations to the original sources</a>, so you can open them and see exactly which page was used.</p>
+<p>Four outcomes are possible, and each one points to a different job:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Named in the text</th>
+<th>Your site linked</th>
+<th>What it tells you</th>
+<th>What to do next</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yes</td>
+<td>Yes</td>
+<td>You are in the answer and supplied evidence for it</td>
+<td>Check the claim is right and the linked page is current</td>
+</tr>
+<tr>
+<td>Yes</td>
+<td>No</td>
+<td>Someone else's page is describing you</td>
+<td>Open that source and correct or strengthen it</td>
+</tr>
+<tr>
+<td>No</td>
+<td>Yes</td>
+<td>Your content helped, but the reader never saw your name</td>
+<td>Make the page say who you are and what you sell</td>
+</tr>
+<tr>
+<td>No</td>
+<td>No</td>
+<td>Absent for this question</td>
+<td>Look at who was cited and whether you have a page on it</td>
+</tr>
+</tbody>
+</table></div>
+<p>The second row is the one people miss. If a directory with your 2022 pricing is the source, editing your own website will not fix that sentence. I cover the wider distinction in <a href="/the-difference-between-mentions-citations-and-rankings/">mentions, citations and rankings</a>.</p>
+<h2 id="set-up-a-clean-session">Set up a clean session</h2>
+<p>Perplexity can personalise answers, which ruins a test when you have spent weeks researching your own company in the same account.</p>
+<p>Its Memory feature <a href="https://www.perplexity.ai/help-center/en/articles/10968016-memory">draws on saved memories and your search history</a> to shape later answers. The same help page says both are always off in incognito mode. So use Incognito, or a logged-out browser window, for every run.</p>
+<p>Before the first prompt, check these settings and write them in your log:</p>
+<ul>
+<li><strong>Session type:</strong> Incognito or logged out. Choose one and stick with it.</li>
+<li><strong>Location:</strong> Perplexity has an optional <a href="https://www.perplexity.ai/help-center/en/articles/10352993-account-settings">Share location setting</a> for precise location. Leave it off, and put the city in the prompt if place matters.</li>
+<li><strong>Response language:</strong> the same page has a preferred response language. Set it to English, or whichever market you are checking.</li>
+<li><strong>Mode:</strong> use the standard search. A Research report reads far more sources, so mixing the two makes the counts useless.</li>
+<li><strong>Thread:</strong> start a new one for every run. Follow-up questions carry earlier context with them.</li>
+</ul>
+<p>Save evidence as you go. Perplexity says <a href="https://www.perplexity.ai/help-center/en/articles/12637451-where-did-my-threads-go">incognito threads expire after 24 hours</a>, so a link to the thread will not be there next month. Copy the answer text and source URLs into your log, or take a screenshot.</p>
+<h2 id="write-questions-that-leave-you-out">Write questions that leave you out</h2>
+<p>Use questions a buyer could ask before they know you exist. Five to ten is enough for a first look.</p>
+<p>A mix like this works for most service businesses. The examples are illustrative, for an invented bookkeeping firm in Newcastle:</p>
+<ol>
+<li><strong>Category and place:</strong> "Who are good bookkeepers for tradies in Newcastle NSW?"</li>
+<li><strong>Problem:</strong> "My BAS is three quarters behind. Who can help me catch up in NSW?"</li>
+<li><strong>Comparison:</strong> "Should a small builder hire a bookkeeper or use Xero alone?"</li>
+<li><strong>Price:</strong> "What does a bookkeeper cost per month for a sole trader in Australia?"</li>
+<li><strong>Alternative:</strong> "What are the alternatives to [large competitor] for small businesses?"</li>
+</ol>
+<p>Then add two branded questions in a separate group: "What does [your business] do?" and "Is [your business] any good?" These test accuracy. They are a poor test of visibility, because a brand prompt nearly always gets the brand back. In <a href="https://momenticmarketing.com/blog/prompt-set-worth-tracking">Momentic's study of 145,498 scored answers</a>, brand prompts mentioned the brand 91.6% of the time against 19.6% for non-brand prompts. Blend them together and your score goes up without anything improving.</p>
+<p>If you plan to track this for a year, the choice of questions deserves more care. I have a separate guide to <a href="/prompts-to-track-ai-visibility/">choosing and maintaining a prompt set</a>.</p>
+<h2 id="run-each-question-more-than-once">Run each question more than once</h2>
+<p>One answer is a sample. Ask again and some of the sources will change.</p>
+<p>A 2026 preprint on <a href="https://arxiv.org/html/2603.08924v2">measuring uncertainty in AI visibility</a> sent the same queries repeatedly to Perplexity, OpenAI's search product and Gemini. Perplexity was the steadiest of the three, and even so the typical overlap in cited domains between two runs was about 0.50 on a scale where 1 means identical. It is one author's paper on three consumer topics, so treat the figure as a guide rather than a constant.</p>
+<p>Five runs per question is a sensible minimum for a manual check. Ten questions run five times gives you 50 answers, which is a few hours at most and enough to spot the difference between "never" and "often".</p>
+<p>It is not enough to spot small changes. These are standard 95% ranges for a simple count, worked out with the Wilson method:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>What you saw</th>
+<th>Plausible true rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Named in 2 of 3</td>
+<td>21% to 94%</td>
+</tr>
+<tr>
+<td>Named in 6 of 10</td>
+<td>31% to 83%</td>
+</tr>
+<tr>
+<td>Named in 0 of 10</td>
+<td>0% to 28%</td>
+</tr>
+<tr>
+<td>Named in 24 of 60</td>
+<td>29% to 53%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Zero out of ten does not prove Perplexity never names you. And runs of the same question resemble each other more than independent samples would, so the real uncertainty is wider than the table suggests.</p>
+<div class="img-full-ctm"><img src="/images/pexels/coffee-notebooks-and-a-pencil-on-a-white-7657979.jpg" alt="Coffee, notebooks and a pencil on a white desk" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="log-it-in-one-sheet">Log it in one sheet</h2>
+<p>One row per run. Paste this header into a spreadsheet:</p>
+<div class="code-pen"><pre><code>date,session,mode,language,prompt_group,prompt_id,prompt,run,named_in_text,order_named,own_url_cited,other_source_that_names_us,competitors_named,claim_about_us,claim_correct,evidence_link
+</code></pre></div>
+<p>An illustrative row for the same invented firm:</p>
+<div class="code-pen"><pre><code>2026-12-23,incognito,search,en,unbranded,P2,&quot;My BAS is three quarters behind. Who can help me catch up in NSW?&quot;,3,yes,2,no,example-directory.com.au/bookkeepers,&quot;Firm A; Firm B&quot;,&quot;fixed fee from $300&quot;,no,/evidence/p2-run3.png
+</code></pre></div>
+<p>That one row tells you something useful: the firm is being recommended, the source is a directory, and the price is wrong. A dashboard score would have recorded it as a win.</p>
+<p>Record order if you like, but do not build a target around it. SparkToro collected <a href="https://sparktoro.com/blog/new-research-ais-are-highly-inconsistent-when-recommending-brands-or-products-marketers-should-take-care-when-tracking-ai-visibility/">2,961 AI answers from 600 volunteers</a> and found less than a 1 in 100 chance of getting the same brand list twice. Its author's view is that the share of answers naming you is a fair measure and position is not. Perplexity was not one of the tools tested, so that is a reasonable inference here, not a finding.</p>
+<h2 id="read-the-sources-before-the-score">Read the sources before the score</h2>
+<p>Once the sheet is full, sort by the source column. You are looking for the pages that keep coming back.</p>
+<p>If the same three pages feed most of your answers, those pages are your list of jobs. Open each one and check whether it names you, whether the details are right and whether there is a legitimate way to be added. A trade association listing may take one email. A newspaper article will not.</p>
+<p>If competitors are named and you are not, compare the pages that got them there. Often it is a plain service page with prices, suburbs and a clear description. Mine your own site for the gap before blaming the model. <a href="/how-perplexity-chooses-sources/">How Perplexity chooses sources</a> goes through what tends to help on the page.</p>
+<p>If a claim about you is wrong, trace it to its citation. Correct the source, then correct your own page so there is a clear statement for Perplexity to find. Nobody can promise when, or whether, the answer will follow.</p>
+<h2 id="rule-out-an-access-problem">Rule out an access problem</h2>
+<p>If your site is never cited, even for branded questions, check that Perplexity can reach it.</p>
+<p>Perplexity runs two agents, described in its <a href="https://docs.perplexity.ai/docs/resources/perplexity-crawlers">crawler documentation</a>. PerplexityBot is the one that surfaces sites in its search results, and you control it through robots.txt. Perplexity-User fetches a page when someone asks a question, and it generally ignores robots.txt because a person requested the visit. Changes can take up to 24 hours to register.</p>
+<p>Look in three places:</p>
+<ul>
+<li><code>yourdomain.com.au/robots.txt</code>, for a rule blocking PerplexityBot or every bot.</li>
+<li>Your firewall or CDN, which may block AI crawlers even when robots.txt allows them.</li>
+<li>The page itself with JavaScript turned off, to confirm the main text is there.</li>
+</ul>
+<p>My <a href="/technical-seo-checklist-plain-english/">plain-English technical SEO checklist</a> covers the rest of the crawl basics.</p>
+<h2 id="match-the-effort-to-the-size-of-the-prize">Match the effort to the size of the prize</h2>
+<p>Perplexity is a small channel for most businesses. Search Engine Journal's September 2026 review of <a href="https://www.searchenginejournal.com/chatgpt-gemini-claude-lead-ai-visibility-is-it-time-to-stop-tracking-perplexity/588378">whether to keep tracking Perplexity</a> quoted Similarweb figures giving it 1.3% of visits to the AI tools compared, against 53.9% for ChatGPT.</p>
+<p>I would still check it, for one practical reason: it shows its sources clearly, so it is the easiest place to learn which pages describe your market. I would not check it weekly. For a small business, once a quarter is plenty, plus an extra run after you change your name, prices or services.</p>
+<p>Look at real visits too. In GA4, filter session source for <code>perplexity</code>. Google's <a href="https://support.google.com/analytics/answer/9756891">AI Assistant channel definition</a> names ChatGPT, Gemini, Deepseek, Copilot and Grok as examples and does not list Perplexity, so check the source report instead of assuming the channel caught it. There is a full walkthrough in <a href="/how-to-measure-ai-search-traffic-in-ga4/">measuring AI search traffic in GA4</a>.</p>
+<p>Pay for a tool when the manual sheet starts costing more than the subscription. LLM Pulse, for example, <a href="https://llmpulse.ai/pricing">listed Perplexity on every plan from €49 a month</a> for 50 prompts checked weekly when I opened the page in December 2026. Whatever you buy, make sure it shows the full answer and the cited URLs behind each score.</p>
+<p>If the check shows you are absent and you cannot see why, my <a href="/aeo-audit-australia/">SEO + AEO audit</a> looks at the technical access, page structure and proof gaps behind it. It is $1,290 and does not include ongoing monitoring, or any promise of citations.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Can Perplexity tell me how often it mentions my brand?</h3>
+<p>Not reliably. If you ask, it will search the web and write an answer about your brand, but it has no report of what it told other users. You have to sample answers yourself or use a tracking tool that does the sampling for you.</p>
+<h3>Why does Perplexity show my brand to me but not to a colleague?</h3>
+<p>Memory, search history, location, language and mode can all differ between accounts, and answers vary between runs anyway. Have both people use Incognito with identical wording, run it five times each, then compare counts.</p>
+<h3>Does a Perplexity mention without a link have any value?</h3>
+<p>It can put your name on a shortlist, but you cannot see the effect in analytics. Ask new enquiries how they found you, and record the answer in their words. That is weak evidence, though better than assigning a dollar value to a mention.</p>
+<h3>Should I use the Perplexity API to automate the check?</h3>
+<p>Only if you accept that it may differ from the app your customers use. The API is useful for volume and lets you set a location. Keep API results in their own sheet and never merge them with answers collected by hand.</p>
+<h3>How do I get a wrong statement about my business changed?</h3>
+<p>Open the citation next to the statement. If it is your page, fix it. If it belongs to a directory, review site or publisher, ask them to correct it. Then rerun the same question over the following weeks and log what comes back.</p>
+`;
+
+const faq = [
+  { q: "Can Perplexity tell me how often it mentions my brand?", a: "Not reliably. If you ask, it will search the web and write an answer about your brand, but it has no report of what it told other users. You have to sample answers yourself or use a tracking tool that does the sampling for you." },
+  { q: "Why does Perplexity show my brand to me but not to a colleague?", a: "Memory, search history, location, language and mode can all differ between accounts, and answers vary between runs anyway. Have both people use Incognito with identical wording, run it five times each, then compare counts." },
+  { q: "Does a Perplexity mention without a link have any value?", a: "It can put your name on a shortlist, but you cannot see the effect in analytics. Ask new enquiries how they found you, and record the answer in their words. That is weak evidence, though better than assigning a dollar value to a mention." },
+  { q: "Should I use the Perplexity API to automate the check?", a: "Only if you accept that it may differ from the app your customers use. The API is useful for volume and lets you set a location. Keep API results in their own sheet and never merge them with answers collected by hand." },
+  { q: "How do I get a wrong statement about my business changed?", a: "Open the citation next to the statement. If it is your page, fix it. If it belongs to a directory, review site or publisher, ask them to correct it. Then rerun the same question over the following weeks and log what comes back." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"How to See If Perplexity Mentions Your Brand"}
+  metaTitle={"How to See Brand Mentions in Perplexity"}
+  description={"A repeatable way to check whether Perplexity names or cites your brand: clean settings, unbranded prompts, enough runs and a log you can copy."}
+  answer={"Open Perplexity in Incognito, where memory and search history are off. Ask five to ten questions a buyer would ask without typing your brand name, and run each one several times. For every answer, record whether you were named in the text, linked as a numbered source, both or neither. Report the result as a count, such as named in 12 of 50 answers."}
+  slug="see-brand-mentions-in-perplexity"
+  alternateSlug="ver-menciones-marca-perplexity"
+  image="/images/pexels/phone-on-a-wooden-table-showing-an-ai-30479283.jpg"
+  imageAlt={"Phone on a wooden table showing an AI chat app"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "decide-what-counts-as-a-mention", label: "Decide what counts as a mention" },
+    { href: "set-up-a-clean-session", label: "Set up a clean session" },
+    { href: "write-questions-that-leave-you-out", label: "Write questions that leave you out" },
+    { href: "run-each-question-more-than-once", label: "Run each question more than once" },
+    { href: "log-it-in-one-sheet", label: "Log it in one sheet" },
+    { href: "read-the-sources-before-the-score", label: "Read the sources before the score" },
+    { href: "rule-out-an-access-problem", label: "Rule out an access problem" },
+    { href: "match-the-effort-to-the-size-of-the-prize", label: "Match the effort to the size of the prize" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/how-perplexity-chooses-sources/", label: "How Perplexity Chooses Sources (And How to Get Cited More Often)" },
+    { href: "/the-difference-between-mentions-citations-and-rankings/", label: "The Difference Between Mentions, Citations and Rankings" },
+    { href: "/prompts-to-track-ai-visibility/", label: "Which Prompts to Track for AI Visibility (and How Many)" },
+    { href: "/sources-chatgpt-cites-in-your-industry/", label: "How to Find Which Sources ChatGPT Cites in Your Industry" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

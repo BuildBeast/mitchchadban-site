@@ -1,0 +1,172 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Una pareja de Gijón le pide a ChatGPT una empresa de reformas. Salen dos nombres. Buscan el segundo en Google, entran en su web y mandan un WhatsApp.</p>
+<p>¿Qué ve la empresa? Una búsqueda de marca y un mensaje. Que la presentación la hizo un chatbot no consta en ningún sitio. Es un ejemplo ilustrativo de un hueco que la analítica no puede cerrar sola, y la forma más barata de taparlo es preguntar.</p>
+`;
+
+const body = String.raw`
+<h2 id="la-pregunta-lista-para-copiar">La pregunta, lista para copiar</h2>
+<div class="code-pen"><pre><code>¿Cómo nos encontraste por primera vez? (opcional)
+
+( ) En Google u otro buscador
+( ) Con ChatGPT, Gemini, Perplexity, Claude u otra IA
+( ) Me lo recomendó alguien
+( ) En redes sociales
+( ) En un artículo, directorio, pódcast o evento
+( ) Ya os conocía
+( ) Otro / No lo recuerdo
+</code></pre></div>
+<p>Y solo si marcan la segunda:</p>
+<div class="code-pen"><pre><code>¿Con cuál? (opcional)
+[ ChatGPT ] [ Gemini ] [ Perplexity ] [ Copilot ] [ Claude ] [ Otra ]
+</code></pre></div>
+<p>Si tratas de usted a tu clientela, cambia a "¿Cómo nos encontró por primera vez?". Lo que no tocaría:</p>
+<ul>
+<li><strong>"Por primera vez".</strong> Sin eso, mucha gente te cuenta el último paso, que ya lo sabe tu analítica.</li>
+<li><strong>Los nombres de las herramientas.</strong> "Inteligencia artificial" suena abstracto. ChatGPT lo reconoce cualquiera.</li>
+<li><strong>"No lo recuerdo".</strong> Si no das salida, marcarán lo primero que vean.</li>
+<li><strong>Que sea opcional.</strong> Vale más el contacto que el dato.</li>
+</ul>
+<h2 id="si-tus-contactos-llegan-por-whatsapp-o-por-telefono">Si tus contactos llegan por WhatsApp o por teléfono</h2>
+<p>En muchos negocios españoles el formulario es lo de menos. La pregunta sirve igual, pero hay que cambiarla de sitio.</p>
+<p><strong>WhatsApp.</strong> Prepara una respuesta rápida para cuando ya hayas atendido la duda: "Por cierto, ¿cómo nos encontraste? ¿Google, ChatGPT, alguien te habló de nosotros?". Primero ayuda, luego pregunta.</p>
+<p><strong>Teléfono.</strong> Pega una nota junto al aparato con cuatro casillas: Google, IA, recomendación, otro. Quien contesta hace una cruz. Al final de mes, se cuentan.</p>
+<p><strong>En persona.</strong> Pregúntalo al tomar los datos y apúntalo ahí mismo. De memoria, el viernes ya no vale.</p>
+<h2 id="y-los-resumenes-de-ia-de-google">¿Y los resúmenes de IA de Google?</h2>
+<p>Quien lee un AI Overview y pulsa un enlace te dirá "por Google", y tiene razón. Podrías añadir la opción "En el resumen con IA de Google", aunque yo no lo haría en una pyme: pides a la gente que se fije en un detalle de la pantalla.</p>
+<p>Para eso está el <a href="https://support.google.com/webmasters/answer/16984139">informe de IA generativa de Search Console</a>, que muestra clics e impresiones de AI Overviews y del Modo IA por página, país, dispositivo y fecha. Las consultas no las enseña.</p>
+<h2 id="que-ve-ga4-y-que-ve-tu-pregunta">Qué ve GA4 y qué ve tu pregunta</h2>
+<p>Google Analytics incluye en su agrupación predeterminada el <a href="https://support.google.com/analytics/answer/9756891">canal AI Assistant</a>, con visitas que llegan desde ChatGPT, Gemini, Copilot o Grok, entre otros. Los AI Overviews y el Modo IA quedan fuera y se cuentan como búsqueda orgánica.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Qué hizo la persona</th>
+<th>GA4</th>
+<th>Tu pregunta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pulsó un enlace en ChatGPT y rellenó el formulario</td>
+<td>AI Assistant, si llega el origen</td>
+<td>Lo capta si responde</td>
+</tr>
+<tr>
+<td>Leyó tu nombre en la IA y te buscó en Google</td>
+<td>Búsqueda orgánica</td>
+<td>Lo capta</td>
+</tr>
+<tr>
+<td>Copió tu dirección desde la app</td>
+<td>Normalmente, directo</td>
+<td>Lo capta</td>
+</tr>
+<tr>
+<td>Vio tu nombre y te llamó</td>
+<td>Nada</td>
+<td>Lo capta si preguntas por teléfono</td>
+</tr>
+<tr>
+<td>Entró desde la IA y se fue</td>
+<td>AI Assistant</td>
+<td>Nada</td>
+</tr>
+<tr>
+<td>Rechazó las cookies de analítica</td>
+<td>Puede faltar o quedar incompleto</td>
+<td>Lo capta</td>
+</tr>
+</tbody>
+</table></div>
+<p>No van a coincidir, y es normal. HockeyStack, que vende software de atribución, comparó miles de respuestas de formularios B2B con sus registros: de quienes tenían la búsqueda como último contacto registrado, <a href="https://www.hockeystack.com/lab-blog-posts/hockeystacks-sra-report-2024">solo el 53 % la mencionó</a>. Son empresas de Norteamérica, Europa y Australia, sobre todo de software, así que no traslades el porcentaje a tu negocio.</p>
+<p>Ese mismo informe tuvo que descartar unas 2.000 respuestas de texto libre por inválidas o demasiado genéricas. Por eso recomiendo botones con opciones cerradas, salvo que recibas pocos contactos y puedas leerlos uno a uno.</p>
+<p>La configuración del otro lado está en <a href="/como-medir-el-trafico-de-busqueda-con-ia-en-ga4/">cómo medir el tráfico de IA en GA4</a>.</p>
+<div class="img-full-ctm"><img src="/images/pexels/hand-holding-a-phone-with-an-ai-chat-31466991.jpg" alt="Mano sujetando un móvil con una aplicación de chat de IA" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="privacidad-que-cambia-con-el-rgpd">Privacidad: qué cambia con el RGPD</h2>
+<p>La respuesta "ChatGPT" junto a un nombre y un teléfono es un dato personal más. A diferencia de lo que pasa en otros países, aquí no te libras por ser pequeño. Esto es información general, así que confírmalo con quien te lleve la protección de datos.</p>
+<p><strong>Pide lo mínimo.</strong> La AEPD explica que solo deben tratarse <a href="https://www.aepd.es/derechos-y-deberes/cumple-tus-deberes/principios">los datos necesarios para cada finalidad</a>, y que eso incluye cuánto tiempo los guardas y quién accede. Una pregunta opcional se defiende bien. Seis obligatorias, no.</p>
+<p><strong>Informa en el propio formulario.</strong> La AEPD recomienda <a href="https://www.aepd.es/preguntas-frecuentes/2-tus-obligaciones-como-responsable-del-tratamiento/6-el-deber-de-informacion/FAQ-0217-que-informacion-debe-facilitarse-cuando-los-datos-se-obtengan-directamente-del-afectado">informar por capas</a>: en la primera, quién eres, para qué quieres los datos y cómo ejercer los derechos. En la segunda, el detalle, con base jurídica, plazos y destinatarios.</p>
+<div class="code-pen"><pre><code>Responsable: [nombre o razón social].
+Finalidad: responder a tu consulta y, con la pregunta sobre cómo nos
+encontraste, saber qué canales nos funcionan.
+Derechos: puedes acceder, rectificar y suprimir tus datos, entre
+otros, escribiendo a [correo].
+Más información: [enlace a la política de privacidad].
+</code></pre></div>
+<p><strong>Actualiza la política de privacidad.</strong> Añade esta finalidad, su base jurídica y el plazo de conservación. No copies la base jurídica de otra web: que la decida quien te asesora.</p>
+<p><strong>No preguntes qué le escribieron a la IA.</strong> Parece goloso, pero quien contacta con una psicóloga, una clínica o un abogado de familia puede contarte algo muy íntimo sin que lo necesites. Además, los datos de salud tienen una protección reforzada.</p>
+<p><strong>No mandes datos personales a GA4.</strong> Google prohíbe enviar <a href="https://support.google.com/analytics/answer/6366371">información que identifique a una persona</a>. Si pasas la respuesta, que sea solo el valor cerrado, por ejemplo <code>ia</code>. Ni nombre, ni correo, ni texto libre. Y respeta la elección de cookies.</p>
+<h2 id="como-guardarlo-sin-comprar-nada">Cómo guardarlo sin comprar nada</h2>
+<p>Una fila por contacto en una hoja de cálculo:</p>
+<div class="code-pen"><pre><code>fecha | servicio | canal (formulario / WhatsApp / teléfono) | cómo nos encontró | qué IA | encaja (sí/no) | contrató (sí/no)
+</code></pre></div>
+<p>Fíjate en que no hay nombre ni teléfono. Para contar no hacen falta. Si quieres enlazarlo con tu CRM, usa un número interno.</p>
+<p>Antes de darlo por hecho, envía una prueba y comprueba que la respuesta llega al correo. Algunos formularios guardan el campo nuevo, pero no lo incluyen en el aviso.</p>
+<h2 id="que-hacer-con-los-numeros">Qué hacer con los números</h2>
+<p>Ejemplo ilustrativo de un trimestre en una empresa de reformas: 60 contactos, 42 respondieron, 5 marcaron una IA y 2 de esos 5 contrataron. GA4 atribuye un solo formulario a AI Assistant.</p>
+<p>Lectura prudente: "cinco de las 42 personas que contestaron nos encontraron con una IA, y dos contrataron". Lectura equivocada: "la IA nos trae el 12 % de los clientes". Son pocos casos y no sabes qué habrían dicho las 18 que callaron.</p>
+<p>Con eso yo haría tres cosas:</p>
+<ol>
+<li>Preguntar a esas dos personas, en una conversación, qué buscaban.</li>
+<li>Comprobar si las páginas de ese servicio <a href="/seo-para-paginas-de-servicio-estructura-que-genera-consultas/">responden bien y rápido</a>.</li>
+<li>Esperar otro trimestre antes de mover presupuesto.</li>
+</ol>
+<p>Si pasan seis meses y nadie marca la IA, también es un resultado. Puede que tu clientela no la use para esto, o que los asistentes no te nombren. Lo segundo se comprueba en una tarde con el <a href="/seguimiento-de-citas-de-ia-para-pequenas-empresas/">seguimiento de citas de IA</a>. Si quieres que lo revise yo, vendo una <a href="/precios-y-paquetes/">auditoría SEO + AEO</a>, pero empieza por la pregunta, que es gratis.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Es obligatorio pedir consentimiento para esta pregunta?</h3>
+<p>No siempre. El consentimiento es una de las bases jurídicas posibles, y cuál corresponde depende de tu caso. Lo que sí tienes que hacer es informar de la finalidad y no pedir más de lo necesario. Consúltalo si trabajas con salud, menores u otros datos delicados.</p>
+<h3>¿Perderé contactos por añadir un campo?</h3>
+<p>Puede ocurrir, y no tengo una cifra que sirva para tu web. Ponlo opcional y al final, y compara el número de contactos un mes antes y un mes después. Si bajan sin otra explicación, quítalo y pregunta en la respuesta.</p>
+<h3>¿Puedo dejar una opción marcada por defecto?</h3>
+<p>No lo hagas. Quien no se fije enviará esa respuesta y no sabrás distinguirla de una elección real. Todas las opciones deben aparecer sin marcar, y si alguien no contesta, guárdalo como "sin respuesta".</p>
+<h3>¿GA4 me dice qué preguntaron en ChatGPT?</h3>
+<p>No. Solo clasifica la visita según su origen. La conversación no la ves. Para saber en qué preguntas apareces, prueba tú una lista fija de <a href="/prompts-seguimiento-visibilidad-ia/">prompts</a> y anota los resultados con fecha.</p>
+<h3>¿Cuánto tiempo guardo las respuestas?</h3>
+<p>El que necesites para esa finalidad, y ponlo por escrito en tu política. Para analizar tendencias basta con recuentos por mes sin nombres. Así puedes borrar o anonimizar el detalle de los contactos que no llegaron a nada.</p>
+`;
+
+const faq = [
+  { q: "¿Es obligatorio pedir consentimiento para esta pregunta?", a: "No siempre. El consentimiento es una de las bases jurídicas posibles, y cuál corresponde depende de tu caso. Lo que sí tienes que hacer es informar de la finalidad y no pedir más de lo necesario. Consúltalo si trabajas con salud, menores u otros datos delicados." },
+  { q: "¿Perderé contactos por añadir un campo?", a: "Puede ocurrir, y no tengo una cifra que sirva para tu web. Ponlo opcional y al final, y compara el número de contactos un mes antes y un mes después. Si bajan sin otra explicación, quítalo y pregunta en la respuesta." },
+  { q: "¿Puedo dejar una opción marcada por defecto?", a: "No lo hagas. Quien no se fije enviará esa respuesta y no sabrás distinguirla de una elección real. Todas las opciones deben aparecer sin marcar, y si alguien no contesta, guárdalo como \"sin respuesta\"." },
+  { q: "¿GA4 me dice qué preguntaron en ChatGPT?", a: "No. Solo clasifica la visita según su origen. La conversación no la ves. Para saber en qué preguntas apareces, prueba tú una lista fija de prompts y anota los resultados con fecha." },
+  { q: "¿Cuánto tiempo guardo las respuestas?", a: "El que necesites para esa finalidad, y ponlo por escrito en tu política. Para analizar tendencias basta con recuentos por mes sin nombres. Así puedes borrar o anonimizar el detalle de los contactos que no llegaron a nada." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"La pregunta del formulario que te dice si un cliente llegó por la IA"}
+  metaTitle={"Formulario de contacto: detecta clientes de la IA"}
+  description={"Copia la pregunta y las opciones para saber si un contacto llegó por ChatGPT u otra IA, con texto de privacidad según el RGPD y comparación con GA4 al mes."}
+  answer={"Añade al formulario una pregunta opcional: «¿Cómo nos encontraste por primera vez?», con una opción propia para «ChatGPT, Gemini, Perplexity u otra IA», separada de Google. Si la marcan, pregunta cuál. Compara las respuestas cada mes con el canal AI Assistant de GA4, porque cada fuente ve contactos que la otra no registra."}
+  slug="formulario-contacto-atribucion-ia"
+  alternateSlug="enquiry-form-ai-attribution"
+  image="/images/pexels/florist-taking-a-phone-call-in-her-shop-5410092.jpg"
+  imageAlt={"Florista atendiendo una llamada en su tienda"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "la-pregunta-lista-para-copiar", label: "La pregunta, lista para copiar" },
+    { href: "si-tus-contactos-llegan-por-whatsapp-o-por-telefono", label: "Si tus contactos llegan por WhatsApp o por teléfono" },
+    { href: "y-los-resumenes-de-ia-de-google", label: "¿Y los resúmenes de IA de Google?" },
+    { href: "que-ve-ga4-y-que-ve-tu-pregunta", label: "Qué ve GA4 y qué ve tu pregunta" },
+    { href: "privacidad-que-cambia-con-el-rgpd", label: "Privacidad: qué cambia con el RGPD" },
+    { href: "como-guardarlo-sin-comprar-nada", label: "Cómo guardarlo sin comprar nada" },
+    { href: "que-hacer-con-los-numeros", label: "Qué hacer con los números" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/como-medir-el-trafico-de-busqueda-con-ia-en-ga4/", label: "Cómo Medir el Tráfico de Búsqueda con IA en GA4" },
+    { href: "/como-medir-visibilidad-busqueda-ia-datos-incompletos/", label: "Medir Visibilidad IA con Datos Incompletos" },
+    { href: "/seguimiento-de-citas-de-ia-para-pequenas-empresas/", label: "Seguimiento de Citas de IA para Pequeñas Empresas" },
+    { href: "/seo-para-paginas-de-servicio-estructura-que-genera-consultas/", label: "SEO para Páginas de Servicio: La Estructura que Genera Consultas" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

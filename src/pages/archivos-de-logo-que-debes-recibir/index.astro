@@ -1,0 +1,253 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>El rotulista pide "el logo en vectorial". Tú le mandas lo que tienes, un PNG sacado de la web. Te contesta que hay que redibujarlo y que son dos días más.</p>
+<p>Esa escena se evita con un correo al final del proyecto. Aquí va lo que tiene que contener la entrega, cómo se organiza y cómo comprobar que está bien aunque no tengas ningún programa de diseño.</p>
+`;
+
+const body = String.raw`
+<h2 id="vectorial-o-mapa-de-bits-la-diferencia-que-importa">Vectorial o mapa de bits: la diferencia que importa</h2>
+<p>Un archivo <strong>vectorial</strong> guarda instrucciones: esta línea va de aquí a allá, esta curva se cierra así. Se puede ampliar hasta cubrir una fachada.</p>
+<p>Un <strong>mapa de bits</strong> guarda una cuadrícula de puntos de color. Al ampliarlo, los puntos se ven.</p>
+<p>Para algunos trabajos no hay alternativa. Una <a href="https://www.educa.jcyl.es/crol/es/recursos-educativos/guia-basica-uso-plotter-corte.ficheros/1555943-Gu%C3%ADaBasicaVinilos.pdf">guía sobre plotters de corte publicada en el portal educativo de Castilla y León</a> lo explica bien: la cuchilla necesita saber por dónde pasar, y eso solo lo define un vector. Si llevas un PNG, alguien tendrá que vectorizarlo antes, y ese alguien cobra.</p>
+<h2 id="para-que-sirve-cada-formato">Para qué sirve cada formato</h2>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Tipo</th>
+<th>Cuándo lo usarás</th>
+<th>¿Imprescindible?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SVG</td>
+<td>Vectorial</td>
+<td>Web, aplicaciones, corte láser</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>PDF</td>
+<td>Vectorial, si se exporta bien</td>
+<td>Imprenta, rotulación, enviar a cualquiera</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>PNG</td>
+<td>Mapa de bits con transparencia</td>
+<td>Word, presentaciones, redes, firma de correo</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>AI</td>
+<td>Vectorial editable de Illustrator</td>
+<td>Cambios futuros</td>
+<td>Muy recomendable</td>
+</tr>
+<tr>
+<td>EPS</td>
+<td>Vectorial, de intercambio</td>
+<td>Proveedores que lo pidan</td>
+<td>Solo si te lo piden</td>
+</tr>
+<tr>
+<td>JPG</td>
+<td>Mapa de bits sin transparencia</td>
+<td>Formularios que no aceptan otra cosa</td>
+<td>No</td>
+</tr>
+<tr>
+<td>ICO</td>
+<td>Mapa de bits con varios tamaños</td>
+<td>Favicon a la antigua</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<p>La <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types">documentación de MDN sobre formatos de imagen</a> recomienda SVG para iconos y elementos que deben verse exactos a cualquier tamaño. También aclara que el ICO ya no es la opción habitual y que los favicons suelen hacerse en PNG.</p>
+<p>Sobre AI y EPS, <a href="https://www.adobe.com/creativecloud/file-types/image/comparison/ai-vs-eps.html">Adobe</a> presenta el primero como el mejor para seguir editando y el segundo como el más compatible. En la práctica, un PDF vectorial con los textos trazados resuelve casi todo lo que antes se mandaba en EPS.</p>
+<h2 id="las-versiones-lo-que-mas-se-echa-en-falta">Las versiones: lo que más se echa en falta</h2>
+<p>Tener cinco formatos del mismo logo horizontal no te ayuda a llenar un círculo de Instagram. Pide estas versiones:</p>
+<ol>
+<li><strong>Principal</strong>, la que usarás casi siempre.</li>
+<li><strong>Apilada</strong>, para espacios estrechos o cuadrados.</li>
+<li><strong>Icono</strong>, un símbolo o inicial que se entienda en pequeño.</li>
+</ol>
+<p>Y cada una en tres colores: <strong>original, negro y blanco</strong>. El negro tiene que ser liso, sin grises. Un sello de caucho, un grabado o un vinilo de un solo color no pueden reproducir medias tintas.</p>
+<p>Si trabajas con dos lenguas y el logo lleva descriptor, pide también las dos versiones. "Fusteria" y "Carpintería" no ocupan lo mismo, y adaptarlo después suele descolocar el conjunto.</p>
+<h2 id="que-mandar-a-cada-proveedor">Qué mandar a cada proveedor</h2>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Encargo</th>
+<th>Archivo</th>
+<th>Versión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rótulo, vinilo o furgoneta</td>
+<td>PDF vectorial con textos trazados</td>
+<td>Color, y a una tinta para corte</td>
+</tr>
+<tr>
+<td>Tarjetas y folletos</td>
+<td>PDF en CMYK o Pantone</td>
+<td>Color o negro</td>
+</tr>
+<tr>
+<td>Bordado en ropa laboral</td>
+<td>PDF o EPS, para que lo piquen</td>
+<td>Simplificada, pocas tintas</td>
+</tr>
+<tr>
+<td>Cabecera de la web</td>
+<td>SVG</td>
+<td>Principal</td>
+</tr>
+<tr>
+<td>Factura o presupuesto en Word</td>
+<td>PNG transparente</td>
+<td>Color</td>
+</tr>
+<tr>
+<td>Perfil de redes</td>
+<td>PNG cuadrado</td>
+<td>Icono sobre fondo liso</td>
+</tr>
+<tr>
+<td>Logo en web o cartel de un patrocinio</td>
+<td>SVG o PDF y una nota de uso</td>
+<td>Color y blanco</td>
+</tr>
+</tbody>
+</table></div>
+<p>La última fila se olvida siempre. Si patrocinas el torneo del pueblo, alguien montará tu logo en un cartel con prisa. Mándale tú la versión en blanco o usará la que encuentre en Google.</p>
+<p>Para los trabajos de imprenta, repasa además la <a href="/checklist-archivo-listo-para-imprimir/">checklist para enviar archivos a imprenta</a>.</p>
+<div class="img-full-ctm"><img src="/images/pexels/illustrator-drawing-on-paper-at-a-wooden-desk-4219148.jpg" alt="Ilustradora dibujando en papel sobre una mesa de madera" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="estructura-de-carpetas-para-copiar">Estructura de carpetas para copiar</h2>
+<p>Pásasela al diseñador con el encargo. Cambia <code>marca</code> por tu nombre, sin tildes ni eñes en los nombres de archivo para evitar problemas al subirlos a una web.</p>
+<div class="code-pen"><pre><code>marca-logo/
+|-- 00-LEEME.pdf             qué archivo usar y para qué
+|-- 01-principal/
+|   |-- marca-principal-color.svg
+|   |-- marca-principal-color-cmyk.pdf
+|   |-- marca-principal-color.png
+|   |-- marca-principal-negro.svg / .pdf / .png
+|   &#96;-- marca-principal-blanco.svg / .pdf / .png
+|-- 02-apilado/              los mismos archivos
+|-- 03-icono/                los mismos archivos
+|-- 04-web/
+|   |-- favicon.svg
+|   |-- favicon-96.png
+|   |-- apple-touch-icon-180.png
+|   |-- icono-192.png
+|   &#96;-- icono-512.png
+|-- 05-redes/
+|   &#96;-- marca-perfil-1000.png
+|-- 06-editable/
+|   |-- marca-original.ai         textos editables
+|   &#96;-- marca-original-trazado.ai textos convertidos
+&#96;-- 07-documentos/
+    |-- cesion-de-derechos-firmada.pdf
+    &#96;-- licencias-tipografias.pdf
+</code></pre></div>
+<p>El <code>LEEME</code> puede ser una sola página: colores en HEX, RGB, CMYK y Pantone, nombres de las tipografías, tamaño mínimo y qué versión va sobre fondos oscuros. Con eso, una persona nueva en la empresa acierta sin preguntar.</p>
+<h2 id="tamanos-para-favicon-y-redes">Tamaños para favicon y redes</h2>
+<ul>
+<li><strong>Google:</strong> el favicon debe ser cuadrado y Google aconseja <a href="https://developers.google.com/search/docs/appearance/favicon-in-search">más de 48 x 48 píxeles</a>. El SVG no figura en su lista de formatos admitidos, así que incluye también un PNG. Cumplir las normas no garantiza que aparezca.</li>
+<li><strong>Pantalla de inicio del iPhone:</strong> <a href="https://developer.chrome.com/docs/lighthouse/pwa/apple-touch-icon">180 x 180 o 192 x 192 píxeles, sin transparencia</a>.</li>
+<li><strong>Android y aplicaciones web instalables:</strong> <a href="https://web.dev/articles/add-manifest.md.txt">192 x 192 y 512 x 512 píxeles</a>.</li>
+<li><strong>Redes:</strong> según la <a href="https://sproutsocial.com/insights/social-media-image-sizes/">guía de Sprout Social del 3 de diciembre de 2026</a>, 400 x 400 en LinkedIn y 320 x 320 en Instagram y Facebook. Es una fuente externa a las plataformas, y estos números cambian.</li>
+</ul>
+<p>No hace falta un archivo por red social. Un PNG cuadrado de 1.000 píxeles, con el icono centrado y aire alrededor, sirve para todas. Deja margen, porque muchas lo recortan en círculo.</p>
+<h2 id="seis-pruebas-para-revisar-la-entrega">Seis pruebas para revisar la entrega</h2>
+<p>Hazlas antes de pagar la última factura. Todas se pueden hacer con un navegador y un móvil.</p>
+<ul>
+<li>☐ <strong>Ampliar.</strong> Abre el SVG en el navegador y el PDF en el móvil y amplía al máximo. Si ves cuadraditos, han metido un PNG dentro de un archivo vectorial.</li>
+<li>☐ <strong>Fondo negro.</strong> Pon el PNG blanco sobre una diapositiva negra. No debe aparecer ni un recuadro ni un borde claro.</li>
+<li>☐ <strong>Miniatura.</strong> Reduce el icono al tamaño de una pestaña del navegador. ¿Se reconoce?</li>
+<li>☐ <strong>Otro ordenador.</strong> Abre el PDF en un equipo distinto. Si cambia la letra, los textos no están trazados.</li>
+<li>☐ <strong>Una tinta.</strong> Imprime la versión negra en la impresora de la oficina. No debe salir ningún gris.</li>
+<li>☐ <strong>Papeles.</strong> Está la cesión firmada y sabes qué licencia tiene cada tipografía.</li>
+</ul>
+<h2 id="tener-los-archivos-no-te-hace-titular-de-los-derechos">Tener los archivos no te hace titular de los derechos</h2>
+<p>Puedes tener la carpeta perfecta y no poder usar el logo con libertad. La <a href="https://datos.gob.es/sites/default/files/doc/file/boe-a-1996-8930-consolidado.pdf">Ley de Propiedad Intelectual</a> exige que la cesión conste por escrito. Si el documento no dice nada del plazo, dura cinco años. Y si no menciona el territorio, se limita al país donde se hace.</p>
+<p>Por eso la cesión va en la misma carpeta que los archivos. En la <a href="/brief-diseno-logotipo/">plantilla de brief para logotipos</a> tienes la lista de lo que debería incluir. Para la redacción concreta, consulta con tu asesor.</p>
+<p>Las tipografías van aparte. El diseñador no puede cederte una licencia que es de otra empresa. Pide el nombre, el enlace de compra y qué usos cubre, sobre todo si vas a ponerla en la web.</p>
+<h2 id="si-ya-solo-tienes-un-png">Si ya solo tienes un PNG</h2>
+<p>Antes de pagar por rehacerlo, busca:</p>
+<ol>
+<li>En tu correo, archivos <code>.ai</code>, <code>.eps</code>, <code>.svg</code> y <code>.pdf</code>.</li>
+<li>En la imprenta o el rotulista que trabajó con vosotros. Suelen conservar los originales.</li>
+<li>En un folleto antiguo en PDF. Amplía el logo: si se mantiene nítido, el vector está ahí dentro.</li>
+<li>En quien lo diseñó. Ofrécele pagar el rato que tarde.</li>
+</ol>
+<p>Si no aparece, encarga que lo redibujen a mano. El calco automático deja curvas con bultos que en pantalla pasan y en un rótulo de dos metros cantan.</p>
+<h2 id="que-entra-segun-lo-que-pagas">Qué entra según lo que pagas</h2>
+<p>Un precio bajo suele llevar menos archivos. No hay problema si te lo dicen antes. En mis <a href="/precios-y-paquetes/">precios</a>, el logo simple cuesta 240 € e incluye un PNG, sin vectores ni variantes. El diseño de logotipo cuesta 725 € y se entrega con versión principal, apilada e icono, variantes de color y archivos SVG, PNG y PDF.</p>
+<p>El primero puede valer para un proyecto pequeño que solo vive en pantalla. Si vas a rotular un local, elige uno con vectores, conmigo o con quien sea. Tienes la comparación completa en <a href="/cuanto-cuesta-un-logo-en-espana-que-incluye/">cuánto cuesta un logo en España</a>, y ejemplos en mi página de <a href="/disenador-freelance-de-marcas-y-diseno-de-logotipos/">diseño de logotipos y marcas</a>.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Qué significa que me entreguen el logo vectorizado?</h3>
+<p>Que está dibujado con líneas y curvas matemáticas y se puede ampliar sin perder calidad. Suele venir en SVG, PDF, AI o EPS. Ojo, la extensión no lo garantiza: un PDF puede llevar dentro una foto del logo.</p>
+<h3>¿Qué archivo le mando a la imprenta?</h3>
+<p>El PDF vectorial en CMYK o con el Pantone acordado y los textos trazados. Si la imprenta tiene ficha técnica, síguela. Evita mandar el PNG de la web, aunque en pantalla se vea bien.</p>
+<h3>¿El diseñador está obligado a darme el archivo editable?</h3>
+<p>Depende de lo que hayáis pactado. Muchos lo incluyen al terminar un logo y otros lo cobran aparte. Acordadlo en el presupuesto. Con un PDF vectorial limpio, otro profesional podrá trabajar aunque no tengas el AI.</p>
+<h3>¿Cómo abro un archivo AI si no tengo Illustrator?</h3>
+<p>Muchas veces basta un visor de PDF, si se guardó con compatibilidad PDF. Otros programas de dibujo vectorial también lo importan, con resultados desiguales. No necesitas abrirlo para el día a día: guárdalo y reenvíalo cuando te lo pidan.</p>
+<h3>¿Sirve un logo hecho con Canva?</h3>
+<p>Puede servir para empezar. Comprueba dos cosas: que tu plan te deje descargarlo en un formato vectorial y que los elementos usados permitan emplearlo como logotipo. Una plantilla que cualquiera puede usar es difícil de defender como marca.</p>
+<h3>¿Cuántos archivos debería recibir en total?</h3>
+<p>Con tres versiones, tres colores y tres formatos salen 27, más los iconos y los editables. Parece mucho, pero en el día a día usarás tres o cuatro. Lo importante es que estén bien nombrados.</p>
+`;
+
+const faq = [
+  { q: "¿Qué significa que me entreguen el logo vectorizado?", a: "Que está dibujado con líneas y curvas matemáticas y se puede ampliar sin perder calidad. Suele venir en SVG, PDF, AI o EPS. Ojo, la extensión no lo garantiza: un PDF puede llevar dentro una foto del logo." },
+  { q: "¿Qué archivo le mando a la imprenta?", a: "El PDF vectorial en CMYK o con el Pantone acordado y los textos trazados. Si la imprenta tiene ficha técnica, síguela. Evita mandar el PNG de la web, aunque en pantalla se vea bien." },
+  { q: "¿El diseñador está obligado a darme el archivo editable?", a: "Depende de lo que hayáis pactado. Muchos lo incluyen al terminar un logo y otros lo cobran aparte. Acordadlo en el presupuesto. Con un PDF vectorial limpio, otro profesional podrá trabajar aunque no tengas el AI." },
+  { q: "¿Cómo abro un archivo AI si no tengo Illustrator?", a: "Muchas veces basta un visor de PDF, si se guardó con compatibilidad PDF. Otros programas de dibujo vectorial también lo importan, con resultados desiguales. No necesitas abrirlo para el día a día: guárdalo y reenvíalo cuando te lo pidan." },
+  { q: "¿Sirve un logo hecho con Canva?", a: "Puede servir para empezar. Comprueba dos cosas: que tu plan te deje descargarlo en un formato vectorial y que los elementos usados permitan emplearlo como logotipo. Una plantilla que cualquiera puede usar es difícil de defender como marca." },
+  { q: "¿Cuántos archivos debería recibir en total?", a: "Con tres versiones, tres colores y tres formatos salen 27, más los iconos y los editables. Parece mucho, pero en el día a día usarás tres o cuatro. Lo importante es que estén bien nombrados." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"Qué archivos de logo debe entregarte tu diseñador"}
+  metaTitle={"Archivos de logo que debes recibir: SVG, PDF, PNG"}
+  description={"Qué formatos de logo pedir (SVG, PDF, AI, EPS y PNG), para qué sirve cada uno, una estructura de carpetas para copiar y cómo comprobar la entrega final."}
+  answer={"Debes recibir el logo en formato vectorial (SVG y PDF, y también AI o EPS si tus proveedores los piden) y en PNG con fondo transparente. Cada uno en color, negro y blanco, y en versión principal, apilada e icono. Añade los códigos de color, los nombres de las tipografías y la cesión de derechos firmada. Un único PNG se queda corto."}
+  slug="archivos-de-logo-que-debes-recibir"
+  alternateSlug="logo-files-you-should-get"
+  image="/images/pexels/two-red-lever-arch-files-on-a-wooden-265024.jpg"
+  imageAlt={"Dos archivadores rojos sobre una mesa de madera"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "vectorial-o-mapa-de-bits-la-diferencia-que-importa", label: "Vectorial o mapa de bits: la diferencia que importa" },
+    { href: "para-que-sirve-cada-formato", label: "Para qué sirve cada formato" },
+    { href: "las-versiones-lo-que-mas-se-echa-en-falta", label: "Las versiones: lo que más se echa en falta" },
+    { href: "que-mandar-a-cada-proveedor", label: "Qué mandar a cada proveedor" },
+    { href: "estructura-de-carpetas-para-copiar", label: "Estructura de carpetas para copiar" },
+    { href: "tamanos-para-favicon-y-redes", label: "Tamaños para favicon y redes" },
+    { href: "seis-pruebas-para-revisar-la-entrega", label: "Seis pruebas para revisar la entrega" },
+    { href: "tener-los-archivos-no-te-hace-titular-de-los-derechos", label: "Tener los archivos no te hace titular de los derechos" },
+    { href: "si-ya-solo-tienes-un-png", label: "Si ya solo tienes un PNG" },
+    { href: "que-entra-segun-lo-que-pagas", label: "Qué entra según lo que pagas" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/cuanto-cuesta-un-logo-en-espana-que-incluye/", label: "¿Cuánto cuesta un logo en España (2026)? Qué incluye según el precio" },
+    { href: "/brief-diseno-logotipo/", label: "Cómo preparar un brief para el diseño de un logotipo (con plantilla)" },
+    { href: "/checklist-archivo-listo-para-imprimir/", label: "Checklist para enviar un archivo a imprenta" },
+    { href: "/disenador-freelance-de-marcas-y-diseno-de-logotipos/", label: "Diseñador freelance de marcas y diseño de logotipos" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

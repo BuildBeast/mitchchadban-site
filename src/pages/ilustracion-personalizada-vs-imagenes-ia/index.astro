@@ -1,0 +1,189 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Vendo ilustración, así que tengo interés en esta comparación. Dicho eso, hay muchas imágenes que no necesitan ilustrador. La cabecera de un artículo sobre el modelo 303 puede vivir perfectamente con una foto de stock.</p>
+<p>Donde conviene pararse es en la imagen que la gente asociará contigo: la mascota de una cervecera artesana, la etiqueta de un aceite, la camiseta que vendes. Ahí el precio por imagen es el dato menos importante.</p>
+`;
+
+const body = String.raw`
+<h2 id="decide-por-el-uso-no-por-la-tecnica">Decide por el uso, no por la técnica</h2>
+<p>Busca tu caso en la tabla. Es mi criterio, y vale para la mayoría de los negocios pequeños.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Para qué es</th>
+<th>Elegiría</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Boceto o moodboard</td>
+<td>IA</td>
+<td>Rápido y nadie lo publica</td>
+</tr>
+<tr>
+<td>Entrada de blog o newsletter</td>
+<td>Stock</td>
+<td>Barato y con licencia conocida</td>
+</tr>
+<tr>
+<td>Presentación interna</td>
+<td>IA o stock</td>
+<td>El riesgo es bajo</td>
+</tr>
+<tr>
+<td>Anuncio con personas realistas</td>
+<td>Foto propia o stock</td>
+<td>Una persona inventada puede engañar</td>
+</tr>
+<tr>
+<td>Etiqueta, packaging, cerámica</td>
+<td>Ilustración</td>
+<td>Se vende con el producto</td>
+</tr>
+<tr>
+<td>Mascota o personaje de marca</td>
+<td>Ilustración con cesión amplia</td>
+<td>Querrás impedir copias</td>
+</tr>
+<tr>
+<td>Camiseta o lámina a la venta</td>
+<td>Ilustración, o stock con licencia ampliada</td>
+<td>La licencia estándar no suele llegar</td>
+</tr>
+<tr>
+<td>Explicar un proceso o una máquina propia</td>
+<td>Ilustración</td>
+<td>No existe en ningún banco</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="que-dice-la-ley-espanola-sobre-las-imagenes-hechas-con-ia">Qué dice la ley española sobre las imágenes hechas con IA</h2>
+<p>La <a href="https://datos.gob.es/sites/default/files/doc/file/boe-a-1996-8930-consolidado.pdf">Ley de Propiedad Intelectual</a> considera autor a la persona natural que crea la obra (artículo 5; enlazo una copia consolidada de 2014, contrasta el texto vigente en el BOE). Una máquina no entra en esa definición.</p>
+<p>El Registro de la Propiedad Intelectual ya se ha encontrado con el problema. En 2023, <a href="https://www.genbeta.com/actualidad/registro-propiedad-intelectual-espanol-tambien-le-niega-copyright-a-obras-creadas-ias-asi-argumenta">Genbeta recogió una resolución</a> que rechazaba inscribir a una persona y una IA como coautoras. El argumento era que quien solo escribe el prompt no decide la forma final. Conozco la resolución por esa noticia, no por el documento original.</p>
+<p>En Europa la tendencia apunta al mismo sitio. El <a href="https://data.europarl.europa.eu/distribution/doc/TA-10-2026-0066_en.pdf">Parlamento Europeo</a> defendió en marzo de 2026 que lo generado por completo con IA siga sin protección. Es una resolución política y no obliga, pero marca dirección.</p>
+<p>¿Significa que no puedes usar esas imágenes? No. Significa que quizá no puedas impedir que otro las use. Si retocas mucho el resultado, puede haber una aportación humana protegible, y habría que valorarlo caso por caso con un abogado.</p>
+<h2 id="etiquetado-lo-que-cambio-en-agosto-de-2026">Etiquetado: lo que cambió en agosto de 2026</h2>
+<p>Desde el 2 de agosto de 2026 se aplican las obligaciones de transparencia del Reglamento europeo de IA, como resume el <a href="https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force">despacho Goodwin</a>. El <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50">artículo 50</a> exige a quien publica una ultrasuplantación, o deepfake, avisar de que el contenido es artificial.</p>
+<p>Un zorro de dibujos animados no engaña a nadie. Una foto realista de tu restaurante lleno, generada con IA, sí puede hacerlo. Mi regla: si alguien podría tomarla por una imagen real de tu negocio, o avisas o no la publicas.</p>
+<p>También hay movimiento en España. En julio de 2026 el Congreso publicó un <a href="https://www.congreso.es/public_oficiales/L15/CONG/BOCG/A/BOCG-15-A-104-1.PDF">proyecto de ley orgánica</a> sobre honor, intimidad e imagen que aborda la voz y la imagen recreadas de forma muy realista. Cuando lo consulté estaba en tramitación, así que revisa en qué ha quedado.</p>
+<h2 id="que-permiten-las-licencias">Qué permiten las licencias</h2>
+<p>Tener permiso para usar una imagen y tener derechos de autor sobre ella son cosas distintas. Lee las condiciones con esa idea.</p>
+<p><strong>Midjourney.</strong> Afirma que <a href="https://docs.midjourney.com/hc/en-us/articles/27870375276557-Using-Images-Commercially">las imágenes son tuyas</a> y permite el uso comercial. Si tu empresa factura más de un millón de dólares al año, exige un plan Pro o Mega. No da garantías sobre copyright porque depende de cada país.</p>
+<p><strong>IA generativa de Adobe.</strong> Sus <a href="https://wwwimages2.adobe.com/content/dam/cc/en/legal/servicetou/adobe-generative-ai-product-specific-terms-en-us-20250617.pdf">condiciones de junio de 2025</a> advierten de que el resultado puede no ser único ni protegible. La indemnización se limita a ciertos planes de equipos y empresas, con exclusiones y tope económico.</p>
+<p><strong>Adobe Stock.</strong> La <a href="https://stock.adobe.com/license-terms">licencia estándar</a> llega a 500.000 copias o visualizaciones, con uso ilimitado en web y redes. No cubre productos a la venta cuyo valor principal sea la imagen: para eso está la ampliada. Las <a href="https://www.adobe.com/go/stockterms">condiciones adicionales</a> impiden registrar como marca cualquier signo que contenga un recurso de stock.</p>
+<p>Este último punto es una trampa habitual. El icono de tres euros que metiste en el logo puede arruinar el registro de la marca. Si vas a encargar uno, prohíbe los recursos de stock en el <a href="/brief-diseno-logotipo/">brief del logotipo</a>.</p>
+<div class="img-full-ctm"><img src="/images/pexels/ink-drawings-of-birds-beside-brushes-on-a-6593535.jpg" alt="Dibujos a tinta de pájaros junto a pinceles en una mesa" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="cuentas-claras-cuanto-cuesta-cada-camino">Cuentas claras: cuánto cuesta cada camino</h2>
+<p>Mis <a href="/precios-y-paquetes/">tarifas publicadas</a> son 275 € como punto de partida para una ilustración y 725 € para un pack de tres a cinco piezas. En stock, Adobe anuncia un plan de <a href="https://stock.adobe.com/plans?default=MONTH">29,99 dólares al mes con 10 créditos</a>, unos tres dólares por imagen estándar. Generar con IA cuesta poco dinero y bastante tiempo.</p>
+<p>Ejemplo ilustrativo, con tu hora valorada en 35 € y una cuota mensual redondeada a 30 €:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Encargo</th>
+<th>Stock</th>
+<th>IA</th>
+<th>Ilustración</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8 imágenes para el blog</td>
+<td>30 € + 2 h = 100 €</td>
+<td>30 € + 4 h = 170 €</td>
+<td>2 packs = 1.450 €</td>
+</tr>
+<tr>
+<td>Mascota con 4 poses</td>
+<td>No recomendable</td>
+<td>30 € + 10 h = 380 €, sin garantía de exclusividad</td>
+<td>1 pack = desde 725 €</td>
+</tr>
+</tbody>
+</table></div>
+<p>En el blog gana el stock con claridad. En la mascota, la diferencia entre IA y encargo se reduce mucho cuando cuentas las horas que pasas intentando que el personaje tenga siempre la misma nariz.</p>
+<h2 id="lo-que-debes-pedir-cuando-encargas">Lo que debes pedir cuando encargas</h2>
+<p>Encargar no te convierte en propietario de todo. En España las cesiones se hacen por escrito. Si no indican duración, se quedan en cinco años, y si no indican territorio, en el país donde se firman. Lo dicen los artículos 43 y 45 de la ley enlazada arriba.</p>
+<p>Un acuerdo corto que cubra esto evita casi todas las discusiones:</p>
+<ul>
+<li>☐ Usos concretos: web, redes, packaging, productos a la venta</li>
+<li>☐ Duración y territorio, escritos con números y países</li>
+<li>☐ Exclusiva o no exclusiva</li>
+<li>☐ Permiso para adaptar, recortar o animar la obra</li>
+<li>☐ Si se ha usado IA generativa, en qué parte y con qué herramienta</li>
+<li>☐ Si hay material de terceros, como fotos, tipografías o texturas</li>
+<li>☐ Archivos que se entregan y si incluyen los editables</li>
+<li>☐ Permiso del ilustrador para mostrar la pieza</li>
+</ul>
+<p>La pregunta sobre IA es legítima. Afecta a lo que el ilustrador puede cederte, y responderla por escrito protege a los dos.</p>
+<p>Puedes pegar este texto en tu correo de encargo. Es un modelo ilustrativo y conviene revisarlo con un abogado si hay mucho dinero en juego:</p>
+<div class="code-pen"><pre><code>Necesitamos una ilustración para [producto o campaña].
+Se usará en [soportes], en [países], durante [años].
+La queremos en exclusiva: sí / no.
+Podremos adaptarla a otros formatos: sí / no.
+Indica, por favor, si utilizas IA generativa en el arte final.
+Presupuesto disponible: [ ] €. Fecha límite: [ ].
+</code></pre></div>
+<h2 id="como-combinar-las-tres-sin-que-se-note-el-remiendo">Cómo combinar las tres sin que se note el remiendo</h2>
+<p>Lo normal es mezclar. Yo pondría el dinero en las cuatro o cinco imágenes que más se ven y resolvería el resto con stock bien elegido.</p>
+<p>Para que el conjunto tenga unidad, fija una paleta, un tipo de encuadre y una regla para las personas: con cara, sin cara o ninguna. Pide al ilustrador piezas sueltas, como fondos, iconos y texturas, que puedas combinar con las fotos.</p>
+<p>Usa la IA en la fase de ideas. Enseñar tres imágenes generadas y señalar lo que te gusta ahorra correos. Avisa de que son de IA para que nadie las calque. El proceso posterior está en <a href="/ilustracion-comercial-digital-y-impresa/">ilustración comercial</a>.</p>
+<p>Si además vas a imprimir en tela, lee antes la guía de <a href="/diseno-merchandising-bandas/">merchandising para bandas</a>, y si dudas sobre qué diseño puedes resolver en casa, la de <a href="/canva-vs-disenador-cuando-el-diy-te-cuesta-dinero/">Canva o diseñador</a>.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Puedo vender camisetas con una imagen hecha con IA?</h3>
+<p>Si las condiciones de la herramienta lo permiten y la imagen no copia una obra, marca o persona, en principio sí. El problema viene después: si otra tienda copia el dibujo, puede que no tengas derechos de autor para frenarla. Para un producto que quieras mantener años, encarga el dibujo.</p>
+<h3>¿Puedo registrar en España una obra creada con IA?</h3>
+<p>La inscripción exige un autor humano. El caso publicado en 2023 sobre una coautoría con IA fue rechazado. Si tu intervención ha sido amplia y creativa, puedes explicarla y aportar bocetos y versiones, pero nadie puede asegurarte el resultado. Consulta con el Registro o con un especialista.</p>
+<h3>¿Tengo que avisar de que una imagen es de IA?</h3>
+<p>Sí cuando se trate de un deepfake según el Reglamento europeo, es decir, contenido que parece auténtico sin serlo. Para un fondo abstracto o un dibujo evidente, el aviso es sobre todo una decisión de confianza con tus clientes. En caso de duda, indícalo.</p>
+<h3>¿Una foto de stock puede formar parte de mi logo?</h3>
+<p>Mala idea. Adobe Stock prohíbe registrar marcas que incluyan sus recursos, y otros bancos suelen poner límites parecidos. Además, cualquiera puede comprar la misma imagen. Un logotipo necesita un dibujo propio y una cesión por escrito que cubra su uso como marca.</p>
+<h3>¿Cuánto tarda una ilustración personalizada?</h3>
+<p>Depende de la complejidad, el número de piezas y lo rápido que se apruebe el boceto. Una sola persona que decida acorta más el plazo que cualquier recargo por urgencia. Indica la fecha límite real en el primer correo y deja margen para la imprenta.</p>
+`;
+
+const faq = [
+  { q: "¿Puedo vender camisetas con una imagen hecha con IA?", a: "Si las condiciones de la herramienta lo permiten y la imagen no copia una obra, marca o persona, en principio sí. El problema viene después: si otra tienda copia el dibujo, puede que no tengas derechos de autor para frenarla. Para un producto que quieras mantener años, encarga el dibujo." },
+  { q: "¿Puedo registrar en España una obra creada con IA?", a: "La inscripción exige un autor humano. El caso publicado en 2023 sobre una coautoría con IA fue rechazado. Si tu intervención ha sido amplia y creativa, puedes explicarla y aportar bocetos y versiones, pero nadie puede asegurarte el resultado. Consulta con el Registro o con un especialista." },
+  { q: "¿Tengo que avisar de que una imagen es de IA?", a: "Sí cuando se trate de un deepfake según el Reglamento europeo, es decir, contenido que parece auténtico sin serlo. Para un fondo abstracto o un dibujo evidente, el aviso es sobre todo una decisión de confianza con tus clientes. En caso de duda, indícalo." },
+  { q: "¿Una foto de stock puede formar parte de mi logo?", a: "Mala idea. Adobe Stock prohíbe registrar marcas que incluyan sus recursos, y otros bancos suelen poner límites parecidos. Además, cualquiera puede comprar la misma imagen. Un logotipo necesita un dibujo propio y una cesión por escrito que cubra su uso como marca." },
+  { q: "¿Cuánto tarda una ilustración personalizada?", a: "Depende de la complejidad, el número de piezas y lo rápido que se apruebe el boceto. Una sola persona que decida acorta más el plazo que cualquier recargo por urgencia. Indica la fecha límite real en el primer correo y deja margen para la imprenta." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"Ilustración personalizada, banco de imágenes o IA: qué elegir según coste y derechos"}
+  metaTitle={"Ilustración personalizada vs imágenes IA: comparativa"}
+  description={"Ilustración personalizada, stock o imágenes con IA: precio, derechos de autor en España y la UE, licencias, etiquetado y una tabla para decidir en cada caso."}
+  answer={"Encarga una ilustración cuando la imagen identifique tu marca, vaya en un producto o deba ser exclusiva. Usa un banco de imágenes para escenas corrientes y la IA para bocetos o piezas de poco riesgo. En España el autor es una persona, así que una imagen generada solo con un prompt difícilmente tendrá derechos de autor. Un encargo te da derechos claros si la cesión consta por escrito."}
+  slug="ilustracion-personalizada-vs-imagenes-ia"
+  alternateSlug="custom-illustration-vs-ai-images"
+  image="/images/pexels/hand-inking-a-detailed-pufferfish-illustration-37461256.jpg"
+  imageAlt={"Mano entintando una ilustración detallada de un pez globo"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "decide-por-el-uso-no-por-la-tecnica", label: "Decide por el uso, no por la técnica" },
+    { href: "que-dice-la-ley-espanola-sobre-las-imagenes-hechas-con-ia", label: "Qué dice la ley española sobre las imágenes hechas con IA" },
+    { href: "etiquetado-lo-que-cambio-en-agosto-de-2026", label: "Etiquetado: lo que cambió en agosto de 2026" },
+    { href: "que-permiten-las-licencias", label: "Qué permiten las licencias" },
+    { href: "cuentas-claras-cuanto-cuesta-cada-camino", label: "Cuentas claras: cuánto cuesta cada camino" },
+    { href: "lo-que-debes-pedir-cuando-encargas", label: "Lo que debes pedir cuando encargas" },
+    { href: "como-combinar-las-tres-sin-que-se-note-el-remiendo", label: "Cómo combinar las tres sin que se note el remiendo" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/ilustracion-comercial-digital-y-impresa/", label: "Servicios de ilustración comercial para marcas, bandas y campañas" },
+    { href: "/diseno-merchandising-bandas/", label: "Cómo hacer merchandising para tu banda: camisetas que se impriman bien" },
+    { href: "/canva-vs-disenador-cuando-el-diy-te-cuesta-dinero/", label: "Canva vs Diseñador: Cuándo el DIY te Empieza a Costar Dinero" },
+    { href: "/fotos-para-retrato-personalizado/", label: "Qué fotos enviar para un retrato personalizado de persona o mascota" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

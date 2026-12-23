@@ -1,0 +1,324 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Imagina a alguien de un fondo un martes por la tarde, con otros quince PDF abiertos. No va a leer el tuyo, va a pasar páginas y a decidir si merece una llamada.</p>
+<p>DocSend, que aloja presentaciones y mide cómo se ven, da una media de <a href="https://www.docsend.com/blog/what-vcs-really-want-to-see-inside-your-seed-deck/">3 minutos y 44 segundos por deck en fase semilla</a>, y solo el 58 % se ve hasta el final. No publica el tamaño de la muestra en esa página, así que tómalo como orientación. Aun así, coincide con el sentido común: el orden pesa, porque lo que va al final quizá no lo vea nadie.</p>
+`;
+
+const body = String.raw`
+<h2 id="que-orden-seguir-cuatro-fuentes-comparadas">Qué orden seguir: cuatro fuentes comparadas</h2>
+<p>En España mucha gente llega a esto con la guía del INCIBE, que tiene un programa de emprendimiento en ciberseguridad. Las referencias de fuera son Sequoia, Y Combinator y DocSend. Este es el lugar que da cada una a los bloques importantes:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Bloque</th>
+<th><a href="https://incibe.es/sites/default/files/Emprendimiento/Guia%20r%C3%A1pida%20para%20elaborar%20tu%20pitch%20deck/INCIBE%20-%20GUIA-ES-4%20-%20Gu%C3%ADa%20r%C3%A1pida%20para%20elaborar%20tu%20Pitch%20Deck.pdf">INCIBE</a></th>
+<th><a href="https://sequoiacap.com/article/writing-a-business-plan">Sequoia</a></th>
+<th><a href="https://blog.ycombinator.com/intro-to-the-yc-seed-deck?ref=refind">Y Combinator</a></th>
+<th><a href="https://www.docsend.com/blog/what-vcs-really-want-to-see-inside-your-seed-deck/">DocSend (semilla)</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problema</td>
+<td>3.º</td>
+<td>2.º</td>
+<td>2.º</td>
+<td>2.º</td>
+</tr>
+<tr>
+<td>Solución</td>
+<td>4.º</td>
+<td>3.º</td>
+<td>3.º</td>
+<td>3.º</td>
+</tr>
+<tr>
+<td>Mercado</td>
+<td>5.º</td>
+<td>5.º</td>
+<td>8.º</td>
+<td>4.º</td>
+</tr>
+<tr>
+<td>Tracción</td>
+<td>9.º</td>
+<td>No la separa</td>
+<td>4.º</td>
+<td>8.º</td>
+</tr>
+<tr>
+<td>Competencia</td>
+<td>10.º</td>
+<td>6.º</td>
+<td>No la separa</td>
+<td>7.º</td>
+</tr>
+<tr>
+<td>Equipo</td>
+<td>12.º</td>
+<td>8.º</td>
+<td>9.º</td>
+<td>9.º</td>
+</tr>
+<tr>
+<td>Petición</td>
+<td>13.º</td>
+<td>No la incluye</td>
+<td>10.º</td>
+<td>12.º</td>
+</tr>
+</tbody>
+</table></div>
+<p>Todas ponen el problema y la solución al principio. La diferencia grande está en la tracción: Y Combinator la sube al cuarto puesto y el INCIBE la deja en el noveno.</p>
+<p>Mi criterio es adelantar lo que más te favorezca. Si facturas, enséñalo pronto. Si todavía no, usa ese hueco para explicar por qué ahora: una norma nueva, un coste que ha caído, un hábito que ha cambiado.</p>
+<p>Lo que no haría es dejar tu mejor dato en la diapositiva 11 porque la plantilla lo ponía ahí.</p>
+<h2 id="guion-para-rellenar-antes-de-abrir-powerpoint">Guion para rellenar antes de abrir PowerPoint</h2>
+<p>Escribe primero en un documento sin formato. Si los titulares, leídos seguidos, cuentan la historia, el diseño será fácil.</p>
+<div class="code-pen"><pre><code>GUION DEL PITCH DECK
+
+¿Para quién es esta versión?
+¿Se envía por correo, se presenta o las dos cosas?
+Tres ideas que deben recordar:
+
+1. PORTADA
+[Empresa] ayuda a [quién] a [hacer qué]
+
+2. PROBLEMA
+[Quién] pierde [cuánto] cada [periodo] porque [causa]
+Fuente del dato:
+
+3. SOLUCIÓN
+Antes: / Ahora:
+
+4. LA MEJOR PRUEBA
+[Métrica] pasó de [A] a [B] en [plazo]
+Cómo se calcula:
+
+5. PRODUCTO
+Tres pasos, de [inicio] a [resultado]
+
+6. MERCADO
+[Nº de clientes posibles] x [precio anual] = [total]
+
+7. COMPETENCIA
+Hoy lo resuelven con [alternativa] y aceptan [inconveniente]
+
+8. MODELO DE NEGOCIO
+[Cliente] paga [precio] por [unidad]
+Coste de captar un cliente:
+
+9. EQUIPO
+Ya hemos [logro relevante para este problema]
+
+10. PETICIÓN
+Buscamos [importe] para llegar a [hito] en [fecha]
+
+ANEXO
+Una diapositiva por cada pregunta que se repite
+</code></pre></div>
+<p>El hueco del mercado tiene trampa. Una cifra de miles de millones sacada de un informe no convence a nadie. Es preferible contar clientes reales: cuántas clínicas dentales, gestorías o bodegas hay a las que puedas vender, y cuánto pagaría cada una.</p>
+<h2 id="la-misma-empresa-contada-en-nueve-titulares">La misma empresa, contada en nueve titulares</h2>
+<p>Ejemplo ilustrativo, con empresa y cifras inventadas. Lee solo los titulares, seguidos. Tienen que contar la historia sin un gráfico.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Bloque</th>
+<th>Titular</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Portada</td>
+<td>Turnia ayuda a bares y cafeterías a cubrir turnos sin llamar uno a uno</td>
+</tr>
+<tr>
+<td>Problema</td>
+<td>Una encargada dedica seis horas a la semana a buscar quien cubra huecos</td>
+</tr>
+<tr>
+<td>Solución</td>
+<td>El equipo acepta el turno libre desde un mensaje y el cuadrante se actualiza solo</td>
+</tr>
+<tr>
+<td>Prueba</td>
+<td>Pagan 42 locales, y 38 de los 40 primeros siguen un año después</td>
+</tr>
+<tr>
+<td>Mercado</td>
+<td>9.000 locales parecidos x 59 € al mes son 6,4 millones de euros al año</td>
+</tr>
+<tr>
+<td>Competencia</td>
+<td>Hoy usan un grupo de WhatsApp y nadie sabe quién dijo que sí</td>
+</tr>
+<tr>
+<td>Modelo</td>
+<td>59 € al mes por local, sin permanencia</td>
+</tr>
+<tr>
+<td>Equipo</td>
+<td>Una llevó cuatro cafeterías, el otro programaba software de nóminas</td>
+</tr>
+<tr>
+<td>Petición</td>
+<td>Buscamos 400.000 € para llegar a 300 locales en 18 meses</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>La prueba:</strong> manda solo los titulares a alguien de fuera del sector. Pregúntale qué vendes, quién paga y por qué podrías ganar. Si no sabe responder a las tres cosas, todavía no toca diseñar.</p>
+<h2 id="un-titular-malo-y-uno-bueno">Un titular malo y uno bueno</h2>
+<p>Ejemplo ilustrativo, de una empresa inventada que vende software de fichaje a restaurantes:</p>
+<ul>
+<li><strong>Antes:</strong> "Oportunidad de mercado". Debajo, seis viñetas y un gráfico circular.</li>
+<li><strong>Después:</strong> "Un restaurante de 12 empleados dedica cinco horas al mes a cuadrar fichajes a mano". Debajo, dos barras: horas antes y horas después.</li>
+</ul>
+<p>El primero es un título de índice. El segundo lo puede repetir el inversor a su socio en el pasillo, y ahí es donde se decide si te llaman.</p>
+<p>Aplica la misma prueba a las diez diapositivas. Tapa todo menos el titular. Si no se entiende qué afirmas, reescríbelo.</p>
+<div class="img-full-ctm"><img src="/images/pexels/speaker-presenting-to-a-small-audience-in-an-28683723.jpg" alt="Ponente ante un público reducido en una oficina" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="reglas-de-diseno-que-de-verdad-ayudan">Reglas de diseño que de verdad ayudan</h2>
+<p>Kevin Hale, de Y Combinator, resume una buena diapositiva en tres palabras: <a href="https://www.ycombinator.com/blog/how-to-design-a-better-pitch-deck">legible, simple y obvia</a>. Llevado a la práctica:</p>
+<ul>
+<li><strong>Titular arriba y siempre en el mismo sitio</strong>, a 32 puntos o más.</li>
+<li><strong>Texto por encima de 18 puntos.</strong> Si no cabe, son dos diapositivas.</li>
+<li><strong>Un gráfico por página</strong>, con la conclusión escrita encima y las etiquetas sobre los datos.</li>
+<li><strong>Capturas recortadas.</strong> Enseña la parte de la pantalla que importa. Una captura entera a tamaño reducido no la lee nadie.</li>
+<li><strong>Un color de acento</strong> para el dato clave. Si todo está destacado, nada lo está.</li>
+<li><strong>Contraste alto.</strong> El gris claro desaparece en el proyector de cualquier vivero de empresas.</li>
+<li><strong>Sin animaciones</strong> en la versión que mandas, porque al exportar a PDF se amontonan.</li>
+<li><strong>Número de página</strong>, para que en una videollamada te puedan decir "vuelve a la siete".</li>
+</ul>
+<p>Hay un consejo que discuto. La guía del INCIBE sugiere tonos oscuros o rojos para dar urgencia al problema. Puede funcionar, pero un fondo distinto en cada bloque rompe la unidad y complica la impresión. Yo pondría la urgencia en la cifra.</p>
+<h2 id="dos-versiones-la-que-se-envia-y-la-que-se-presenta">Dos versiones: la que se envía y la que se presenta</h2>
+<p>La que <strong>envías</strong> tiene que explicarse sola: titular más una o dos frases. La que <strong>presentas</strong> lleva casi solo el titular y la imagen, porque el resto lo dices tú.</p>
+<p>Empieza por la de enviar y luego quita texto. Al revés acabas improvisando frases la noche anterior.</p>
+<p>El INCIBE calcula <a href="https://www.incibe.es/internacionalizacion/blog/como-hacer-un-investor-deck-de-alto-impacto">de 10 a 15 diapositivas para una exposición de 10 a 15 minutos, adaptada a cada inversor</a>. Ensaya con reloj y deja la mitad de la reunión para preguntas.</p>
+<p>Si vas a hablar con fondos de fuera, prepara una versión en inglés escrita desde cero, con los importes y los términos que ellos usan. Una traducción literal del español suele salir larga y con frases en pasiva.</p>
+<p>Con el formato, evita sorpresas:</p>
+<ul>
+<li>PDF con las tipografías incrustadas</li>
+<li>proporción 16:9</li>
+<li>nombre reconocible, como <code>Nombre-Deck-2026-12.pdf</code></li>
+<li>enlaces a la demo probados desde otro ordenador</li>
+<li>ningún dato que no quieras ver reenviado</li>
+</ul>
+<h2 id="es-para-invertir-o-para-vender">¿Es para invertir o para vender?</h2>
+<p>Se llama "deck" a las dos cosas y son documentos opuestos.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th></th>
+<th>Deck para inversores</th>
+<th>Presentación comercial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pregunta del lector</td>
+<td>¿Puede hacerse grande?</td>
+<td>¿Me resuelve esto sin líos?</td>
+</tr>
+<tr>
+<td>Empieza por</td>
+<td>La empresa</td>
+<td>La situación del cliente</td>
+</tr>
+<tr>
+<td>Mejor prueba</td>
+<td>Crecimiento y retención</td>
+<td>Un cliente parecido, con datos</td>
+</tr>
+<tr>
+<td>Tamaño de mercado</td>
+<td>Imprescindible</td>
+<td>Fuera</td>
+</tr>
+<tr>
+<td>Precio</td>
+<td>Como modelo de negocio</td>
+<td>Opciones y qué incluye cada una</td>
+</tr>
+<tr>
+<td>Final</td>
+<td>Importe e hito</td>
+<td>Siguiente paso con fecha</td>
+</tr>
+</tbody>
+</table></div>
+<p>En una venta larga entre empresas quizá necesites antes un <a href="/dossier-de-empresa-diseno/">dossier de empresa</a>, que se puede dejar en manos de alguien que no estuvo en la reunión. Y si vendes software, decide en qué punto del <a href="/de-trafico-a-demos-embudo-practico-para-saas-b2b/">recorrido entre tráfico y demo</a> entra la presentación.</p>
+<h2 id="los-fallos-que-yo-corregiria-primero">Los fallos que yo corregiría primero</h2>
+<ol>
+<li><strong>La portada no dice qué hacéis.</strong> "Reinventamos la movilidad" vale para un patinete y para una silla de ruedas.</li>
+<li><strong>No hay competencia.</strong> Siempre la hay, aunque sea Excel o no hacer nada.</li>
+<li><strong>El modelo de negocio ocupa media línea.</strong> En los datos de DocSend es la sección que más tiempo recibe, 64 segundos de media en semilla.</li>
+<li><strong>Gráficos acumulados.</strong> Solo pueden subir, y cualquier inversor lo sabe. Enseña el dato mensual.</li>
+<li><strong>Doce caras en el equipo.</strong> Pon a quienes fundan y qué han hecho antes que sirva para esto. Y Combinator aconseja dejar fuera a los asesores.</li>
+<li><strong>La petición no lleva hito.</strong> "Buscamos 400.000 €" pide una segunda parte: para llegar adónde y cuándo.</li>
+<li><strong>Cada diapositiva parece de una empresa distinta.</strong> Ocurre al pegar trozos de varias plantillas, y se arregla antes con una <a href="/checklist-de-coherencia-de-marca-de-12-puntos/">revisión de coherencia de marca</a> que con efectos nuevos.</li>
+</ol>
+<p>Si te atascas en la primera frase, no es un problema de diseño. Repasa <a href="/posicionamiento-vs-mensaje-por-que-tus-anuncios-no-funcionan/">la diferencia entre posicionamiento y mensaje</a> y vuelve después.</p>
+<h2 id="cuando-encargarlo">Cuándo encargarlo</h2>
+<p>Mientras la historia cambie cada semana, hazlo tú con una plantilla sobria. Pagar por maquetar algo que vas a reescribir es tirar el dinero.</p>
+<p>Encárgalo cuando el contenido esté estable y vayas a enseñarlo a gente a la que solo puedes escribir una vez. Pide un archivo editable en tu programa, varios modelos de diapositiva y los gráficos como objetos, no como imágenes. En mis <a href="/precios-y-paquetes/">precios</a>, el pack de material comercial parte de 900 € e incluye una plantilla de presentación. Un workshop de messaging cuesta 895 € y tiene más sentido si lo que falla es el discurso.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Cuántas diapositivas debe tener un pitch deck?</h3>
+<p>Entre 10 y 15 es la cifra que repiten el INCIBE y <a href="https://www.bbva.com/es/innovacion/pitch-deck-y-pitch-dos-herramientas-para-conseguir-inversores/">PwC, citada por BBVA</a>. Añade un anexo con lo demás. Si te pasas, busca diapositivas que digan lo mismo con otra palabra.</p>
+<h3>¿Es lo mismo un pitch que un pitch deck?</h3>
+<p>No. El pitch es lo que cuentas de viva voz, a veces en un minuto. El pitch deck es el documento que lo acompaña o que se envía antes. Prepara primero el discurso, porque ordena el documento.</p>
+<h3>¿Pongo la valoración de la empresa?</h3>
+<p>Lo habitual es indicar cuánto buscas y para qué, y hablar de la valoración en la reunión. Ponerla en un PDF que va a circular te ata antes de saber quién está interesado. Consúltalo con quien te asesore en la ronda.</p>
+<h3>¿Canva, PowerPoint o Google Slides?</h3>
+<p>El que tu equipo domine. PowerPoint facilita trabajar con gráficos vinculados, Google Slides va bien para editar entre varios y Canva es rápido. Comprueba siempre el PDF final, que es lo que verán.</p>
+<h3>¿Necesito un plan de negocio además del deck?</h3>
+<p>Para la primera reunión, casi nunca. Si hay interés, te pedirán un modelo financiero, el reparto del capital y documentación de la empresa. Tenlos listos para no perder dos semanas cuando el inversor está atento.</p>
+<h3>¿Qué pongo en la última diapositiva?</h3>
+<p>La petición con su hito, o tu mejor gráfico. Suele quedarse en pantalla durante las preguntas, así que un "Gracias" gigante desaprovecha ese rato.</p>
+`;
+
+const faq = [
+  { q: "¿Cuántas diapositivas debe tener un pitch deck?", a: "Entre 10 y 15 es la cifra que repiten el INCIBE y PwC, citada por BBVA. Añade un anexo con lo demás. Si te pasas, busca diapositivas que digan lo mismo con otra palabra." },
+  { q: "¿Es lo mismo un pitch que un pitch deck?", a: "No. El pitch es lo que cuentas de viva voz, a veces en un minuto. El pitch deck es el documento que lo acompaña o que se envía antes. Prepara primero el discurso, porque ordena el documento." },
+  { q: "¿Pongo la valoración de la empresa?", a: "Lo habitual es indicar cuánto buscas y para qué, y hablar de la valoración en la reunión. Ponerla en un PDF que va a circular te ata antes de saber quién está interesado. Consúltalo con quien te asesore en la ronda." },
+  { q: "¿Canva, PowerPoint o Google Slides?", a: "El que tu equipo domine. PowerPoint facilita trabajar con gráficos vinculados, Google Slides va bien para editar entre varios y Canva es rápido. Comprueba siempre el PDF final, que es lo que verán." },
+  { q: "¿Necesito un plan de negocio además del deck?", a: "Para la primera reunión, casi nunca. Si hay interés, te pedirán un modelo financiero, el reparto del capital y documentación de la empresa. Tenlos listos para no perder dos semanas cuando el inversor está atento." },
+  { q: "¿Qué pongo en la última diapositiva?", a: "La petición con su hito, o tu mejor gráfico. Suele quedarse en pantalla durante las preguntas, así que un \"Gracias\" gigante desaprovecha ese rato." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"Diseño de pitch deck: orden de las diapositivas y errores que hacen perder la reunión"}
+  metaTitle={"Diseño de pitch deck: orden y plantilla"}
+  description={"Orden de diapositivas para un pitch deck según INCIBE, Sequoia, Y Combinator y DocSend, con guion para copiar, reglas de diseño y versión comercial."}
+  answer={"Un pitch deck debería empezar por lo que hace la empresa y seguir con problema, solución y la prueba más sólida que tengas. Después van mercado, modelo de negocio, competencia, equipo y la inversión que buscas. Entre 10 y 15 diapositivas suelen bastar, con una sola idea en cada una y un titular que se entienda sin explicación."}
+  slug="diseno-pitch-deck"
+  alternateSlug="pitch-deck-design"
+  image="/images/pexels/team-applauding-a-colleague-after-a-presentation-5716026.jpg"
+  imageAlt={"Equipo aplaudiendo a una compañera tras una presentación"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "que-orden-seguir-cuatro-fuentes-comparadas", label: "Qué orden seguir: cuatro fuentes comparadas" },
+    { href: "guion-para-rellenar-antes-de-abrir-powerpoint", label: "Guion para rellenar antes de abrir PowerPoint" },
+    { href: "la-misma-empresa-contada-en-nueve-titulares", label: "La misma empresa, contada en nueve titulares" },
+    { href: "un-titular-malo-y-uno-bueno", label: "Un titular malo y uno bueno" },
+    { href: "reglas-de-diseno-que-de-verdad-ayudan", label: "Reglas de diseño que de verdad ayudan" },
+    { href: "dos-versiones-la-que-se-envia-y-la-que-se-presenta", label: "Dos versiones: la que se envía y la que se presenta" },
+    { href: "es-para-invertir-o-para-vender", label: "¿Es para invertir o para vender?" },
+    { href: "los-fallos-que-yo-corregiria-primero", label: "Los fallos que yo corregiría primero" },
+    { href: "cuando-encargarlo", label: "Cuándo encargarlo" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/posicionamiento-vs-mensaje-por-que-tus-anuncios-no-funcionan/", label: "Posicionamiento vs Mensaje: Por Qué Tus Anuncios No Funcionan" },
+    { href: "/dossier-de-empresa-diseno/", label: "Dossier de empresa" },
+    { href: "/de-trafico-a-demos-embudo-practico-para-saas-b2b/", label: "Embudo B2B SaaS: De Tráfico a Demos" },
+    { href: "/checklist-de-material-de-marketing-que-necesitas/", label: "Checklist de Material de Marketing" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

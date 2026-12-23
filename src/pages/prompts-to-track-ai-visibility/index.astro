@@ -1,0 +1,204 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>An AI visibility score is an average of whatever questions somebody typed into the tool. Change the questions and the score changes, with nothing different on your website and nothing different in ChatGPT.</p>
+<p>So the prompt set is the measurement. Most of the work is in choosing it well, and most of the discipline is in leaving it alone afterwards.</p>
+`;
+
+const body = String.raw`
+<h2 id="start-from-decisions-you-could-change">Start from decisions you could change</h2>
+<p>A prompt earns its place if a bad result would make you do something. Before adding one, finish this sentence: "If we are missing from this answer, we will..."</p>
+<p>If the ending is "write a page", "fix a listing" or "correct the pricing", keep the prompt. If the ending is a shrug, drop it. That test removes most vanity prompts, such as "best marketing agency in the world", and most trivia.</p>
+<p>It also gives every prompt an owner page. Next to each one, write the URL that ought to answer it. A blank in that column is a content gap you found before spending a cent on tracking.</p>
+<h2 id="take-the-wording-from-customers">Take the wording from customers</h2>
+<p>You cannot look up AI prompts the way you look up search volume. OpenAI, Google and Perplexity do not publish a list of what people ask, and a tool's "prompt volume" is an estimate from its own data.</p>
+<p>Use real language you already hold:</p>
+<ul>
+<li>Sales calls and first emails. Copy the question exactly, including the clumsy bits.</li>
+<li>Quote requests and contact form messages.</li>
+<li>Support tickets and live chat.</li>
+<li>Long, question-shaped queries in Search Console.</li>
+<li>Reviews of you and of competitors, for the reasons people switch.</li>
+<li>Site search, if you have it.</li>
+</ul>
+<p>Remove names and anything private before it goes into a sheet or a third-party tool.</p>
+<p>People give an assistant more context than they give a search box. Write some prompts with a situation in them: who is asking, what has happened, what constraint they have. "Payroll software" is a keyword. "I run a cafe with nine casuals and payroll takes me all Sunday, what should I use?" is a prompt.</p>
+<p>Keep a few short ones too, because the length changes the result. In <a href="https://momenticmarketing.com/blog/prompt-set-worth-tracking">Momentic's 2026 analysis</a> of 145,498 scored answers for 18 brands, category prompts under 40 characters named the tracked brand 30.4% of the time, against 17.3% for mid-length ones. A set made only of short prompts would look healthier than one made of realistic ones.</p>
+<h2 id="balance-the-set-by-intent">Balance the set by intent</h2>
+<p>This split is my suggested starting point for a service business or a small SaaS company with 40 prompts. Adjust it to how your customers buy.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Group</th>
+<th>Share</th>
+<th>Example (illustrative)</th>
+<th>What a gap means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problem</td>
+<td>25%</td>
+<td>"Our quotes take a week to go out, how do we fix that?"</td>
+<td>You are not linked to the problem you solve</td>
+</tr>
+<tr>
+<td>Shortlist</td>
+<td>25%</td>
+<td>"Which quoting tools suit a five-person electrical firm in Australia?"</td>
+<td>You are not a known option</td>
+</tr>
+<tr>
+<td>Comparison</td>
+<td>20%</td>
+<td>"Is quoting software worth it over spreadsheets?"</td>
+<td>Others are framing the choice</td>
+</tr>
+<tr>
+<td>Cost and risk</td>
+<td>15%</td>
+<td>"What does quoting software cost for a small trade business?"</td>
+<td>Your pricing or proof is hard to find</td>
+</tr>
+<tr>
+<td>Branded</td>
+<td>15%</td>
+<td>"Is [your brand] any good for electricians?"</td>
+<td>The facts about you are thin or wrong</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three rules make the split work.</p>
+<p><strong>Report branded prompts on their own.</strong> They nearly always return the brand. Momentic measured 91.6% for brand prompts and 19.6% for the rest. Add five branded prompts to a set and the headline rises for no reason at all.</p>
+<p><strong>Include prompts that ask for a pick.</strong> An assistant asked to explain a topic may name nobody. In the same data, prompts asking for a recommendation listed 4.55 options per answer, compared with 1.25 for those that did not.</p>
+<p><strong>Write some awkward ones.</strong> "What are the downsides of [your brand]?" shows you what a cautious buyer will read. Keep it in the branded group.</p>
+<h2 id="how-many-prompts-you-need">How many prompts you need</h2>
+<p>Thirty to fifty is a workable set for one offer in one country. Aleyda Solis, whose <a href="https://www.aleydasolis.com/en/ai-search/ai-search-prompt-library/">prompt library guide</a> is a practical place to start, suggests 30 to 60 for a single product in a single market, 100 to 250 for SaaS or services with several personas, and a separate 30 to 100 for each priority country. She presents those as starting points, which is how I would treat them.</p>
+<p>There is a statistical reason to avoid tiny sets. A <a href="https://arxiv.org/html/2603.08924v2">2026 preprint</a> sampled 200 queries per topic on three engines to see when source shares became readable. For a range of about five points, it needed roughly 40 to 50 queries on Gemini, 100 on Perplexity and at least 150 on OpenAI's search product. That was for consumer topics and citation share, so it does not transfer neatly to brand mentions. The lesson that does carry over is that ten prompts cannot support a claim like "up four points".</p>
+<p>Going the other way, 500 prompts is rarely better for a small business. You will not read the answers, and reading them is where the value is.</p>
+<p>If your budget only covers 15 prompts, take 15 unbranded ones for a single service. A narrow set you can interpret beats a thin spread over everything you sell.</p>
+<h2 id="how-often-to-run-them">How often to run them</h2>
+<p>It depends on whether you are paying a machine or doing it by hand.</p>
+<p><strong>With a tool:</strong> daily or weekly collection is fine, read monthly. Profound compared <a href="https://www.tryprofound.com/blog/is-once-a-day-enough">753 prompts run once a day and ten times a day</a> for two weeks in June 2026. The extra runs improved day-to-day precision on brand visibility by only about 11%, and the company concluded that choosing prompts matters more than running them more often. Profound sells tracking, though this finding argues against buying more of it.</p>
+<p><strong>By hand:</strong> once a month or once a quarter, with each prompt repeated. Graphite took <a href="https://graphite.io/five-percent/demystifying-randomness-in-ai">400 responses to each of 200 prompts</a> and recommends at least 10 runs per prompt for a quick estimate. Forty prompts by ten runs is 400 answers on one platform, too many to do by hand every month. Choose the ten most valuable prompts for manual repeats and leave the rest to a tool or a quarterly pass.</p>
+<p>Pick platforms by where your customers are. Two done properly beat five done badly. If you sell to consumers and local businesses, I would start with Google's AI features and ChatGPT, then <a href="/see-brand-mentions-in-perplexity/">check Perplexity</a> once a quarter.</p>
+<div class="img-full-ctm"><img src="/images/pexels/ai-chat-app-open-on-a-phone-lying-30479285.jpg" alt="AI chat app open on a phone lying on a table" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="how-much-movement-to-ignore">How much movement to ignore</h2>
+<p>You will see two findings quoted against each other. Momentic found that identical prompts on the same platform and day disagreed on whether the brand was mentioned only about 5% of the time. SparkToro found <a href="https://sparktoro.com/blog/new-research-ais-are-highly-inconsistent-when-recommending-brands-or-products-marketers-should-take-care-when-tracking-ai-visibility/">less than a 1 in 100 chance of getting the same brand list twice</a>.</p>
+<p>Both can be true, because they measure different things. Whether you are in the answer is fairly steady. The full list, and your place in it, is not. So track presence and leave average position out of the report.</p>
+<p>To judge a change in presence, look at the plausible range around each figure. These are 95% ranges from the standard Wilson formula:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Result this period</th>
+<th>Plausible range</th>
+<th>Is 40% next period a real rise?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9 of 30 answers (30%)</td>
+<td>17% to 48%</td>
+<td>You cannot tell</td>
+</tr>
+<tr>
+<td>18 of 60 answers (30%)</td>
+<td>20% to 43%</td>
+<td>You cannot tell</td>
+</tr>
+<tr>
+<td>45 of 150 answers (30%)</td>
+<td>23% to 38%</td>
+<td>Possibly. Wait for another period</td>
+</tr>
+</tbody>
+</table></div>
+<p>The formula assumes every answer is independent. Answers to the same prompt are related, so real ranges are wider. My rule would be to ignore any move that has not held for two periods in a row, and to read the answers before believing one that has.</p>
+<h2 id="a-template-to-copy">A template to copy</h2>
+<p>Two tabs. The first is the set:</p>
+<div class="code-pen"><pre><code>prompt_id,group,prompt_exact,market,language,persona,owner_url,why_it_matters,date_added,status
+P01,shortlist,&quot;Which quoting tools suit a five-person electrical firm in Australia?&quot;,AU,en,owner-operator,/electricians/,&quot;asked on most first calls&quot;,2026-12-23,core
+P02,cost,&quot;What does quoting software cost for a small trade business?&quot;,AU,en,owner-operator,/pricing/,&quot;price objection&quot;,2026-12-23,core
+P03,branded,&quot;Is [brand] any good for electricians?&quot;,AU,en,evaluator,/reviews/,&quot;accuracy check&quot;,2026-12-23,core
+P04,problem,&quot;How do I stop losing jobs because quotes go out late?&quot;,AU,en,owner-operator,,&quot;no page yet&quot;,2026-12-23,explore
+</code></pre></div>
+<p>The second is the change log, which is the tab people skip and later wish they had:</p>
+<div class="code-pen"><pre><code>date,prompt_id,change,reason,expected_effect_on_score
+2027-03-31,P04,explore to core,&quot;we published the page&quot;,&quot;may lower unbranded rate&quot;
+2027-03-31,P11,retired from core,&quot;we no longer sell this&quot;,&quot;small, replaced by P04&quot;
+</code></pre></div>
+<p>Leave typos alone. A corrected prompt is a new prompt.</p>
+<h2 id="how-to-maintain-the-set-without-breaking-the-trend">How to maintain the set without breaking the trend</h2>
+<p>Split prompts by status. <strong>Core</strong> prompts stay fixed so the trend line means something. <strong>Explore</strong> prompts are candidates you are testing and never appear in the headline number. Semrush's <a href="https://semrush.com/blog/ai-prompt-tracking-methodology">November 2026 methodology</a> uses a similar split, with an example of 60% core, 25% explore and 15% held back to verify surprising results. It also says to swap a prompt out when you bring one in, which keeps the total steady.</p>
+<p>Then follow a calendar:</p>
+<ol>
+<li><strong>After the first two to four weeks:</strong> remove prompts that never produce a relevant answer, and any where you cannot say what you would do with the result. Start the trend after this cleanup.</li>
+<li><strong>Every quarter:</strong> promote or retire a few explore prompts. Keep changes to about one in ten core prompts, and log them.</li>
+<li><strong>When you launch, rename or reprice:</strong> add prompts for the new thing. Do not rewrite the old ones.</li>
+<li><strong>Once a year:</strong> review the full set against that year's real enquiries.</li>
+</ol>
+<p>If you do change a chunk of the core set, run the old and new versions side by side for one period and report both. Otherwise the jump in the chart is yours, and someone will credit it to the website.</p>
+<h2 id="what-the-report-should-say">What the report should say</h2>
+<p>One sentence carries most of it: "Named in 45 of 150 unbranded answers in ChatGPT, Australia, November, 30 core prompts, five runs each." Numerator, denominator, platform, market, period, set.</p>
+<p>Then list which prompts moved, which sources were cited, which facts about you were wrong and what you will do next. Prompts tell you about visibility. For visits and enquiries you need other data, covered in <a href="/measuring-ai-search-visibility-with-incomplete-data/">measuring AI visibility with incomplete data</a> and <a href="/how-to-measure-ai-search-traffic-in-ga4/">AI traffic in GA4</a>.</p>
+<p>On cost, a 30 to 50 prompt set sits near the bottom of current tool pricing. When I checked in December 2026, LLM Pulse listed <a href="https://llmpulse.ai/pricing">50 prompts for €49 a month</a>, tracked weekly. Otterly's <a href="https://otterly.ai/pricing">€29 plan covered 16 prompts</a>, and its next tier was €189 for 120. If you are starting from nothing, try the manual method in <a href="/ai-citation-tracking-for-small-businesses-how-to-measure-ai-search-visibility/">AI citation tracking for small businesses</a> for one cycle first.</p>
+<p>A prompt set will show you where you are missing. If you want help with the pages behind those gaps, that is the job of my <a href="/aeo-audit-australia/">SEO + AEO audit</a>, which comes with a 90-day plan. It does not include tracking, and it cannot guarantee you a mention.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Should I track the same prompts on every AI platform?</h3>
+<p>Use the same core wording on the platforms you report, but keep the results separate. Each platform has its own sources and habits, so one blended score hides which of them changed. Two platforms you read carefully are more useful than six averaged together.</p>
+<h3>Do small wording changes really matter?</h3>
+<p>They can. Assistants respond to context, and adding a location, budget or business size may bring in different brands and sources. That is why you freeze exact wording. If two phrasings are both common among customers, track both as separate prompts.</p>
+<h3>Can I let a tool or ChatGPT write my prompts?</h3>
+<p>Use it to suggest gaps, then check every line against something a customer has said. Generated prompts tend to be tidy, generic and full of industry terms. Delete any you cannot picture a buyer typing on a phone.</p>
+<h3>Is prompt volume data reliable?</h3>
+<p>Treat it as a rough estimate for comparing topics. AI companies do not publish full prompt data, so vendors model it from panels, keywords or their own samples. I would never choose a prompt on volume alone if no customer has ever asked anything like it.</p>
+<h3>When should I delete a prompt?</h3>
+<p>Delete it when the product is gone, when the answers are never relevant, or when no result would change what you do. Poor visibility is not a reason. Removing prompts because you lose them is the quickest way to a rising score that means nothing.</p>
+`;
+
+const faq = [
+  { q: "Should I track the same prompts on every AI platform?", a: "Use the same core wording on the platforms you report, but keep the results separate. Each platform has its own sources and habits, so one blended score hides which of them changed. Two platforms you read carefully are more useful than six averaged together." },
+  { q: "Do small wording changes really matter?", a: "They can. Assistants respond to context, and adding a location, budget or business size may bring in different brands and sources. That is why you freeze exact wording. If two phrasings are both common among customers, track both as separate prompts." },
+  { q: "Can I let a tool or ChatGPT write my prompts?", a: "Use it to suggest gaps, then check every line against something a customer has said. Generated prompts tend to be tidy, generic and full of industry terms. Delete any you cannot picture a buyer typing on a phone." },
+  { q: "Is prompt volume data reliable?", a: "Treat it as a rough estimate for comparing topics. AI companies do not publish full prompt data, so vendors model it from panels, keywords or their own samples. I would never choose a prompt on volume alone if no customer has ever asked anything like it." },
+  { q: "When should I delete a prompt?", a: "Delete it when the product is gone, when the answers are never relevant, or when no result would change what you do. Poor visibility is not a reason. Removing prompts because you lose them is the quickest way to a rising score that means nothing." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"Which Prompts to Track for AI Visibility (and How Many)"}
+  metaTitle={"Which Prompts to Track for AI Visibility"}
+  description={"How to choose 30 to 50 prompts for AI visibility tracking, how often to run them, how much noise to expect, and a template with a change log to copy."}
+  answer={"Track 30 to 50 prompts per market, most of them unbranded questions a buyer would ask about the problem, price, shortlist and comparison. Keep branded prompts in a separate group. Freeze the set for a quarter, run it weekly with a tool or monthly by hand, and judge the group total over many answers. A single prompt on a single day tells you almost nothing."}
+  slug="prompts-to-track-ai-visibility"
+  alternateSlug="prompts-seguimiento-visibilidad-ia"
+  image="/images/pexels/notebook-with-handwritten-notes-highlighter-and-plants-7889065.jpg"
+  imageAlt={"Notebook with handwritten notes, highlighter and plants"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "start-from-decisions-you-could-change", label: "Start from decisions you could change" },
+    { href: "take-the-wording-from-customers", label: "Take the wording from customers" },
+    { href: "balance-the-set-by-intent", label: "Balance the set by intent" },
+    { href: "how-many-prompts-you-need", label: "How many prompts you need" },
+    { href: "how-often-to-run-them", label: "How often to run them" },
+    { href: "how-much-movement-to-ignore", label: "How much movement to ignore" },
+    { href: "a-template-to-copy", label: "A template to copy" },
+    { href: "how-to-maintain-the-set-without-breaking-the-trend", label: "How to maintain the set without breaking the trend" },
+    { href: "what-the-report-should-say", label: "What the report should say" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/ai-citation-tracking-for-small-businesses-how-to-measure-ai-search-visibility/", label: "AI Citation Tracking for Small Businesses" },
+    { href: "/measuring-ai-search-visibility-with-incomplete-data/", label: "Measuring AI Search Visibility" },
+    { href: "/see-brand-mentions-in-perplexity/", label: "How to See If Perplexity Mentions Your Brand" },
+    { href: "/sources-chatgpt-cites-in-your-industry/", label: "How to Find Which Sources ChatGPT Cites in Your Industry" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

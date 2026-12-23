@@ -1,0 +1,232 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Quien se plantea mover sus ahorros o revisar un plan de pensiones casi nunca contrata a un asesor el primer día. Pregunta a su cuñado, mira lo que le ofrece el banco y lo deja para después del verano.</p>
+<p>El correo te permite seguir presente durante esos meses. También te permite incumplir tres normas con un solo clic. Vamos primero con ellas y después con los textos.</p>
+<p>Lo que sigue es información general. Antes de poner en marcha una campaña, consúltalo con tu asesor jurídico o con cumplimiento normativo.</p>
+`;
+
+const body = String.raw`
+<h2 id="las-tres-capas-legales">Las tres capas legales</h2>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Capa</th>
+<th>Pregunta que responde</th>
+<th>Lo esencial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LSSI, artículo 21</td>
+<td>¿Puedo enviarle este correo?</td>
+<td>Autorización previa, con una excepción para clientes</td>
+</tr>
+<tr>
+<td>RGPD</td>
+<td>¿Puedo guardar y usar sus datos?</td>
+<td>Base jurídica, información clara y derechos</td>
+</tr>
+<tr>
+<td>Normas de la CNMV</td>
+<td>¿Puedo decir esto?</td>
+<td>Mensaje equilibrado, riesgos visibles, control interno</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cumplir una no cubre las otras. Puedes tener un consentimiento impecable y enviar una promesa de rentabilidad inaceptable.</p>
+<h3>LSSI: autorización antes del envío</h3>
+<p>El <a href="https://www.conceptosjuridicos.com/articulos/ley-servicios-sociedad-informacion-articulo-21/">artículo 21 de la LSSI</a> prohíbe la publicidad por correo que el destinatario no haya solicitado o autorizado expresamente. No distingue entre particulares y empresas, así que escribir a <code>info@</code> de cien pymes sin permiso no es una zona libre.</p>
+<p>La excepción se aplica a clientes. Debe existir una relación contractual previa, haber obtenido el contacto de forma lícita y ofrecer productos o servicios propios similares a los contratados. Una persona que pidió información y no contrató no encaja bien ahí.</p>
+<p>En todos los casos debes ofrecer la oposición gratuita y sencilla al recoger los datos y en cada mensaje, con una dirección electrónica válida para ejercerla.</p>
+<p>Una <a href="https://www.aepd.es/documento/e-10170-2021.pdf">resolución de la AEPD</a> muestra otro riesgo del sector: una agente de seguros envió publicidad por su cuenta, fuera de los canales y las instrucciones de la aseguradora. El expediente se archivó, pero la entidad acabó rescindiendo el contrato. Si trabajas con agentes, deja por escrito quién puede enviar qué.</p>
+<h3>RGPD: explica qué harás con los datos</h3>
+<p>La AEPD recomienda <a href="https://www.aepd.es/derechos-y-deberes/conoce-tus-derechos/derecho-de-informacion">informar en dos capas</a>. La primera va junto al formulario e indica responsable, finalidad, base jurídica, posibles cesiones y derechos. La segunda, en tu política de privacidad, añade plazos de conservación, destinatarios y demás detalles.</p>
+<p>Pide lo mínimo. Para enviar una guía bastan el nombre y el correo. Patrimonio, edad o deudas pertenecen a una conversación posterior, con otras garantías.</p>
+<h3>CNMV: cuándo tu correo es publicidad</h3>
+<p>La <a href="https://www.civil-mercantil.com/sites/civil-mercantil.com/files/NCL012645.pdf">Circular 2/2020</a> se aplica a la publicidad de productos y servicios de inversión dirigida a inversores residentes en España. Alcanza a empresas de servicios de inversión, entidades de crédito, gestoras, agentes y otros. El texto no cita por su nombre a las empresas de asesoramiento financiero, así que confirma tu encaje con cumplimiento o con la propia CNMV en lugar de darte por excluido.</p>
+<p>No todo es publicidad a esos efectos. La circular deja fuera, entre otras cosas, las campañas corporativas genéricas y los datos objetivos sin juicios de valor. Para lo que sí lo es, estos puntos afectan de lleno a un correo:</p>
+<ul>
+<li>Debe ser claro, equilibrado, imparcial y no engañoso. Si citas un beneficio, el riesgo relevante tiene que verse.</li>
+<li>Las advertencias llevan, como mínimo, el tamaño de letra predominante en el mensaje. Adiós al pie gris diminuto.</li>
+<li>Las rentabilidades pasadas no pueden ser lo más destacado. Deben cubrir los últimos cinco años, o toda la vida del producto si es menor, en periodos completos de doce meses y con la advertencia correspondiente.</li>
+<li>Los superlativos necesitan datos objetivos y verificables. "Los mejores asesores de Zaragoza" no los tiene.</li>
+<li>Hace falta una política de comunicación comercial aprobada y un registro interno de campañas, conservado cinco años.</li>
+</ul>
+<p>La circular <a href="https://periscopiofiscalylegal.pwc.es/analizamos-la-circular-2-2020-de-la-cnmv-que-regula-el-regimen-de-publicidad-de-los-productos-y-servicios-de-inversion/">no exige autorización previa</a> de la CNMV para cada pieza. Eso traslada la responsabilidad a tus controles. Si ofreces seguros o hipotecas, revisa también la normativa de esos productos.</p>
+<h2 id="un-formulario-que-puedas-defender">Un formulario que puedas defender</h2>
+<div class="code-pen"><pre><code>Recibe la guía &quot;Prepara tu primera reunión con un asesor&quot;
+
+Nombre: ________   Correo: ________
+
+[ ] Quiero recibir además cuatro correos de [Firma] sobre cómo
+    trabajáis y vuestros servicios.
+[ ] Quiero recibir el boletín mensual con novedades y servicios.
+
+Responsable: [razón social]. Finalidad: enviarte la guía y, si lo
+marcas, comunicaciones comerciales. Base: tu consentimiento.
+Cesiones: [no se prevén / indicar]. Puedes darte de baja en cada
+correo y ejercer tus derechos en [correo]. Más información: [enlace].
+</code></pre></div>
+<p>Las casillas van sin marcar y separadas. Guarda la fecha, la versión del texto y el origen del alta. "Lo tenemos en un Excel de la feria" no demuestra nada.</p>
+<p>Si quieres saber además cómo te han encontrado, incluye una sola pregunta opcional. En <a href="/formulario-contacto-atribucion-ia/">formulario de contacto y atribución de la IA</a> tienes una redacción posible.</p>
+<h2 id="que-contar-sin-recomendar-productos">Qué contar sin recomendar productos</h2>
+<p>La forma más tranquila de escribir a un contacto nuevo es hablar de tu servicio y de cómo tomar decisiones, no de fondos concretos. Hay mucho que explicar:</p>
+<ul>
+<li>Qué diferencia hay entre asesorar y vender un producto.</li>
+<li>Cómo cobras y quién te paga.</li>
+<li>Qué preguntas haces sobre objetivos, plazo y tolerancia al riesgo.</li>
+<li>Cuándo no compensa contratarte.</li>
+<li>Qué documentos conviene reunir.</li>
+</ul>
+<p>Evita usar datos personales para insinuar una recomendación. "Hola, Carmen, con 58 años y 90.000 € parados te conviene este fondo" ya no es una campaña. Es una propuesta individual enviada por una plataforma de correo.</p>
+<div class="img-full-ctm"><img src="/images/pexels/person-writing-an-email-on-a-laptop-at-7439136.jpg" alt="Persona escribiendo un correo en un portátil" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="secuencia-de-cinco-correos">Secuencia de cinco correos</h2>
+<p>La firma de este ejemplo, Asesoría Alameda, es ilustrativa. Se dirige a personas que acaban de recibir una herencia, vender un piso o cambiar de trabajo y no saben qué hacer con el dinero. Han pedido la guía y han marcado la casilla de los correos.</p>
+<p><strong>Correo 1. Al momento</strong></p>
+<div class="code-pen"><pre><code>Asunto: Tu guía para preparar la primera reunión
+Hola, [nombre]:
+
+Aquí la tienes: [enlace]
+
+Si solo dispones de diez minutos, ve a la página 3. Hay ocho
+preguntas que puedes hacer a cualquier asesor, también a nosotros.
+
+En las próximas semanas recibirás cuatro correos cortos. Si no te
+sirven, date de baja al final de este mismo mensaje.
+
+[Nombre], Asesoría Alameda
+</code></pre></div>
+<p><strong>Correo 2. Día 5</strong></p>
+<div class="code-pen"><pre><code>Asunto: La pregunta incómoda: ¿quién te paga?
+Hola, [nombre]:
+
+Antes de contratar a un asesor, pregúntale cómo cobra.
+
+Nosotros cobramos [honorarios fijos / comisión / ambos]. Una primera
+planificación cuesta entre [x] y [y] €, IVA [incluido]. [Si recibimos
+pagos de terceros por un producto, indicarlo aquí con claridad.]
+
+Con esa respuesta puedes comparar. Sin ella, solo tienes simpatía.
+</code></pre></div>
+<p><strong>Correo 3. Día 12</strong></p>
+<div class="code-pen"><pre><code>Asunto: Tres decisiones que pueden esperar
+Hola, [nombre]:
+
+Después de una herencia o una venta es normal querer resolverlo todo
+en una semana. En la primera reunión solo aclaramos tres cosas:
+
+1. Qué dinero vas a necesitar pronto.
+2. Qué plazo tiene el resto.
+3. Qué pérdida temporal podrías aceptar sin dormir mal.
+
+Todavía no hablamos de productos. Cualquier inversión tiene riesgos,
+incluida la posible pérdida de parte del capital, y dependen de cada
+instrumento.
+</code></pre></div>
+<p><strong>Correo 4. Día 20</strong></p>
+<div class="code-pen"><pre><code>Asunto: Cuándo no deberías contratarnos
+Hola, [nombre]:
+
+Quizá no seamos para ti si:
+- buscas a alguien que te diga qué acción comprar esta semana,
+- tu duda es solo fiscal: te irá mejor un asesor fiscal, o
+- nuestros honorarios pesan demasiado sobre la cantidad que tienes.
+
+Sí trabajamos con [tipo de cliente] que necesita [servicio].
+</code></pre></div>
+<p><strong>Correo 5. Día 30</strong></p>
+<div class="code-pen"><pre><code>Asunto: Último correo de esta serie
+Hola, [nombre]:
+
+Hasta aquí la serie. Puedes:
+
+- Reservar una llamada de 15 minutos: [enlace]
+- Apuntarte al boletín mensual: [enlace]
+- No hacer nada. No insistiremos.
+
+Si dentro de unos meses cambia tu situación, responde a este correo.
+</code></pre></div>
+<p><strong>Pie de todos los correos</strong></p>
+<div class="code-pen"><pre><code>Comunicación comercial de [razón social], NIF [número]
+[Registro y supervisor que correspondan] | [dirección] | [teléfono]
+Recibes este correo porque lo pediste el [fecha].
+Darse de baja: [enlace]  |  Privacidad: [enlace]
+</code></pre></div>
+<p>El segundo correo es el que más incomoda dentro de las firmas y el que yo defendería. Si el modo de cobro no se puede explicar en cinco líneas, el problema no está en el correo.</p>
+<p>Antes de activarla, pasa la secuencia por cumplimiento, regístrala si procede y guarda una copia fechada.</p>
+<h2 id="aperturas-pixeles-y-metricas">Aperturas, píxeles y métricas</h2>
+<p>La tasa de apertura parece un dato firme, pero tiene dos problemas.</p>
+<p>El primero es técnico. Apple explica que su <a href="https://www.apple.com/au/legal/privacy/data/en/mail-privacy-protection/">protección de privacidad en Mail</a> descarga el contenido remoto en segundo plano aunque nadie abra el mensaje. Muchas aperturas no son personas leyendo.</p>
+<p>El segundo es legal. El Comité Europeo de Protección de Datos considera que los píxeles y enlaces de seguimiento <a href="https://edpb.europa.eu/system/files/2024-10/edpb_guidelines_202302_technical_scope_art_53_eprivacydirective_v2_en_0.pdf">entran en el ámbito de la Directiva de privacidad electrónica</a>. También aclara que eso no significa que siempre haga falta consentimiento: hay que estudiar cada caso. Pregunta a tu proveedor si permite desactivar el seguimiento individual, y no des por hecho que aceptar el boletín equivale a aceptar el rastreo.</p>
+<p>Yo mediría cuatro cosas: respuestas, reuniones reservadas, clientes que proceden de la secuencia y bajas. Con cien contactos, leer las respuestas enseña más que un gráfico.</p>
+<h2 id="lista-de-control-antes-de-enviar">Lista de control antes de enviar</h2>
+<ul>
+<li>☐ Puedo demostrar el permiso de cada contacto o la excepción de cliente.</li>
+<li>☐ El asunto describe lo que hay dentro.</li>
+<li>☐ Se entiende quién envía y que es una comunicación comercial.</li>
+<li>☐ Los riesgos se leen tan bien como las ventajas.</li>
+<li>☐ No hay superlativos ni rentabilidades sin respaldo.</li>
+<li>☐ Honorarios e IVA están actualizados.</li>
+<li>☐ La baja funciona, es gratuita y no pide contraseña.</li>
+<li>☐ La pieza está aprobada, archivada y, si procede, registrada.</li>
+<li>☐ Alguien la revisará dentro de tres meses.</li>
+</ul>
+<p>El correo funciona mejor cuando el contacto llega ya convencido de que sabes de qué hablas. Para eso ayudan la guía de <a href="/marketing-para-asesores-financieros/">marketing para asesores financieros</a>, la de <a href="/seo-para-servicios-profesionales-en-espana/">SEO para servicios profesionales</a> y la <a href="/checklist-eeat-paginas-servicios-espana/">checklist de confianza para páginas de servicio</a>.</p>
+<p>Si quieres ordenar canales, mensajes y seguimiento, mi plan de crecimiento de 90 días cuesta 595 € y se describe en <a href="/precios-y-paquetes/">precios y paquetes</a>. La validación legal queda siempre en manos de tu equipo de cumplimiento.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Puedo escribir a empresas cuyo correo está en su web?</h3>
+<p>Que una dirección sea pública no equivale a autorizar publicidad. El artículo 21 de la LSSI habla de destinatarios, sin excluir a las empresas. Busca otra vía para el primer contacto y pide permiso ahí. Un correo individual con intención comercial puede plantear el mismo problema que uno masivo.</p>
+<h3>¿Puedo enviar el boletín a mis clientes actuales?</h3>
+<p>La excepción de la LSSI lo permite si obtuviste el contacto lícitamente y promocionas servicios propios similares a los contratados. Tuviste que ofrecer la oposición al recoger los datos y debes repetirla en cada envío. Para servicios distintos o de terceros, pide autorización expresa.</p>
+<h3>¿Puedo mostrar rentabilidades de una cartera?</h3>
+<p>Es una de las partes más delicadas. La circular de la CNMV marca periodos, advertencia y prominencia, y prohíbe que las rentabilidades pasadas sean lo más destacado. Para captar contactos yo no las usaría. Si las necesitas, prepara la pieza con cumplimiento desde el principio.</p>
+<h3>¿Tengo que poner "Publicidad" en el asunto?</h3>
+<p>Identifica con claridad quién escribe y que se trata de una comunicación comercial. No he citado aquí una obligación concreta de incluir esa palabra en el asunto, así que confirma con tu asesor la fórmula adecuada. En cualquier caso, evita asuntos como "Re: tu consulta" si no hubo consulta.</p>
+<h3>¿Sirve Mailchimp o necesito una herramienta especial?</h3>
+<p>Cualquier plataforma puede servir si gestiona bajas, guarda la prueba del consentimiento, ofrece contrato de encargado del tratamiento y permite conservar copias. Revisa dónde trata los datos y qué transferencias internacionales realiza. La herramienta no decide si tu mensaje cumple las normas de la CNMV.</p>
+`;
+
+const faq = [
+  { q: "¿Puedo escribir a empresas cuyo correo está en su web?", a: "Que una dirección sea pública no equivale a autorizar publicidad. El artículo 21 de la LSSI habla de destinatarios, sin excluir a las empresas. Busca otra vía para el primer contacto y pide permiso ahí. Un correo individual con intención comercial puede plantear el mismo problema que uno masivo." },
+  { q: "¿Puedo enviar el boletín a mis clientes actuales?", a: "La excepción de la LSSI lo permite si obtuviste el contacto lícitamente y promocionas servicios propios similares a los contratados. Tuviste que ofrecer la oposición al recoger los datos y debes repetirla en cada envío. Para servicios distintos o de terceros, pide autorización expresa." },
+  { q: "¿Puedo mostrar rentabilidades de una cartera?", a: "Es una de las partes más delicadas. La circular de la CNMV marca periodos, advertencia y prominencia, y prohíbe que las rentabilidades pasadas sean lo más destacado. Para captar contactos yo no las usaría. Si las necesitas, prepara la pieza con cumplimiento desde el principio." },
+  { q: "¿Tengo que poner \"Publicidad\" en el asunto?", a: "Identifica con claridad quién escribe y que se trata de una comunicación comercial. No he citado aquí una obligación concreta de incluir esa palabra en el asunto, así que confirma con tu asesor la fórmula adecuada. En cualquier caso, evita asuntos como \"Re: tu consulta\" si no hubo consulta." },
+  { q: "¿Sirve Mailchimp o necesito una herramienta especial?", a: "Cualquier plataforma puede servir si gestiona bajas, guarda la prueba del consentimiento, ofrece contrato de encargado del tratamiento y permite conservar copias. Revisa dónde trata los datos y qué transferencias internacionales realiza. La herramienta no decide si tu mensaje cumple las normas de la CNMV." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"Email marketing para asesores financieros en España: normas y secuencia de 5 correos"}
+  metaTitle={"Email marketing para asesores financieros: guía"}
+  description={"Cómo captar y cuidar contactos por correo siendo asesor financiero en España: LSSI, RGPD, Circular 2/2020 de la CNMV, formulario y cinco correos editables."}
+  answer={"Para enviar correos comerciales en España necesitas, por regla general, autorización previa del destinatario y una forma sencilla y gratuita de darse de baja en cada envío. Como asesor financiero, revisa además si el mensaje es publicidad sujeta a la Circular 2/2020 de la CNMV: debe ser equilibrado, mostrar los riesgos y no destacar rentabilidades pasadas."}
+  slug="email-marketing-asesores-financieros"
+  alternateSlug="email-marketing-financial-advisers"
+  image="/images/pexels/adviser-going-through-documents-with-two-older-clients-8441811.jpg"
+  imageAlt={"Asesor revisando documentos con dos clientes mayores"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "las-tres-capas-legales", label: "Las tres capas legales" },
+    { href: "un-formulario-que-puedas-defender", label: "Un formulario que puedas defender" },
+    { href: "que-contar-sin-recomendar-productos", label: "Qué contar sin recomendar productos" },
+    { href: "secuencia-de-cinco-correos", label: "Secuencia de cinco correos" },
+    { href: "aperturas-pixeles-y-metricas", label: "Aperturas, píxeles y métricas" },
+    { href: "lista-de-control-antes-de-enviar", label: "Lista de control antes de enviar" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/marketing-para-asesores-financieros/", label: "Marketing para Asesores Financieros: Cómo Atraer Clientes de Más Valor" },
+    { href: "/seo-para-servicios-profesionales-en-espana/", label: "SEO para Servicios Profesionales en España" },
+    { href: "/checklist-eeat-paginas-servicios-espana/", label: "Checklist E-E-A-T para Páginas de Servicios" },
+    { href: "/formulario-contacto-atribucion-ia/", label: "La pregunta del formulario que te dice si un cliente llegó por la IA" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

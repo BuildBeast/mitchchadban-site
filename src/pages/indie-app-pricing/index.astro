@@ -1,0 +1,275 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Pricing advice for software is mostly written about web services with sales teams. A desktop app made by one or two people has different economics. The user's own computer does the work, a copy costs almost nothing to deliver, and the big ongoing cost is your time.</p>
+<p>That last cost is the one people forget. Operating systems change every year whether or not anybody buys your app that month. A price has to pay for that maintenance, or the app quietly dies.</p>
+`;
+
+const body = String.raw`
+<h2 id="match-the-model-to-what-keeps-costing-you-money">Match the model to what keeps costing you money</h2>
+<p>Ask one question about each feature: if this customer stopped paying today, would I still be spending money on them?</p>
+<ul>
+<li><strong>No.</strong> The feature runs on their machine. A one-off price is easy to justify.</li>
+<li><strong>Yes, on servers or third-party services.</strong> Sync, hosting and AI calls recur, so the charge can recur.</li>
+<li><strong>Yes, on my time.</strong> Updates and support. This is where paid upgrades, update periods and subscriptions compete.</li>
+</ul>
+<p>A subscription for a local tool with no ongoing service is hard to defend to a buyer, because they can see that nothing is being delivered. A one-off price for something with a monthly server bill is hard to defend to your accountant.</p>
+<h2 id="what-real-desktop-apps-charge">What real desktop apps charge</h2>
+<p>I checked each vendor's own pricing page for this table in December 2026. Prices are in US dollars unless marked, and several exclude tax. These are not all tiny companies, but buyers will compare you with them anyway.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>App</th>
+<th>Free tier</th>
+<th>Recurring</th>
+<th>One-off</th>
+<th>What the one-off buys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://cleanshot.com/pricing">CleanShot X</a></td>
+<td>No trial listed, 30-day refund</td>
+<td>Pro $10 per user a month, billed yearly</td>
+<td>$35</td>
+<td>One year of updates, then optional $19 a year</td>
+</tr>
+<tr>
+<td><a href="https://www.sublimehq.com/store/text">Sublime Text</a></td>
+<td>Free evaluation</td>
+<td>Business from $65 per seat a year</td>
+<td>$99 personal</td>
+<td>Three years of updates</td>
+</tr>
+<tr>
+<td><a href="https://www.sketch.com/pricing/">Sketch</a></td>
+<td>30-day trial</td>
+<td>From $12 per editor a month, billed yearly</td>
+<td>$120 Mac-only</td>
+<td>One year of updates, no collaboration</td>
+</tr>
+<tr>
+<td><a href="https://obsidian.md/pricing">Obsidian</a></td>
+<td>Whole app</td>
+<td>Sync from $4 a month, Publish from $8, billed yearly</td>
+<td>Not for the app</td>
+<td>Not applicable</td>
+</tr>
+<tr>
+<td><a href="https://www.raycast.com/pricing">Raycast</a></td>
+<td>Core features</td>
+<td>Pro $10 a month or $96 a year</td>
+<td>None</td>
+<td>Not applicable</td>
+</tr>
+<tr>
+<td><a href="https://roon.app/en/pricing">Roon</a></td>
+<td>14-day trial</td>
+<td>$14.99 a month, or $12.49 billed yearly</td>
+<td>$829.99</td>
+<td>Lifetime access</td>
+</tr>
+<tr>
+<td><a href="https://getdigr.app/pricing">Digr</a> (mine)</td>
+<td>Full local player</td>
+<td>Pro £4.99 a month or £49.99 a year</td>
+<td>£109.99</td>
+<td>Pro is not on sale yet</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three patterns stand out.</p>
+<p><strong>One-off rarely means updates forever.</strong> CleanShot, Sublime Text and Sketch all let you keep the app while limiting how long new versions are included. I think that is the fairest arrangement for a local tool. The buyer owns something, and you get paid again only if you keep improving it.</p>
+<p><strong>Obsidian charges for services, not for the editor.</strong> Sync and publishing cost money to run, so they carry the monthly price.</p>
+<p><strong>Lifetime prices vary wildly.</strong> Digr's lifetime price equals 2.2 annual payments. Roon's equals about 5.5. Neither is automatically wrong, and the next section shows what each one implies.</p>
+<p>A word on my own row. Digr is in public alpha, there is no checkout, and the Pro features are still being built. The published prices are a plan, so treat them as an example of structure and not as proof that anyone will pay.</p>
+<h2 id="a-formula-for-the-lifetime-price">A formula for the lifetime price</h2>
+<p>A lifetime deal replaces every future renewal. If you expect a fixed share of annual customers to renew each year, the average number of annual payments per customer is:</p>
+<p><strong>1 / (1 - renewal rate)</strong></p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th style="text-align: right;">Share who renew each year</th>
+<th style="text-align: right;">Average annual payments</th>
+<th style="text-align: right;">Lifetime price if annual is $40</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">2.0</td>
+<td style="text-align: right;">$80</td>
+</tr>
+<tr>
+<td style="text-align: right;">60%</td>
+<td style="text-align: right;">2.5</td>
+<td style="text-align: right;">$100</td>
+</tr>
+<tr>
+<td style="text-align: right;">70%</td>
+<td style="text-align: right;">3.3</td>
+<td style="text-align: right;">$133</td>
+</tr>
+<tr>
+<td style="text-align: right;">80%</td>
+<td style="text-align: right;">5.0</td>
+<td style="text-align: right;">$200</td>
+</tr>
+</tbody>
+</table></div>
+<p>Price below that and you are giving a discount for cash today. Price above it and only true believers will buy, which may be fine.</p>
+<p>Run it backwards for the two examples above. A 2.2 multiple matches a renewal rate of about 55%. A 5.5 multiple matches about 82%. That is only what the arithmetic implies. I do not know Roon's actual renewal rate, and Digr has none to report.</p>
+<p>The formula ignores one thing that matters to a small developer: your best customers choose lifetime. They would have renewed for longest, so a cheap lifetime option takes your most loyal people out of recurring income. If you offer it, consider limiting it to a launch period, or make it cover the current major version.</p>
+<div class="img-full-ctm"><img src="/images/pexels/music-producer-wearing-headphones-in-his-studio-28003172.jpg" alt="Music producer wearing headphones in his studio" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="what-you-keep-from-a-49-sale">What you keep from a $49 sale</h2>
+<p>Fees matter less than price, but they are easy to calculate and often misjudged. This is an illustrative $49 sale, excluding tax and treating every fixed fee as if it were in the same currency.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Route</th>
+<th>Fee basis</th>
+<th style="text-align: right;">Fee</th>
+<th style="text-align: right;">You keep</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stripe, Australian card</td>
+<td>1.65% + $0.30</td>
+<td style="text-align: right;">$1.11</td>
+<td style="text-align: right;">$47.89</td>
+</tr>
+<tr>
+<td>Stripe, international card</td>
+<td>3.5% + $0.30</td>
+<td style="text-align: right;">$2.02</td>
+<td style="text-align: right;">$46.98</td>
+</tr>
+<tr>
+<td>Paddle</td>
+<td>5% + $0.50</td>
+<td style="text-align: right;">$2.95</td>
+<td style="text-align: right;">$46.05</td>
+</tr>
+<tr>
+<td>Stripe international plus Managed Payments</td>
+<td>extra 3.5%</td>
+<td style="text-align: right;">$3.73</td>
+<td style="text-align: right;">$45.27</td>
+</tr>
+<tr>
+<td>Mac App Store, small business rate</td>
+<td>15%</td>
+<td style="text-align: right;">$7.35</td>
+<td style="text-align: right;">$41.65</td>
+</tr>
+<tr>
+<td>Mac App Store, standard rate</td>
+<td>30%</td>
+<td style="text-align: right;">$14.70</td>
+<td style="text-align: right;">$34.30</td>
+</tr>
+</tbody>
+</table></div>
+<p>The rates come from <a href="https://stripe.com/au/pricing">Stripe Australia</a>, <a href="https://www.paddle.com/pricing">Paddle</a>, <a href="https://stripe.com/managed-payments">Stripe Managed Payments</a>, and Apple's pages for the <a href="https://developer.apple.com/app-store/small-business-program/">Small Business Program</a> and the <a href="https://www.apple.com/newsroom/2020/11/apple-announces-app-store-small-business-program/">30% standard rate</a>. Stripe says international pricing drops from 1 April 2027, so check again then. Apple also has different rates for EU storefronts since October 2026.</p>
+<p>Paddle and Managed Payments cost more because they act as merchant of record. They are the legal seller, and they deal with sales tax for you. Whether that is worth roughly $1 to $2 a sale depends on how many countries you sell to and how much you enjoy tax returns.</p>
+<p>Very cheap apps suffer from the fixed part of the fee. On a $5 sale, 5% plus 50 cents is 15%. Paddle asks sellers of products under $10 to contact it for separate pricing. For more on the store decision, see <a href="/mac-app-store-vs-direct-download/">Mac App Store or direct download</a>.</p>
+<h2 id="tax-on-digital-sales-at-a-high-level">Tax on digital sales, at a high level</h2>
+<p>This is the short version for an Australian seller. Check with your adviser before you launch.</p>
+<ul>
+<li><strong>At home:</strong> GST registration is <a href="https://business.gov.au/Registrations/Register-for-taxes/Register-for-goods-and-services-tax-GST">required from $75,000 turnover</a> and the rate is 10%. Prices shown to consumers must be the <a href="https://www.accc.gov.au/consumers/pricing/price-displays">full price, including GST</a>.</li>
+<li><strong>Overseas customers:</strong> The ATO says services and rights <a href="https://www.ato.gov.au/businesses-and-organisations/international-tax-for-business/australians-doing-business-overseas/exports-and-gst">used outside Australia by someone outside Australia</a> can be GST-free. Its digital creator example makes one point clear: if you cannot tell where subscribers are, every sale is treated as taxable. Record the customer's country.</li>
+<li><strong>The European Union:</strong> Digital services sold to consumers are <a href="https://europa.eu/youreurope/business/taxation/vat/cross-border-vat/index_en.htm">taxed where the customer lives</a>. The €10,000 relief is only for sellers <a href="https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en">established in a single EU country</a>, so an Australian business selling directly should not count on it. There is a non-Union One Stop Shop scheme for registering once.</li>
+</ul>
+<p>A merchant of record is the usual way for a one-person company to avoid handling all this.</p>
+<h2 id="set-your-first-price-with-this-worksheet">Set your first price with this worksheet</h2>
+<p>Copy this and fill it in before you look at a competitor's page again.</p>
+<div class="code-pen"><pre><code>1. Yearly cost of keeping the app alive
+   Hours of maintenance x my hourly rate   $______
+   Certificates, hosting, tools            $______
+   Support hours x my hourly rate          $______
+   TOTAL A                                 $______
+
+2. Realistic paying customers in year one     ______ B
+
+3. Floor price = A / B, plus fees and tax   $______
+
+4. What the buyer uses today
+   Alternative: __________  Cost: $______
+   What mine does that it cannot: ____________________
+
+5. Price I would charge                     $______
+   Is 5 above 3?  If not: raise it, narrow the audience,
+   or treat the app as a hobby on purpose.
+
+6. What is included: [ ] updates for ___ months  [ ] devices: ___
+7. What happens when updates end: ____________________
+</code></pre></div>
+<p>Here is an illustrative run. Maintenance and support take 120 hours a year at $80, plus $400 of costs, so A is $10,000. With 250 buyers the floor is $40 before fees and tax. At $49 it works, narrowly. At $19 you would need more than 500 buyers just to stand still.</p>
+<p>Line two is where optimism gets in. If you have no list and no audience, use a small number and work on <a href="/launch-without-an-audience/">getting a launch in front of people</a> first.</p>
+<h2 id="decide-what-stays-free">Decide what stays free</h2>
+<p>The line between free and paid is easier to hold if the licence supports it, which is the subject of <a href="/open-source-engine-paid-app/">open-source engine, paid app</a>. A free tier has a job: it lets people prove the app works on their files, on their machine. Give away enough for that proof, then charge for the depth that heavy users need.</p>
+<p><a href="/digr/">Digr's</a> published split is one way to draw it. Playback, library scanning, playlists and casting are free. Planned paid features are the specialist ones, such as verified CD ripping and advanced metadata repair. The page also commits to never putting reliability, compatibility and file-safety fixes behind the paid tier. I would recommend that last rule to anyone whose app touches people's own files.</p>
+<p>Avoid a free tier so limited that it only annoys, and one so generous that paying is a donation. If you are unsure which you have, ask five free users what they would miss if the app disappeared.</p>
+<h2 id="change-the-price-without-losing-trust">Change the price without losing trust</h2>
+<p>Start a little higher than feels comfortable. Discounts are easy to explain, and increases need more care.</p>
+<p>When you do raise a price, announce it, give a date, and let current customers keep what they bought. If you move from one-off to subscription, let existing owners keep running the version they paid for. The bad feeling around these switches is usually about losing something already owned.</p>
+<p>Then make the pricing page do its work. State the price, what is included, how long updates last, and the refund terms in plain text near the top. It is the same discipline as <a href="/service-page-seo-the-exact-structure-that-gets-enquiries/">any page that has to turn interest into action</a>, and it helps search engines and AI assistants quote you correctly. If the offer itself is hard to put into words, a <a href="/pricing-and-packages/">messaging workshop</a> is cheaper than a redesign.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Is a one-off price sustainable for an indie app?</h3>
+<p>It can be if new customers keep arriving or existing ones pay for later versions. A single payment that includes updates forever depends entirely on new sales. Including one to three years of updates, then charging for renewal, gives you a second payment without taking the app away from anyone.</p>
+<h3>Should I offer a free trial or a free tier?</h3>
+<p>Use a trial when the value shows up quickly and everybody needs the same features. Use a free tier when people need time to build up a library or a habit. Running both adds complexity to the app and to the pricing page, so I would start with one.</p>
+<h3>Can I charge less in the App Store than on my website?</h3>
+<p>You can set prices separately, but customers will notice. Many developers would rather keep them equal and accept a lower margin on store sales. If you price differently, make sure the versions differ in a way you can explain in one sentence, such as included updates or features the sandbox prevents.</p>
+<h3>How do I know if my price is too low?</h3>
+<p>Look for buyers who never mention price, support requests that cost more than the sale, and customers who compare you only with free tools. If almost nobody hesitates, test a higher price for new buyers. Judge it on total revenue over several weeks, not on the number of sales.</p>
+<h3>Should I show prices in local currency?</h3>
+<p>Yes, if your payment provider supports it. A familiar currency removes a small calculation and a worry about conversion fees. Check that the converted number still makes sense in each market, and remember that consumer prices in many countries, including Australia, must include tax.</p>
+`;
+
+const faq = [
+  { q: "Is a one-off price sustainable for an indie app?", a: "It can be if new customers keep arriving or existing ones pay for later versions. A single payment that includes updates forever depends entirely on new sales. Including one to three years of updates, then charging for renewal, gives you a second payment without taking the app away from anyone." },
+  { q: "Should I offer a free trial or a free tier?", a: "Use a trial when the value shows up quickly and everybody needs the same features. Use a free tier when people need time to build up a library or a habit. Running both adds complexity to the app and to the pricing page, so I would start with one." },
+  { q: "Can I charge less in the App Store than on my website?", a: "You can set prices separately, but customers will notice. Many developers would rather keep them equal and accept a lower margin on store sales. If you price differently, make sure the versions differ in a way you can explain in one sentence, such as included updates or features the sandbox prevents." },
+  { q: "How do I know if my price is too low?", a: "Look for buyers who never mention price, support requests that cost more than the sale, and customers who compare you only with free tools. If almost nobody hesitates, test a higher price for new buyers. Judge it on total revenue over several weeks, not on the number of sales." },
+  { q: "Should I show prices in local currency?", a: "Yes, if your payment provider supports it. A familiar currency removes a small calculation and a worry about conversion fees. Check that the converted number still makes sense in each market, and remember that consumer prices in many countries, including Australia, must include tax." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"Indie app pricing: free, subscription or lifetime?"}
+  metaTitle={"Indie App Pricing: Free, Subscription or Lifetime"}
+  description={"How to price an indie desktop app, with checked prices from real apps, payment fees per sale, a lifetime price formula and a worksheet to copy."}
+  answer={"Charge once, with a year or more of updates included, if your desktop app runs locally and costs you little per user. Charge a subscription only when you provide something ongoing, such as sync, hosted data or AI. If you offer both, set the lifetime price from your expected renewal rate. Two to three annual payments suits a renewal rate of roughly 50 to 65%."}
+  slug="indie-app-pricing"
+  alternateSlug="precios-app-independiente"
+  image="/images/pexels/row-of-blank-price-tags-hanging-on-strings-6441572.jpg"
+  imageAlt={"Row of blank price tags hanging on strings"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "match-the-model-to-what-keeps-costing-you-money", label: "Match the model to what keeps costing you money" },
+    { href: "what-real-desktop-apps-charge", label: "What real desktop apps charge" },
+    { href: "a-formula-for-the-lifetime-price", label: "A formula for the lifetime price" },
+    { href: "what-you-keep-from-a-49-sale", label: "What you keep from a $49 sale" },
+    { href: "tax-on-digital-sales-at-a-high-level", label: "Tax on digital sales, at a high level" },
+    { href: "set-your-first-price-with-this-worksheet", label: "Set your first price with this worksheet" },
+    { href: "decide-what-stays-free", label: "Decide what stays free" },
+    { href: "change-the-price-without-losing-trust", label: "Change the price without losing trust" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/mac-app-store-vs-direct-download/", label: "Selling a Mac App Outside the App Store: Direct Download vs Mac App Store" },
+    { href: "/open-source-engine-paid-app/", label: "Open-source engine, paid app: where to draw the line" },
+    { href: "/validate-software-idea/", label: "How to validate a software idea before you build it" },
+    { href: "/marketing-an-app-with-no-data/", label: "App Analytics Without Tracking Users: What You Can Still Measure" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

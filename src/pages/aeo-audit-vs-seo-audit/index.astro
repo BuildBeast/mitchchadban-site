@@ -1,0 +1,193 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>The two audits ask different questions about the same website. An SEO audit asks whether search engines can find, understand and rank your pages. An AEO audit asks whether an AI tool would use those pages, and your name, when it writes an answer.</p>
+<p>I sell both a technical SEO audit and a combined one, so I have a commercial interest in you buying something. The table below includes the cases where I think you should buy neither.</p>
+`;
+
+const body = String.raw`
+<h2 id="start-with-the-symptom-you-can-see">Start with the symptom you can see</h2>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>What you are seeing</th>
+<th>Audit to get</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Important pages do not show up in Google at all</td>
+<td>SEO (technical)</td>
+<td>An unindexed page cannot be used in Google's AI answers either</td>
+</tr>
+<tr>
+<td>Traffic fell after a redesign or domain move</td>
+<td>SEO (technical)</td>
+<td>Redirects, canonicals and blocked pages are the first suspects</td>
+</tr>
+<tr>
+<td>You rank on page one, but the AI answer cites others</td>
+<td>AEO</td>
+<td>Access is fine. Structure, proof or third-party coverage is the likely gap</td>
+</tr>
+<tr>
+<td>ChatGPT describes your business wrongly</td>
+<td>AEO</td>
+<td>This is about consistent facts across the web as much as your own site</td>
+</tr>
+<tr>
+<td>You rank on page two and three for most things</td>
+<td>SEO (content and links)</td>
+<td>Better pages come first, and they help both</td>
+</tr>
+<tr>
+<td>No audit in two years, no obvious crisis</td>
+<td>Combined</td>
+<td>One crawl, one list of priorities</td>
+</tr>
+<tr>
+<td>Site is a month old with five pages</td>
+<td>Neither</td>
+<td>There is not enough to audit. Write the pages</td>
+</tr>
+<tr>
+<td>You already have an audit nobody acted on</td>
+<td>Neither</td>
+<td>Finish that one</td>
+</tr>
+</tbody>
+</table></div>
+<p>If two rows apply, take the higher one on the list. The table is roughly in the order I would fix things.</p>
+<h2 id="what-both-audits-have-to-check">What both audits have to check</h2>
+<p>There is one shared foundation. Google says a page needs to be <a href="https://developers.google.com/search/docs/appearance/ai-features">indexed and eligible to appear with a snippet</a> before it can show in AI Overviews or AI Mode, and that no special AI markup is required.</p>
+<p>So any audit worth paying for, whatever its name, covers:</p>
+<ul>
+<li>whether key pages return a normal response and are indexed</li>
+<li>canonicals, redirects and duplicate versions</li>
+<li>internal links to the pages that make money</li>
+<li>whether the main text is visible without a click or a failed script</li>
+<li>titles, headings and whether the page answers the thing it claims to answer</li>
+</ul>
+<p>An AEO proposal that skips this list is testing the roof without looking at the footings. The free version is in my <a href="/technical-seo-checklist-plain-english/">plain English technical checklist</a>.</p>
+<h2 id="what-an-seo-audit-adds">What an SEO audit adds</h2>
+<p>The SEO audit goes further into performance in ordinary results. Expect Search Console query data, Core Web Vitals priorities, pages competing with each other, backlinks, and which searches sit just outside the first page.</p>
+<p>It is also where you find out that 40 old tag pages are indexed and your best service page is not. Unexciting, often valuable.</p>
+<p>Its blind spot is the answer itself. An SEO audit can tell you that you rank fourth. It usually will not tell you that an AI summary sits above you and recommends two competitors by name.</p>
+<h2 id="what-an-aeo-audit-adds">What an AEO audit adds</h2>
+<p>An AEO audit should add four things you would not otherwise have:</p>
+<ol>
+<li><strong>A question set.</strong> The questions your buyers ask, in their words, saved so the test can be repeated.</li>
+<li><strong>A record of answers.</strong> Which tool said what, on what date, naming whom and linking to which pages.</li>
+<li><strong>A source map.</strong> The directories, publications and competitor pages that keep being cited. The method is in <a href="/find-sources-ai-overviews-cite/">finding sources AI Overviews cite</a>.</li>
+<li><strong>A page-level review.</strong> Whether each important page states its answer early, names its author, dates its claims and shows proof.</li>
+</ol>
+<p>It should also check AI crawlers by name. <a href="https://developers.openai.com/api/docs/bots">OpenAI's documentation</a> says sites that opt out of OAI-SearchBot are not shown in ChatGPT search answers. Perplexity's says sites behind a firewall <a href="https://docs.perplexity.ai/guides/bots">may need to allow its bots explicitly</a>. A normal SEO crawl can pass while both of those fail.</p>
+<p>There is now one Google setting to check as well. Search Console has a <a href="https://support.google.com/webmasters/answer/16908024?hl=en">Search generative AI control</a> under Settings that can remove a site from AI Overviews and AI Mode. Sites are included by default, but a previous developer or a parent property may have changed it. It takes a minute to look.</p>
+<div class="img-full-ctm"><img src="/images/pexels/printed-report-with-charts-held-next-to-a-669612.jpg" alt="Printed report with charts held next to a laptop" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="why-good-rankings-do-not-settle-the-matter">Why good rankings do not settle the matter</h2>
+<p>If AI tools simply quoted the top ten results, an SEO audit would be enough. The evidence says the overlap is partial.</p>
+<p>Ahrefs looked at about four million URLs cited in AI Overviews and found <a href="https://ahrefs.com/blog/ai-overview-citations-top-10/">roughly 38% also ranked in Google's top ten</a>. Its earlier study had put that near 76%, although its parsing method changed in between, so the drop may be overstated.</p>
+<p>For other assistants the overlap is smaller. A 2025 Ahrefs study of 15,000 queries found <a href="https://ahrefs.com/blog/ai-search-overlap/">about 12% of links cited by ChatGPT, Gemini and Copilot</a> were in Google's top ten for the same prompt. Perplexity reached 28.6%.</p>
+<p>Two cautions. Ahrefs sells tools for this work. And overlap does not show cause: a page outside the top ten may be cited because the AI searched for a different, narrower question behind the scenes.</p>
+<p>I read it this way: ranking helps, it is not enough on its own, and nobody can currently give you a formula for the rest. More on that in <a href="/the-difference-between-mentions-citations-and-rankings/">mentions, citations and rankings</a>.</p>
+<h2 id="what-neither-audit-can-tell-you">What neither audit can tell you</h2>
+<p>A good auditor will say these out loud.</p>
+<ul>
+<li><strong>Which prompts people used to see you in Google's AI features.</strong> Search Console's <a href="https://support.google.com/webmasters/answer/16984139">generative AI report</a> gives clicks, impressions and click-through rate by page, country, device and date. It does not list queries.</li>
+<li><strong>Your "true" AI ranking.</strong> The same question can return different names an hour later.</li>
+<li><strong>How much revenue a citation is worth.</strong> Many people read the answer and never click. An <a href="/enquiry-form-ai-attribution/">enquiry form question</a> catches some of them.</li>
+<li><strong>When results will arrive.</strong> An audit changes nothing until someone acts on it.</li>
+</ul>
+<h2 id="a-45-minute-self-test-before-you-buy-either">A 45-minute self-test before you buy either</h2>
+<p>Do this with a spreadsheet open. It often answers the question for free.</p>
+<div class="code-pen"><pre><code>MINUTES 0-15: ACCESS
+[ ] Search Google for site:yourdomain.com.au. Are your five main pages there?
+[ ] In Search Console, inspect those five URLs. Is each one &quot;on Google&quot;?
+[ ] Open yourdomain.com.au/robots.txt. Is OAI-SearchBot or everything blocked?
+[ ] Search Console &gt; Settings &gt; Search generative AI. Is the site included?
+
+MINUTES 15-35: ANSWERS
+[ ] Write 5 questions a buyer asks before hiring someone like you.
+[ ] Ask each in ChatGPT, Perplexity and Google.
+[ ] For each: were you named? Were you linked? Who else was? Which pages?
+
+MINUTES 35-45: PAGES
+[ ] Open your main service page. Is the direct answer in the first screen?
+[ ] Is there a named person, a price or range, and proof you can click?
+
+RESULT
+Any &quot;no&quot; in ACCESS            -&gt; technical SEO audit
+ACCESS fine, never named      -&gt; AEO audit
+ACCESS fine, PAGES fails      -&gt; fix the page first, audit later
+All fine, named often         -&gt; no audit. Re-test in three months
+</code></pre></div>
+<p>Fifteen answers is a small sample. It will not give you a percentage worth quoting, but it will show whether you are absent everywhere or only in one place.</p>
+<h2 id="two-illustrative-cases">Two illustrative cases</h2>
+<p>These are invented to show the reasoning.</p>
+<p><strong>A conveyancing firm in Geelong</strong> moved to a new website in August. Enquiries have halved. Its partner has read about AI search and wants an AEO audit. Inspecting five URLs shows three are "not indexed". It needs a technical audit, and the AI question can wait until Google can read the site again.</p>
+<p><strong>An equipment supplier in Perth</strong> ranks second and third for its main products. Asked for the best supplier, three AI tools name the same two competitors and cite an industry association's directory. The supplier is not listed there. A technical audit would find little. An AEO audit would find the directory in an afternoon.</p>
+<h2 id="what-each-costs-and-how-to-avoid-paying-twice">What each costs, and how to avoid paying twice</h2>
+<p>My <a href="/pricing-and-packages/">published prices</a> are $790 for the Technical SEO Audit and $1,290 for the <a href="/aeo-audit-australia/">SEO + AEO Audit</a>, which includes the technical review and adds content structure, proof gaps and a 30/60/90 day plan. It does not include a large prompt study, writing or ongoing monitoring.</p>
+<p>Others price it differently. <a href="https://rampupdigital.com.au/services/search-engine-optimisation-seo-services/">Ramp Up Digital</a> in Newcastle lists an SEO audit at $599 plus GST. <a href="https://aeoservices.com.au/audit/">AEO Services</a> lists an AEO audit at $2,500 plus GST built around 30 to 50 buyer questions. I checked both on 23 December 2026, and there are more in <a href="/aeo-cost-australia/">what AEO costs in Australia</a>.</p>
+<p>If you buy the two separately from different people, give the second one the first one's crawl and findings. Ask for the overlap to be taken off the price. You are paying for judgement, and the crawl is the same crawl.</p>
+<p>Whoever you choose, give them <a href="https://developers.google.com/search/docs/fundamentals/do-i-need-seo">read-only access to Search Console</a>. That is Google's own advice for audits.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Is an AEO audit just an SEO audit with a new name?</h3>
+<p>Sometimes, yes. If the proposal contains no question set, no record of AI answers and no list of cited sources, you are looking at a content audit with a fresh label. That may still be useful work. It should be priced and described as what it is.</p>
+<h3>Do I need an SEO audit before an AEO audit?</h3>
+<p>You need the access checks from one. If your key pages are indexed and load properly, you can go straight to AEO. If you are unsure, a combined audit avoids commissioning the technical part twice.</p>
+<h3>How often should I repeat an AEO audit?</h3>
+<p>Repeat the question test monthly or quarterly, which you can do yourself with the saved list. Repeat the full audit only after a major change: a rebuild, a new service line, or a sustained shift in who gets named.</p>
+<h3>Can an audit guarantee that ChatGPT will mention my business?</h3>
+<p>No. An audit can remove obstacles and show which sources matter. The answer is generated by a system the auditor does not control. Treat a guarantee as a reason to walk away.</p>
+<h3>Which audit suits a small local business?</h3>
+<p>Usually a technical SEO check plus attention to your Google Business Profile and reviews. If those are in good shape and AI tools still name competitors for local questions, look at an AEO audit then.</p>
+`;
+
+const faq = [
+  { q: "Is an AEO audit just an SEO audit with a new name?", a: "Sometimes, yes. If the proposal contains no question set, no record of AI answers and no list of cited sources, you are looking at a content audit with a fresh label. That may still be useful work. It should be priced and described as what it is." },
+  { q: "Do I need an SEO audit before an AEO audit?", a: "You need the access checks from one. If your key pages are indexed and load properly, you can go straight to AEO. If you are unsure, a combined audit avoids commissioning the technical part twice." },
+  { q: "How often should I repeat an AEO audit?", a: "Repeat the question test monthly or quarterly, which you can do yourself with the saved list. Repeat the full audit only after a major change: a rebuild, a new service line, or a sustained shift in who gets named." },
+  { q: "Can an audit guarantee that ChatGPT will mention my business?", a: "No. An audit can remove obstacles and show which sources matter. The answer is generated by a system the auditor does not control. Treat a guarantee as a reason to walk away." },
+  { q: "Which audit suits a small local business?", a: "Usually a technical SEO check plus attention to your Google Business Profile and reviews. If those are in good shape and AI tools still name competitors for local questions, look at an AEO audit then." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"AEO audit vs SEO audit: which one does your site need?"}
+  metaTitle={"AEO Audit vs SEO Audit: Which One Do You Need?"}
+  description={"An SEO audit finds why Google cannot crawl, index or rank your pages. An AEO audit finds why AI answers skip you. Use this symptom table to pick the right one."}
+  answer={"Get an SEO audit first if pages are missing from Google, rankings have dropped or the site has just been rebuilt. Get an AEO audit if your pages already rank but AI answers name competitors or cite other sites. If you have never had either, buy a combined audit, because both start with the same crawl and indexing checks."}
+  slug="aeo-audit-vs-seo-audit"
+  alternateSlug="auditoria-aeo-vs-auditoria-seo"
+  image="/images/pexels/desk-with-folders-a-calculator-and-an-open-17065769.jpg"
+  imageAlt={"Desk with folders, a calculator and an open notebook"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "start-with-the-symptom-you-can-see", label: "Start with the symptom you can see" },
+    { href: "what-both-audits-have-to-check", label: "What both audits have to check" },
+    { href: "what-an-seo-audit-adds", label: "What an SEO audit adds" },
+    { href: "what-an-aeo-audit-adds", label: "What an AEO audit adds" },
+    { href: "why-good-rankings-do-not-settle-the-matter", label: "Why good rankings do not settle the matter" },
+    { href: "what-neither-audit-can-tell-you", label: "What neither audit can tell you" },
+    { href: "a-45-minute-self-test-before-you-buy-either", label: "A 45-minute self-test before you buy either" },
+    { href: "two-illustrative-cases", label: "Two illustrative cases" },
+    { href: "what-each-costs-and-how-to-avoid-paying-twice", label: "What each costs, and how to avoid paying twice" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/aeo-audit-australia/", label: "AEO audit for Australian businesses" },
+    { href: "/aeo-cost-australia/", label: "What AEO costs in Australia: published prices by scope" },
+    { href: "/the-seo-audit-checklist-australian-businesses-actually-need/", label: "The SEO Audit Checklist Australian Businesses Actually Need" },
+    { href: "/how-to-brief-an-seo-consultant/", label: "How to Brief an SEO Consultant (And Actually Get Results)" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

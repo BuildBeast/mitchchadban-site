@@ -1,0 +1,153 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Si le preguntas a Perplexity "¿qué es [tu empresa]?", lo normal es que te responda con algo sobre tu empresa. Le has dado el nombre. Lo que te interesa saber es si apareces cuando alguien de Zaragoza o de Vigo cuenta su problema y no te conoce de nada.</p>
+<p>Eso se comprueba a mano, con una hoja de cálculo y una mañana. Lo que decide si sirve es hacerlo siempre en las mismas condiciones.</p>
+`;
+
+const body = String.raw`
+<h2 id="primero-separa-mencion-y-cita">Primero, separa mención y cita</h2>
+<p>Son dos cosas distintas y conviene apuntarlas en columnas distintas.</p>
+<p>Hay <strong>mención</strong> cuando tu nombre sale en el texto de la respuesta. Hay <strong>cita</strong> cuando una de tus páginas está detrás de los números que acompañan a las frases. Perplexity explica que <a href="https://www.perplexity.ai/help-center/en/articles/10352895-how-does-perplexity-work">cada respuesta lleva citas numeradas con enlace a la fuente original</a>, así que puedes abrirlas una por una.</p>
+<p>Puedes tener una sin la otra. Un directorio puede hacer que te nombren sin que nadie enlace tu web. Y tu guía puede servir de fuente para una respuesta que recomienda a tres competidores. Si quieres el detalle de cada concepto, lo explico en <a href="/diferencia-entre-menciones-citas-y-rankings/">la diferencia entre menciones, citas y rankings</a>.</p>
+<h2 id="prepara-la-sesion-para-que-no-te-de-la-razon">Prepara la sesión para que no te dé la razón</h2>
+<p>Perplexity personaliza. Su función de memoria <a href="https://www.perplexity.ai/help-center/en/articles/10968016-memory">usa los recuerdos guardados y tu historial de búsqueda</a> para adaptar las respuestas, y la misma página de ayuda aclara que en incógnito ambas cosas están siempre desactivadas. Si llevas meses buscando tu propia empresa desde tu cuenta, haz la prueba en incógnito.</p>
+<p>Antes de empezar, fija esto y apúntalo:</p>
+<ul>
+<li><strong>Idioma de respuesta:</strong> español. En los <a href="https://www.perplexity.ai/help-center/en/articles/10352993-account-settings">ajustes de la cuenta</a> hay un idioma para la interfaz y otro para las respuestas; revisa el segundo.</li>
+<li><strong>Ubicación:</strong> no compartas la ubicación precisa. Si la ciudad importa, escríbela en la pregunta.</li>
+<li><strong>Modo:</strong> la búsqueda normal. No mezcles con Research, que consulta muchas más fuentes.</li>
+<li><strong>Hilo:</strong> uno nuevo para cada repetición, porque las preguntas encadenadas arrastran contexto.</li>
+</ul>
+<p>Guarda el texto y las URL en el momento. Los hilos de incógnito <a href="https://www.perplexity.ai/help-center/en/articles/12637451-where-did-my-threads-go">caducan a las 24 horas</a>, así que el enlace no te servirá dentro de un mes.</p>
+<h2 id="pregunta-en-espanol-y-en-el-espanol-de-tu-cliente">Pregunta en español, y en el español de tu cliente</h2>
+<p>No traduzcas un listado de preguntas del inglés. Las fuentes cambian con el idioma, y mucho.</p>
+<p>CreceRank lanzó 150 intenciones de búsqueda redactadas por separado en español y en inglés, las primeras desde España y las segundas desde Estados Unidos. Según el <a href="https://mercado.com.ar/innovacion/crecerank-midio-96-785-citas-y-hallo-brecha-de-fuentes-entre-idiomas">resumen publicado en Mercado</a>, solo el 12 % de los dominios citados aparecía en los dos idiomas. El estudio junta cuatro plataformas y cambia el país a la vez que el idioma, así que no aísla la causa. Para lo que nos ocupa da igual: si vendes en España, prueba en español y desde España.</p>
+<p>Ejemplo ilustrativo, para una asesoría inventada de Valencia que trabaja con autónomos:</p>
+<ol>
+<li>"¿Qué asesoría me recomiendas en Valencia para un autónomo que empieza?"</li>
+<li>"Me ha llegado un requerimiento de Hacienda por el IVA, ¿quién me puede ayudar en Valencia?"</li>
+<li>"¿Me compensa una gestoría online o una de barrio?"</li>
+<li>"¿Cuánto cuesta al mes una gestoría para autónomos en España?"</li>
+<li>"Alternativas a [competidor grande] para llevar la contabilidad de una pyme"</li>
+</ol>
+<p>Añade aparte dos preguntas con tu marca: a qué te dedicas y qué opinan de ti. Sirven para revisar si la información es correcta. No las sumes al resto. En un <a href="https://momenticmarketing.com/blog/prompt-set-worth-tracking">análisis de Momentic con 145.498 respuestas</a>, las preguntas con marca la mencionaban el 91,6 % de las veces; las que no la llevaban, el 19,6 %. Mezclarlas infla el porcentaje sin que haya mejorado nada.</p>
+<h2 id="repite-antes-de-sacar-conclusiones">Repite antes de sacar conclusiones</h2>
+<p>Una respuesta suelta es una anécdota. Haz cinco repeticiones por pregunta: con diez preguntas ya tienes 50 respuestas.</p>
+<p>Un <a href="https://arxiv.org/html/2603.08924v2">trabajo de 2026 sobre la incertidumbre en estas mediciones</a>, todavía en fase de preprint, repitió las mismas consultas en Perplexity, el buscador de OpenAI y Gemini. Perplexity fue el más estable, y aun así la coincidencia típica entre los dominios citados en dos tandas rondaba el 0,50, donde 1 sería idéntica.</p>
+<p>Por eso conviene leer los recuentos con margen. Estos intervalos al 95 % están calculados con la fórmula de Wilson:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Resultado</th>
+<th>Lo que puede haber detrás</th>
+<th>Qué puedes afirmar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 de 10</td>
+<td>Entre 0 % y 28 %</td>
+<td>Sales poco o nada</td>
+</tr>
+<tr>
+<td>6 de 10</td>
+<td>Entre 31 % y 83 %</td>
+<td>Sales a menudo, sin más precisión</td>
+</tr>
+<tr>
+<td>24 de 60</td>
+<td>Entre 29 % y 53 %</td>
+<td>Una base decente para comparar</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las repeticiones de una misma pregunta se parecen entre sí, de modo que el margen real es algo mayor. Pasar de 24 a 27 menciones no es una mejora que puedas presentar a nadie.</p>
+<div class="img-full-ctm"><img src="/images/pexels/coffee-notebooks-and-a-pencil-on-a-white-7657979.jpg" alt="Café, cuadernos y un lápiz en una mesa blanca" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="hoja-de-registro-para-copiar">Hoja de registro para copiar</h2>
+<p>Una fila por respuesta:</p>
+<div class="code-pen"><pre><code>fecha;sesion;modo;idioma;grupo;id_pregunta;pregunta;repeticion;nos_nombra;cita_nuestra_web;url_que_nos_nombra;competidores;que_dice_de_nosotros;es_correcto;captura
+</code></pre></div>
+<p>Y así quedaría una fila de la asesoría inventada del ejemplo:</p>
+<div class="code-pen"><pre><code>23/12/2026;incognito;busqueda;es;sin_marca;P4;&quot;¿Cuánto cuesta al mes una gestoría para autónomos en España?&quot;;2;si;no;directorio-ejemplo.es/valencia;&quot;Gestoría A, Gestoría B&quot;;&quot;desde 30 € al mes&quot;;no;P4-r2.png
+</code></pre></div>
+<p>En un informe con un solo porcentaje, esa respuesta contaría como éxito. En la hoja se ve el problema: te nombran con un precio que no es el tuyo, y el dato sale de un directorio.</p>
+<h2 id="lee-las-fuentes-que-es-donde-esta-el-trabajo">Lee las fuentes, que es donde está el trabajo</h2>
+<p>Ordena la hoja por la columna de URL. Lo normal es que se repitan unas pocas páginas.</p>
+<p>Tener una referencia del mercado ayuda a no sorprenderse. En el listado de Ahrefs de <a href="https://ahrefs.com/es/blog/dominios-mas-citados-perplexity-espana/">dominios más citados por Perplexity en España</a>, publicado en octubre de 2025, figuraban Wikipedia, ABC, Amazon, Scribd, El País, YouTube, El Español, idealo y Leroy Merlin. Es una lista de todos los temas juntos. En tu nicho saldrán otros nombres, y esos son los que cuentan.</p>
+<p>Con cada página repetida, decide:</p>
+<ul>
+<li><strong>Te nombra y acierta:</strong> déjala en paz y vigila que siga al día.</li>
+<li><strong>Te nombra con datos viejos:</strong> pide la corrección. Suele ser lo más rápido de toda la lista.</li>
+<li><strong>Nombra a tus competidores y a ti no:</strong> mira qué criterio usa. Si es un directorio profesional o la web de tu colegio, quizá solo falte darte de alta.</li>
+<li><strong>Es la web de un competidor:</strong> léela con calma. A menudo tiene precios, zona y servicio en un párrafo claro, y la tuya no.</li>
+</ul>
+<p>Para la parte de contenido, en <a href="/como-elige-perplexity-sus-fuentes/">cómo elige Perplexity sus fuentes</a> explico qué suele ayudar en la propia página.</p>
+<h2 id="si-no-te-cita-ni-cuando-preguntas-por-ti">Si no te cita ni cuando preguntas por ti</h2>
+<p>Entonces revisa el acceso antes que el contenido.</p>
+<p>La <a href="https://docs.perplexity.ai/docs/resources/perplexity-crawlers">documentación de rastreadores de Perplexity</a> distingue dos agentes. PerplexityBot es el que permite que una web aparezca en sus resultados y obedece a robots.txt. Perplexity-User visita una página cuando un usuario pregunta y, por lo general, no aplica esas reglas. Los cambios tardan hasta 24 horas en notarse.</p>
+<p>Mira tu robots.txt, y después el cortafuegos o la CDN, que pueden estar bloqueando bots de IA sin que nadie lo decidiera. El resto de comprobaciones está en el <a href="/checklist-de-seo-tecnico-en-lenguaje-claro/">checklist de SEO técnico en lenguaje claro</a>.</p>
+<h2 id="cuanto-tiempo-merece-perplexity">Cuánto tiempo merece Perplexity</h2>
+<p>Menos que ChatGPT o Google para casi cualquier pyme. Un <a href="https://www.searchenginejournal.com/chatgpt-gemini-claude-lead-ai-visibility-is-it-time-to-stop-tracking-perplexity/588378">artículo de Search Engine Journal de septiembre de 2026</a> recogía datos de Similarweb según los cuales sumaba el 1,3 % de las visitas a las herramientas de IA comparadas, frente al 53,9 % de ChatGPT.</p>
+<p>Aun así yo lo revisaría una vez por trimestre. Enseña las fuentes con claridad, y eso lo convierte en un buen sitio para descubrir qué páginas hablan de tu sector.</p>
+<p>Para las visitas, busca <code>perplexity</code> en la fuente de sesión de GA4. La <a href="https://support.google.com/analytics/answer/9756891">definición del canal AI Assistant</a> pone como ejemplos ChatGPT, Gemini, Deepseek, Copilot y Grok, y no nombra a Perplexity, así que no des por hecho que está dentro. Lo cuento paso a paso en <a href="/como-medir-el-trafico-de-busqueda-con-ia-en-ga4/">cómo medir el tráfico de búsqueda con IA en GA4</a>.</p>
+<p>¿Y una herramienta de pago? Cuando la hoja te quite más horas de las que vale la cuota. LLM Pulse <a href="https://llmpulse.ai/pricing">incluía Perplexity desde 49 € al mes, IVA aparte</a>, con 50 prompts revisados cada semana, cuando consulté la página en diciembre de 2026. Exige siempre ver la respuesta completa y las URL, no solo la nota.</p>
+<p>Si prefieres que alguien revise la parte técnica y las páginas que deberían responder a esas preguntas, eso entra en mis <a href="/servicios-de-diseno-seo-y-marketing-en-espana/">servicios de SEO y marketing en España</a>. Lo que no puedo ofrecerte, ni yo ni nadie, es una cita garantizada.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Puedo preguntarle a Perplexity cuántas veces menciona mi marca?</h3>
+<p>Puedes, pero no tiene ese dato. Buscará en la web y redactará algo sobre tu empresa, sin acceso a lo que ha respondido a otras personas. La única vía es hacer una muestra de preguntas, a mano o con una herramienta.</p>
+<h3>¿Por qué a mi socio le sale nuestra marca y a mí no?</h3>
+<p>Pueden cambiar la memoria, el historial, la ubicación, el idioma o el modo de búsqueda. Además, las respuestas varían solas. Usad los dos el modo incógnito, con la misma frase y cinco repeticiones cada uno, y comparad los recuentos.</p>
+<h3>¿Tengo que probar también en catalán, gallego o euskera?</h3>
+<p>Si tus clientes buscan en esa lengua, sí, y en un grupo separado. No sumes esos resultados a los de castellano, porque las fuentes disponibles pueden ser otras. Con tres o cuatro preguntas bien elegidas tendrás una primera idea.</p>
+<h3>¿Sirve de algo que me nombre sin enlazarme?</h3>
+<p>Puede meterte en la lista de opciones de alguien, aunque no lo verás en la analítica. Pregunta a cada cliente nuevo cómo te encontró y apunta lo que diga con sus palabras. Es una pista modesta, pero es real.</p>
+<h3>¿Cómo corrijo un dato falso sobre mi empresa?</h3>
+<p>Abre la cita que acompaña a la frase. Si la página es tuya, corrígela; si es de un directorio o un medio, pide el cambio. Repite la pregunta durante las semanas siguientes y anota el resultado. No hay un plazo fijo.</p>
+`;
+
+const faq = [
+  { q: "¿Puedo preguntarle a Perplexity cuántas veces menciona mi marca?", a: "Puedes, pero no tiene ese dato. Buscará en la web y redactará algo sobre tu empresa, sin acceso a lo que ha respondido a otras personas. La única vía es hacer una muestra de preguntas, a mano o con una herramienta." },
+  { q: "¿Por qué a mi socio le sale nuestra marca y a mí no?", a: "Pueden cambiar la memoria, el historial, la ubicación, el idioma o el modo de búsqueda. Además, las respuestas varían solas. Usad los dos el modo incógnito, con la misma frase y cinco repeticiones cada uno, y comparad los recuentos." },
+  { q: "¿Tengo que probar también en catalán, gallego o euskera?", a: "Si tus clientes buscan en esa lengua, sí, y en un grupo separado. No sumes esos resultados a los de castellano, porque las fuentes disponibles pueden ser otras. Con tres o cuatro preguntas bien elegidas tendrás una primera idea." },
+  { q: "¿Sirve de algo que me nombre sin enlazarme?", a: "Puede meterte en la lista de opciones de alguien, aunque no lo verás en la analítica. Pregunta a cada cliente nuevo cómo te encontró y apunta lo que diga con sus palabras. Es una pista modesta, pero es real." },
+  { q: "¿Cómo corrijo un dato falso sobre mi empresa?", a: "Abre la cita que acompaña a la frase. Si la página es tuya, corrígela; si es de un directorio o un medio, pide el cambio. Repite la pregunta durante las semanas siguientes y anota el resultado. No hay un plazo fijo." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"Cómo ver si Perplexity menciona tu marca"}
+  metaTitle={"Cómo ver las menciones de tu marca en Perplexity"}
+  description={"Método para comprobar si Perplexity nombra o cita tu marca: sesión limpia, preguntas en español sin tu nombre, repeticiones y una hoja de registro."}
+  answer={"Abre Perplexity en modo incógnito, donde no intervienen la memoria ni tu historial, y haz entre cinco y diez preguntas de cliente en español sin escribir el nombre de tu marca. Repite cada una varias veces. Anota si te nombra en el texto, si enlaza tu web como fuente, ambas cosas o ninguna, y resume el resultado como un recuento: por ejemplo, 12 de 50 respuestas."}
+  slug="ver-menciones-marca-perplexity"
+  alternateSlug="see-brand-mentions-in-perplexity"
+  image="/images/pexels/phone-on-a-wooden-table-showing-an-ai-30479283.jpg"
+  imageAlt={"Móvil sobre una mesa de madera con una aplicación de chat de IA"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "primero-separa-mencion-y-cita", label: "Primero, separa mención y cita" },
+    { href: "prepara-la-sesion-para-que-no-te-de-la-razon", label: "Prepara la sesión para que no te dé la razón" },
+    { href: "pregunta-en-espanol-y-en-el-espanol-de-tu-cliente", label: "Pregunta en español, y en el español de tu cliente" },
+    { href: "repite-antes-de-sacar-conclusiones", label: "Repite antes de sacar conclusiones" },
+    { href: "hoja-de-registro-para-copiar", label: "Hoja de registro para copiar" },
+    { href: "lee-las-fuentes-que-es-donde-esta-el-trabajo", label: "Lee las fuentes, que es donde está el trabajo" },
+    { href: "si-no-te-cita-ni-cuando-preguntas-por-ti", label: "Si no te cita ni cuando preguntas por ti" },
+    { href: "cuanto-tiempo-merece-perplexity", label: "Cuánto tiempo merece Perplexity" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/como-elige-perplexity-sus-fuentes/", label: "Cómo Elige Perplexity sus Fuentes" },
+    { href: "/diferencia-entre-menciones-citas-y-rankings/", label: "Diferencia entre Menciones, Citas y Rankings" },
+    { href: "/prompts-seguimiento-visibilidad-ia/", label: "Qué prompts seguir para medir tu visibilidad en IA" },
+    { href: "/que-fuentes-cita-chatgpt-en-tu-sector/", label: "Qué fuentes cita ChatGPT en tu sector y cómo averiguarlo" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

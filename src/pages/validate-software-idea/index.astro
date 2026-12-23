@@ -1,0 +1,262 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>"Everyone I spoke to loved it" is the most expensive sentence in software. Loving an idea costs nothing, and most people are kind.</p>
+<p>Validation is the work of finding out whether anyone will change what they do. You can't prove an idea will succeed. You can find reasons it won't while they are still cheap.</p>
+`;
+
+const body = String.raw`
+<h2 id="write-the-idea-as-a-claim-that-could-be-wrong">Write the idea as a claim that could be wrong</h2>
+<p>"An AI tool for tradies" can't be tested. This can, and it's an illustrative example: "Electricians with two to five staff lose at least two hours a week turning site photos into job reports, and would pay to get that back."</p>
+<p>It contains four separate bets:</p>
+<ol>
+<li><strong>Who:</strong> a group you can find and name.</li>
+<li><strong>Problem:</strong> something that happens often enough to matter.</li>
+<li><strong>Current cost:</strong> hours, money, errors or stress they already accept.</li>
+<li><strong>Exchange:</strong> what they would give you to fix it.</li>
+</ol>
+<p>Test the bet most likely to kill the idea. Founders tend to test the one they enjoy, which is usually whether the software can be built. For most business tools, it can.</p>
+<h2 id="the-evidence-ladder">The evidence ladder</h2>
+<p>Rank everything you hear by what it cost the other person. Higher rungs replace lower ones, and ten results on a low rung don't add up to one on a high rung.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Rung</th>
+<th>Evidence</th>
+<th>What it cost them</th>
+<th>What it tells you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>"Great idea" from friends</td>
+<td>Nothing</td>
+<td>You have nice friends</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Survey says they would use it</td>
+<td>A click</td>
+<td>Which words they recognise</td>
+</tr>
+<tr>
+<td>2</td>
+<td>They describe the last time the problem happened</td>
+<td>Time and candour</td>
+<td>The problem is real for them</td>
+</tr>
+<tr>
+<td>3</td>
+<td>They show a workaround they built or pay for</td>
+<td>Existing time or money</td>
+<td>It's worth effort already</td>
+</tr>
+<tr>
+<td>4</td>
+<td>They hand over data, a colleague or a second hour</td>
+<td>Reputation and time</td>
+<td>They expect something back</td>
+</tr>
+<tr>
+<td>5</td>
+<td>They complete the task with a manual or rough version</td>
+<td>Changed behaviour</td>
+<td>The solution helps</td>
+</tr>
+<tr>
+<td>6</td>
+<td>They pay a deposit or for a pilot</td>
+<td>Money</td>
+<td>The exchange works for them</td>
+</tr>
+<tr>
+<td>7</td>
+<td>They return and pay again</td>
+<td>A repeated decision</td>
+<td>The value lasted</td>
+</tr>
+</tbody>
+</table></div>
+<p>I wouldn't write production code below rung 4. For a big build, I'd want several people on rung 6.</p>
+<p>There's research behind the distrust of rung 1. Usability researchers have long argued for <a href="https://www.nngroup.com/articles/first-rule-of-usability-dont-listen-to-users/">watching behaviour over asking for predictions</a>. On price, a <a href="https://link.springer.com/article/10.1007/s11747-019-00666-6">meta-analysis of 77 studies</a> found that people overstated what they would pay by about 21% on average when no real money was involved. Those studies covered consumer goods, so don't apply that figure as a discount to your own survey. Take the direction, not the number.</p>
+<h2 id="ask-about-last-tuesday-not-next-year">Ask about last Tuesday, not next year</h2>
+<p>Rob Fitzpatrick's book <em>The Mom Test</em> is the standard advice here. In <a href="https://mtlynch.io/book-reports/the-mom-test/">this summary</a>, the core is to ask how people handle the problem now, avoid pitching, and finish with a commitment of time, reputation or money.</p>
+<p>These questions work for most business tools:</p>
+<ul>
+<li>When did this last happen? Talk me through it.</li>
+<li>What did you do first? Then what?</li>
+<li>What did it cost you, in time or money?</li>
+<li>What else have you tried, and why did you stop using it?</li>
+<li>Who else is involved, and who pays?</li>
+<li>What happens if you do nothing?</li>
+<li>Can you show me the file, email or spreadsheet?</li>
+</ul>
+<p>And these don't: "Would you use this?", "How much would you pay?", "Do you think other people need it?" Each invites a polite guess.</p>
+<p>If you catch yourself explaining the idea in the first 20 minutes, stop talking. Once they know what you want to hear, the interview is over.</p>
+<h3>How many people?</h3>
+<p>There is no fixed number. Nielsen Norman Group suggests <a href="https://www.nngroup.com/articles/interview-sample-size/">starting with five or six interviews</a>, analysing as you go and adding more while new themes still appear. A narrow, similar group settles faster than a mixed one.</p>
+<p>So choose narrow. Six electricians with small teams will teach you more than one electrician, one plumber and four consultants.</p>
+<h2 id="pick-the-cheapest-test-for-the-biggest-doubt">Pick the cheapest test for the biggest doubt</h2>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Your doubt</th>
+<th>Test</th>
+<th>Rough effort</th>
+<th>Weakness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Is the problem real?</td>
+<td>Interviews and workaround review</td>
+<td>Days</td>
+<td>Talkers aren't always buyers</td>
+</tr>
+<tr>
+<td>Do people look for help?</td>
+<td>Forum, review and search research</td>
+<td>A day</td>
+<td>Misses problems solved in person</td>
+</tr>
+<tr>
+<td>Do they understand the offer?</td>
+<td>One-page site with a real next step</td>
+<td>Days</td>
+<td>Measures interest, not use</td>
+</tr>
+<tr>
+<td>Does the solution help?</td>
+<td>Do the job by hand for a few people</td>
+<td>Weeks</td>
+<td>Hides what's hard to automate</td>
+</tr>
+<tr>
+<td>Can they use it?</td>
+<td>Clickable prototype with a set task</td>
+<td>Days</td>
+<td>Says little about demand</td>
+</tr>
+<tr>
+<td>Will they pay?</td>
+<td>Deposit, pilot or pre-sale</td>
+<td>Weeks</td>
+<td>Needs trust and clear terms</td>
+</tr>
+<tr>
+<td>Would current users want a feature?</td>
+<td>Fake door inside an existing product</td>
+<td>Days</td>
+<td>Annoys people if overdone</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Doing it by hand</strong> is underused. If your software would turn photos into reports, produce five reports yourself. You'll find out which details customers check, which exceptions break the process, and whether they ask for a sixth.</p>
+<p><strong>A fake door</strong> is a button for something that doesn't exist yet. Use it sparingly and tell the truth straight after the click. <a href="https://amplitude.com/explore/experiment/fake-door-testing">Amplitude's guide</a> recommends saying it's a test, keeping any sign-up optional and offering an easy way back. It counts intent to engage, which puts it low on the ladder.</p>
+<p><strong>A pre-sale</strong> has to be real. State what you'll deliver, by when, and how refunds work, then keep the money untouched until you deliver. Consumer law applies to pre-orders, so check your terms with your adviser.</p>
+<div class="img-full-ctm"><img src="/images/pexels/man-writing-on-a-sticky-note-on-a-7793696.jpg" alt="Man writing on a sticky note on a glass wall" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="write-the-stop-rule-before-the-test">Write the stop rule before the test</h2>
+<p>After a test, your brain will negotiate. Four yeses out of 12 becomes "a third of the market". Decide what the result means while you still don't know it.</p>
+<p>Use this page for each test:</p>
+<div class="code-pen"><pre><code>Idea in one sentence:
+The bet being tested:
+Who counts as a participant (and who doesn't):
+Test and maximum cost in days and dollars:
+End date:
+
+We CONTINUE if:
+We CHANGE one thing if:
+We STOP if:
+
+Evidence that will not count (compliments, friends, other founders):
+Person who will read the result with me:
+</code></pre></div>
+<p>Here is an illustrative version for the job report idea:</p>
+<blockquote>
+<p><strong>Test:</strong> interview eight electricians with two to five staff, then offer to produce three reports by hand for $60.
+<strong>Continue if</strong> at least five describe the problem without prompting, and three pay.
+<strong>Change if</strong> five have the problem but fewer than three pay. Review the price, the output or the buyer.
+<strong>Stop if</strong> fewer than three describe it as a regular cost.
+<strong>Limit:</strong> three weeks and $300.</p>
+</blockquote>
+<p>Those thresholds are judgement calls, and a small sample can't estimate a market. The rule has a more modest job, which is to stop you moving the line. Make it strict enough that you'd be uncomfortable announcing it to a friend, then announce it to one.</p>
+<h3>When to break the rule</h3>
+<p>Only for new facts, not for new feelings. "We interviewed the wrong role" is a fact, and it justifies one more round with its own rule. "They didn't get the vision" isn't. Two extensions in a row usually mean you've already got your answer.</p>
+<h2 id="read-mixed-results-properly">Read mixed results properly</h2>
+<p>Mixed results are the normal outcome. A few patterns come up often:</p>
+<ul>
+<li><strong>Strong problem, no payment.</strong> The person you spoke to may not control the budget, or the workaround is good enough. Find the buyer before changing the product.</li>
+<li><strong>Payment, no return.</strong> They bought hope. Look at whether the job was done, and how often it occurs.</li>
+<li><strong>Love from the wrong group.</strong> Consider switching to them. They may be the better market.</li>
+<li><strong>Everyone wants something different.</strong> You're probably hearing five problems. Pick the one with the best workaround evidence and start again, narrower.</li>
+<li><strong>It's real, but tiny.</strong> That can be fine for a side product and bad for a company. Do the arithmetic on customers multiplied by price before you decide.</li>
+</ul>
+<h2 id="check-the-route-to-customers-too">Check the route to customers too</h2>
+<p>A useful product with no way to reach people is still a poor bet. Before you build, name two routes you could use and test one of them during validation. Recruiting for interviews is that test. If you couldn't get eight of these people to talk for free, selling to them won't be easier.</p>
+<p>For search, look for questions people already ask, even if nobody searches for your product by name. The <a href="/seo-for-product-nobody-searches/">adjacent demand worksheet</a> helps with that. For everything else, the <a href="/launch-without-an-audience/">six-week launch plan</a> picks up where this article ends.</p>
+<h2 id="what-to-build-first-once-it-passes">What to build first once it passes</h2>
+<p>Build the smallest version that lets one person finish the job without you. Leave out accounts, settings and integrations unless the job fails without them. Keep the people from your paid test close, as they'll tell you what broke.</p>
+<p>Then set a price instead of postponing it. Payment is the rung that matters, and a long free period puts you back on rung 5. I go through the options in <a href="/indie-app-pricing/">pricing an indie app</a>.</p>
+<p>If your evidence is good but strangers don't understand the offer, that's a <a href="/positioning-vs-messaging-why-your-ads-arent-working/">messaging problem</a>. My <a href="/pricing-and-packages/">Messaging Workshop is $1,490 and Funnel Mapping is $790</a>. If you're still below rung 3, keep your money and book more interviews.</p>
+<h2 id="faq">FAQ</h2>
+<h3>How long should it take to validate a software idea?</h3>
+<p>For a small business tool, two to six weeks of part-time work is a reasonable limit. Set an end date in advance. If you can't reach enough of the right people in that time, treat it as evidence about how hard selling will be.</p>
+<h3>Can I validate an idea without a landing page?</h3>
+<p>Yes. Conversations, a hand-made version of the service and a simple invoice can take you further up the ladder. A page is useful when strangers need something to look at, or when your main doubt is whether they understand the offer.</p>
+<h3>Is a list of interested emails good validation?</h3>
+<p>It's light evidence. An email address costs very little to give. It gets stronger if those people reply, book a call, share a file or pay. Judge the list by what happens when you ask it for something.</p>
+<h3>Can I use AI to simulate customer interviews?</h3>
+<p>Use it to practise questions, spot leading wording and summarise notes you're allowed to share. Don't count its answers as evidence. A model has no workaround, budget or deadline, so it can't show you the behaviour you're trying to observe.</p>
+<h3>What if a competitor already exists?</h3>
+<p>That's often a good sign, since somebody has shown the problem is worth paying for. Interview people who use the competitor and people who left it. You need a group it serves badly for a reason you can fix.</p>
+<h3>Should I ask people to sign an NDA?</h3>
+<p>Usually not for early interviews. It adds friction, and you're asking about their work, not presenting trade secrets. If you do have something confidential or patentable, get legal advice before you describe it to anyone.</p>
+`;
+
+const faq = [
+  { q: "How long should it take to validate a software idea?", a: "For a small business tool, two to six weeks of part-time work is a reasonable limit. Set an end date in advance. If you can't reach enough of the right people in that time, treat it as evidence about how hard selling will be." },
+  { q: "Can I validate an idea without a landing page?", a: "Yes. Conversations, a hand-made version of the service and a simple invoice can take you further up the ladder. A page is useful when strangers need something to look at, or when your main doubt is whether they understand the offer." },
+  { q: "Is a list of interested emails good validation?", a: "It's light evidence. An email address costs very little to give. It gets stronger if those people reply, book a call, share a file or pay. Judge the list by what happens when you ask it for something." },
+  { q: "Can I use AI to simulate customer interviews?", a: "Use it to practise questions, spot leading wording and summarise notes you're allowed to share. Don't count its answers as evidence. A model has no workaround, budget or deadline, so it can't show you the behaviour you're trying to observe." },
+  { q: "What if a competitor already exists?", a: "That's often a good sign, since somebody has shown the problem is worth paying for. Interview people who use the competitor and people who left it. You need a group it serves badly for a reason you can fix." },
+  { q: "Should I ask people to sign an NDA?", a: "Usually not for early interviews. It adds friction, and you're asking about their work, not presenting trade secrets. If you do have something confidential or patentable, get legal advice before you describe it to anyone." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"How to validate a software idea before you build it"}
+  metaTitle={"How to validate a software idea before building"}
+  description={"Rank your evidence, run the cheapest test that could prove you wrong, and write the stop rule first. Includes interview questions and a one-page test plan."}
+  answer={"To validate a software idea, look for proof that people already spend time or money on the problem, then ask them to give something up for your solution. Interviews about past behaviour come first, then a manual version or prototype, then a deposit or paid pilot. Write down the result that would make you stop before each test, because almost any result looks encouraging afterwards."}
+  slug="validate-software-idea"
+  alternateSlug="validar-idea-de-software"
+  image="/images/pexels/two-people-discussing-sticky-notes-on-a-wall-39219857.jpg"
+  imageAlt={"Two people discussing sticky notes on a wall"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "write-the-idea-as-a-claim-that-could-be-wrong", label: "Write the idea as a claim that could be wrong" },
+    { href: "the-evidence-ladder", label: "The evidence ladder" },
+    { href: "ask-about-last-tuesday-not-next-year", label: "Ask about last Tuesday, not next year" },
+    { href: "pick-the-cheapest-test-for-the-biggest-doubt", label: "Pick the cheapest test for the biggest doubt" },
+    { href: "write-the-stop-rule-before-the-test", label: "Write the stop rule before the test" },
+    { href: "read-mixed-results-properly", label: "Read mixed results properly" },
+    { href: "check-the-route-to-customers-too", label: "Check the route to customers too" },
+    { href: "what-to-build-first-once-it-passes", label: "What to build first once it passes" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/launch-without-an-audience/", label: "How to launch a product without an audience: a 6-week plan" },
+    { href: "/indie-app-pricing/", label: "Indie app pricing: free, subscription or lifetime?" },
+    { href: "/seo-for-product-nobody-searches/", label: "SEO for a product nobody searches for: use adjacent demand" },
+    { href: "/building-a-chatgpt-app-with-mcp/", label: "Building a ChatGPT App With MCP: The Parts Tutorials Skip" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

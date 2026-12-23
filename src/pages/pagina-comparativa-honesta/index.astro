@@ -1,0 +1,227 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Una comparativa escrita por una de las partes nace con un problema de credibilidad. Quien la lee sabe que cobras si gana tu producto, así que buscará la trampa.</p>
+<p>Lo sé porque tengo una publicada. <a href="https://gosortie.app/blog/sortie-vs-wanderlog">Sortie vs Wanderlog</a> (en inglés) enfrenta mi planificador de viajes con otro más grande y conocido. Tiene aciertos y también fallos bastante típicos. La voy a usar como banco de pruebas.</p>
+`;
+
+const body = String.raw`
+<h2 id="que-permite-la-ley-espanola">Qué permite la ley española</h2>
+<p>Puedes comparar tu producto con el de un competidor y puedes nombrarlo. El <a href="https://boe.es/buscar/pdf/1991/BOE-A-1991-628-consolidado.pdf">artículo 10 de la Ley de Competencia Desleal</a> lo admite siempre que cumplas sus condiciones. Traducidas a una página web, quedan así:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Lo que pide la ley</th>
+<th>Qué significa en tu página</th>
+<th>Señal de peligro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Misma finalidad o necesidad</td>
+<td>Comparar planes equivalentes</td>
+<td>Tu plan Pro contra su plan gratuito</td>
+</tr>
+<tr>
+<td>Objetividad</td>
+<td>Datos, no adjetivos</td>
+<td>"Mucho más intuitivo" sin prueba</td>
+</tr>
+<tr>
+<td>Características esenciales, pertinentes, verificables y representativas</td>
+<td>Criterios que influyen en la compra</td>
+<td>Diez filas elegidas porque ganas las diez</td>
+</tr>
+<tr>
+<td>No presentarte como imitación de una marca protegida</td>
+<td>Explicar en qué te diferencias</td>
+<td>"El clon barato de X"</td>
+</tr>
+<tr>
+<td>No engañar, omitir, denigrar ni aprovecharte de la reputación ajena</td>
+<td>Contar también lo que te perjudica</td>
+<td>Una captura antigua del rival</td>
+</tr>
+</tbody>
+</table></div>
+<p>Existe además una regla específica para productos con denominación de origen, que solo pueden compararse con otros de la misma denominación. Si vendes queso o vino, no te la saltes.</p>
+<p>La norma viene de Europa. La <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32006L0114">Directiva 2006/114/CE</a> reconoce que citar la marca ajena puede ser indispensable para que la comparación funcione, y que hacerlo respetando las condiciones no vulnera el derecho de su titular. Citar el nombre, por tanto, sí. Copiar su logo, sus colores o su tono para atraer clics es otra historia.</p>
+<p>Esto es información general. Si tu sector está regulado o el competidor tiene costumbre de enviar burofaxes, consúltalo con tu asesor antes de publicar.</p>
+<h2 id="confiesa-el-conflicto-antes-de-la-primera-tabla">Confiesa el conflicto antes de la primera tabla</h2>
+<p>En la página de Sortie firmo como fundador. Es cierto, pero insuficiente: quien se salta la firma no encuentra ninguna frase que diga "este producto es nuestro". Primer fallo.</p>
+<p>Yo pondría esto justo debajo del título:</p>
+<blockquote>
+<p>Sortie es nuestro, así que tenemos interés en el resultado. Los datos de Wanderlog salen de su web y de su centro de ayuda, y junto a cada uno indicamos cuándo lo comprobamos. Si ves un error, escríbenos y lo corregimos.</p>
+</blockquote>
+<p>Tres frases. Un aviso escondido en el pie no cumple la misma función, porque el lector llega a él cuando ya ha leído la comparación.</p>
+<h2 id="elige-los-criterios-como-si-fueras-el-cliente">Elige los criterios como si fueras el cliente</h2>
+<p>El sesgo suele estar en las filas de la tabla, no en las celdas. Una lista de criterios en la que casualmente ganas siempre puede ser cierta línea a línea y engañosa en conjunto.</p>
+<p>Para evitarlo, escribe los criterios antes de rellenar nada. Pregúntate qué necesita terminar el cliente, qué le impediría usar cada producto y qué echaría de menos al cambiar.</p>
+<p>La tabla de Sortie tiene once filas. Wanderlog gana cuatro (colaboración, reservas, presupuesto y plan gratuito), Sortie gana una (viajes con varias ciudades), hay un empate y las cinco restantes dependen de cómo viaje cada uno. Es un marcador poco heroico y me parece correcto, porque Wanderlog es el producto más amplio.</p>
+<p>Si vendes servicios, el método es el mismo. En <a href="/freelance-vs-agencia-como-elegir/">freelance o agencia</a> los criterios útiles son la carga de trabajo, los perfiles que necesitas y quién coordina, no "trato cercano".</p>
+<h2 id="fecha-y-enlaza-cada-dato">Fecha y enlaza cada dato</h2>
+<p>"Verificable" es la palabra de la ley que más se olvida. Si el lector no puede comprobar el dato en un clic, para él es una opinión.</p>
+<p>Mi página acierta en algunas cosas:</p>
+<ul>
+<li>Enumera siete fuentes al final.</li>
+<li>Advierte de que los hilos de Reddit son anécdotas, no una prueba.</li>
+<li>Remite a Wanderlog para conocer el precio de su plan Pro, porque varía y cambia.</li>
+</ul>
+<p>Y falla en otras:</p>
+<ul>
+<li>Las fuentes están al final, lejos de cada afirmación.</li>
+<li>Los datos del competidor no llevan fecha de comprobación. Solo aparece la fecha de actualización del artículo.</li>
+<li>No describe ninguna prueba práctica con los dos productos.</li>
+<li>Las afirmaciones sobre Sortie tienen menos respaldo que las de Wanderlog.</li>
+</ul>
+<p>El último fallo es el que corregiría antes. Uno documenta al rival por prudencia y da por sabidas las virtudes propias, cuando el lector tiene motivos para desconfiar justo de esas.</p>
+<p>Google pide algo parecido en su guía para <a href="https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews">reseñas de calidad</a>: pruebas de experiencia propia, mediciones, ventajas e inconvenientes y para qué uso conviene cada alternativa. Cumplirlo no garantiza posiciones, pero la lista sirve para detectar huecos.</p>
+<div class="img-full-ctm"><img src="/images/pexels/hand-writing-notes-beside-a-cup-of-black-7964376.jpg" alt="Mano tomando notas junto a una taza de café solo" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="ejemplo-corregir-una-fila-tramposa">Ejemplo: corregir una fila tramposa</h2>
+<p>El siguiente ejemplo es ilustrativo, con dos programas de facturación inventados. FacturaUno publica la comparativa y Cuentalia es el rival.</p>
+<p><strong>Primera versión</strong></p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Criterio</th>
+<th>FacturaUno</th>
+<th>Cuentalia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Precio</td>
+<td>Desde 9 €</td>
+<td>25 €</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los dos números pueden ser reales y la fila seguir siendo engañosa. "Desde 9 €" es el precio mensual con pago anual y un solo usuario. Los 25 € incluyen tres usuarios y se pagan mes a mes. Tampoco se sabe si llevan IVA.</p>
+<p><strong>Versión corregida</strong></p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Criterio</th>
+<th>FacturaUno</th>
+<th>Cuentalia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Precio para 3 usuarios, pago mensual, sin IVA</td>
+<td>27 € (plan Equipo)</td>
+<td>25 € (plan Base)</td>
+</tr>
+<tr>
+<td>Comprobado el</td>
+<td>12/01/2027</td>
+<td>12/01/2027, en su página de precios</td>
+</tr>
+</tbody>
+</table></div>
+<p>FacturaUno ha pasado de ganar por mucho a perder por 2 €. Si aun así merece la pena, tendrá que explicarlo con otro criterio. Esa explicación es la que de verdad ayuda a vender.</p>
+<h2 id="plantilla-para-tu-pagina">Plantilla para tu página</h2>
+<p>Copia esta estructura y rellena los corchetes:</p>
+<div class="code-pen"><pre><code>[Producto A] o [Producto B]: cuál te conviene
+
+AVISO: [Producto A] es nuestro. Datos de [Producto B] tomados de
+[fuentes]. Última comprobación completa: [fecha].
+
+EN DOS FRASES
+Elige [B] si [necesidad que cubre mejor].
+Elige [A] si [necesidad concreta] y no te importa no tener [carencia].
+
+TABLA
+Criterio | A | B | Fuente y fecha
+(Mínimo dos criterios en los que gane B)
+
+LO QUE B HACE MEJOR
+[Hecho + enlace]
+
+LO QUE A HACE MEJOR
+[Hecho + enlace o captura]
+
+PRECIO
+Mismo número de usuarios, misma periodicidad, con o sin IVA.
+
+QUÉ NO HEMOS PROBADO
+[Funciones que conocemos solo por su documentación]
+
+CORRECCIONES
+[Correo de contacto]
+</code></pre></div>
+<p>El apartado "Qué no hemos probado" casi nunca aparece en estas páginas. A mí me parece de los más valiosos: delimita lo que sabes y te evita afirmar de más.</p>
+<h2 id="cuidado-con-las-resenas-ajenas">Cuidado con las reseñas ajenas</h2>
+<p>Las opiniones de usuarios tientan porque dicen lo que tú no te atreves a firmar. En España tienen reglas propias. La misma <a href="https://boe.es/buscar/pdf/1991/BOE-A-1991-628-consolidado.pdf">Ley de Competencia Desleal</a>, en su artículo 27, considera desleal afirmar que unas reseñas son de compradores reales sin haber tomado medidas razonables para comprobarlo. También lo es encargar reseñas falsas o distorsionar las existentes.</p>
+<p>Seleccionar solo las quejas sobre el rival te deja en mal lugar aunque cada cita sea auténtica. Si usas opiniones, enlaza el original, di cuántas has leído y busca elogios con el mismo empeño que críticas.</p>
+<p>Tampoco copies las tablas de un comparador o de una revista sin más. La directiva recuerda que los resultados de pruebas de terceros pueden estar sujetos a derechos de autor y responsabilidad.</p>
+<h2 id="mantenimiento-la-parte-que-nadie-presupuesta">Mantenimiento: la parte que nadie presupuesta</h2>
+<p>Una comparativa caduca. El competidor sube precios, regala una función o elimina un plan, y tu página pasa de correcta a engañosa sin que hayas tocado una coma.</p>
+<p>Mi propuesta, que es criterio personal y no una norma:</p>
+<ul>
+<li><strong>Cada trimestre:</strong> precios y límites de los planes.</li>
+<li><strong>Cada seis meses:</strong> funciones comparadas.</li>
+<li><strong>Cuando haya un anuncio importante:</strong> página completa.</li>
+<li><strong>Siempre:</strong> una persona responsable con nombre y apellidos.</li>
+</ul>
+<p>Cambia la fecha visible solo si has vuelto a abrir las fuentes. Corregir una tilde no es revisar.</p>
+<p>Si no puedes asumir ese trabajo, publica una buena <a href="/seo-para-paginas-de-servicio-estructura-que-genera-consultas/">página de servicio</a> o de producto en la que expliques para quién no eres. Dará menos guerra. También ayuda aclarar antes la diferencia entre <a href="/posicionamiento-vs-mensaje-por-que-tus-anuncios-no-funcionan/">posicionamiento y mensaje</a>, porque una comparativa no arregla un producto que no sabe explicarse.</p>
+<p>El caso completo de <a href="/sortie/">Sortie</a> está en mi portfolio. Si quieres que revise tu comparativa junto con el resto de la web, tienes el alcance y las tarifas en <a href="/precios-y-paquetes/">precios y paquetes</a>.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Es legal nombrar a la competencia en mi web?</h3>
+<p>Sí. La publicidad comparativa está permitida en España si los productos cubren la misma necesidad y la comparación es objetiva, verificable y no engaña ni denigra. Nombrar al competidor sirve para identificarlo. Lo que genera problemas es sugerir una relación que no existe o apoyarte en su fama para vender.</p>
+<h3>¿Puedo usar el logotipo del competidor?</h3>
+<p>Yo lo evitaría. Para comparar suele bastar el nombre escrito, y el logotipo añade riesgo de que alguien entienda que hay colaboración o respaldo. Si crees que es imprescindible, pide una opinión legal sobre ese uso concreto antes de publicarlo.</p>
+<h3>¿Qué hago si el competidor me pide que retire la página?</h3>
+<p>Comprueba primero los datos que discute y guarda capturas con fecha de tus fuentes. Si tiene razón, corrige y deja constancia. Si crees que tu comparación es exacta, pasa la carta a un abogado en vez de contestar en caliente desde el correo de soporte.</p>
+<h3>¿Tengo que haber probado el producto rival?</h3>
+<p>Para hablar de facilidad, velocidad o calidad, sí. Para un límite de usuarios o una función documentada basta su página oficial, con enlace y fecha. Lo correcto es separar ambas cosas y decir al lector qué has usado y qué solo has leído.</p>
+<h3>¿Una comparativa ayuda a aparecer en respuestas de IA?</h3>
+<p>Puede dar a esos sistemas información concreta que extraer, pero nadie puede asegurarte una cita. Hazla porque tus clientes comparan de verdad. Si nadie duda entre esos dos productos, una página más no creará esa duda.</p>
+`;
+
+const faq = [
+  { q: "¿Es legal nombrar a la competencia en mi web?", a: "Sí. La publicidad comparativa está permitida en España si los productos cubren la misma necesidad y la comparación es objetiva, verificable y no engaña ni denigra. Nombrar al competidor sirve para identificarlo. Lo que genera problemas es sugerir una relación que no existe o apoyarte en su fama para vender." },
+  { q: "¿Puedo usar el logotipo del competidor?", a: "Yo lo evitaría. Para comparar suele bastar el nombre escrito, y el logotipo añade riesgo de que alguien entienda que hay colaboración o respaldo. Si crees que es imprescindible, pide una opinión legal sobre ese uso concreto antes de publicarlo." },
+  { q: "¿Qué hago si el competidor me pide que retire la página?", a: "Comprueba primero los datos que discute y guarda capturas con fecha de tus fuentes. Si tiene razón, corrige y deja constancia. Si crees que tu comparación es exacta, pasa la carta a un abogado en vez de contestar en caliente desde el correo de soporte." },
+  { q: "¿Tengo que haber probado el producto rival?", a: "Para hablar de facilidad, velocidad o calidad, sí. Para un límite de usuarios o una función documentada basta su página oficial, con enlace y fecha. Lo correcto es separar ambas cosas y decir al lector qué has usado y qué solo has leído." },
+  { q: "¿Una comparativa ayuda a aparecer en respuestas de IA?", a: "Puede dar a esos sistemas información concreta que extraer, pero nadie puede asegurarte una cita. Hazla porque tus clientes comparan de verdad. Si nadie duda entre esos dos productos, una página más no creará esa duda." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"Cómo hacer una página comparativa honesta cuando tú eres una de las opciones"}
+  metaTitle={"Página comparativa honesta: guía, ley y plantilla"}
+  description={"Cómo comparar tu producto con el de un competidor sin hacer trampas: qué exige el artículo 10 de la Ley de Competencia Desleal, ejemplo real y plantilla."}
+  answer={"Avisa al principio de que vendes una de las opciones, compara productos que sirvan para lo mismo y usa solo características esenciales y verificables. Enlaza y fecha cada dato del competidor, reconoce en qué te gana y di quién debería elegirlo. En España no es solo buena educación: la Ley de Competencia Desleal permite compararse, pero con requisitos."}
+  slug="pagina-comparativa-honesta"
+  alternateSlug="honest-comparison-page"
+  image="/images/pexels/blank-directional-signs-pointing-left-and-right-10035931.jpg"
+  imageAlt={"Señales de dirección en blanco a izquierda y derecha"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "que-permite-la-ley-espanola", label: "Qué permite la ley española" },
+    { href: "confiesa-el-conflicto-antes-de-la-primera-tabla", label: "Confiesa el conflicto antes de la primera tabla" },
+    { href: "elige-los-criterios-como-si-fueras-el-cliente", label: "Elige los criterios como si fueras el cliente" },
+    { href: "fecha-y-enlaza-cada-dato", label: "Fecha y enlaza cada dato" },
+    { href: "ejemplo-corregir-una-fila-tramposa", label: "Ejemplo: corregir una fila tramposa" },
+    { href: "plantilla-para-tu-pagina", label: "Plantilla para tu página" },
+    { href: "cuidado-con-las-resenas-ajenas", label: "Cuidado con las reseñas ajenas" },
+    { href: "mantenimiento-la-parte-que-nadie-presupuesta", label: "Mantenimiento: la parte que nadie presupuesta" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/sortie/", label: "Sortie" },
+    { href: "/depender-menos-de-directorios-software/", label: "¿Merece la pena pagar Capterra y G2? Cómo depender menos de ellos" },
+    { href: "/seo-para-paginas-de-servicio-estructura-que-genera-consultas/", label: "SEO para Páginas de Servicio: La Estructura que Genera Consultas" },
+    { href: "/freelance-vs-agencia-como-elegir/", label: "Freelance vs Agencia" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

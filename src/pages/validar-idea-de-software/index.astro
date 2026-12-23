@@ -1,0 +1,219 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Pregunta en una cena si usarían tu aplicación y todos dirán que sí. Pide después 30 € y verás cuántos cambian de tema.</p>
+<p>La distancia entre esas dos respuestas es lo que hay que medir antes de programar. Ninguna prueba garantiza que la idea funcione, pero varias pueden ahorrarte un año de trabajo en algo que nadie necesita.</p>
+`;
+
+const body = String.raw`
+<h2 id="empieza-por-una-frase-que-se-pueda-desmentir">Empieza por una frase que se pueda desmentir</h2>
+<p>"Una app para restaurantes" no se puede comprobar. Mira este ejemplo ilustrativo:</p>
+<blockquote>
+<p>Los restaurantes de 20 a 60 plazas pierden mesas cada semana por reservas que no se presentan, y pagarían una cuota mensual por reducirlas.</p>
+</blockquote>
+<p>Aquí hay cuatro apuestas: quién, qué le pasa, cuánto le cuesta y qué daría a cambio. Subraya la que más dudas te genere. Esa es la primera que tienes que probar, aunque te apetezca más diseñar la pantalla de inicio.</p>
+<h2 id="no-todas-las-pruebas-pesan-lo-mismo">No todas las pruebas pesan lo mismo</h2>
+<p>Pregúntate qué le ha costado a la otra persona darte esa señal.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Señal</th>
+<th>¿Le ha costado algo?</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>"Me encanta" de amigos y familia</td>
+<td>No</td>
+<td>Ninguno</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Encuesta: "sí, lo usaría"</td>
+<td>Un clic</td>
+<td>Muy bajo</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Cuenta la última vez que le pasó</td>
+<td>Tiempo</td>
+<td>Confirma el problema</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Te enseña el Excel o la herramienta que ya paga</td>
+<td>Trabajo o dinero anterior</td>
+<td>Bueno</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Comparte datos o te presenta a su socio</td>
+<td>Confianza</td>
+<td>Bueno</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Usa una versión manual y termina la tarea</td>
+<td>Cambio de costumbre</td>
+<td>Alto</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Paga un piloto o una señal</td>
+<td>Dinero</td>
+<td>Muy alto</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Renueva</td>
+<td>Dinero, otra vez</td>
+<td>El mejor</td>
+</tr>
+</tbody>
+</table></div>
+<p>No sumes señales de niveles distintos. Cien encuestas favorables no equivalen a un cliente que paga.</p>
+<p>El motivo está bastante estudiado. Un <a href="https://link.springer.com/article/10.1007/s11747-019-00666-6">metaanálisis de 77 estudios</a> encontró que la gente exagera de media un 21% lo que pagaría cuando no hay dinero de por medio. Trataba de productos de consumo, así que no uses la cifra para corregir tu encuesta. En usabilidad ocurre algo parecido: Nielsen Norman Group recomienda <a href="https://www.nngroup.com/articles/first-rule-of-usability-dont-listen-to-users/">observar lo que la gente hace en lugar de fiarse de lo que predice</a>.</p>
+<p>Mi límite personal: por debajo del nivel 4 no empezaría a programar el producto definitivo.</p>
+<h2 id="entrevistas-que-no-se-convierten-en-una-venta">Entrevistas que no se convierten en una venta</h2>
+<p>El libro <em>The Mom Test</em>, de Rob Fitzpatrick, propone hablar de la vida del entrevistado y no de tu idea. <a href="https://mtlynch.io/book-reports/the-mom-test/">Este resumen en inglés</a> recoge lo principal: preguntar por el pasado, no vender y cerrar con un compromiso.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Evita</th>
+<th>Pregunta esto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Usarías una app para gestionar reservas?</td>
+<td>¿Cuándo fue la última vez que falló una mesa? ¿Qué hiciste?</td>
+</tr>
+<tr>
+<td>¿Cuánto pagarías?</td>
+<td>¿Cuánto te costó? ¿Qué pagas ahora para evitarlo?</td>
+</tr>
+<tr>
+<td>¿Te parece buena idea?</td>
+<td>¿Qué has probado ya? ¿Por qué lo dejaste?</td>
+</tr>
+<tr>
+<td>¿Crees que a otros les serviría?</td>
+<td>¿Quién más de tu equipo sufre esto? ¿Me lo presentas?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pide ver el cuaderno, el WhatsApp o la hoja de cálculo, tapando los datos de clientes. Lo que ves ahí vale más que media hora de opiniones.</p>
+<p>Un matiz cultural: en España es frecuente que te digan "ya te diré algo" o "tiene buena pinta" para no decirte que no. No lo apuntes como interés. Propón una fecha concreta y apunta lo que ocurra.</p>
+<p>¿Cuántas entrevistas? No hay un número mágico. Nielsen Norman Group aconseja <a href="https://www.nngroup.com/articles/interview-sample-size/">empezar con cinco o seis</a>, analizarlas sobre la marcha y seguir mientras aparezcan temas nuevos. Con un grupo muy parecido entre sí necesitarás menos que si mezclas hoteles, bares y catering.</p>
+<p>Si grabas la conversación o guardas datos personales, avisa, explica para qué y borra lo que ya no necesites.</p>
+<div class="img-full-ctm"><img src="/images/pexels/man-writing-on-a-sticky-note-on-a-7793696.jpg" alt="Hombre escribiendo en una nota adhesiva sobre un cristal" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="cuatro-pruebas-antes-de-programar">Cuatro pruebas antes de programar</h2>
+<h3>Hazlo tú a mano</h3>
+<p>Presta el servicio sin software. En el ejemplo, podrías confirmar las reservas de tres restaurantes por teléfono durante dos semanas. Descubrirás excepciones que no habrías puesto en ningún diseño y sabrás si el resultado les importa.</p>
+<p>El riesgo es que tu atención personal sea lo que les gusta. Apunta qué parte podría hacer un programa.</p>
+<h3>Enseña un prototipo con una tarea</h3>
+<p>Pide a la persona que haga algo concreto en un prototipo navegable y no la ayudes. Sirve para saber si se entiende. No demuestra que haya demanda, así que no lo confundas con un sí.</p>
+<h3>Publica una página con un paso real</h3>
+<p>Una página sencilla te dice si los desconocidos captan la propuesta. El botón debe llevar a algo que puedas cumplir, como una llamada o un piloto. Si es una función que todavía no existe, dilo en cuanto hagan clic. <a href="https://amplitude.com/explore/experiment/fake-door-testing">Amplitude</a> aconseja además que dejar el correo sea opcional.</p>
+<h3>Cobra un piloto</h3>
+<p>Es la prueba que más miedo da y la que más enseña. Fija alcance, duración, precio, resultado esperado y condiciones de devolución. Emite factura.</p>
+<p>Si vendes a particulares por internet, recuerda que en la UE existe un <a href="https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_es.htm">derecho de desistimiento de 14 días</a>, con excepciones para ciertos contenidos digitales. No cobres por adelantado algo que no sabes si harás, y revisa las condiciones con tu asesor.</p>
+<h2 id="la-regla-para-abandonar-se-escribe-antes">La regla para abandonar se escribe antes</h2>
+<p>Cuando termina una prueba, siempre hay una lectura optimista. Por eso conviene decidir el significado del resultado mientras aún no lo conoces.</p>
+<p>Copia esta ficha:</p>
+<div class="code-pen"><pre><code>Idea en una frase:
+Apuesta que pongo a prueba:
+Quién cuenta como participante:
+Prueba, coste máximo y fecha de cierre:
+
+SIGO si:
+CAMBIO una cosa si:
+ABANDONO si:
+
+Señales que no contaré:
+Quién revisará el resultado conmigo:
+</code></pre></div>
+<p>Rellenada con el caso ilustrativo de los restaurantes:</p>
+<ul>
+<li><strong>Prueba:</strong> ocho entrevistas y oferta de un piloto manual de dos semanas por 90 €.</li>
+<li><strong>Sigo si</strong> cinco hablan del problema sin que yo lo mencione y tres pagan el piloto.</li>
+<li><strong>Cambio si</strong> el problema aparece, pero no pagan. Revisaría precio, resultado o persona que decide.</li>
+<li><strong>Abandono si</strong> menos de tres lo consideran un coste habitual.</li>
+<li><strong>Límite:</strong> tres semanas y 250 €.</li>
+</ul>
+<p>Los umbrales son una decisión tuya, no estadística. Con ocho personas no puedes calcular el tamaño del mercado. Lo que sí puedes hacer es evitar cambiar las reglas a mitad de partida.</p>
+<p>Amplía el plazo solo si descubres un hecho nuevo, por ejemplo que hablabas con el camarero y decide el gerente. "No han entendido la visión" no cuenta.</p>
+<h2 id="como-interpretar-un-resultado-a-medias">Cómo interpretar un resultado a medias</h2>
+<p><strong>Tienen el problema y no pagan.</strong> Quizá su apaño ya es suficiente o no hablas con quien maneja el presupuesto.</p>
+<p><strong>Pagan y no vuelven.</strong> Compraron una promesa. Comprueba si la tarea quedó resuelta y cada cuánto se repite.</p>
+<p><strong>Cada uno pide una cosa.</strong> Tu grupo es demasiado amplio. Quédate con un tipo de negocio y repite.</p>
+<p><strong>Entusiasma a otro público.</strong> Investígalo con la misma ficha. Puede ser mejor mercado que el tuyo.</p>
+<p><strong>Funciona, pero es muy pequeño.</strong> Multiplica clientes posibles por precio anual. Un proyecto secundario puede vivir de eso; una empresa con sueldos, quizá no.</p>
+<h2 id="comprueba-tambien-si-puedes-llegar-a-ellos">Comprueba también si puedes llegar a ellos</h2>
+<p>Conseguir entrevistas ya es una prueba de distribución. Si no logras que ocho dueños de restaurante te dediquen veinte minutos gratis, venderles será más difícil.</p>
+<p>Apunta dos vías realistas de captación. Para la búsqueda, mira qué preguntas hacen aunque nadie conozca tu tipo de producto, con el método de <a href="/seo-producto-que-nadie-busca/">demanda cercana</a>. Para el resto, tienes un plan de <a href="/lanzar-producto-sin-audiencia/">lanzamiento sin audiencia</a> de seis semanas.</p>
+<h2 id="si-la-idea-pasa-las-pruebas">Si la idea pasa las pruebas</h2>
+<p>Construye lo mínimo para que una persona termine la tarea sin tu ayuda. Los ajustes, los permisos y las integraciones pueden esperar, salvo que la tarea sea imposible sin ellos.</p>
+<p>Pon precio desde el principio. Si lo dejas todo gratis durante meses, vuelves a medir curiosidad. En <a href="/precios-app-independiente/">precios para una app independiente</a> comparo suscripción, pago único y versión gratuita.</p>
+<p>Y si quienes te conocen pagan, pero los desconocidos no entienden la oferta, el problema está en el mensaje. Ahí sí puedo ayudarte: así trabajo el <a href="/growth-marketing-para-saas-y-startups/">growth marketing para SaaS y startups</a>, y puedes <a href="/contacto/">contarme tu caso</a> con lo que hayas aprendido en las entrevistas.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Cuánto cuesta validar una idea de software?</h3>
+<p>Puede costar muy poco dinero si haces tú las entrevistas y la versión manual. Lo que gastas es tiempo. Pon un límite de semanas y euros antes de empezar y no encargues el desarrollo hasta tener señales de compromiso.</p>
+<h3>¿Sirve una encuesta para validar la idea?</h3>
+<p>Sirve para aprender vocabulario o localizar a personas a las que entrevistar. No sirve como prueba de compra. Si haces una, pregunta por lo que hicieron el último mes y no por lo que harían en el futuro.</p>
+<h3>¿Y si me copian la idea?</h3>
+<p>En las primeras entrevistas hablas del problema del otro, no de tu solución, así que apenas revelas nada. Si tienes una invención que quieras patentar o información realmente confidencial, consulta con un profesional antes de contarla.</p>
+<h3>¿Puedo validar preguntando a ChatGPT?</h3>
+<p>Puede ayudarte a preparar preguntas y a detectar las que inducen la respuesta. No puede sustituir a los clientes: no tiene presupuesto, ni un Excel que mantener, ni prisa. Sus respuestas no suben ningún nivel de la tabla.</p>
+<h3>¿Es mala señal que ya exista competencia?</h3>
+<p>Suele ser buena, porque alguien ha demostrado que se paga por resolverlo. Habla con clientes de ese producto y con personas que lo dejaron. Busca un grupo mal atendido por un motivo que tú puedas corregir.</p>
+`;
+
+const faq = [
+  { q: "¿Cuánto cuesta validar una idea de software?", a: "Puede costar muy poco dinero si haces tú las entrevistas y la versión manual. Lo que gastas es tiempo. Pon un límite de semanas y euros antes de empezar y no encargues el desarrollo hasta tener señales de compromiso." },
+  { q: "¿Sirve una encuesta para validar la idea?", a: "Sirve para aprender vocabulario o localizar a personas a las que entrevistar. No sirve como prueba de compra. Si haces una, pregunta por lo que hicieron el último mes y no por lo que harían en el futuro." },
+  { q: "¿Y si me copian la idea?", a: "En las primeras entrevistas hablas del problema del otro, no de tu solución, así que apenas revelas nada. Si tienes una invención que quieras patentar o información realmente confidencial, consulta con un profesional antes de contarla." },
+  { q: "¿Puedo validar preguntando a ChatGPT?", a: "Puede ayudarte a preparar preguntas y a detectar las que inducen la respuesta. No puede sustituir a los clientes: no tiene presupuesto, ni un Excel que mantener, ni prisa. Sus respuestas no suben ningún nivel de la tabla." },
+  { q: "¿Es mala señal que ya exista competencia?", a: "Suele ser buena, porque alguien ha demostrado que se paga por resolverlo. Habla con clientes de ese producto y con personas que lo dejaron. Busca un grupo mal atendido por un motivo que tú puedas corregir." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"Cómo validar una idea de software antes de programarla"}
+  metaTitle={"Cómo validar una idea de software sin programar"}
+  description={"Método para validar una idea de software: ocho niveles de prueba, preguntas de entrevista, piloto de pago y reglas para abandonar escritas antes de empezar."}
+  answer={"Validar una idea de software es comprobar que alguien ya dedica tiempo o dinero al problema y que está dispuesto a darte algo a cambio de resolverlo. Empieza con entrevistas sobre hechos pasados, sigue con una versión manual o un prototipo y termina con un piloto de pago. Antes de cada prueba, escribe qué resultado te haría abandonar la idea."}
+  slug="validar-idea-de-software"
+  alternateSlug="validate-software-idea"
+  image="/images/pexels/two-people-discussing-sticky-notes-on-a-wall-39219857.jpg"
+  imageAlt={"Dos personas comentando notas adhesivas en una pared"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "empieza-por-una-frase-que-se-pueda-desmentir", label: "Empieza por una frase que se pueda desmentir" },
+    { href: "no-todas-las-pruebas-pesan-lo-mismo", label: "No todas las pruebas pesan lo mismo" },
+    { href: "entrevistas-que-no-se-convierten-en-una-venta", label: "Entrevistas que no se convierten en una venta" },
+    { href: "cuatro-pruebas-antes-de-programar", label: "Cuatro pruebas antes de programar" },
+    { href: "la-regla-para-abandonar-se-escribe-antes", label: "La regla para abandonar se escribe antes" },
+    { href: "como-interpretar-un-resultado-a-medias", label: "Cómo interpretar un resultado a medias" },
+    { href: "comprueba-tambien-si-puedes-llegar-a-ellos", label: "Comprueba también si puedes llegar a ellos" },
+    { href: "si-la-idea-pasa-las-pruebas", label: "Si la idea pasa las pruebas" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/lanzar-producto-sin-audiencia/", label: "Cómo lanzar un producto sin audiencia: plan realista de 6 semanas" },
+    { href: "/precios-app-independiente/", label: "Cómo poner precio a una app de escritorio independiente" },
+    { href: "/seo-producto-que-nadie-busca/", label: "SEO para un producto que nadie busca: cómo encontrar la demanda cercana" },
+    { href: "/crear-app-chatgpt-con-mcp/", label: "Crear una app para ChatGPT con MCP: lo que aprendí con Sortie Connect" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

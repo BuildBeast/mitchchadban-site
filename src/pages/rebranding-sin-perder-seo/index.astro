@@ -1,0 +1,219 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Cambiar el rótulo de una tienda lleva una mañana. Cambiar el nombre en internet lleva meses, porque el rótulo antiguo sigue colgado en sitios que ya no recuerdas: directorios, facturas en PDF, la ficha de un proveedor, un artículo de prensa de 2018.</p>
+<p>El posicionamiento se pierde casi siempre por dos motivos. O se rompen las direcciones, o se cambian tantas cosas a la vez que nadie sabe qué ha fallado. Los dos se evitan con orden.</p>
+`;
+
+const body = String.raw`
+<h2 id="antes-de-tocar-nada-nombre-marca-y-dominio">Antes de tocar nada: nombre, marca y dominio</h2>
+<p>En España mezclamos cuatro cosas que van por separado.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Qué es</th>
+<th>Dónde se gestiona</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Denominación social</td>
+<td>El nombre legal de la sociedad</td>
+<td>Registro Mercantil Central</td>
+</tr>
+<tr>
+<td>Marca</td>
+<td>Signo que distingue productos o servicios</td>
+<td>OEPM</td>
+</tr>
+<tr>
+<td>Nombre comercial</td>
+<td>Signo que distingue la actividad de la empresa</td>
+<td>OEPM</td>
+</tr>
+<tr>
+<td>Dominio .es</td>
+<td>La dirección de tu web</td>
+<td>Red.es y registradores</td>
+</tr>
+</tbody>
+</table></div>
+<p>La OEPM explica que <a href="https://oepm.es/en/marcas-y-nombres-comerciales/como-proteger-las-marcas-y-nombres-comerciales/conceptos-basicos/diferencias-entre-nombres-de-dominio-y-la-denominacion-social">la denominación social y los signos distintivos no tienen por qué coincidir</a>, y que los dominios .es se asignan por orden de llegada. Es decir: que el dominio esté libre no significa que puedas usar el nombre.</p>
+<p>Busca primero en el <a href="https://www.oepm.es/es/marcas-y-nombres-comerciales/">Localizador de marcas</a>, que también cubre nombres comerciales. Si aparece algo parecido en tu sector, consulta con tu asesor antes de encargar el logotipo.</p>
+<p>Mira también el pasado del dominio nuevo. Google recomienda comprobar que <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes">no arrastre acciones manuales ni URL retiradas</a> de un dueño anterior.</p>
+<p>Y plantéate si necesitas cambiarlo. Una empresa puede renovar su imagen, o incluso su nombre, y mantener su dirección una temporada. El riesgo de verdad para el SEO llega cuando cambia el dominio.</p>
+<h2 id="la-regla-que-mas-trafico-salva-una-cosa-cada-vez">La regla que más tráfico salva: una cosa cada vez</h2>
+<p>Google aconseja en su guía de traslados <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes">cambiar un solo elemento por fase</a>, por ejemplo mover el dominio primero y rediseñar después. La ayuda de Search Console añade que rehacer la estructura durante el traslado puede costar visitas.</p>
+<p>Yo lo haría así:</p>
+<ol>
+<li>Nombre, logotipo y colores nuevos sobre la web actual.</li>
+<li>Traslado al dominio nuevo con las mismas rutas.</li>
+<li>Unos meses de calma.</li>
+<li>Rediseño, nueva estructura y textos nuevos.</li>
+</ol>
+<p>Sé que la agencia o el socio querrán enseñarlo todo el mismo día. Si no hay forma de evitarlo, protege al menos las veinte páginas que más clientes traen: misma ruta, mismo contenido principal.</p>
+<h2 id="el-mapa-de-redirecciones">El mapa de redirecciones</h2>
+<p>Reúne todas las URL que han existido, no solo las del menú. Sácalas del sitemap, de Search Console, de la analítica, de los registros del servidor y de los enlaces que recibes. Incluye PDF e imágenes, y también las versiones en catalán, gallego, euskera o inglés si las tienes.</p>
+<p>Este formato se pega en una hoja de cálculo. Las filas son un ejemplo ilustrativo:</p>
+<div class="code-pen"><pre><code>url_antigua;url_nueva;accion;motivo;enlaces;clics_12m;probada
+/servicios/reformas/;/servicios/reformas/;igual;misma ruta;12;380;no
+/quienes-somos-marcavieja/;/quienes-somos/;301;cambio de nombre;2;90;no
+/ca/serveis/;/ca/serveis/;igual;version en catalan;4;75;no
+/navidad-2019/;;410;sin visitas ni enlaces;0;0;no
+/dossier.pdf;/dossier.pdf;igual;lo enlazan proveedores;7;45;no
+</code></pre></div>
+<p>Lo que no puede fallar:</p>
+<ul>
+<li>Cada página va a su equivalente más cercana. Mandarlo todo a la portada es <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes">justo lo que Google desaconseja</a>.</li>
+<li>Redirecciones <a href="https://developers.google.com/search/docs/crawling-indexing/301-redirects">permanentes y en el servidor, 301 o 308</a>. Una 302 dice que el cambio es temporal.</li>
+<li>Un solo salto, sin cadenas de http a https a www al dominio nuevo.</li>
+<li>Si una página no vale nada y no tiene sustituta, un 404 o un 410 es correcto.</li>
+</ul>
+<p>Según Google, las redirecciones permanentes no hacen perder PageRank, así que esa parte del miedo está de más.</p>
+<p>Prueba las direcciones raras. En español hay muchas: eñes, tildes y signos codificados. Cuando trasladé esta misma web de Cargo a Astro, en junio de 2026, 68 de las 176 reglas llevaban caracteres especiales, y cada dirección necesitó una versión con barra final y otra sin ella. Está contado en <a href="/migrar-cargo-a-astro/">migrar de Cargo a Astro</a>.</p>
+<div class="img-full-ctm"><img src="/images/pexels/street-name-signs-on-a-post-at-a-27865316.jpg" alt="Señales con nombres de calles en una esquina" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="calendario-para-copiar">Calendario para copiar</h2>
+<p>Pensado para una web de hasta unos cientos de páginas.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Momento</th>
+<th>Tarea</th>
+<th>Comprobación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8 semanas antes</td>
+<td>Buscar marcas anteriores, solicitar la tuya, comprar el dominio y revisar su historial</td>
+<td>El nombre está libre y el dominio, limpio</td>
+</tr>
+<tr>
+<td>7 semanas antes</td>
+<td>Exportar 12 meses de Search Console y analítica, rastrear la web actual</td>
+<td>Tienes una foto fija con fecha</td>
+</tr>
+<tr>
+<td>6 semanas antes</td>
+<td>Cerrar el mapa de redirecciones</td>
+<td>Cada URL tiene destino o decisión</td>
+</tr>
+<tr>
+<td>4 semanas antes</td>
+<td>Verificar los dos dominios en Search Console y Bing. Listar todos los sitios donde sale tu nombre</td>
+<td>Accesos comprobados</td>
+</tr>
+<tr>
+<td>2 semanas antes</td>
+<td>Probar en un entorno bloqueado a buscadores</td>
+<td>Sin bucles, cadenas ni errores</td>
+</tr>
+<tr>
+<td>Lanzamiento, en semana tranquila</td>
+<td>Activar redirecciones, quitar <code>noindex</code> y bloqueos, revisar canonicals y hreflang, enviar sitemap</td>
+<td>Las 50 URL principales llegan en un salto</td>
+</tr>
+<tr>
+<td>El mismo día</td>
+<td>Cambio de dirección en Google y Site Move en Bing</td>
+<td>Solicitudes aceptadas</td>
+</tr>
+<tr>
+<td>Semana 1</td>
+<td>Aviso legal, ficha de Google, LinkedIn, facturas, firmas, anuncios</td>
+<td>Lista completada</td>
+</tr>
+<tr>
+<td>Semanas 1 a 4</td>
+<td>Escribir a quienes te enlazan. Revisar errores 404 dos veces por semana</td>
+<td>Los mejores enlaces, actualizados</td>
+</tr>
+<tr>
+<td>Meses 2 a 6</td>
+<td>Comparar página a página con la foto inicial</td>
+<td>Páginas con problemas identificadas</td>
+</tr>
+<tr>
+<td>Mes 12 y siguientes</td>
+<td>Renovar el dominio antiguo</td>
+<td>Sigue redirigiendo</td>
+</tr>
+</tbody>
+</table></div>
+<p>Evita tu temporada alta. Para una asesoría, eso descarta la campaña de la renta. Para un hotel de costa, el verano.</p>
+<h2 id="avisar-a-google-y-a-bing">Avisar a Google y a Bing</h2>
+<p>La <a href="https://support.google.com/webmasters/answer/9370220">herramienta de cambio de dirección</a> se usa cuando las redirecciones ya funcionan. Tienes que ser propietario de los dos dominios con la misma cuenta. Durante 180 días, Google traslada señales y da preferencia al sitio nuevo. No sirve para pasar de http a https ni para mover páginas dentro del mismo dominio.</p>
+<p>Bing tiene su propia <a href="https://blogs.bing.com/webmaster/december-2020/Website-Migration-with-Bing/">herramienta Site Move</a> y pide mantener las redirecciones uno o dos años como poco.</p>
+<p>Para el nombre que sale encima de tu resultado, Google se fija sobre todo en los <a href="https://developers.google.com/search/docs/appearance/site-names">datos estructurados <code>WebSite</code> de la portada</a>. Pon el nombre nuevo en <code>name</code> y el anterior en <code>alternateName</code> si la gente todavía lo usa. Puede tardar varias semanas en reflejarse.</p>
+<p>Si tu web tiene varios idiomas, las etiquetas hreflang deben apuntar al dominio nuevo en todas las versiones. Es un olvido clásico, porque la página se ve perfecta y el error solo está en el código.</p>
+<h2 id="lo-que-hay-que-cambiar-fuera-de-la-web">Lo que hay que cambiar fuera de la web</h2>
+<p><strong>El aviso legal.</strong> La LSSI obliga a mostrar de forma permanente <a href="https://www.conceptosjuridicos.com/articulos/ley-servicios-sociedad-informacion-articulo-10/">la denominación social, el domicilio, el correo, los datos registrales y el NIF</a>. Si solo cambia la marca, la sociedad titular sigue siendo la misma y debe quedar claro. Revisa también la política de privacidad y el texto de cookies, que suelen citar el dominio.</p>
+<p><strong>La ficha de Google.</strong> Google permite editarla cuando el <a href="https://support.google.com/business/answer/3038177">cambio de nombre es menor y no varían ni la categoría ni los servicios</a>. Si el cambio es profundo, puede tocar cerrar la antigua y crear otra. Las reseñas están en juego, así que pregunta al soporte antes de cerrar nada.</p>
+<p><strong>Una página que lo cuente.</strong> "X ahora es Y", con la fecha, el motivo y lo que no cambia. Responde a quien busca el nombre anterior y da a los buscadores una conexión explícita entre los dos.</p>
+<p><strong>Directorios y colegios profesionales.</strong> Son los que más tardan y los que más se copian entre sí.</p>
+<p>Un ejemplo propio, sin más pretensión que la cronológica: mi planificador de viajes se llamaba TripBeast y pasó a ser <a href="/sortie/">Sortie</a>, con gosortie.app como dominio principal desde el 4 de septiembre de 2026. Es un producto joven, así que no demuestra nada sobre tráfico. Sí ilustra algo práctico: cuantas menos páginas, enlaces y clientes cuelgan de un nombre, menos hay que trasladar. Si el tuyo no funciona, no esperes.</p>
+<p>Para la parte visual tienes la <a href="/checklist-de-coherencia-de-marca-de-12-puntos/">checklist de coherencia de marca</a>. Una renovación de marca conmigo parte de 1.500 €, y los detalles están en <a href="/precios-y-paquetes/">precios y paquetes</a>.</p>
+<h2 id="cuanto-trafico-se-pierde">Cuánto tráfico se pierde</h2>
+<p>Google habla de <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes">unas semanas o más</a> para que las URL nuevas sustituyan a las antiguas en una web mediana.</p>
+<p>Los datos independientes son menos amables. Un análisis de <a href="https://www.searchenginejournal.com/study-how-long-should-SEO-migration-take/492050/">892 migraciones de dominio publicado en Search Engine Journal</a> calculó una media de 523 días hasta igualar el tráfico orgánico estimado del dominio anterior. El 17 % no lo había conseguido después de 1.000 días, y el caso más rápido tardó 19.</p>
+<p>No lo leas como una condena. Son estimaciones de herramientas externas, los dominios los aportaron voluntarios y no se sabe cuántos rediseñaron o borraron contenido a la vez. La versión anterior del estudio daba 229 días de media. La conclusión prudente es no programar el cambio justo antes de necesitar ventas.</p>
+<p>Tras el lanzamiento, revisa en este orden: errores 404, páginas nuevas con <code>noindex</code>, canonicals que siguen apuntando al dominio viejo y, por último, posiciones. Si la caída dura más de un mes, sigue los pasos de <a href="/que-hacer-cuando-tus-rankings-de-google-caen-de-repente/">qué hacer cuando tus rankings caen de repente</a>.</p>
+<p>La auditoría técnica cuesta 475 € y encargarla antes del traslado sale mucho mejor que después.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Cambiar el nombre de la empresa afecta al SEO si mantengo el dominio?</h3>
+<p>Poco, si las páginas y el contenido siguen igual. Lo que sí puedes perder son las búsquedas del nombre antiguo si lo borras de todas partes. Mantenlo escrito en la página de empresa durante un año y actualiza tus perfiles para que se entienda la relación.</p>
+<h3>¿Cuánto tiempo mantengo las redirecciones 301?</h3>
+<p>Un año como mínimo, según la recomendación general de Google. Yo no dejaría caducar el dominio antiguo nunca: cuesta poco al año, sigue recibiendo visitas de enlaces viejos y, si lo sueltas, puede comprarlo un competidor o alguien peor.</p>
+<h3>¿Tengo que registrar la marca en la OEPM antes de lanzar?</h3>
+<p>No es obligatorio para tener una web, pero sin registro tu protección es más débil. Lo imprescindible es comprobar que nadie la tenga ya en tu sector. Descubrirlo tres meses después del lanzamiento significa pagar dos rebrandings y hacer dos traslados.</p>
+<h3>¿Aprovecho para pasar de .com a .es?</h3>
+<p>Solo si tu negocio está en España y va a seguir así. El .es deja claro el país, pero complica vender fuera. Si ya vas a cambiar de dominio por el nombre, es el momento de decidirlo, porque no conviene encadenar dos traslados seguidos.</p>
+<h3>¿Se pierden las reseñas de Google al cambiar de nombre?</h3>
+<p>Si editas la ficha por un cambio menor, lo normal es que se conserven. Si las normas te obligan a crear una nueva porque el negocio ha cambiado de verdad, puede que no pasen. Consulta con el soporte de Perfil de Empresa antes de dar el paso.</p>
+`;
+
+const faq = [
+  { q: "¿Cambiar el nombre de la empresa afecta al SEO si mantengo el dominio?", a: "Poco, si las páginas y el contenido siguen igual. Lo que sí puedes perder son las búsquedas del nombre antiguo si lo borras de todas partes. Mantenlo escrito en la página de empresa durante un año y actualiza tus perfiles para que se entienda la relación." },
+  { q: "¿Cuánto tiempo mantengo las redirecciones 301?", a: "Un año como mínimo, según la recomendación general de Google. Yo no dejaría caducar el dominio antiguo nunca: cuesta poco al año, sigue recibiendo visitas de enlaces viejos y, si lo sueltas, puede comprarlo un competidor o alguien peor." },
+  { q: "¿Tengo que registrar la marca en la OEPM antes de lanzar?", a: "No es obligatorio para tener una web, pero sin registro tu protección es más débil. Lo imprescindible es comprobar que nadie la tenga ya en tu sector. Descubrirlo tres meses después del lanzamiento significa pagar dos rebrandings y hacer dos traslados." },
+  { q: "¿Aprovecho para pasar de .com a .es?", a: "Solo si tu negocio está en España y va a seguir así. El .es deja claro el país, pero complica vender fuera. Si ya vas a cambiar de dominio por el nombre, es el momento de decidirlo, porque no conviene encadenar dos traslados seguidos." },
+  { q: "¿Se pierden las reseñas de Google al cambiar de nombre?", a: "Si editas la ficha por un cambio menor, lo normal es que se conserven. Si las normas te obligan a crear una nueva porque el negocio ha cambiado de verdad, puede que no pasen. Consulta con el soporte de Perfil de Empresa antes de dar el paso." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"Rebranding sin perder SEO: cómo cambiar de nombre y dominio"}
+  metaTitle={"Rebranding sin perder SEO: guía y calendario"}
+  description={"Cómo cambiar de marca y de dominio sin tirar tu posicionamiento: redirecciones, avisos a Google y Bing, aviso legal y un calendario para copiar."}
+  answer={"Para hacer un rebranding sin perder SEO, separa el cambio de dominio del rediseño. Asigna a cada URL antigua su equivalente nueva, aplica redirecciones 301 o 308, usa la herramienta de cambio de dirección de Search Console y actualiza perfiles, aviso legal y enlaces importantes. Conserva el dominio antiguo un año como mínimo. Habrá altibajos aunque lo hagas todo bien."}
+  slug="rebranding-sin-perder-seo"
+  alternateSlug="rebrand-without-losing-seo"
+  image="/images/pexels/smiling-woman-carrying-a-moving-box-4506231.jpg"
+  imageAlt={"Mujer sonriente con una caja de mudanza"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "antes-de-tocar-nada-nombre-marca-y-dominio", label: "Antes de tocar nada: nombre, marca y dominio" },
+    { href: "la-regla-que-mas-trafico-salva-una-cosa-cada-vez", label: "La regla que más tráfico salva: una cosa cada vez" },
+    { href: "el-mapa-de-redirecciones", label: "El mapa de redirecciones" },
+    { href: "calendario-para-copiar", label: "Calendario para copiar" },
+    { href: "avisar-a-google-y-a-bing", label: "Avisar a Google y a Bing" },
+    { href: "lo-que-hay-que-cambiar-fuera-de-la-web", label: "Lo que hay que cambiar fuera de la web" },
+    { href: "cuanto-trafico-se-pierde", label: "Cuánto tráfico se pierde" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/migrar-cargo-a-astro/", label: "Cómo pasar una web de Cargo.site a Astro sin romper las URL" },
+    { href: "/checklist-de-seo-tecnico-en-lenguaje-claro/", label: "Checklist de SEO Técnico en Lenguaje Claro" },
+    { href: "/checklist-de-coherencia-de-marca-de-12-puntos/", label: "Checklist de Coherencia de Marca de 12 Puntos" },
+    { href: "/que-hacer-cuando-tus-rankings-de-google-caen-de-repente/", label: "Qué Hacer Cuando tus Rankings de Google Caen de Repente" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

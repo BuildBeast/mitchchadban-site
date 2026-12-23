@@ -1,0 +1,180 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>A practice has one large advantage over a content site: somebody there is licensed to know the answer. Most practice websites hide it. The service page says "tailored solutions", the blog is unsigned, and the useful explanation lives in an email a partner sends eight times a month.</p>
+<p>That email is your best raw material. The catch is that you cannot simply copy the marketing playbook other businesses use, because parts of it are restricted or illegal for you.</p>
+`;
+
+const body = String.raw`
+<h2 id="pick-questions-where-a-practice-is-the-natural-source">Pick questions where a practice is the natural source</h2>
+<p>You are unlikely to be the best source for "what is capital gains tax" or "symptoms of a torn meniscus". Government bodies, universities and large publishers cover those. Look for questions that need local, procedural or practical knowledge.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Too broad to win</th>
+<th>Where a practice can be the better source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What is a family trust</td>
+<td>What an accountant needs from you to set up a trust, in order</td>
+</tr>
+<tr>
+<td>How does probate work</td>
+<td>What happens to a jointly owned house in NSW when one owner dies</td>
+</tr>
+<tr>
+<td>Physio for knee pain</td>
+<td>What to bring to a first knee assessment, and how long it takes</td>
+</tr>
+<tr>
+<td>How much does an architect cost</td>
+<td>What each stage of an architect's fee pays for on a renovation</td>
+</tr>
+</tbody>
+</table></div>
+<p>It is tempting to assume AI Overviews lean on official bodies for serious topics. One study suggests otherwise. SE Ranking looked at 465,823 citations on German health searches and put <a href="https://seranking.com/blog/health-ai-overviews-youtube-vs-medical-sites/">about 34% in its "more reliable" group</a> of hospitals, insurers, academic and government sources.</p>
+<p>Those reliability labels are the author's own, and the data is from Germany in December 2025. I would not read it as an opening to exploit. It does suggest commercial sites get cited on sensitive topics, so an accurate page from a real practice has a chance.</p>
+<h2 id="get-the-entry-requirement-right-first">Get the entry requirement right first</h2>
+<p>A page must be <a href="https://developers.google.com/search/docs/appearance/ai-features">indexed and eligible for a snippet</a> before it can appear in AI Overviews or AI Mode. Google asks for no special markup. Practice sites tend to fail this in ordinary ways: fact sheets that exist only as PDFs, service text trapped in an image, or a booking platform holding all the useful content.</p>
+<p>There is also a <a href="https://support.google.com/webmasters/answer/16908024?hl=en">generative AI switch in Search Console</a>. Make sure nobody has turned it off.</p>
+<h2 id="build-each-page-so-a-stranger-can-check-it">Build each page so a stranger can check it</h2>
+<p>Google says its systems give more weight to signs of trust on topics that affect <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">health, finances and safety</a>, and it recommends clear bylines that lead to information about the author. It also says E-E-A-T is not a specific ranking factor by itself.</p>
+<p>Here is a page outline you can copy.</p>
+<div class="code-pen"><pre><code>TITLE       The question, as a client would ask it
+ANSWER      40-70 words. State the jurisdiction (&quot;In NSW...&quot;)
+APPLIES TO  Who this covers. Who it does not.
+STEPS       What happens, in order, with typical documents
+COSTS       Fee range or how the fee is worked out. Say if GST is included
+EXCEPTIONS  The two or three situations that change the answer
+SOURCES     Links to the Act, regulator, ATO, court or council page
+SIGNED BY   Name, role, registration number, link to profile
+REVIEWED    Date, and what changed
+NOTE        General information. Get advice on your situation.
+</code></pre></div>
+<p>The exceptions section is the one generic writers cannot produce. It is usually the reason a colleague, journalist or AI answer would prefer your page to the fifty that say the same thing.</p>
+<p>Do not add fake depth. If a page has one useful fact, publish a short page.</p>
+<h2 id="the-australian-advertising-rules-that-apply-to-you">The Australian advertising rules that apply to you</h2>
+<p>Your website is advertising. So are your social posts and, in some cases, reviews you choose to show. I checked the following on 23 December 2026. It is general information, so confirm your position with your regulator or adviser.</p>
+<h3>Health practitioners</h3>
+<p>Section 133 of the National Law, explained in the <a href="https://www.ahpra.gov.au/Resources/Advertising-hub/Advertising-guidelines-and-other-guidance/Advertising-guidelines.aspx">Ahpra advertising guidelines</a>, prohibits testimonials about clinical aspects of care. It also covers misleading claims, unreasonable expectations of benefit and offers without their terms. The guidelines put the maximum penalty per offence at $60,000 for an individual and $120,000 for a company.</p>
+<p>Words matter too. Only practitioners with specialist registration can call themselves a specialist or say they specialise.</p>
+<p>Reviews are the common trap. Ahpra's <a href="https://www.ahpra.gov.au/Resources/Advertising-hub/Resources-for-advertisers/Testimonial-tool.aspx">testimonial guidance</a> says comments purely about customer service are fine. You are generally not responsible for reviews on platforms you do not control. Republish a clinical one on your site and you are.</p>
+<h3>Tax agents and accountants</h3>
+<p>Advertising tax agent services while unregistered is <a href="https://www.tpb.gov.au/registration">prohibited, with civil and criminal penalties</a>. That can catch a bookkeeper whose AI-written service page casually offers "tax returns".</p>
+<p>If you show the registered tax practitioner symbol, the Tax Practitioners Board says you must display your <a href="https://www.tpb.gov.au/about-registered-tax-practitioner-symbol">registration number and type of registration</a> with it.</p>
+<h3>Solicitors</h3>
+<p>In NSW, <a href="https://www.lawsociety.com.au/practising-law-in-NSW/ethics-and-compliance/regulatory-compliance/advertising-legal-services">Rule 36 of the solicitors' conduct rules</a> bars advertising that is false, misleading, deceptive or offensive. "Accredited specialist" is reserved for solicitors accredited by the relevant professional association. Other states and territories have their own arrangements, so check yours, especially for personal injury work.</p>
+<h3>Architects</h3>
+<p>The title is protected. In NSW, a business can only call itself an architect if it has <a href="https://www.architects.nsw.gov.au/becoming-registered/protection-of-architect-title">nominated a registered architect</a> responsible for its services. The board also expects your <a href="https://www.architects.nsw.gov.au/maintaining-registration">registration number on public-facing material</a>, including the practice website.</p>
+<h3>Everyone</h3>
+<p>The ACCC says you must be able to <a href="https://www.accc.gov.au/business/advertising-and-promotions/false-or-misleading-claims">prove any claim you advertise</a>, and that intent makes no difference. "Newcastle's leading" anything needs evidence.</p>
+<div class="img-full-ctm"><img src="/images/pexels/health-staff-talking-at-a-clinic-reception-desk-6129147.jpg" alt="Health staff talking at a clinic reception desk" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="rewrites-that-are-safer-and-more-quotable">Rewrites that are safer and more quotable</h2>
+<p>These lines are illustrative. The better version usually works for both the regulator and the reader, because it swaps a boast for something checkable.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Risky or empty</th>
+<th>Better</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Specialists in back pain" (physio without specialist registration)</td>
+<td>"Our physiotherapists see patients with back pain"</td>
+</tr>
+<tr>
+<td>"Sarah fixed my shoulder in two visits!"</td>
+<td>Remove. Explain what a first appointment involves</td>
+</tr>
+<tr>
+<td>"We maximise your refund"</td>
+<td>"We check these nine deductions for sole traders, with ATO links"</td>
+</tr>
+<tr>
+<td>"Expert family lawyers who win"</td>
+<td>"What to prepare before a first family law meeting in NSW"</td>
+</tr>
+<tr>
+<td>"Award-winning sustainable design"</td>
+<td>Name the award, year and project, or leave it out</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="give-ai-tools-a-consistent-practice-to-identify">Give AI tools a consistent practice to identify</h2>
+<p>An answer engine has to work out that three slightly different listings are one practice. Help it.</p>
+<ul>
+<li>Use the same practice name, address and phone number on your site, Google Business Profile, regulator register and professional association listing.</li>
+<li>Give each practitioner a profile page with their registered name, number, qualifications and the topics they review.</li>
+<li>Link that profile to the public register entry.</li>
+<li>Remove former partners. Old staff pages are a reliable way to be described wrongly.</li>
+</ul>
+<p>I go deeper in <a href="/entity-seo-and-why-it-matters-for-ai-search/">entity SEO for AI search</a>.</p>
+<p>Then look off your own site. Run ten client questions, note <a href="/find-sources-ai-overviews-cite/">which sources AI Overviews cite</a>, and see if any are places you could reasonably contribute: an association's guide, a local paper's explainer, a university clinic page.</p>
+<h2 id="a-four-week-plan-for-a-small-practice">A four-week plan for a small practice</h2>
+<p><strong>Week 1.</strong> Ask whoever answers the phone for the ten most repeated questions. Choose three. Check that your key pages are indexed.</p>
+<p><strong>Week 2.</strong> A practitioner talks through each answer for ten minutes while someone records it. Turn the transcripts into drafts using the outline above.</p>
+<p><strong>Week 3.</strong> The practitioner corrects the drafts. A second person checks them against the regulator's rules and keeps a dated note of that check.</p>
+<p><strong>Week 4.</strong> Publish, link them from the relevant service page, and record which questions currently name you in Google, ChatGPT and Perplexity.</p>
+<p>Repeat the test monthly. Three signed, accurate pages will do more for you than thirty generic ones, and somebody has to keep them current. If no one in the practice can own that, publish fewer.</p>
+<p>If you work alone and marketing is the part you never reach, start with <a href="/marketing-for-accountants-the-complete-guide/">marketing for accountants</a> or the equivalent for your field.</p>
+<p>If you want an outside review, my <a href="/aeo-audit-australia/">SEO + AEO audit</a> looks at structure, authorship and proof gaps. It is not a legal compliance review, and you still need your own sign-off on that.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Can a health practice show Google reviews on its website?</h3>
+<p>Only with care. Ahpra treats positive statements about clinical care as testimonials, which cannot be used in advertising. Complete, unedited reviews that mention only service, such as friendly reception staff, are acceptable. Picking or trimming reviews to improve the impression can itself be misleading.</p>
+<h3>Should AI-written articles be published under a practitioner's name?</h3>
+<p>Only if that practitioner has properly checked and corrected them and is prepared to stand behind every line. Google warns against deceptive authorship. The professional risk is larger: an invented case, deduction or treatment claim is yours once your name is on it.</p>
+<h3>Do I need special schema to appear in AI Overviews?</h3>
+<p>No. Google says there is no special structured data for its AI features. Accurate organisation and person markup can still help keep your details tidy. Spend the time on the answer, the author and the sources first.</p>
+<h3>Will being cited bring in clients?</h3>
+<p>It may bring few direct clicks, because people can read the answer and stop. Some will search your name or call later. Add a <a href="/enquiry-form-ai-attribution/">source question to your enquiry form</a> so you have some evidence either way.</p>
+<h3>Are the rules the same in every state?</h3>
+<p>No. The National Law covers registered health practitioners, while tax agents are regulated federally. Solicitors and architects answer to state or territory bodies. If you advertise in several states, check each regulator and keep the strictest wording as your default.</p>
+`;
+
+const faq = [
+  { q: "Can a health practice show Google reviews on its website?", a: "Only with care. Ahpra treats positive statements about clinical care as testimonials, which cannot be used in advertising. Complete, unedited reviews that mention only service, such as friendly reception staff, are acceptable. Picking or trimming reviews to improve the impression can itself be misleading." },
+  { q: "Should AI-written articles be published under a practitioner's name?", a: "Only if that practitioner has properly checked and corrected them and is prepared to stand behind every line. Google warns against deceptive authorship. The professional risk is larger: an invented case, deduction or treatment claim is yours once your name is on it." },
+  { q: "Do I need special schema to appear in AI Overviews?", a: "No. Google says there is no special structured data for its AI features. Accurate organisation and person markup can still help keep your details tidy. Spend the time on the answer, the author and the sources first." },
+  { q: "Will being cited bring in clients?", a: "It may bring few direct clicks, because people can read the answer and stop. Some will search your name or call later. Add a source question to your enquiry form so you have some evidence either way." },
+  { q: "Are the rules the same in every state?", a: "No. The National Law covers registered health practitioners, while tax agents are regulated federally. Solicitors and architects answer to state or territory bodies. If you advertise in several states, check each regulator and keep the strictest wording as your default." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"How to get your practice cited in AI Overviews without breaching advertising rules"}
+  metaTitle={"Get Your Practice Cited in AI Overviews, Within Rules"}
+  description={"How accounting, law, health and architecture practices can become a source in AI Overviews, with the Australian advertising rules that limit what you publish."}
+  answer={"Publish pages that answer the narrow questions your clients ask, written or reviewed by a named, registered practitioner, with the date, jurisdiction and primary sources shown. Keep them indexed and snippet-eligible, because Google requires that for AI Overviews. Then check every page against your regulator's advertising rules. No page format guarantees a citation, and health, tax, legal and architecture practices each face different limits."}
+  slug="get-your-practice-cited-ai-overviews"
+  alternateSlug="aparecer-fuente-ai-overviews-despacho"
+  image="/images/pexels/older-couple-talking-with-an-adviser-at-an-8439737.jpg"
+  imageAlt={"Older couple talking with an adviser at an office table"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "pick-questions-where-a-practice-is-the-natural-source", label: "Pick questions where a practice is the natural source" },
+    { href: "get-the-entry-requirement-right-first", label: "Get the entry requirement right first" },
+    { href: "build-each-page-so-a-stranger-can-check-it", label: "Build each page so a stranger can check it" },
+    { href: "the-australian-advertising-rules-that-apply-to-you", label: "The Australian advertising rules that apply to you" },
+    { href: "rewrites-that-are-safer-and-more-quotable", label: "Rewrites that are safer and more quotable" },
+    { href: "give-ai-tools-a-consistent-practice-to-identify", label: "Give AI tools a consistent practice to identify" },
+    { href: "a-four-week-plan-for-a-small-practice", label: "A four-week plan for a small practice" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/seo-for-professional-services-in-australia-whats-different-about-ranking-when-you-sell-expertise/", label: "SEO for Professional Services in Australia" },
+    { href: "/eeat-checklist-australian-service-pages/", label: "EEAT Checklist for Australian Service Pages" },
+    { href: "/how-google-ai-overviews-choose-sources/", label: "How Google AI Overviews Choose Sources" },
+    { href: "/marketing-for-accountants-the-complete-guide/", label: "Marketing for Accountants: The Complete Guide to Growing Your Firm" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

@@ -1,0 +1,255 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>"Lo pasamos por la IA y ya tenemos el blog en inglés." La frase es tentadora porque la primera mitad es verdad. El texto sale en minutos. Lo que no sale solo es quién contesta cuando un cliente de Dublín pregunta por el plazo de entrega.</p>
+<p>Esta web está en dos idiomas, así que conozco el compromiso: cada artículo se convierte en dos cosas que revisar. A veces compensa. Muchas otras, ese dinero rinde más en la página de servicio en castellano.</p>
+`;
+
+const body = String.raw`
+<h2 id="primero-para-que-lo-quieres">Primero, para qué lo quieres</h2>
+<p>"Llegar a más gente" no es un objetivo. En una empresa española suele haber uno de estos cuatro detrás, y cada uno pide algo distinto.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Situación</th>
+<th>Qué traducir</th>
+<th>Qué evitar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exportar o vender fuera</td>
+<td>Servicio o producto, condiciones, contacto y artículos de compra</td>
+<td>Noticias de la empresa</td>
+</tr>
+<tr>
+<td>Turismo y residentes extranjeros</td>
+<td>Reservas, horarios, precios, cómo llegar</td>
+<td>Artículos largos sin relación con la visita</td>
+</tr>
+<tr>
+<td>Clientes en Cataluña, Galicia, Euskadi, Baleares o Comunitat Valenciana</td>
+<td>Servicio, atención y páginas locales en la lengua cooficial</td>
+<td>Traducir solo el menú</td>
+</tr>
+<tr>
+<td>Imagen internacional</td>
+<td>Una página de empresa bien hecha</td>
+<td>El blog entero</td>
+</tr>
+</tbody>
+</table></div>
+<p>La última fila es la más frecuente y la más barata de resolver. Si solo quieres que un socio extranjero entienda a qué te dedicas, necesitas una página, no cincuenta.</p>
+<h2 id="dos-preguntas-que-cierran-el-debate">Dos preguntas que cierran el debate</h2>
+<p><strong>¿Puede esa persona comprarte sin saber castellano?</strong> Repasa todo lo que viene tras el artículo: formulario, correo de confirmación, presupuesto, contrato, teléfono, reclamaciones. Un blog en inglés que desemboca en un "le llamamos en breve" en español pierde al lector en el peor momento.</p>
+<p><strong>¿Quién lo mantiene?</strong> Hace falta un nombre y unas horas al mes. El INE calcula que solo <a href="https://www.ine.es/prensa/ecepov_2021.pdf">el 14,7 % de la población habla bien inglés</a>, así que no des por hecho que en tu equipo sobra gente para esto.</p>
+<p>Con un solo "no", para aquí. Ya habrá ocasión.</p>
+<h2 id="lo-que-dice-la-estadistica-mas-repetida">Lo que dice la estadística más repetida</h2>
+<p>Verás citado por todas partes que el 76 % de los consumidores prefiere comprar con información en su idioma y que el 40 % nunca compraría en una web en otra lengua. Sale de una encuesta de <a href="https://csa-research.com/Blogs-Events/CSA-in-the-Media/Press-Releases/Consumers-Prefer-their-Own-Language">CSA Research a 8.709 personas de 29 países</a>, España incluida.</p>
+<p>Es un estudio serio con tres límites. Se publicó en 2020, pregunta a consumidores y no a empresas, y procede de una consultora especializada en el sector lingüístico. Además mide lo que la gente dice. En la misma encuesta, el 66 % elegiría un producto más barato aunque no tuviera información en su idioma.</p>
+<p>Sirve para defender que el idioma importa. No demuestra que traducir un blog aumente las ventas, y quien te lo presente así está estirando el dato.</p>
+<h2 id="traducir-con-ia-que-permite-google">Traducir con IA: qué permite Google</h2>
+<p>La postura oficial es más tranquila de lo que se cuenta. En junio de 2025, un portavoz de Google explicó a Search Engine Land que sus políticas <a href="https://searchengineland.com/google-comments-on-reddits-use-of-ai-to-translate-its-pages-456908">no definen como spam, sin más, el contenido traducido con IA</a>. Ese mismo mes la empresa <a href="https://www.seroundtable.com/google-softens-automated-translation-stance-39579.html">retiró un consejo antiguo</a> que recomendaba bloquear las páginas traducidas de forma automática.</p>
+<p>El límite está en la <a href="https://developers.google.com/search/docs/essentials/spam-policies">política sobre abuso de contenido a gran escala</a>: muchas páginas creadas sobre todo para manipular posiciones y que aportan poco a quien las lee, da igual con qué método. En su guía de contenido útil, Google también señala como mala señal <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content?hl=es">generar mucho texto con IA sin supervisión humana</a>.</p>
+<p>Traducir tu artículo, revisarlo y adaptarlo no encaja ahí. Volcar trescientas páginas en cinco idiomas sin que nadie las lea se parece bastante más.</p>
+<p>Tampoco hay problema de duplicados. Google solo trata como duplicadas las versiones cuyo <a href="https://developers.google.com/search/docs/specialty/international/localized-versions">contenido principal se queda sin traducir</a>.</p>
+<div class="img-full-ctm"><img src="/images/pexels/coffee-on-top-of-highlighted-spanish-language-notes-5408919.jpg" alt="Café sobre apuntes de español subrayados" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="hoja-de-puntuacion">Hoja de puntuación</h2>
+<p>Si has superado las dos preguntas, valora cada línea de 0 a 3 y apunta la prueba. Sin prueba, un cero.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Factor</th>
+<th>Un 0 significa</th>
+<th>Un 3 significa</th>
+<th>Dónde mirarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Demanda actual</td>
+<td>Nadie te ha escrito en ese idioma</td>
+<td>Consultas o ventas todos los meses</td>
+<td>Correo, CRM, facturas</td>
+</tr>
+<tr>
+<td>Búsquedas reales</td>
+<td>No encuentras términos propios</td>
+<td>Diez o más, validados por un nativo</td>
+<td>Resultados en el país de destino</td>
+</tr>
+<tr>
+<td>Competencia</td>
+<td>Webs locales muy buenas</td>
+<td>Páginas flojas o mal traducidas</td>
+<td>Los diez primeros de cinco búsquedas</td>
+</tr>
+<tr>
+<td>Contenido exportable</td>
+<td>Todo depende de normativa española</td>
+<td>Vale casi igual en cualquier sitio</td>
+<td>Tu lista de artículos</td>
+</tr>
+<tr>
+<td>Beneficio por cliente</td>
+<td>Bajo y puntual</td>
+<td>Alto o recurrente</td>
+<td>Tu contabilidad</td>
+</tr>
+<tr>
+<td>Mantenimiento</td>
+<td>"Ya veremos"</td>
+<td>Persona y horas asignadas</td>
+<td>Su agenda</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>De 13 a 18 puntos:</strong> adelante, con el piloto que viene después.</li>
+<li><strong>De 8 a 12:</strong> traduce una página de servicio y pruébala con anuncios o contactos directos.</li>
+<li><strong>Menos de 8:</strong> ahora no.</li>
+</ul>
+<p>Los cortes son criterio mío. La fila que más sorpresas da es la del contenido exportable. Un artículo sobre la cuota de autónomos no le sirve de nada a un lector alemán, salvo que se esté mudando a Málaga, y entonces es otro artículo.</p>
+<h2 id="cuanto-cuesta-de-verdad">Cuánto cuesta de verdad</h2>
+<p>El presupuesto de traducción es solo el primer sumando. Los otros son la revisión, la adaptación local y el mantenimiento.</p>
+<p>Hay pocas tarifas públicas y claras. Dos referencias universitarias ayudan a situarse. El instituto de traductores de la <a href="https://www.ucm.es/iulmyt/tarifas-traduccion">Universidad Complutense publica 0,10 € por palabra para inglés, francés, alemán e italiano, y 0,04 € por la revisión</a>, con un mínimo de 25 € y el IVA aparte. La <a href="https://www.upo.es/idiomas/traducciones/">Universidad Pablo de Olavide indica entre 0,08 € y 0,10 € por palabra del español al inglés</a>, también sin IVA. Ninguna de las dos páginas lleva fecha, y un texto comercial puede costar más, así que pide presupuesto.</p>
+<p>Con las tarifas de la Complutense, este sería el cálculo ilustrativo para diez artículos de 1.500 palabras:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Operación</th>
+<th>Importe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Traducción</td>
+<td>15.000 palabras a 0,10 €</td>
+<td>1.500 €</td>
+</tr>
+<tr>
+<td>Revisión</td>
+<td>15.000 palabras a 0,04 €</td>
+<td>600 €</td>
+</tr>
+<tr>
+<td>Adaptación local</td>
+<td>15 horas propias, valoradas a 35 €</td>
+<td>525 €</td>
+</tr>
+<tr>
+<td><strong>Primer año, sin IVA</strong></td>
+<td></td>
+<td><strong>2.625 €</strong></td>
+</tr>
+<tr>
+<td>Mantenimiento anual</td>
+<td>Supongamos un 15 %</td>
+<td>Unos 394 €</td>
+</tr>
+</tbody>
+</table></div>
+<p>Divide el total entre lo que ganas con cada cliente. Si son 500 € de beneficio, necesitas seis clientes de ese idioma solo para empatar el primer año. Si el número te parece optimista, reduce páginas antes de reducir calidad.</p>
+<p>Partir de un borrador de IA abarata la primera línea y nada más. En textos médicos, jurídicos, financieros o de seguridad, la revisión profesional no es opcional.</p>
+<h2 id="el-caso-de-las-lenguas-cooficiales">El caso de las lenguas cooficiales</h2>
+<p>No es lo mismo que abrir un país. El cliente entiende el castellano, así que la traducción no elimina una barrera: comunica cercanía y te permite aparecer en búsquedas con menos páginas compitiendo.</p>
+<p>Las cifras del INE dan una idea del tamaño: <a href="https://www.ine.es/prensa/ecepov_2021.pdf">un 14,2 % de la población habla bien catalán, un 5,6 % valenciano, un 5,2 % gallego y un 2,3 % euskera</a>. Repartido por territorios, el peso local es mucho mayor.</p>
+<p>La ley de atención a la clientela de 2025 obliga a <a href="https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/derechos-sociales-consumo-agenda-2030/paginas/2025/ley-servicios-atencion-al-cliente.aspx">las grandes empresas a atender consultas y reclamaciones también en la lengua cooficial</a> de la comunidad donde operan. A una pyme no le afecta esa parte, aunque pueden aplicarse normas autonómicas. Consúltalo con tu asesor.</p>
+<p>Mi consejo aquí es hacer poco y hacerlo entero: servicio, contacto y respuesta al teléfono en esa lengua. Una portada en gallego con el resto en castellano queda peor que no haber empezado.</p>
+<h2 id="piloto-de-seis-meses-para-copiar">Piloto de seis meses para copiar</h2>
+<div class="code-pen"><pre><code>PILOTO: [idioma] para [país o comunidad]
+Responsable (con nombre):        Horas al mes:
+Presupuesto:                     Fecha de revisión:
+
+Páginas
+1. Servicio principal, adaptado
+2. Contacto, con idioma y plazo de respuesta
+3. Artículo de precio, con cifras de ese mercado
+4. Artículo de comparación o elección
+5. Artículo con la duda previa a contratar
+6. Quiénes somos, con pruebas que allí se entiendan
+
+Antes de publicar
+[ ] Una persona nativa ha leído todo en voz alta
+[ ] Cada idioma tiene su propia URL
+[ ] hreflang en las dos versiones, con enlace de vuelta
+[ ] Selector de idioma visible, sin redirección automática
+[ ] Formulario, correos, cookies y privacidad traducidos
+[ ] Los enlaces internos no saltan de idioma sin avisar
+
+Seguimos si el día de la revisión
+[ ] Hemos recibido al menos __ consultas atendibles
+[ ] Aparecen búsquedas relevantes en Search Console
+[ ] El responsable conserva sus horas
+</code></pre></div>
+<p>Rellena el hueco de las consultas antes de publicar. Después siempre parece que "tampoco está tan mal".</p>
+<p>En lo técnico, Google recomienda <a href="https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites?hl=es">una URL por idioma y desaconseja redirigir según la lengua que supones</a>. Cuidado con los plugins que cambian el texto sin crear página nueva, porque el buscador puede no llegar a ver la segunda versión.</p>
+<p>Empieza por la <a href="/seo-para-paginas-de-servicio-estructura-que-genera-consultas/">página de servicio</a>. Si no convence en el nuevo idioma, los artículos que envían gente hacia ella tampoco lo arreglarán. Y si el destino que tienes en mente es Australia, lee antes <a href="/seo-australia-vs-espana/">qué cambia entre el SEO de Australia y el de España</a>.</p>
+<h2 id="cuando-diria-que-no">Cuándo diría que no</h2>
+<ul>
+<li>Tus páginas en castellano aún no traen consultas. Traducirías el problema.</li>
+<li>La única señal son cuatro visitas extranjeras en la analítica.</li>
+<li>Necesitas ventas este trimestre. Una <a href="/seo-o-google-ads-producto-nuevo/">prueba con Google Ads</a> sobre una sola página traducida te dará respuesta antes que el <a href="/cuanto-tarda-el-seo-en-dar-resultados-en-espana/">SEO, que va más despacio</a>.</li>
+<li>Lo pide alguien porque la competencia tiene banderitas en la cabecera.</li>
+</ul>
+<p>Si dudas de la calidad de lo que ya tienes, revísalo antes de duplicarlo. Mi auditoría SEO + AEO cuesta 780 € y detecta páginas flojas y falta de pruebas. Está en <a href="/precios-y-paquetes/">precios y paquetes</a>.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Puedo traducir el blog con ChatGPT o DeepL?</h3>
+<p>Como borrador, sí. Después debe leerlo una persona que domine el idioma y conozca tu sector. Los fallos habituales son términos técnicos equivocados, ejemplos que fuera no se entienden y una mezcla de variantes. Google valora si la página es útil, no la herramienta que usaste.</p>
+<h3>¿Traducir perjudica el posicionamiento de mi web en español?</h3>
+<p>No debería, si cada versión tiene su URL y está bien hecha. Una traducción completa no cuenta como duplicado. El riesgo aparece al publicar cientos de páginas mediocres de golpe, que pueden entrar en la política de contenido a gran escala y además te roban tiempo.</p>
+<h3>¿Vale con el traductor automático del navegador?</h3>
+<p>Para que un visitante ocasional se entere, a menudo sí. No te ayudará a que te encuentren personas nuevas, porque no existe una página en ese idioma que Google pueda mostrar. Es una solución de cortesía, no una estrategia internacional.</p>
+<h3>¿Qué artículos traduzco primero?</h3>
+<p>Los que están más cerca de la compra: precios, comparaciones y criterios para elegir. Descarta los que dependen de leyes o trámites españoles. Tu artículo más visitado no es automáticamente el mejor candidato, sobre todo si atrae a curiosos y no a clientes.</p>
+<h3>¿Inglés británico o americano?</h3>
+<p>El del país donde quieras vender. Si no hay uno claro, elige una variante y mantenla en toda la web. Lo que da mala impresión es la mezcla: precios en libras, ortografía americana y fechas en formato español dentro del mismo texto.</p>
+`;
+
+const faq = [
+  { q: "¿Puedo traducir el blog con ChatGPT o DeepL?", a: "Como borrador, sí. Después debe leerlo una persona que domine el idioma y conozca tu sector. Los fallos habituales son términos técnicos equivocados, ejemplos que fuera no se entienden y una mezcla de variantes. Google valora si la página es útil, no la herramienta que usaste." },
+  { q: "¿Traducir perjudica el posicionamiento de mi web en español?", a: "No debería, si cada versión tiene su URL y está bien hecha. Una traducción completa no cuenta como duplicado. El riesgo aparece al publicar cientos de páginas mediocres de golpe, que pueden entrar en la política de contenido a gran escala y además te roban tiempo." },
+  { q: "¿Vale con el traductor automático del navegador?", a: "Para que un visitante ocasional se entere, a menudo sí. No te ayudará a que te encuentren personas nuevas, porque no existe una página en ese idioma que Google pueda mostrar. Es una solución de cortesía, no una estrategia internacional." },
+  { q: "¿Qué artículos traduzco primero?", a: "Los que están más cerca de la compra: precios, comparaciones y criterios para elegir. Descarta los que dependen de leyes o trámites españoles. Tu artículo más visitado no es automáticamente el mejor candidato, sobre todo si atrae a curiosos y no a clientes." },
+  { q: "¿Inglés británico o americano?", a: "El del país donde quieras vender. Si no hay uno claro, elige una variante y mantenla en toda la web. Lo que da mala impresión es la mezcla: precios en libras, ortografía americana y fechas en formato español dentro del mismo texto." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"¿Merece la pena traducir tu blog a otro idioma?"}
+  metaTitle={"¿Merece la pena traducir tu blog? Guía"}
+  description={"Cómo decidir si traducir tu blog al inglés, al catalán u otro idioma: hoja de puntuación, cálculo de costes en euros y qué dice Google sobre la IA."}
+  answer={"Merece la pena si puedes vender y atender en ese idioma y hay una persona concreta que mantendrá las páginas. Si falta una de las dos cosas, no lo hagas todavía. Empieza por la página de servicio y tres artículos adaptados, no por el archivo entero. Google no considera spam la traducción con IA por sí misma, pero sí puede sancionar traducciones masivas sin valor."}
+  slug="traducir-blog-merece-la-pena"
+  alternateSlug="should-you-translate-your-blog"
+  image="/images/pexels/stack-of-vintage-english-and-spanish-dictionaries-13745480.jpg"
+  imageAlt={"Pila de diccionarios antiguos de inglés y español"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "primero-para-que-lo-quieres", label: "Primero, para qué lo quieres" },
+    { href: "dos-preguntas-que-cierran-el-debate", label: "Dos preguntas que cierran el debate" },
+    { href: "lo-que-dice-la-estadistica-mas-repetida", label: "Lo que dice la estadística más repetida" },
+    { href: "traducir-con-ia-que-permite-google", label: "Traducir con IA: qué permite Google" },
+    { href: "hoja-de-puntuacion", label: "Hoja de puntuación" },
+    { href: "cuanto-cuesta-de-verdad", label: "Cuánto cuesta de verdad" },
+    { href: "el-caso-de-las-lenguas-cooficiales", label: "El caso de las lenguas cooficiales" },
+    { href: "piloto-de-seis-meses-para-copiar", label: "Piloto de seis meses para copiar" },
+    { href: "cuando-diria-que-no", label: "Cuándo diría que no" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/seo-australia-vs-espana/", label: "Cómo hacer SEO en Australia si vendes desde España" },
+    { href: "/cuanto-tarda-el-seo-en-dar-resultados-en-espana/", label: "¿Cuánto Tarda el SEO en Dar Resultados en España? Una Respuesta Honesta" },
+    { href: "/seo-o-google-ads-producto-nuevo/", label: "¿SEO o Google Ads para lanzar un producto nuevo?" },
+    { href: "/seo-en-espana-para-empresas-pequenas/", label: "SEO en España para Empresas Pequeñas" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

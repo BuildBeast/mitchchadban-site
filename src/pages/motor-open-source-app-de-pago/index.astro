@@ -1,0 +1,218 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Con Digr, mi reproductor de música local, tomé esta decisión: el motor de metadatos será de código abierto y la aplicación, propietaria, con una versión de pago prevista.</p>
+<p>Mucha gente lo plantea como una cuestión de principios. A mí me parece más útil verlo como un problema de fontanería: qué pieza va a cada lado, por dónde se conectan y quién tiene derecho a qué cuando llega código de otra persona.</p>
+<p>Una advertencia antes de seguir. Esto explica textos públicos y criterios prácticos, pero no soy abogado. Si hay dinero serio en juego, consulta con tu asesor.</p>
+`;
+
+const body = String.raw`
+<h2 id="tres-licencias-tres-resultados">Tres licencias, tres resultados</h2>
+<p>Imagina que publicas un motor que lee y corrige etiquetas de archivos de audio. Otra empresa lo coge, lo mejora y lo mete en su programa cerrado. Es un ejemplo ilustrativo, y lo que pasa después depende de una sola línea en tu repositorio.</p>
+<ul>
+<li><strong>Con MIT o Apache 2.0</strong>, la empresa conserva tus avisos y no te debe nada más. Sus mejoras pueden quedarse en casa.</li>
+<li><strong>Con MPL 2.0</strong>, tiene que publicar los cambios que haga en los archivos de tu motor. Su aplicación sigue siendo suya.</li>
+<li><strong>Con GPL 3.0</strong>, si combina tu motor y su programa en una sola obra, debe ofrecer el conjunto bajo GPL. Lo normal es que busque otro motor.</li>
+</ul>
+<p>¿Cuál de las tres te parece justa? Esa respuesta vale más que cualquier comparativa.</p>
+<h2 id="que-puede-llamarse-open-source">Qué puede llamarse "open source"</h2>
+<p>El término tiene una definición aceptada. La <a href="https://opensource.org/osd">Open Source Definition</a> exige que se pueda redistribuir y modificar el código, y prohíbe excluir a personas, grupos o sectores de actividad.</p>
+<p>Por eso "gratis para uso no comercial" no es open source. Es código disponible. Puede ser una buena opción, siempre que lo llames por su nombre. En las comunidades técnicas, usar mal la etiqueta se nota en la primera hora.</p>
+<h2 id="que-poner-en-el-motor-y-que-dejar-en-la-app">Qué poner en el motor y qué dejar en la app</h2>
+<p>Yo pasaría cada componente por estas preguntas:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Si la respuesta es sí</th>
+<th>Si es no</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Le serviría a alguien que no usa tu app?</td>
+<td>Candidato a abrirse</td>
+<td>Se queda en la app</td>
+</tr>
+<tr>
+<td>¿Toca archivos, cifrado o red del usuario?</td>
+<td>Abrirlo da confianza</td>
+<td>Da igual</td>
+</tr>
+<tr>
+<td>¿Hay casos raros que otros conocen mejor que tú?</td>
+<td>Las contribuciones ayudan</td>
+<td>Abrirlo aporta poco</td>
+</tr>
+<tr>
+<td>¿Es el motivo por el que alguien paga?</td>
+<td>Ciérralo</td>
+<td>Puedes abrirlo</td>
+</tr>
+<tr>
+<td>¿Contiene claves, licencias o lógica de cobro?</td>
+<td>Ciérralo siempre</td>
+<td>Sigue evaluando</td>
+</tr>
+</tbody>
+</table></div>
+<p>En un programa de música, leer y escribir etiquetas cumple las tres primeras. La interfaz, los flujos para arreglar cientos de discos de una vez y el diseño no cumplen ninguna, y son lo que alguien pagaría para no hacerlo a mano.</p>
+<p>Si dudas con un componente, déjalo cerrado. Abrir más adelante es sencillo. Lo que ya has publicado con una licencia abierta seguirá disponible con esas condiciones.</p>
+<h2 id="que-te-obliga-a-hacer-cada-licencia">Qué te obliga a hacer cada licencia</h2>
+<p>Tú, como titular, no quedas atado por la licencia que pones a tu propio código. Puedes publicar el motor bajo GPL y usarlo en una app cerrada mientras todo el código sea tuyo. La tabla describe lo que ocurre con los demás, y contigo cuando usas código ajeno.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Licencia</th>
+<th>¿Se puede usar en una app cerrada?</th>
+<th>Obligación principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://opensource.org/license/mit">MIT</a></td>
+<td>Sí</td>
+<td>Mantener el aviso de copyright y la licencia</td>
+</tr>
+<tr>
+<td><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></td>
+<td>Sí</td>
+<td>Avisos, indicar archivos modificados; incluye concesión de patentes</td>
+</tr>
+<tr>
+<td><a href="https://www.mozilla.org/en-US/MPL/2.0/FAQ/">MPL 2.0</a></td>
+<td>Sí, incluso con enlace estático</td>
+<td>Publicar los cambios en los archivos MPL</td>
+</tr>
+<tr>
+<td><a href="https://opensource.org/license/lgpl-3-0">LGPL 3.0</a></td>
+<td>Sí, con condiciones</td>
+<td>Permitir que el usuario sustituya la biblioteca por una versión modificada</td>
+</tr>
+<tr>
+<td><a href="https://opensource.org/license/gpl-3-0">GPL 3.0</a></td>
+<td>No, si forma una sola obra</td>
+<td>Publicar la obra completa bajo GPL</td>
+</tr>
+<tr>
+<td><a href="https://interoperable-europe.ec.europa.eu/collection/eupl/how-use-eupl">EUPL</a></td>
+<td>Depende de si hay obra derivada</td>
+<td>Mantener la licencia en las obras derivadas que distribuyas</td>
+</tr>
+</tbody>
+</table></div>
+<p>La EUPL es la licencia de la Comisión Europea. Tiene versiones en 23 idiomas con el mismo valor legal, algo práctico si trabajas con administraciones. Para un motor que quieres ver adoptado en todo el mundo, muchos desarrolladores la conocerán menos.</p>
+<p>Mi primera opción para un motor así sería <strong>MPL 2.0</strong>. Pide a los demás que compartan las mejoras de la pieza común y no se mete en el resto de su programa.</p>
+<div class="img-full-ctm"><img src="/images/pexels/fibre-optic-cables-plugged-into-rows-of-ports-2420212.jpg" alt="Cables de fibra óptica conectados en filas de puertos" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="enlazar-con-gpl-la-zona-donde-no-todos-opinan-igual">Enlazar con GPL: la zona donde no todos opinan igual</h2>
+<p>La Free Software Foundation sostiene en sus <a href="https://www.gnu.org/licenses/gpl-faq.es.html">preguntas frecuentes</a> que enlazar con una biblioteca GPL, de forma estática o dinámica, crea una obra conjunta cubierta por la GPL. En cambio, distribuir programas independientes juntos es un simple agregado y no contagia nada.</p>
+<p>La guía europea de la EUPL ofrece otra lectura: según ella, el derecho europeo permite enlazar obras independientes para que sean interoperables, sea cual sea su licencia.</p>
+<p>Son dos interpretaciones de peso y ninguna es una sentencia. Una empresa pequeña no debería construir su negocio encima de esa discusión. Si la app va a ser cerrada, no metas GPL de terceros y duerme tranquilo.</p>
+<p>Con la LGPL sí se puede, pero hay que hacerlo bien. FFmpeg publica una <a href="https://ffmpeg.org/legal.html">lista de comprobación</a> muy concreta: compilar sin las opciones GPL, enlazar de forma dinámica, ofrecer el código fuente correspondiente, reconocerlo en la app y no prohibir la ingeniería inversa en las condiciones de uso.</p>
+<p>Y si vas a publicar en la App Store, ten en cuenta que en 2010 la FSF ya argumentó que <a href="https://www.fsf.org/blogs/licensing/more-about-the-app-store-gpl-enforcement">las condiciones de Apple chocaban con la GPLv2</a>. Es una fuente antigua y los términos han cambiado, pero el riesgo sigue sin compensar. Lo comento con más detalle en <a href="/mac-app-store-vs-descarga-directa/">Mac App Store o descarga directa</a>.</p>
+<h2 id="empresas-que-ya-lo-hacen">Empresas que ya lo hacen</h2>
+<p><strong>Visual Studio Code.</strong> El repositorio Code - OSS tiene licencia MIT. El producto que descargas es una versión personalizada por Microsoft, <a href="https://code.visualstudio.com/docs/supporting/FAQ">con licencia propia</a> y elementos propietarios. Es el modelo más parecido a "motor abierto, app cerrada".</p>
+<p><strong>Bitwarden.</strong> Los clientes son GPL y el servidor, AGPL. Algunos módulos para organizaciones grandes están en una carpeta aparte y <a href="https://github.com/bitwarden/server/blob/main/LICENSE_FAQ.md">exigen suscripción para usarlos en producción</a>. La propia empresa aclara que esa segunda licencia no es open source.</p>
+<p><strong>Plausible.</strong> Pasó <a href="https://www.plausible.io/blog/open-source-licenses">de MIT a AGPL</a> porque otras empresas podían cerrar su código y venderlo como competencia. La AGPL cubre también el uso a través de la red, así que tiene sentido en un servicio web y mucho menos en una biblioteca de escritorio.</p>
+<h2 id="las-contribuciones-pueden-cerrarte-la-puerta">Las contribuciones pueden cerrarte la puerta</h2>
+<p>Este es el error más caro, porque no se ve hasta que intentas vender.</p>
+<p>Quien te envía un cambio suele conservar los derechos sobre él. Si tu motor es GPL y aceptas ese cambio, ya no eres el único titular. Para meter esa versión en tu app cerrada necesitarías su permiso.</p>
+<p>Con MIT, Apache o MPL el problema casi desaparece, porque la licencia ya permite usar el motor en software cerrado, a ti y a cualquiera.</p>
+<p>Antes del primer <em>pull request</em>, elige una de estas vías:</p>
+<ol>
+<li><strong>Certificado de origen (DCO).</strong> El colaborador <a href="https://developercertificate.org/">declara que tiene derecho a aportar el código</a> con esa licencia. Es una línea en cada commit.</li>
+<li><strong>Acuerdo de contribución (CLA).</strong> Te concede derechos más amplios, por ejemplo para cambiar de licencia. Algunas personas no querrán firmarlo.</li>
+<li><strong>Sin contribuciones de código.</strong> SQLite lo hace: es <a href="https://www.sqlite.org/copyright.html">abierto, pero no acepta parches de cualquiera</a>. Dilo con claridad en el repositorio y nadie perderá el tiempo.</li>
+</ol>
+<p>Revisa también lo que ya existe. Si escribiste parte del motor en horas de trabajo o pagaste a un freelance, comprueba quién tiene los derechos antes de publicar una sola línea.</p>
+<h2 id="un-plan-de-separacion-en-cuatro-semanas">Un plan de separación en cuatro semanas</h2>
+<p>Es una propuesta orientativa para un proyecto pequeño. Ajusta los plazos a tu código.</p>
+<div class="code-pen"><pre><code>SEMANA 1 - Frontera
+[ ] Lista de componentes y decisión de cada uno
+[ ] Interfaz pública del motor escrita en una página
+[ ] La app usa el motor solo a través de esa interfaz
+
+SEMANA 2 - Limpieza
+[ ] Repositorio nuevo, sin historial privado ni claves
+[ ] Inventario de dependencias y sus licencias
+[ ] Pruebas que se ejecutan sin la app
+
+SEMANA 3 - Papeles
+[ ] LICENSE, avisos y archivo de terceros
+[ ] DCO o CLA decidido
+[ ] Nota de marca: qué nombre y logo NO se pueden usar
+
+SEMANA 4 - Publicación
+[ ] README con un ejemplo que funciona en cinco minutos
+[ ] La web distingue qué es abierto y qué es de pago
+[ ] La app muestra los avisos de licencias
+</code></pre></div>
+<p>Mi regla para la segunda semana: publica un repositorio nuevo en lugar de abrir el antiguo. Los historiales guardan contraseñas, nombres de clientes y comentarios que no recuerdas haber escrito.</p>
+<h2 id="protege-la-marca-por-otro-lado">Protege la marca por otro lado</h2>
+<p>La licencia cubre el código, no el nombre. Apache 2.0 lo dice de forma expresa. En las demás, déjalo escrito tú.</p>
+<p>Pon nombres distintos al motor y a la app. Así cualquiera puede decir que usa tu motor sin dar a entender que su producto es tuyo.</p>
+<p>En España, registrar una marca en la OEPM te permite <a href="https://www.oepm.es/es/marcas-y-nombres-comerciales/">usarla en exclusiva durante diez años, renovables</a>, e impedir que otros la utilicen sin permiso. Hazlo antes de gastar en identidad visual, y ten claro qué quieres registrar cuando escribas el <a href="/brief-diseno-logotipo/">brief del logotipo</a>.</p>
+<h2 id="como-contarlo-sin-confundir-a-nadie">Cómo contarlo sin confundir a nadie</h2>
+<p>Si al lado del botón de descarga pone "open source", quien lo lee entiende que la app es open source. Sé literal: "La aplicación es propietaria. Su motor de metadatos es de código abierto y está aquí".</p>
+<p>Esa frase también ayuda a los buscadores y a los asistentes de IA a describirte bien, porque no tienen que adivinar. Es la misma lógica del <a href="/seo-de-entidades-y-por-que-importa-en-la-busqueda-con-ia/">SEO de entidades</a>.</p>
+<p>Y no esperes que el repositorio venda por ti. Atrae a gente técnica, informes de errores y algún enlace. Quien paga por la app suele querer que el problema desaparezca, no leer cómo está resuelto. Para eso necesitas un <a href="/precios-app-independiente/">precio razonado</a> y un mensaje claro. Si te atascas en lo segundo, puedes ver mis <a href="/precios-y-paquetes/">servicios y tarifas</a>.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Puedo cobrar por una app que usa código open source?</h3>
+<p>Sí. Ninguna licencia open source puede prohibir el uso comercial. Lo que cambia es lo que debes entregar: avisos, el código de algunas piezas o el de toda la obra si hay GPL combinada. Haz un inventario de dependencias antes de lanzar, porque una sola puede condicionar el conjunto.</p>
+<h3>¿Qué licencia elijo si quiero que me devuelvan las mejoras?</h3>
+<p>MPL 2.0 si aceptas que tu motor acabe en programas cerrados. LGPL si además quieres que el usuario pueda cambiar la biblioteca. GPL si solo quieres verlo en software que también sea libre. Ninguna obliga a enviarte los cambios a ti. Obligan a ofrecer el código a quien reciba el programa.</p>
+<h3>¿Puedo pasar de código abierto a cerrado?</h3>
+<p>Puedes dejar de publicar versiones nuevas con esa licencia si todos los derechos son tuyos. Las versiones ya publicadas seguirán disponibles y cualquiera puede continuar a partir de ellas. Con contribuciones ajenas necesitarás su permiso o un acuerdo previo que lo contemple.</p>
+<h3>¿Abrir el motor me hace menos seguro?</h3>
+<p>Cualquiera podrá estudiar el código, incluidas las personas malintencionadas. También podrán hacerlo quienes te avisen de un fallo. La seguridad no debería depender de que nadie mire. Publica un correo para informar de vulnerabilidades y deja fuera del repositorio las claves y el sistema de licencias.</p>
+<h3>¿Tiene sentido si trabajo solo?</h3>
+<p>Sí, si el motor es pequeño y está bien delimitado. Mantener un proyecto público lleva tiempo: preguntas, versiones, documentación. Indica en el README qué respuesta puede esperar la gente. Es preferible un "reviso esto una vez al mes" cumplido que una promesa de comunidad que abandonas en marzo.</p>
+`;
+
+const faq = [
+  { q: "¿Puedo cobrar por una app que usa código open source?", a: "Sí. Ninguna licencia open source puede prohibir el uso comercial. Lo que cambia es lo que debes entregar: avisos, el código de algunas piezas o el de toda la obra si hay GPL combinada. Haz un inventario de dependencias antes de lanzar, porque una sola puede condicionar el conjunto." },
+  { q: "¿Qué licencia elijo si quiero que me devuelvan las mejoras?", a: "MPL 2.0 si aceptas que tu motor acabe en programas cerrados. LGPL si además quieres que el usuario pueda cambiar la biblioteca. GPL si solo quieres verlo en software que también sea libre. Ninguna obliga a enviarte los cambios a ti. Obligan a ofrecer el código a quien reciba el programa." },
+  { q: "¿Puedo pasar de código abierto a cerrado?", a: "Puedes dejar de publicar versiones nuevas con esa licencia si todos los derechos son tuyos. Las versiones ya publicadas seguirán disponibles y cualquiera puede continuar a partir de ellas. Con contribuciones ajenas necesitarás su permiso o un acuerdo previo que lo contemple." },
+  { q: "¿Abrir el motor me hace menos seguro?", a: "Cualquiera podrá estudiar el código, incluidas las personas malintencionadas. También podrán hacerlo quienes te avisen de un fallo. La seguridad no debería depender de que nadie mire. Publica un correo para informar de vulnerabilidades y deja fuera del repositorio las claves y el sistema de licencias." },
+  { q: "¿Tiene sentido si trabajo solo?", a: "Sí, si el motor es pequeño y está bien delimitado. Mantener un proyecto público lleva tiempo: preguntas, versiones, documentación. Indica en el README qué respuesta puede esperar la gente. Es preferible un \"reviso esto una vez al mes\" cumplido que una promesa de comunidad que abandonas en marzo." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"Motor open source y app de pago: cómo separar las dos cosas"}
+  metaTitle={"Motor open source y app de pago: dónde poner el límite"}
+  description={"Qué parte de tu software abrir y cuál vender, qué permite cada licencia (MIT, MPL, LGPL, GPL, EUPL) y cómo evitar problemas con contribuciones y marca."}
+  answer={"Abre el componente que sirve por sí solo y en el que la gente necesita confiar, y vende la aplicación que lo hace cómodo. Mantén ambos en repositorios separados, con la app dependiendo del motor y nunca al revés. Para el motor, MPL 2.0 o Apache 2.0 suelen encajar. En la app cerrada, evita componentes GPL de terceros."}
+  slug="motor-open-source-app-de-pago"
+  alternateSlug="open-source-engine-paid-app"
+  image="/images/pexels/desk-with-a-laptop-showing-code-headphones-and-34803981.jpg"
+  imageAlt={"Mesa con un portátil con código, auriculares y un móvil"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "tres-licencias-tres-resultados", label: "Tres licencias, tres resultados" },
+    { href: "que-puede-llamarse-open-source", label: "Qué puede llamarse \"open source\"" },
+    { href: "que-poner-en-el-motor-y-que-dejar-en-la-app", label: "Qué poner en el motor y qué dejar en la app" },
+    { href: "que-te-obliga-a-hacer-cada-licencia", label: "Qué te obliga a hacer cada licencia" },
+    { href: "enlazar-con-gpl-la-zona-donde-no-todos-opinan-igual", label: "Enlazar con GPL: la zona donde no todos opinan igual" },
+    { href: "empresas-que-ya-lo-hacen", label: "Empresas que ya lo hacen" },
+    { href: "las-contribuciones-pueden-cerrarte-la-puerta", label: "Las contribuciones pueden cerrarte la puerta" },
+    { href: "un-plan-de-separacion-en-cuatro-semanas", label: "Un plan de separación en cuatro semanas" },
+    { href: "protege-la-marca-por-otro-lado", label: "Protege la marca por otro lado" },
+    { href: "como-contarlo-sin-confundir-a-nadie", label: "Cómo contarlo sin confundir a nadie" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/precios-app-independiente/", label: "Cómo poner precio a una app de escritorio independiente" },
+    { href: "/mac-app-store-vs-descarga-directa/", label: "Vender una app para Mac fuera de la App Store" },
+    { href: "/crear-app-chatgpt-con-mcp/", label: "Crear una app para ChatGPT con MCP: lo que aprendí con Sortie Connect" },
+    { href: "/marketing-app-sin-datos/", label: "Analítica de apps sin rastrear usuarios" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

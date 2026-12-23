@@ -1,0 +1,265 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Most advice on this status goes straight to "add more content and request indexing". That skips the only question that matters: should this particular page be in Google at all?</p>
+<p>Some of the URLs in that list deserve work. Others are feeds, filtered views and old tag pages you would be embarrassed to rank with. This guide helps you separate the two, then deal with each properly.</p>
+`;
+
+const body = String.raw`
+<h2 id="what-the-status-actually-tells-you">What the status actually tells you</h2>
+<p>You know two things: Googlebot reached the URL, and the URL is not in the index now. You do not get a reason.</p>
+<p>Google's own help page for the <a href="https://support.google.com/webmasters/answer/7440203">Page indexing report</a> treats the status as common and not automatically a fault. The same page says not to expect every URL on a site to be indexed. The aim is to have the canonical version of each important page in there.</p>
+<p>It is easy to confuse with its neighbours, and the fix is different for each:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Status in Search Console</th>
+<th>What happened</th>
+<th>Where to look first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crawled - currently not indexed</td>
+<td>Fetched, then left out</td>
+<td>The page's value and overlap with other pages</td>
+</tr>
+<tr>
+<td>Discovered - currently not indexed</td>
+<td>Known, not fetched yet</td>
+<td>Server speed, internal links, site quality</td>
+</tr>
+<tr>
+<td>Duplicate without user-selected canonical</td>
+<td>Google picked another URL as the main one</td>
+<td>Your canonicals and duplicate URLs</td>
+</tr>
+<tr>
+<td>Soft 404</td>
+<td>Looks like an error page but returns a success code</td>
+<td>Empty, broken or near-empty templates</td>
+</tr>
+<tr>
+<td>Excluded by noindex</td>
+<td>You (or a plugin) asked for this</td>
+<td>Whether that was intentional</td>
+</tr>
+</tbody>
+</table></div>
+<p>If most of your missing pages sit in one of the other rows, start there. The <a href="/technical-seo-checklist-plain-english/">plain-English technical SEO checklist</a> covers those basics.</p>
+<h2 id="how-worried-should-you-be">How worried should you be?</h2>
+<p>Ignore the total. Look at which pages are on the list.</p>
+<p>Google's John Mueller has said <a href="https://www.seroundtable.com/percentage-not-indexed-google-seo-34120.html">there is no percentage</a> of unindexed pages that counts as bad, and that the useful questions are which pages are in and which are out. An events calendar can generate URLs for every day until the end of time. Nobody loses business because 14 March 2041 is not indexed.</p>
+<p>Sort the list into three groups:</p>
+<ol>
+<li><strong>Money pages.</strong> Services, products, locations, key case studies. One missing page here deserves attention this week.</li>
+<li><strong>Supporting pages.</strong> Articles, guides, resources. Look for a pattern: same template, same topic, same author, same month.</li>
+<li><strong>Exhaust.</strong> Feeds, parameters, tags, internal search results, print versions. Usually no action.</li>
+</ol>
+<p>The picture changes when almost everything is missing. In November 2026 Mueller described large numbers of crawled or discovered pages staying out as <a href="https://www.seroundtable.com/google-crawled-discovered-currently-not-indexed-42507.html">usually a sign that Google's quality systems are not convinced by the site</a>. A few months earlier, asked whether the status points to a quality issue, his answer was simply <a href="https://searchenginejournal.com/google-explains-seo-connection-of-site-quality-to-non-indexed-pages/582683">sometimes</a>. Read those together. A handful of skipped pages says little about your site. A site where only the home page gets in says plenty.</p>
+<h2 id="rule-out-the-boring-causes-first">Rule out the boring causes first</h2>
+<p>Before you rewrite a word, spend ten minutes on each important URL proving that Google sees the page you see.</p>
+<ol>
+<li>Paste the URL into URL Inspection and read the <strong>indexed</strong> result. Note the last crawl date and the Google-selected canonical if one is shown.</li>
+<li>Run the <strong>live test</strong> and open the screenshot and HTML. Is your main content there, or an empty shell, a cookie wall or an error?</li>
+<li>Check the exact URL. Trailing slashes, <code>www</code>, capital letters and tracking parameters all make different addresses.</li>
+<li>Follow a normal path from your navigation to the page. If you can only reach it through the sitemap, it is effectively hidden.</li>
+<li>Search for one distinctive sentence from the page in quotes. If a different URL on your site shows up, you have a duplicate.</li>
+</ol>
+<p>One trap: a green live test does not clear the page. Google's <a href="https://support.google.com/webmasters/answer/9012289">URL Inspection documentation</a> lists duplicate status, canonical choice and quality among the things a live test cannot assess. It confirms the page could be indexed. It cannot tell you that Google wants to.</p>
+<h2 id="improve-merge-remove-or-leave-the-decision-table">Improve, merge, remove or leave: the decision table</h2>
+<p>Ask the questions in this order and stop at the first row that fits.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Question</th>
+<th>If yes</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Was this URL ever meant to be found in search?</td>
+<td>No, it is a feed, filter, thank-you page or similar</td>
+<td><strong>Leave it</strong>, or add <code>noindex</code> if it might embarrass you</td>
+</tr>
+<tr>
+<td>Does another page on your site answer the same search better?</td>
+<td>Yes</td>
+<td><strong>Merge</strong> the useful parts, then 301 redirect</td>
+</tr>
+<tr>
+<td>Would a customer miss this page if it vanished?</td>
+<td>No, and it has no links or visits</td>
+<td><strong>Remove it</strong> with a 404 or 410</td>
+</tr>
+<tr>
+<td>Would a customer miss it, but not from search?</td>
+<td>Yes, for example a policy or staff form</td>
+<td><strong>Leave it</strong> and move on</td>
+</tr>
+<tr>
+<td>Does it target a real search you can answer better than what ranks now?</td>
+<td>Yes</td>
+<td><strong>Improve</strong> it</td>
+</tr>
+<tr>
+<td>Is it already good, recently published and well linked?</td>
+<td>Yes</td>
+<td><strong>Wait</strong>, then review</td>
+</tr>
+</tbody>
+</table></div>
+<p>The fifth row is where people fool themselves. "Better than what ranks now" means opening the current results and naming the thing your page has that they lack. If you cannot name it in a sentence, the page is a merge candidate.</p>
+<div class="img-full-ctm"><img src="/images/pexels/hands-placing-paper-files-into-a-cardboard-archive-8371705.jpg" alt="Hands placing paper files into a cardboard archive box" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="how-to-improve-a-page-google-passed-over">How to improve a page Google passed over</h2>
+<p>Adding 600 words is not an improvement if they are the same 600 words everyone else has. In that July 2026 podcast, Mueller's example of a weak page was AI-written text that offers nothing distinctive. He was clear that AI help is not the problem. Having nothing of your own to say is.</p>
+<p>Work through these in order:</p>
+<ul>
+<li><strong>Give it one job.</strong> Write the search it should answer at the top of your notes. Cut whatever serves a different search.</li>
+<li><strong>Add what only you have.</strong> Your prices, your process, your photos, the suburbs you cover, the jobs you refuse, the mistake customers make before they ring you.</li>
+<li><strong>Move the answer up.</strong> Mueller also raised pages where the useful part is buried under ads, pop-ups or a long preamble. Google looks at the whole page because visitors do.</li>
+<li><strong>Show who is behind it.</strong> A name, a real bio and evidence of the work. Here is <a href="/best-ways-to-build-e-e-a-t-in-2026/">how to build E-E-A-T without faking it</a>.</li>
+<li><strong>Link to it from pages people already visit.</strong> Two or three contextual links from related pages beat a footer link on every page.</li>
+</ul>
+<p>For a commercial page, compare it with this <a href="/service-page-seo-the-exact-structure-that-gets-enquiries/">service page structure</a>. Thin service pages are often one paragraph, a stock photo and a form, which gives Google very little to choose them for.</p>
+<h2 id="how-to-merge-two-pages-without-losing-anything">How to merge two pages without losing anything</h2>
+<p>Pick the survivor by evidence: the URL with more external links, more clicks or a clearer address. Then:</p>
+<ol>
+<li>Copy across anything the weaker page has that the survivor lacks: an example, a table, a question.</li>
+<li>Add a permanent redirect from the old URL to the survivor.</li>
+<li>Change every internal link to point at the survivor directly.</li>
+<li>Take the old URL out of the sitemap.</li>
+<li>Give the survivor a self-referencing canonical.</li>
+</ol>
+<p>Google ranks <a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls">redirects and canonical tags as strong signals and sitemap inclusion as a weak one</a>. The same page warns against using <code>noindex</code> to choose between duplicates within a site, because it drops the page from Search instead of consolidating it.</p>
+<p>Only redirect to a page that does the same job. Sending twenty dead articles to the home page helps nobody who clicks them.</p>
+<h2 id="a-worksheet-you-can-copy">A worksheet you can copy</h2>
+<p>Paste this into a spreadsheet and fill one row per URL. The entries below are illustrative, for an imaginary Newcastle plumbing business.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>URL</th>
+<th>Meant for search?</th>
+<th>Same job as another page?</th>
+<th>What it has that rivals lack</th>
+<th>Decision</th>
+<th>Review date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/hot-water-repairs-charlestown/</td>
+<td>Yes</td>
+<td>No</td>
+<td>Nothing yet</td>
+<td>Improve: add call-out fee, brands serviced, photos</td>
+<td>6 weeks after edit</td>
+</tr>
+<tr>
+<td>/blog/hot-water-tips/</td>
+<td>Yes</td>
+<td>Yes, /hot-water-guide/</td>
+<td>One useful checklist</td>
+<td>Merge and 301</td>
+<td>6 weeks after redirect</td>
+</tr>
+<tr>
+<td>/tag/plumbing/</td>
+<td>No</td>
+<td>Yes</td>
+<td>Nothing</td>
+<td>Leave, or noindex</td>
+<td>None</td>
+</tr>
+<tr>
+<td>/blog/office-christmas-party-2019/</td>
+<td>No</td>
+<td>No</td>
+<td>Nothing</td>
+<td>Remove, 410</td>
+<td>None</td>
+</tr>
+<tr>
+<td>/privacy-policy/</td>
+<td>No</td>
+<td>No</td>
+<td>Not needed</td>
+<td>Leave</td>
+<td>None</td>
+</tr>
+</tbody>
+</table></div>
+<p>Limit yourself to ten improvements in the first round. Ten finished pages teach you more than fifty half-edited ones, and you can see whether the approach works before you scale it.</p>
+<h2 id="what-not-to-do">What not to do</h2>
+<p><strong>Do not keep pressing Request indexing.</strong> Google says plainly that <a href="https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl">repeat requests for the same URL do not speed anything up</a>, and there is a quota. Use it once, after a real change.</p>
+<p><strong>Do not delete half the site to look leaner.</strong> In the same November exchange, Mueller pointed out that shrinking a site does not by itself raise its quality much. Remove pages because they are useless, not to improve a ratio.</p>
+<p><strong>Do not change the date and call it an update.</strong> Refreshing timestamps without changing the substance appears among the <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">warning signs in Google's helpful content guidance</a>.</p>
+<p><strong>Do not block the URL in robots.txt.</strong> That stops Google seeing your improvements, and <a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro">a blocked address can still turn up in results</a> if other sites link to it.</p>
+<p><strong>Do not pay for "guaranteed indexing".</strong> Tools can push a URL at Google. Mueller's view in 2023 was that <a href="https://seroundtable.com/google-high-quality-pages-can-not-indexed-36135.html">pushed pages are not guaranteed to get in or stay in</a>, and that even good pages can be left out.</p>
+<h2 id="how-long-to-wait-before-you-judge-it">How long to wait before you judge it</h2>
+<p>Recrawling alone can take <a href="https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl">a few days to a few weeks</a>. I would set a review at six weeks for improved pages and not touch them in between, because each new edit resets what you are measuring. That six weeks is my working rule, not a Google figure.</p>
+<p>At the review, record three things per URL: last crawl date, indexed or not, and impressions if it got in. If Google has recrawled the new version and still passed, go back to the decision table. The answer may now be merge.</p>
+<p>If the missing pages are the ones that earn you money and you cannot find the cause, that is a fair point to get a second pair of eyes. My <a href="/pricing-and-packages/">Technical SEO Audit is $790</a> and includes the indexing checks above. It cannot promise that Google will index a page, and neither can anyone else. For wider timing expectations, see <a href="/how-long-does-seo-take-an-honest-answer-for-australian-businesses/">how long SEO takes</a>.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Is "crawled - currently not indexed" a penalty?</h3>
+<p>No. A penalty in the strict sense is a manual action, and it appears in its own Search Console report. This status only records that a page was fetched and left out. It can reflect doubts about quality, but there is no reconsideration request to file and nothing to appeal.</p>
+<h3>Can a page move from this status to indexed without changes?</h3>
+<p>Yes. Google revisits pages, and its assessment of a site changes over time. A new page on a site with few links may simply need longer. If a money page has sat there for two months with several crawls, treat that as an answer and act.</p>
+<h3>Why did an indexed page drop back to this status?</h3>
+<p>Google can remove pages it had previously accepted. Martin Splitt has said this can happen when <a href="https://www.seroundtable.com/google-user-pages-used-deindex-39098.html">people do not really use the page in search results</a>. Check first that nothing technical changed, then compare the page with what now ranks for its main search.</p>
+<h3>Should I noindex everything on the list?</h3>
+<p>No. Adding <code>noindex</code> to pages that are already out changes the label in the report, not your visibility. Use it for pages that must stay out of search, such as internal results or thank-you pages. For real duplicates, a redirect or canonical is the better tool.</p>
+<h3>Does a sitemap fix it?</h3>
+<p>A sitemap helps Google find URLs. Pages with this status have already been found and fetched, so discovery is not what is holding them back. Keep the sitemap clean and limited to URLs you want in search, then put your effort into the pages.</p>
+<h3>Do small sites need the Page indexing report at all?</h3>
+<p>Google suggests sites under about 500 pages may not need it and can search for their key pages with the <code>site:</code> operator instead. I would still inspect your ten most valuable URLs individually, because that takes minutes and gives you a definite result for each one.</p>
+`;
+
+const faq = [
+  { q: "Is \"crawled - currently not indexed\" a penalty?", a: "No. A penalty in the strict sense is a manual action, and it appears in its own Search Console report. This status only records that a page was fetched and left out. It can reflect doubts about quality, but there is no reconsideration request to file and nothing to appeal." },
+  { q: "Can a page move from this status to indexed without changes?", a: "Yes. Google revisits pages, and its assessment of a site changes over time. A new page on a site with few links may simply need longer. If a money page has sat there for two months with several crawls, treat that as an answer and act." },
+  { q: "Why did an indexed page drop back to this status?", a: "Google can remove pages it had previously accepted. Martin Splitt has said this can happen when people do not really use the page in search results. Check first that nothing technical changed, then compare the page with what now ranks for its main search." },
+  { q: "Should I noindex everything on the list?", a: "No. Adding noindex to pages that are already out changes the label in the report, not your visibility. Use it for pages that must stay out of search, such as internal results or thank-you pages. For real duplicates, a redirect or canonical is the better tool." },
+  { q: "Does a sitemap fix it?", a: "A sitemap helps Google find URLs. Pages with this status have already been found and fetched, so discovery is not what is holding them back. Keep the sitemap clean and limited to URLs you want in search, then put your effort into the pages." },
+  { q: "Do small sites need the Page indexing report at all?", a: "Google suggests sites under about 500 pages may not need it and can search for their key pages with the site: operator instead. I would still inspect your ten most valuable URLs individually, because that takes minutes and gives you a definite result for each one." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"Crawled - Currently Not Indexed: How to Fix It, and When to Leave It Alone"}
+  metaTitle={"Crawled - Currently Not Indexed: What to Fix"}
+  description={"What crawled - currently not indexed means in Search Console, how to choose between improving, merging, removing or leaving a page, and what wastes your time."}
+  answer={"Crawled - currently not indexed means Google fetched the page and chose not to store it in its index. Rule out technical faults first, then judge the page: improve it if it deserves to rank, merge it if another page does the same job, remove it if nobody needs it, and leave it alone if it was never meant for search. Repeated indexing requests do not fix it."}
+  slug="crawled-currently-not-indexed-fix"
+  alternateSlug="rastreada-actualmente-sin-indexar-solucion"
+  image="/images/pexels/five-vintage-metal-filing-drawers-stacked-in-two-38666630.jpg"
+  imageAlt={"Five vintage metal filing drawers stacked in two rows"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "what-the-status-actually-tells-you", label: "What the status actually tells you" },
+    { href: "how-worried-should-you-be", label: "How worried should you be?" },
+    { href: "rule-out-the-boring-causes-first", label: "Rule out the boring causes first" },
+    { href: "improve-merge-remove-or-leave-the-decision-table", label: "Improve, merge, remove or leave: the decision table" },
+    { href: "how-to-improve-a-page-google-passed-over", label: "How to improve a page Google passed over" },
+    { href: "how-to-merge-two-pages-without-losing-anything", label: "How to merge two pages without losing anything" },
+    { href: "a-worksheet-you-can-copy", label: "A worksheet you can copy" },
+    { href: "what-not-to-do", label: "What not to do" },
+    { href: "how-long-to-wait-before-you-judge-it", label: "How long to wait before you judge it" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/technical-seo-checklist-plain-english/", label: "Technical SEO Checklist (Plain English): Speed, Indexing & Site Health" },
+    { href: "/why-youre-stuck-on-page-2-the-5-seo-problems-keeping-good-pages-off-page-1/", label: "Why You’re Stuck on Page 2" },
+    { href: "/google-core-update-small-business-recovery/", label: "Google Core Update Recovery for a Small Business Website" },
+    { href: "/high-impressions-no-clicks/", label: "High Impressions but No Clicks in Search Console: What It Means" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

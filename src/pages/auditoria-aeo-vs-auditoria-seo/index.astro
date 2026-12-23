@@ -1,0 +1,168 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Imagina dos llamadas. En la primera, una gestoría cuenta que desde que estrenó web en septiembre ya no la llama nadie. En la segunda, un fabricante de Alcoy dice que sale el tercero en Google, pero que ChatGPT recomienda siempre a los mismos dos rivales.</p>
+<p>Son ejemplos ilustrativos, y piden cosas distintas. La gestoría necesita saber si Google puede leer su web nueva. El fabricante necesita saber de dónde sacan esas respuestas.</p>
+<p>Yo vendo las dos auditorías, la técnica y la combinada. Por eso en este artículo también verás cuándo no compraría ninguna.</p>
+`;
+
+const body = String.raw`
+<h2 id="que-responde-cada-auditoria">Qué responde cada auditoría</h2>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th></th>
+<th>Auditoría SEO</th>
+<th>Auditoría AEO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pregunta de fondo</td>
+<td>¿Puede Google encontrar, entender y posicionar mis páginas?</td>
+<td>¿Usaría la IA mis páginas o mi nombre al responder?</td>
+</tr>
+<tr>
+<td>Datos de partida</td>
+<td>Search Console, rastreo, enlaces, velocidad</td>
+<td>Preguntas de clientes, respuestas guardadas, URL citadas</td>
+</tr>
+<tr>
+<td>Hallazgo típico</td>
+<td>La página clave no está indexada</td>
+<td>Citan un directorio en el que no estás</td>
+</tr>
+<tr>
+<td>Quién lo arregla</td>
+<td>Programación y contenidos</td>
+<td>Contenidos, relaciones públicas y quien gestione tus fichas</td>
+</tr>
+<tr>
+<td>Punto ciego</td>
+<td>No mira qué dice la respuesta de IA</td>
+<td>Si va sola, puede pasar por alto un fallo técnico</td>
+</tr>
+<tr>
+<td>Cuándo repetirla</td>
+<td>Tras un rediseño, migración o caída</td>
+<td>El test de preguntas, cada mes o trimestre</td>
+</tr>
+</tbody>
+</table></div>
+<p>La base es común. Google pide que la página esté <a href="https://developers.google.com/search/docs/appearance/ai-features">indexada y pueda mostrarse con un fragmento</a> para aparecer en AI Overviews o en el Modo IA, y no exige marcado especial. Una auditoría AEO que no compruebe eso empieza la casa por el tejado.</p>
+<h2 id="pide-la-de-seo-si-te-pasa-algo-de-esto">Pide la de SEO si te pasa algo de esto</h2>
+<ul>
+<li>Buscas el nombre de un servicio tuyo más tu marca y la página no aparece.</li>
+<li>Has cambiado de dominio, de plantilla o de gestor de contenidos en los últimos meses.</li>
+<li>Las visitas de Google caen y no sabes qué páginas las pierden.</li>
+<li>Casi todo lo que te interesa está en la segunda o tercera página de resultados.</li>
+<li>Tienes versiones en varios idiomas y Google muestra la que no toca. Muy habitual en webs en castellano, catalán e inglés.</li>
+</ul>
+<p>Si has sufrido una caída repentina, mira antes <a href="/que-hacer-cuando-tus-rankings-de-google-caen-de-repente/">qué hacer cuando caen tus rankings</a>. Quizá la causa sea evidente y te ahorres la auditoría.</p>
+<h2 id="pide-la-de-aeo-si-te-pasa-esto-otro">Pide la de AEO si te pasa esto otro</h2>
+<ul>
+<li>Sales en la primera página, pero el resumen de IA enlaza a otros.</li>
+<li>Los asistentes nombran a tres competidores y nunca a ti.</li>
+<li>Un chatbot da datos tuyos que son falsos: una dirección antigua, un servicio que ya no prestas.</li>
+<li>Tus clientes te dicen que os encontraron "por ChatGPT" y no tienes forma de ver cuándo ni cómo.</li>
+</ul>
+<p>Una auditoría AEO seria deja por escrito la lista de preguntas, las respuestas con fecha, las fuentes que se repiten y una revisión página a página. También mira los rastreadores. OpenAI indica que, si bloqueas a OAI-SearchBot, <a href="https://developers.openai.com/api/docs/bots">tu web no se mostrará en las respuestas de búsqueda de ChatGPT</a>. Y Perplexity avisa de que, si usas un cortafuegos, <a href="https://docs.perplexity.ai/guides/bots">puede que tengas que autorizar sus bots</a>.</p>
+<h2 id="un-ajuste-de-google-que-casi-nadie-ha-mirado">Un ajuste de Google que casi nadie ha mirado</h2>
+<p>En Search Console, dentro de Ajustes, hay un <a href="https://support.google.com/webmasters/answer/16908024?hl=en">control de IA generativa en la Búsqueda</a>. Permite sacar tu web de AI Overviews y del Modo IA. Por defecto estás dentro, y Google dice que no afecta al resto de la búsqueda.</p>
+<p>Compruébalo si la web ha pasado por varias agencias o si la propiedad cuelga de otra, porque hereda el ajuste. Se tarda un minuto. Sería una pena pagar un estudio para descubrir un interruptor.</p>
+<h2 id="posicionar-bien-ayuda-pero-no-lo-decide-todo">Posicionar bien ayuda, pero no lo decide todo</h2>
+<p>Si la IA citara siempre los diez primeros resultados, bastaría con el SEO. Los datos dicen que coinciden solo en parte.</p>
+<p>Ahrefs analizó unos cuatro millones de URL citadas en AI Overviews y vio que <a href="https://ahrefs.com/blog/ai-overview-citations-top-10/">cerca del 38 % estaba también en el top 10</a>. Con ChatGPT, Gemini y Copilot, otro estudio suyo de 2025 dejó la coincidencia <a href="https://ahrefs.com/blog/ai-search-overlap/">en torno al 12 %</a>.</p>
+<p>Hay que leerlo con prudencia. Ahrefs vende herramientas para esto, solo una de las consultas de ejemplo que muestra el segundo estudio estaba en español y los datos de ChatGPT son de julio de 2025. No he encontrado un estudio equivalente centrado en España.</p>
+<p>Aquí tienes la <a href="/diferencia-entre-menciones-citas-y-rankings/">diferencia entre menciones, citas y rankings</a> con más calma.</p>
+<div class="img-full-ctm"><img src="/images/pexels/printed-report-with-charts-held-next-to-a-669612.jpg" alt="Informe impreso con gráficos junto a un portátil" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="haz-esta-prueba-de-45-minutos-antes-de-contratar">Haz esta prueba de 45 minutos antes de contratar</h2>
+<div class="code-pen"><pre><code>ACCESO (15 min)
+[ ] Busca en Google site:tudominio.es. ¿Salen tus cinco páginas principales?
+[ ] Inspecciona esas cinco URL en Search Console. ¿Están en Google?
+[ ] Abre tudominio.es/robots.txt. ¿Hay un bloqueo general o a OAI-SearchBot?
+[ ] Search Console &gt; Ajustes &gt; IA generativa. ¿Está incluida la web?
+
+RESPUESTAS (20 min)
+[ ] Escribe 5 preguntas que te hacen antes de contratarte, tal como las dicen.
+[ ] Pregúntalas en ChatGPT, Perplexity y Google.
+[ ] Apunta fecha, a quién nombran, a quién enlazan y qué página exacta.
+
+PÁGINAS (10 min)
+[ ] Abre tu servicio principal en el móvil. ¿La respuesta está en la primera pantalla?
+[ ] ¿Hay una persona con nombre, un precio orientativo y una prueba verificable?
+
+LECTURA
+Falla ACCESO                       -&gt; auditoría SEO técnica
+ACCESO bien, no te nombran nunca   -&gt; auditoría AEO
+ACCESO bien, fallan las PÁGINAS    -&gt; arregla la página, audita después
+Todo bien y te nombran             -&gt; ninguna. Repite en tres meses
+</code></pre></div>
+<p>Pregunta como habla tu clientela. "Gestoría para autónomos en Zaragoza" y "quién me lleva los papeles de autónomo en Zaragoza" pueden dar respuestas distintas, y la segunda se parece más a lo que se le escribe a un chatbot.</p>
+<p>Son quince respuestas. No saques porcentajes. Sirven para ver si faltas en todas partes o solo en un sitio.</p>
+<h2 id="precios-de-referencia-y-como-no-pagar-dos-veces">Precios de referencia y cómo no pagar dos veces</h2>
+<p>En mi <a href="/precios-y-paquetes/">página de precios</a>, la auditoría SEO técnica cuesta 475 € y la SEO + AEO, 780 €. La segunda incluye la parte técnica y añade estructura del contenido, carencias de confianza y un plan a 30, 60 y 90 días. No incluye redacción, seguimiento ni un estudio amplio de preguntas.</p>
+<p>Dos referencias más, vistas el 22 y 23 de diciembre de 2026: <a href="https://www.isocialweb.agency/precios-seo/">iSocialWeb</a> pide de 1.200 a 1.800 € por una auditoría puntual de SEO e IA, y <a href="https://seoparachatgpt.com/">seoparachatgpt</a> 1.500 € por un diagnóstico de hasta 50 preguntas en cuatro motores. Ninguna de las dos páginas aclara si el IVA está incluido. Hay más en <a href="/cuanto-cuesta-aeo-espana/">cuánto cuesta el AEO en España</a>.</p>
+<p>Si contratas las dos por separado, entrega el primer informe a quien haga el segundo y pide que descuente el solapamiento. Y da siempre <a href="https://developers.google.com/search/docs/fundamentals/do-i-need-seo?hl=es">acceso de solo lectura a Search Console</a>, como recomienda Google.</p>
+<h2 id="cuando-no-encargaria-ninguna">Cuándo no encargaría ninguna</h2>
+<p>Si tu web tiene cinco páginas y un mes de vida, no hay nada que auditar. Escribe las páginas.</p>
+<p>Si tienes un informe del año pasado sin aplicar, termina ese. Otro documento no lo va a arreglar.</p>
+<p>Y si lo que quieres es que alguien te prometa salir en ChatGPT, tampoco. Nadie controla esa respuesta. Lo que sí puede hacer una auditoría es quitar obstáculos y decirte por dónde empezar.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿La auditoría AEO sustituye a la auditoría SEO?</h3>
+<p>No. Parte de la misma base técnica y añade el análisis de respuestas y fuentes. Si tu web tiene problemas de indexación, la AEO sola llegará a conclusiones pobres. Por eso, si no has hecho ninguna, compensa la combinada.</p>
+<h3>¿Cómo sé si una auditoría AEO es de verdad?</h3>
+<p>Pide ver el índice de un informe. Tiene que incluir la lista de preguntas, las respuestas con fecha y asistente, las URL citadas y las acciones por página. Si solo trae una nota sobre 100 y consejos generales, estás comprando un PDF bonito.</p>
+<h3>¿Search Console me dice con qué preguntas salgo en la IA?</h3>
+<p>No. El <a href="https://support.google.com/webmasters/answer/16984139">informe de IA generativa</a> muestra clics, impresiones y CTR por página, país, dispositivo y fecha, pero no enumera consultas. Las preguntas hay que probarlas a mano o con una herramienta. Aquí tienes <a href="/prompts-seguimiento-visibilidad-ia/">cómo elegirlas</a>.</p>
+<h3>¿Cada cuánto conviene repetirlas?</h3>
+<p>La auditoría completa, después de un cambio grande. El test de preguntas, una vez al mes o al trimestre, siempre con la misma lista para poder comparar. Eso lo puede hacer cualquier persona de tu equipo con una hoja de cálculo.</p>
+<h3>Tengo un negocio local, ¿cuál me conviene?</h3>
+<p>Empieza por lo básico: ficha de Google completa, reseñas respondidas y <a href="/seo-para-paginas-de-servicio-estructura-que-genera-consultas/">una página por servicio</a>. Después, una revisión técnica. La auditoría AEO tiene sentido cuando eso ya funciona y los asistentes siguen recomendando a otros en tu ciudad.</p>
+`;
+
+const faq = [
+  { q: "¿La auditoría AEO sustituye a la auditoría SEO?", a: "No. Parte de la misma base técnica y añade el análisis de respuestas y fuentes. Si tu web tiene problemas de indexación, la AEO sola llegará a conclusiones pobres. Por eso, si no has hecho ninguna, compensa la combinada." },
+  { q: "¿Cómo sé si una auditoría AEO es de verdad?", a: "Pide ver el índice de un informe. Tiene que incluir la lista de preguntas, las respuestas con fecha y asistente, las URL citadas y las acciones por página. Si solo trae una nota sobre 100 y consejos generales, estás comprando un PDF bonito." },
+  { q: "¿Search Console me dice con qué preguntas salgo en la IA?", a: "No. El informe de IA generativa muestra clics, impresiones y CTR por página, país, dispositivo y fecha, pero no enumera consultas. Las preguntas hay que probarlas a mano o con una herramienta. Aquí tienes cómo elegirlas." },
+  { q: "¿Cada cuánto conviene repetirlas?", a: "La auditoría completa, después de un cambio grande. El test de preguntas, una vez al mes o al trimestre, siempre con la misma lista para poder comparar. Eso lo puede hacer cualquier persona de tu equipo con una hoja de cálculo." },
+  { q: "Tengo un negocio local, ¿cuál me conviene?", a: "Empieza por lo básico: ficha de Google completa, reseñas respondidas y una página por servicio. Después, una revisión técnica. La auditoría AEO tiene sentido cuando eso ya funciona y los asistentes siguen recomendando a otros en tu ciudad." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"Auditoría AEO o auditoría SEO: cuál necesita tu web"}
+  metaTitle={"Auditoría AEO vs auditoría SEO: cuál necesitas"}
+  description={"La auditoría SEO explica por qué Google no indexa o no posiciona tus páginas. La AEO, por qué la IA cita a otros. Elige según el síntoma, con test de 45 min."}
+  answer={"Pide una auditoría SEO si tus páginas no salen en Google, has perdido tráfico o acabas de cambiar de web. Pide una auditoría AEO si ya posicionas pero las respuestas de IA nombran a tu competencia. Si nunca has hecho ninguna, contrata una combinada: las dos empiezan por comprobar que tus páginas se rastrean y se indexan."}
+  slug="auditoria-aeo-vs-auditoria-seo"
+  alternateSlug="aeo-audit-vs-seo-audit"
+  image="/images/pexels/desk-with-folders-a-calculator-and-an-open-17065769.jpg"
+  imageAlt={"Mesa con carpetas, una calculadora y un cuaderno abierto"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "que-responde-cada-auditoria", label: "Qué responde cada auditoría" },
+    { href: "pide-la-de-seo-si-te-pasa-algo-de-esto", label: "Pide la de SEO si te pasa algo de esto" },
+    { href: "pide-la-de-aeo-si-te-pasa-esto-otro", label: "Pide la de AEO si te pasa esto otro" },
+    { href: "un-ajuste-de-google-que-casi-nadie-ha-mirado", label: "Un ajuste de Google que casi nadie ha mirado" },
+    { href: "posicionar-bien-ayuda-pero-no-lo-decide-todo", label: "Posicionar bien ayuda, pero no lo decide todo" },
+    { href: "haz-esta-prueba-de-45-minutos-antes-de-contratar", label: "Haz esta prueba de 45 minutos antes de contratar" },
+    { href: "precios-de-referencia-y-como-no-pagar-dos-veces", label: "Precios de referencia y cómo no pagar dos veces" },
+    { href: "cuando-no-encargaria-ninguna", label: "Cuándo no encargaría ninguna" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/cuanto-cuesta-aeo-espana/", label: "¿Cuánto cuesta el AEO en España? Precios publicados y qué incluye cada uno" },
+    { href: "/checklist-de-auditoria-seo-para-empresas-en-espana/", label: "Checklist de Auditoría SEO para Empresas en España" },
+    { href: "/precios-y-paquetes/", label: "Precios y Paquetes" },
+    { href: "/como-redactar-un-brief-para-un-consultor-seo/", label: "Cómo Redactar un Brief para un Consultor SEO" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

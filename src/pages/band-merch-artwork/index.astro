@@ -1,0 +1,215 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>The mock-up always looks good. It has glowing gradients, hairline detail and a perfect black shirt on a perfect torso. Then the box arrives, the shadows are a grey smear and the thin lettering has filled in.</p>
+<p>Nearly every fault like that starts in the artwork, before the printer touches it. The fix is to decide how and on what you are printing, then draw.</p>
+`;
+
+const body = String.raw`
+<h2 id="choose-the-method-from-the-run-size-and-the-art">Choose the method from the run size and the art</h2>
+<p>Quantity and colour count make most of the decision. This table is a starting point, and your printer's advice on your actual file should override it.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th></th>
+<th>Screen print</th>
+<th>DTG (direct to garment)</th>
+<th>DTF (direct to film)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How it works</td>
+<td>Ink through one screen per colour</td>
+<td>Inkjet straight onto the shirt</td>
+<td>Design printed on film, then heat-pressed</td>
+</tr>
+<tr>
+<td>Best run</td>
+<td>Larger, repeatable runs</td>
+<td>One-offs and tests</td>
+<td>Small to medium runs, mixed garments</td>
+</tr>
+<tr>
+<td>Colours</td>
+<td>Each one adds a screen and cost</td>
+<td>No practical limit</td>
+<td>No practical limit</td>
+</tr>
+<tr>
+<td>Fabric</td>
+<td>Most, with the right ink</td>
+<td>High cotton content</td>
+<td>Cotton, polyester, blends</td>
+</tr>
+<tr>
+<td>Good for</td>
+<td>Bold graphics, tour shirts</td>
+<td>Painted or photographic art</td>
+<td>Small full-colour designs, caps, bags</td>
+</tr>
+<tr>
+<td>Watch for</td>
+<td>Too many colours, tiny detail</td>
+<td>Faint edges, dark shirts</td>
+<td>Large solid blocks, very thin parts</td>
+</tr>
+</tbody>
+</table></div>
+<p>"Larger" depends on the shop. <a href="https://melbournemerch.com.au/screen-printing-melbourne">Melbourne Merch</a> lists a screen-print minimum of 25 units for up to four colours and 50 for more. <a href="https://tshirtplus.com.au/page/services/screen-printing">T-Shirt Plus</a> sets its minimum at 100 and sends smaller jobs to digital. Ask before you design for a method you cannot order.</p>
+<p>If you have no idea how many will sell, I would run a small DTF or DTG batch first. Move the winner to screen printing once people have voted with their wallets.</p>
+<h2 id="do-the-screen-maths-before-you-add-a-colour">Do the screen maths before you add a colour</h2>
+<p>Every ink colour needs its own screen, and most shops charge for each one. The cost is fixed, so it hurts most on small orders.</p>
+<p>Melbourne Merch publishes a set-up fee of $60 per colour, per print location. It also counts the white base under colours on dark garments as an extra colour. Apply that to a two-colour front print on a black shirt and you need three screens, or $180. Here is what that adds to each shirt, using simple division:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Shirts printed</th>
+<th>1 screen ($60)</th>
+<th>3 screens ($180)</th>
+<th>3 screens, front and back ($360)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>25</td>
+<td>$2.40</td>
+<td>$7.20</td>
+<td>$14.40</td>
+</tr>
+<tr>
+<td>50</td>
+<td>$1.20</td>
+<td>$3.60</td>
+<td>$7.20</td>
+</tr>
+<tr>
+<td>100</td>
+<td>$0.60</td>
+<td>$1.80</td>
+<td>$3.60</td>
+</tr>
+<tr>
+<td>200</td>
+<td>$0.30</td>
+<td>$0.90</td>
+<td>$1.80</td>
+</tr>
+</tbody>
+</table></div>
+<p>That is set-up only, before the garment, printing and GST. At 25 shirts, a small back print can cost as much as the margin you hoped to make. At 200, it barely matters.</p>
+<p>The cheapest creative trick is to let the shirt be a colour. Cream ink on a dark green shirt gives you a two-tone design from a single screen. Overlaps can also produce a third tone from two inks, if the printer agrees and tests it.</p>
+<h2 id="draw-for-screen-printing">Draw for screen printing</h2>
+<p>Screen print rewards decisions. Solid shapes, clear edges and a short palette will survive fabric, washing and distance.</p>
+<p><strong>Use spot colours.</strong> Name each colour as a Pantone solid coated swatch and keep it at 100%. Build one layer per ink, and include a layer for the white base if your printer asks for it. Many prefer to make separations themselves, so check first.</p>
+<p><strong>Send vector where the art allows it.</strong> AI, EPS, PDF or SVG with fonts outlined is the safe choice. Textured or hand-drawn art can be a high-resolution bitmap at final size.</p>
+<p><strong>Respect the minimum line.</strong> Published figures vary widely. A <a href="https://cdn.shopify.com/s/files/1/0384/0822/4812/files/Artwork_Specs_2024.pdf">tea towel printer's artwork sheet</a> recommends strokes of 1.5 mm and 14-point type, while the UK merch platform <a href="https://everpress.com/blog/?p=4135">Everpress</a> accepts strokes from 0.3 points and type from 12 points. Mesh, ink and fabric explain some of that gap. If your drawing has fine hatching, send the printer a close-up and ask what will hold.</p>
+<p><strong>Mind the gaps too.</strong> Ink spreads a little, so narrow gaps in light lettering on a dark shirt can close up. Check the negative space inside letters such as a, e and R.</p>
+<h3>Halftones, in plain terms</h3>
+<p>A screen either lets ink through or it doesn't, so a grey is really a pattern of dots. The dot density is measured in lines per inch, or LPI. The finer the dots, the finer the mesh required.</p>
+<p>One supplier's rule is a <a href="https://help.screenprinting.com/en-US/what-mesh-count-should-i-use-for-halftones-16556">mesh count of four to five times the LPI</a>. A 45 LPI halftone therefore wants a mesh of about 180 to 225. You do not need to choose the mesh yourself. You do need to ask what LPI the shop prints before you convert anything, because a halftone made for paper will clog on a T-shirt.</p>
+<p>Large, visible dots are a legitimate style as well. They look deliberate, and they are easier to print than dots trying to pass as a photograph.</p>
+<div class="img-full-ctm"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;align-items:start"><img src="/images/NFC-10.jpg" alt="Orange shirt with a small front mark and a chilli character on the back" loading="lazy" decoding="async" width="1080" height="692" /><img src="/images/YB-8.jpg" alt="Tan shirt for The Sty with a line-drawn toastie character on the chest" loading="lazy" decoding="async" width="1080" height="692" /></div></div>
+
+<p>Those two are hospitality shirts of mine, and the same rules carry over to a merch table. Both use closed shapes, firm outlines and flat colour. The chilli shirt keeps the front quiet and puts the joke on the back.</p>
+<h2 id="prepare-files-for-dtg-and-dtf">Prepare files for DTG and DTF</h2>
+<p>Digital methods remove the colour limit and introduce a new enemy: transparency. A soft glow on screen becomes a patchy, pale edge on a dark shirt because white ink has to go under it.</p>
+<p><a href="https://help.printful.com/hc/en-us/articles/28491464259740-How-should-I-prepare-my-print-file-for-the-best-results">Printful's file guide</a> recommends PNG for DTG, sRGB colour and artwork sized to the real print. It accepts 150 to 300 dpi depending on the product, and advises against semi-transparent edges for both DTG and DTF. It suggests halftones where you want a fade.</p>
+<p>For DTF, thin elements are a physical problem. They have to stick. One Canadian transfer supplier asks for <a href="https://support.t-shirt.ca/hc/en-us/articles/49065984469268-Artwork-Requirements">lines of at least 0.5 mm</a> and opaque colour, because finer parts may peel. Isolated specks and splatter textures are the usual casualties.</p>
+<p>Two more habits help:</p>
+<ul>
+<li>Knock the shirt colour out of the art. If the shirt is black, delete the black areas so the fabric does the work. The print stays softer and uses less ink.</li>
+<li>Place the PNG on a bright pink background and zoom in. Leftover white fringe and stray pixels show up at once.</li>
+</ul>
+<h2 id="design-for-the-body-and-the-merch-table">Design for the body and the merch table</h2>
+<p>A shirt is read at conversation distance, on a chest that moves. A design that fills A3 at the centre of the chest can sink into the stomach on smaller sizes, so ask whether the print is scaled between small and extra-large.</p>
+<p>Keep the band name readable if the shirt is meant to spread it. If the audience is already devoted, a strange image with a tiny name on the sleeve may sell better. Those are two different products, so decide which you are making.</p>
+<p>A character or object gives you more to work with than a logo alone. In my portfolio, <a href="/yellow-billy-the-sty/">Yellow Billy and The Sty</a> shows a run of restaurant shirts using a character, a flame and a skull. <a href="/newy-fried-chicken/">Newy Fried Chicken</a> carries retro mascot artwork across posters and merchandise. Neither is a band, but the lesson transfers: one drawn world can supply several shirts.</p>
+<p>If you are adapting a poster, expect to redraw. My <a href="/gig-poster-design/">gig poster guide</a> covers that layout, and a poster's small text, sponsor logos and full background have no place on a chest.</p>
+<h2 id="settle-who-owns-the-artwork">Settle who owns the artwork</h2>
+<p>Paying for a drawing does not hand you every right in it. In Australia, the freelancer who creates a logo generally keeps the copyright unless it is assigned, and an assignment has to be in writing and signed. The client can usually use the work for the purpose understood at the time. That is the summary from the <a href="https://www.artslaw.com.au/images/uploads/Logos%20Legal%20Protection%20(G028v08).pdf">Arts Law Centre of Australia</a>, and the <a href="https://www.copyright.com.au/about-copyright/ownership/">Copyright Agency</a> describes the same starting point.</p>
+<p>So artwork commissioned for a gig poster may not be cleared for shirts, posters for sale or a label's online store. Sort it out while everyone is still excited. Cover these points in writing, and check with your adviser if serious money or a label is involved:</p>
+<ul>
+<li>Which products, and whether there is a quantity limit</li>
+<li>Which countries, including online sales</li>
+<li>How long, and whether reprints are included</li>
+<li>Whether a label, licensee or new band member can use it</li>
+<li>Whether the artist may sell prints or show the work</li>
+<li>What happens if the band changes its name or splits</li>
+</ul>
+<p>Also check what the artist used. A stock texture, a film still or a traced photograph can bring a third party into your shirt.</p>
+<h2 id="copy-this-print-spec-sheet">Copy this print spec sheet</h2>
+<p>Send this with the artwork. The entries are illustrative.</p>
+<div class="code-pen"><pre><code>DESIGN: Example Band, moth shirt
+GARMENT: heavyweight cotton tee, black, S to 3XL
+QUANTITY: 60 (S 8, M 16, L 18, XL 12, 2XL 4, 3XL 2)
+METHOD: screen print, plastisol or water-based to be advised
+FRONT: 300 mm wide, centred, 80 mm below collar
+BACK: none
+INKS: white base + Pantone 7499 C + Pantone 179 C (3 screens)
+HALFTONES: yes, printer to confirm LPI
+FILES: layered AI, fonts outlined, plus PDF proof at 100%
+SMALLEST LINE / GAP: 1 mm / 1 mm
+PROOF: digital proof, then photo of the first shirt before the full run
+RIGHTS: T-shirts and hoodies, worldwide, reprints included
+APPROVED BY: one named person
+</code></pre></div>
+<p>Ask for a photo of the first shirt before the rest are printed. It takes a minute and it is the last point where a wrong ink costs one garment.</p>
+<p>For the drawing itself, my custom illustration starts at $450 for one piece or $1,200 for a pack of three to five, listed on the <a href="/pricing-and-packages/">pricing page</a>. The <a href="/commercial-illustration-digital-and-print/">commercial illustration page</a> explains how a job runs. Name the print method in your first message, because the artwork is built around it.</p>
+<h2 id="faq">FAQ</h2>
+<h3>How many colours should a band T-shirt have?</h3>
+<p>One to three for most screen-printed shirts. Each ink adds a screen, and dark garments often need a white base that counts as another. If the design needs eight colours to make sense, print it digitally or simplify it. Strong one-colour shirts are common for good reason.</p>
+<h3>Can I use my album cover on a shirt?</h3>
+<p>Technically yes, but it often needs reworking. Square covers with full backgrounds print as a heavy panel. Isolate the main subject, remove small text and check that your agreement with the cover artist or photographer includes merchandise. Album use and shirt use are separate permissions unless the contract combines them.</p>
+<h3>Is DTF worse than screen printing?</h3>
+<p>It is different. DTF handles full colour, small runs and polyester well, but a large solid area can feel like a panel on the shirt. Screen printing feels better suited to big, simple shapes at volume. Ask both printers for a washed sample instead of trusting product photos.</p>
+<h3>What size should the artwork be?</h3>
+<p>Build it at the final printed size at 300 dpi. A front print around 300 mm wide works out at about 3,543 pixels across. Ask the printer for the maximum area on your smallest garment, since a width that suits an XL may run into the seams of a small.</p>
+<h3>Can I send a Procreate file?</h3>
+<p>You can draw in Procreate, but export a flattened transparent PNG at print size, or a layered PSD if the printer is separating colours. Keep each ink on its own layer without soft brushes. Pixel artwork cannot be enlarged cleanly later, so set the canvas large at the start.</p>
+`;
+
+const faq = [
+  { q: "How many colours should a band T-shirt have?", a: "One to three for most screen-printed shirts. Each ink adds a screen, and dark garments often need a white base that counts as another. If the design needs eight colours to make sense, print it digitally or simplify it. Strong one-colour shirts are common for good reason." },
+  { q: "Can I use my album cover on a shirt?", a: "Technically yes, but it often needs reworking. Square covers with full backgrounds print as a heavy panel. Isolate the main subject, remove small text and check that your agreement with the cover artist or photographer includes merchandise. Album use and shirt use are separate permissions unless the contract combines them." },
+  { q: "Is DTF worse than screen printing?", a: "It is different. DTF handles full colour, small runs and polyester well, but a large solid area can feel like a panel on the shirt. Screen printing feels better suited to big, simple shapes at volume. Ask both printers for a washed sample instead of trusting product photos." },
+  { q: "What size should the artwork be?", a: "Build it at the final printed size at 300 dpi. A front print around 300 mm wide works out at about 3,543 pixels across. Ask the printer for the maximum area on your smallest garment, since a width that suits an XL may run into the seams of a small." },
+  { q: "Can I send a Procreate file?", a: "You can draw in Procreate, but export a flattened transparent PNG at print size, or a layered PSD if the printer is separating colours. Keep each ink on its own layer without soft brushes. Pixel artwork cannot be enlarged cleanly later, so set the canvas large at the start." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"How to Design Band Merch That Prints Well"}
+  metaTitle={"How to Design Band Merch: Screen Print, DTG and DTF"}
+  description={"How to design band merch that prints well: pick the method, limit the inks, set up halftones and files, cost the screens and settle who owns the artwork."}
+  answer={"To design band merch, choose the garment and print method before you draw. Use a few solid spot colours for screen printing, which suits larger runs. Use a 300 dpi transparent PNG with fully opaque edges for DTG or DTF, which suit small runs and many colours. Keep the front mark small, put the artwork on the back, and agree merchandise rights in writing."}
+  slug="band-merch-artwork"
+  alternateSlug="diseno-merchandising-bandas"
+  image="/images/pexels/man-lifting-the-frame-of-a-screen-printing-33284506.jpg"
+  imageAlt={"Man lifting the frame of a screen printing press"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "choose-the-method-from-the-run-size-and-the-art", label: "Choose the method from the run size and the art" },
+    { href: "do-the-screen-maths-before-you-add-a-colour", label: "Do the screen maths before you add a colour" },
+    { href: "draw-for-screen-printing", label: "Draw for screen printing" },
+    { href: "prepare-files-for-dtg-and-dtf", label: "Prepare files for DTG and DTF" },
+    { href: "design-for-the-body-and-the-merch-table", label: "Design for the body and the merch table" },
+    { href: "settle-who-owns-the-artwork", label: "Settle who owns the artwork" },
+    { href: "copy-this-print-spec-sheet", label: "Copy this print spec sheet" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/gig-poster-design/", label: "How to Design a Gig Poster: Layout, Sizes and Real Examples" },
+    { href: "/commercial-illustration-digital-and-print/", label: "Custom Illustration Services for Brands, Bands & Campaigns" },
+    { href: "/yellow-billy-the-sty/", label: "Yellow Billy & The Sty" },
+    { href: "/newy-fried-chicken/", label: "Newy Fried Chicken" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

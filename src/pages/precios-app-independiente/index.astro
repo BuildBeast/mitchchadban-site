@@ -1,0 +1,199 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Pones tu app a 39 €, vendes cien licencias y piensas que has facturado 3.900 €. No es así. Una parte es IVA, otra se la queda quien procesa el pago, y con lo que sobra tienes que mantener el programa funcionando cuando salga el próximo sistema operativo.</p>
+<p>Por eso empiezo por lo que queda y dejo el modelo para después. Muchos precios se eligen mirando a otra app y se justifican más tarde. Si todavía no sabes si alguien pagaría, resuelve antes <a href="/validar-idea-de-software/">la validación de la idea</a>.</p>
+`;
+
+const body = String.raw`
+<h2 id="de-39-a-lo-que-llega-a-tu-cuenta">De 39 € a lo que llega a tu cuenta</h2>
+<p>Ejemplo ilustrativo: vendes una licencia a un particular en España por 39 €, con el <a href="https://sede.agenciatributaria.gob.es/Sede/iva/calculo-iva-repercutido-clientes/tipos-impositivos-iva.html">IVA general del 21 %</a> incluido. La base son 32,23 € y el IVA, 6,77 €.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Vía de venta</th>
+<th>Comisión publicada</th>
+<th style="text-align: right;">Comisión</th>
+<th style="text-align: right;">Te quedan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stripe, tarjeta estándar del EEE</td>
+<td>1,5 % + 0,25 €</td>
+<td style="text-align: right;">0,84 €</td>
+<td style="text-align: right;">31,40 €</td>
+</tr>
+<tr>
+<td>Stripe con Managed Payments</td>
+<td>3,5 % adicional</td>
+<td style="text-align: right;">2,20 €</td>
+<td style="text-align: right;">30,03 €</td>
+</tr>
+<tr>
+<td>Paddle</td>
+<td>5 % + 0,50</td>
+<td style="text-align: right;">2,45 €</td>
+<td style="text-align: right;">29,78 €</td>
+</tr>
+<tr>
+<td>App Store, programa de pequeñas empresas</td>
+<td>15 %</td>
+<td style="text-align: right;">4,83 €</td>
+<td style="text-align: right;">27,40 €</td>
+</tr>
+<tr>
+<td>App Store en la UE, tarifa general de compras integradas</td>
+<td>26 %</td>
+<td style="text-align: right;">8,38 €</td>
+<td style="text-align: right;">23,85 €</td>
+</tr>
+</tbody>
+</table></div>
+<p>He calculado las comisiones de cobro sobre el importe total y las de Apple sobre la base sin IVA. También he tratado los 50 céntimos de Paddle, que publica en dólares, como si fueran euros. Las tarifas están en <a href="https://stripe.com/es/pricing">Stripe España</a>, <a href="https://stripe.com/managed-payments">Managed Payments</a>, <a href="https://www.paddle.com/pricing">Paddle</a>, el <a href="https://developer.apple.com/app-store/small-business-program/">programa para pequeñas empresas de Apple</a> y sus <a href="https://developer.apple.com/support/dma-and-apps-in-the-eu/">condiciones para la UE</a>.</p>
+<p>Fíjate en la distancia entre la primera fila y la tercera: 1,62 € por venta. A cambio, Paddle actúa como vendedor legal y se ocupa del impuesto en cada país. Con cincuenta ventas al mes son 81 €, menos de lo que cuesta una tarde peleándose con declaraciones.</p>
+<p>Para ganar 1.500 € al mes con la primera opción necesitas 48 licencias cada mes. No una vez: todos los meses. Ese número debería decidir el precio más que lo que cobre un competidor.</p>
+<h2 id="pago-unico-suscripcion-o-gratis">Pago único, suscripción o gratis</h2>
+<p>La regla que uso es sencilla: cobra de forma recurrente lo que te cuesta de forma recurrente.</p>
+<p>La decisión también depende de dónde vendas, porque <a href="/mac-app-store-vs-descarga-directa/">la App Store y la descarga directa</a> no permiten lo mismo.</p>
+<p><strong>Pago único con actualizaciones limitadas.</strong> Encaja con utilidades que trabajan en local: editores, reproductores, conversores, herramientas de archivo. El cliente conserva la versión que pagó. Si quiere las novedades, renueva.</p>
+<p><strong>Suscripción.</strong> Tiene sentido con sincronización, alojamiento, datos que se actualizan o llamadas a modelos de IA. El cliente entiende que si deja de pagar, el servicio termina.</p>
+<p><strong>App gratis y servicios de pago.</strong> La aplicación es completa y cobras por lo que sucede en tu servidor.</p>
+<p><strong>Gratis con versión avanzada.</strong> Lo básico demuestra que funciona. Lo especializado lo paga quien le saca mucho partido.</p>
+<p>Lo que evitaría es poner cuota mensual a un programa local sin servicio detrás, solo porque los ingresos recurrentes quedan mejor en una hoja de cálculo.</p>
+<h2 id="cinco-apps-reales-y-lo-que-ensenan">Cinco apps reales y lo que enseñan</h2>
+<p>Consulté las páginas de cada empresa en diciembre de 2026. Los importes están en la moneda que publica cada una.</p>
+<ul>
+<li><strong><a href="https://www.sublimehq.com/store/text">Sublime Text</a>:</strong> 99 dólares por la licencia personal, con tres años de actualizaciones. Las empresas pagan por puesto y año. La lección es que un mismo programa puede tener dos modelos si los compradores son distintos.</li>
+<li><strong><a href="https://cleanshot.com/pricing">CleanShot X</a>:</strong> 35 dólares con un año de actualizaciones y renovación opcional de 19 al año. El segundo cobro existe, pero nadie pierde la app si dice que no.</li>
+<li><strong><a href="https://obsidian.md/pricing">Obsidian</a>:</strong> el editor es gratuito. Sincronizar cuesta desde 4 dólares al mes y publicar, desde 8, con pago anual. Cobra por los servidores.</li>
+<li><strong><a href="https://www.sketch.com/pricing/">Sketch</a>:</strong> suscripción desde 12 dólares al mes por editor, o 120 dólares una vez por la versión solo para Mac, sin colaboración y con un año de actualizaciones.</li>
+<li><strong><a href="https://getdigr.app/pricing">Digr</a>, que es mía:</strong> el reproductor es gratuito. La versión Pro tiene precios publicados de 4,99 £ al mes, 49,99 £ al año o 109,99 £ una vez, pero todavía no está a la venta. Está en alfa y las funciones Pro siguen en desarrollo.</li>
+</ul>
+<p>Pongo mi app como ejemplo de estructura, no de éxito. Publicar un precio no demuestra que alguien vaya a pagarlo.</p>
+<div class="img-full-ctm"><img src="/images/pexels/music-producer-wearing-headphones-in-his-studio-28003172.jpg" alt="Productor musical con auriculares en su estudio" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="como-calcular-la-licencia-de-por-vida">Cómo calcular la licencia de por vida</h2>
+<p>La licencia vitalicia sustituye todas las renovaciones futuras. Para saber cuánto debería costar, estima qué porcentaje de clientes anuales renovaría y aplica esta fórmula:</p>
+<p><strong>Pagos anuales medios = 1 / (1 - tasa de renovación)</strong></p>
+<p>Con un plan de 30 € al año:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th style="text-align: right;">Renuevan cada año</th>
+<th style="text-align: right;">Pagos medios</th>
+<th style="text-align: right;">Precio vitalicio equivalente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">50 %</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">60 €</td>
+</tr>
+<tr>
+<td style="text-align: right;">60 %</td>
+<td style="text-align: right;">2,5</td>
+<td style="text-align: right;">75 €</td>
+</tr>
+<tr>
+<td style="text-align: right;">75 %</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">120 €</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los precios de Digr equivalen a 2,2 años, lo que corresponde a una renovación cercana al 55 %. <a href="https://roon.app/en/pricing">Roon</a>, otro programa de música, pide 829,99 dólares frente a 12,49 al mes con pago anual, es decir, unos 5,5 años. Cada empresa hace su apuesta. No conozco sus datos de renovación, solo hago la división.</p>
+<p>Hay una trampa: quien compra la licencia vitalicia suele ser quien más años habría renovado. Si la ofreces barata, pierdes los ingresos recurrentes de tus mejores clientes. Limitarla al lanzamiento o a la versión principal actual reduce ese problema.</p>
+<h2 id="vender-desde-espana-iva-y-consumidores">Vender desde España: IVA y consumidores</h2>
+<p>Esto es un resumen para que sepas qué preguntar. Consúltalo con tu asesor antes de abrir la tienda.</p>
+<p><strong>Dentro de la UE.</strong> Los servicios electrónicos a particulares <a href="https://europa.eu/youreurope/business/taxation/vat/cross-border-vat/index_en.htm">tributan en el país del cliente</a>. Si solo estás establecido en España y tus ventas transfronterizas no superan <a href="https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en">10.000 € al año, sin IVA</a>, puedes seguir aplicando el IVA español. Es la suma de todos los países, no un límite por país.</p>
+<p><strong>Por encima de ese umbral.</strong> La ventanilla única permite declarar el IVA de los demás Estados en un solo sitio. En España, el alta se tramita con el <a href="https://sede.agenciatributaria.gob.es/Sede/iva/iva-comercio-electronico.html">modelo 035 y la autoliquidación, con el 369</a>.</p>
+<p><strong>Desistimiento.</strong> En compras a distancia hay catorce días para arrepentirse. En contenido digital, ese derecho <a href="https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_es.htm">se pierde al empezar la descarga</a> si el cliente lo ha aceptado antes de forma expresa. Necesitas una casilla en el pago, no una línea perdida en las condiciones.</p>
+<p><strong>Garantía.</strong> La normativa europea da al contenido digital <a href="https://europa.eu/youreurope/citizens/consumers/shopping/guarantees-returns/index_es.htm">al menos dos años de garantía legal</a> y obliga a facilitar las actualizaciones necesarias. "Pago único" no significa que puedas desaparecer al día siguiente.</p>
+<p>Personalmente daría un reembolso sin preguntas durante 14 o 30 días aunque la ley no obligara. En una app de 39 € cuesta menos que discutir.</p>
+<h2 id="hoja-para-fijar-tu-primer-precio">Hoja para fijar tu primer precio</h2>
+<p>Cópiala y rellénala con números, no con adjetivos:</p>
+<div class="code-pen"><pre><code>MANTENER LA APP UN AÑO
+Horas de mantenimiento: ___ x ___ €/h =      ______ €
+Horas de soporte:       ___ x ___ €/h =      ______ €
+Certificados, web, herramientas:             ______ €
+TOTAL (A):                                   ______ €
+
+CLIENTES DE PAGO CREÍBLES EN 12 MESES (B):   ______
+
+MÍNIMO NETO POR CLIENTE = A / B:             ______ €
++ comisión de cobro:                         ______ €
+x 1,21 (IVA) = PRECIO MÍNIMO AL PÚBLICO:     ______ €
+
+ALTERNATIVA ACTUAL DEL CLIENTE: ____________ Cuesta: ____ €
+QUÉ GANA SI CAMBIA: ________________________
+
+PRECIO ELEGIDO: ______ €   INCLUYE ACTUALIZACIONES: ____ meses
+</code></pre></div>
+<p>Prueba ilustrativa: 100 horas de mantenimiento y soporte a 40 € más 300 € de gastos suman 4.300 €. Con 150 clientes, el mínimo neto es de 28,67 €. Añade cerca de 1 € de comisión y el 21 %, y sales a unos 36 €. Un precio de 39 € aguanta. Uno de 15 € exige casi 400 clientes.</p>
+<p>Si no tienes forma de llegar a 150 personas, el problema no es el precio. Empieza por <a href="/lanzar-producto-sin-audiencia/">cómo lanzar un producto sin audiencia</a>.</p>
+<h2 id="que-dejar-gratis-y-que-cobrar">Qué dejar gratis y qué cobrar</h2>
+<p>La parte gratuita tiene que permitir que alguien compruebe la promesa con sus propios archivos. A partir de ahí, cobra por la profundidad.</p>
+<p>En <a href="/digr/">Digr</a>, la división publicada deja gratis escanear la biblioteca, reproducir, crear listas y enviar el sonido por Google Cast. La versión de pago reunirá funciones de especialista, como la extracción verificada de CD o la reparación avanzada de metadatos. Las correcciones de fiabilidad, compatibilidad y seguridad de los archivos no se cobran.</p>
+<p>Esa última norma la aplicaría en cualquier app que toque datos del usuario. Cobrar por no perder archivos es una forma rápida de ganarse mala fama.</p>
+<h2 id="como-presentar-el-precio">Cómo presentar el precio</h2>
+<p>Muéstralo con IVA si vendes a particulares, y di al lado qué incluye, cuánto duran las actualizaciones y cómo se pide un reembolso. Evita el "desde" si solo hay un plan.</p>
+<p>Si necesitas tres párrafos para explicar la diferencia entre dos planes, sobra un plan. También ayuda tener <a href="/seo-para-paginas-de-servicio-estructura-que-genera-consultas/">una página pensada para que la gente decida</a>, con la respuesta arriba y los detalles debajo. Y si el problema está en explicar para qué sirve la app, trabaja antes el mensaje: en mis <a href="/precios-y-paquetes/">precios y paquetes</a> hay un workshop para eso por 895 €.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Es mejor suscripción o pago único para una app?</h3>
+<p>Depende de tus costes. Con servidores o servicios de terceros, la suscripción paga un gasto que se repite. Si todo ocurre en el equipo del cliente, el pago único con un periodo de actualizaciones es más fácil de vender y de justificar. Puedes ofrecer ambos cuando los públicos son realmente distintos.</p>
+<h3>¿Tengo que cobrar IVA si vendo la app por internet?</h3>
+<p>Si vendes directamente a particulares en España, sí, y el precio que muestras debe llevarlo incluido. Para otros países de la UE depende del umbral de 10.000 € y de la ventanilla única. Con un intermediario que actúe como vendedor legal, él gestiona el impuesto de la venta final, aunque tú sigues declarando tus ingresos.</p>
+<h3>¿Cuánto debería costar una app de escritorio pequeña?</h3>
+<p>No hay una cifra correcta. Las licencias personales que he consultado para este artículo van de 35 a 120 dólares, con entre uno y tres años de actualizaciones. Haz primero la cuenta de tus costes y clientes probables. Después compara el resultado con lo que tu comprador gasta hoy para resolver lo mismo.</p>
+<h3>¿Puedo subir el precio más adelante?</h3>
+<p>Sí. Avisa con fecha, aplica el cambio a compradores nuevos y respeta lo que ya compraron los demás. Lo que más molesta no es pagar más por una versión nueva, es perder el acceso a algo que ya estaba pagado. Evita sobre todo convertir licencias antiguas en suscripciones.</p>
+<h3>¿Conviene hacer un descuento de lanzamiento?</h3>
+<p>Puede ayudarte a conseguir los primeros usuarios si tiene una fecha de fin real. Explica cuál será el precio normal y cúmplelo. Un descuento permanente enseña a la gente a esperar. Tampoco taches un precio que nunca has aplicado.</p>
+`;
+
+const faq = [
+  { q: "¿Es mejor suscripción o pago único para una app?", a: "Depende de tus costes. Con servidores o servicios de terceros, la suscripción paga un gasto que se repite. Si todo ocurre en el equipo del cliente, el pago único con un periodo de actualizaciones es más fácil de vender y de justificar. Puedes ofrecer ambos cuando los públicos son realmente distintos." },
+  { q: "¿Tengo que cobrar IVA si vendo la app por internet?", a: "Si vendes directamente a particulares en España, sí, y el precio que muestras debe llevarlo incluido. Para otros países de la UE depende del umbral de 10.000 € y de la ventanilla única. Con un intermediario que actúe como vendedor legal, él gestiona el impuesto de la venta final, aunque tú sigues declarando tus ingresos." },
+  { q: "¿Cuánto debería costar una app de escritorio pequeña?", a: "No hay una cifra correcta. Las licencias personales que he consultado para este artículo van de 35 a 120 dólares, con entre uno y tres años de actualizaciones. Haz primero la cuenta de tus costes y clientes probables. Después compara el resultado con lo que tu comprador gasta hoy para resolver lo mismo." },
+  { q: "¿Puedo subir el precio más adelante?", a: "Sí. Avisa con fecha, aplica el cambio a compradores nuevos y respeta lo que ya compraron los demás. Lo que más molesta no es pagar más por una versión nueva, es perder el acceso a algo que ya estaba pagado. Evita sobre todo convertir licencias antiguas en suscripciones." },
+  { q: "¿Conviene hacer un descuento de lanzamiento?", a: "Puede ayudarte a conseguir los primeros usuarios si tiene una fecha de fin real. Explica cuál será el precio normal y cúmplelo. Un descuento permanente enseña a la gente a esperar. Tampoco taches un precio que nunca has aplicado." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"Cómo poner precio a una app de escritorio independiente"}
+  metaTitle={"Precio de una app: gratis, suscripción o pago único"}
+  description={"Qué modelo de precio elegir para una app independiente en España: cuánto queda tras IVA y comisiones, ejemplos reales y cálculo de la licencia vitalicia."}
+  answer={"Si tu app funciona en el ordenador del usuario y apenas te cuesta mantener a cada cliente, cobra un pago único con uno o más años de actualizaciones. Reserva la suscripción para lo que genera un gasto continuo, como sincronización, servidores o IA. Calcula siempre desde el precio sin IVA: de 39 € al público quedan unos 32 € antes de comisiones."}
+  slug="precios-app-independiente"
+  alternateSlug="indie-app-pricing"
+  image="/images/pexels/row-of-blank-price-tags-hanging-on-strings-6441572.jpg"
+  imageAlt={"Fila de etiquetas de precio en blanco colgadas de cordeles"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "de-39-a-lo-que-llega-a-tu-cuenta", label: "De 39 € a lo que llega a tu cuenta" },
+    { href: "pago-unico-suscripcion-o-gratis", label: "Pago único, suscripción o gratis" },
+    { href: "cinco-apps-reales-y-lo-que-ensenan", label: "Cinco apps reales y lo que enseñan" },
+    { href: "como-calcular-la-licencia-de-por-vida", label: "Cómo calcular la licencia de por vida" },
+    { href: "vender-desde-espana-iva-y-consumidores", label: "Vender desde España: IVA y consumidores" },
+    { href: "hoja-para-fijar-tu-primer-precio", label: "Hoja para fijar tu primer precio" },
+    { href: "que-dejar-gratis-y-que-cobrar", label: "Qué dejar gratis y qué cobrar" },
+    { href: "como-presentar-el-precio", label: "Cómo presentar el precio" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/mac-app-store-vs-descarga-directa/", label: "Vender una app para Mac fuera de la App Store" },
+    { href: "/motor-open-source-app-de-pago/", label: "Motor open source y app de pago: cómo separar las dos cosas" },
+    { href: "/validar-idea-de-software/", label: "Cómo validar una idea de software antes de programarla" },
+    { href: "/marketing-app-sin-datos/", label: "Analítica de apps sin rastrear usuarios" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

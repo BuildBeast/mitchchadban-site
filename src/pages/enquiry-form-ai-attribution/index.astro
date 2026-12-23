@@ -1,0 +1,210 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Someone asks ChatGPT for a building designer in Ballarat, reads three names, then types one of them into Google and calls. Your analytics records a branded Google search, or nothing at all. The AI tool that made the introduction does not appear anywhere.</p>
+<p>You can fix part of that with one form field. It takes ten minutes to add and costs nothing, though the wording decides whether the answers are any use.</p>
+`;
+
+const body = String.raw`
+<h2 id="copy-this-question-and-these-options">Copy this question and these options</h2>
+<div class="code-pen"><pre><code>How did you first find us? (optional)
+
+( ) Google or another search engine
+( ) ChatGPT, Gemini, Perplexity, Claude or another AI tool
+( ) Someone recommended you
+( ) Social media
+( ) An article, directory, podcast or event
+( ) I already knew you
+( ) Other or not sure
+</code></pre></div>
+<p>If they choose the AI option, show one short follow-up:</p>
+<div class="code-pen"><pre><code>Which one? (optional)
+[ ChatGPT ] [ Gemini ] [ Perplexity ] [ Copilot ] [ Claude ] [ Other ]
+</code></pre></div>
+<p>That is the whole thing. Each choice in it is there for a reason.</p>
+<p><strong>"First".</strong> People often meet you in one place and contact you from another. Without that word, many will tell you about the last click, which analytics already records.</p>
+<p><strong>"Find us".</strong> "Which channel referred you?" is your language. Nobody outside marketing thinks in channels.</p>
+<p><strong>Named tools.</strong> "AI" alone is vague. Naming ChatGPT makes the option recognisable at a glance.</p>
+<p><strong>"Not sure".</strong> Without an exit, people pick the first plausible answer and pollute your numbers.</p>
+<p><strong>Optional.</strong> You want the enquiry more than you want the data point.</p>
+<h2 id="what-to-do-about-google-s-ai-overviews">What to do about Google's AI Overviews</h2>
+<p>This is the messy part. A person who read Google's AI summary and clicked through will mostly say "Google", and they are right.</p>
+<p>You can split the option:</p>
+<div class="code-pen"><pre><code>( ) Google search results
+( ) The AI summary at the top of Google
+</code></pre></div>
+<p>I would leave it out for most small businesses. It asks a customer to notice an interface detail, and the answers will be shaky. Search Console now has a <a href="https://support.google.com/webmasters/answer/16984139">generative AI performance report</a> with clicks and impressions from AI Overviews and AI Mode, which is a better source for that question. It shows pages, countries, devices and dates. It does not list the queries.</p>
+<h2 id="dropdown-buttons-or-an-open-text-box">Dropdown, buttons or an open text box?</h2>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Format</th>
+<th>Good for</th>
+<th>Weak point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Radio buttons</td>
+<td>Most service businesses, easy to count</td>
+<td>Limited to your list</td>
+</tr>
+<tr>
+<td>Dropdown</td>
+<td>Forms already short on space</td>
+<td>Hides the AI option until opened</td>
+</tr>
+<tr>
+<td>Open text</td>
+<td>Low volume, high-value sales</td>
+<td>Vague answers and manual sorting</td>
+</tr>
+<tr>
+<td>Asked on the phone</td>
+<td>Trades, clinics, anyone whose leads call</td>
+<td>Only works if staff write it down</td>
+</tr>
+</tbody>
+</table></div>
+<p>Open text gives richer answers and more rubbish. HockeyStack, which sells attribution software, analysed 8,528 free-text answers from B2B demo forms and had to <a href="https://www.hockeystack.com/lab-blog-posts/hockeystacks-sra-report-2024">discard roughly 2,000 others</a> as invalid or too generic.</p>
+<p>If you take fewer than 20 enquiries a month and close them by conversation, ask out loud and type what they say. If you take more, use buttons.</p>
+<p>Should you shuffle the options? RevenueCat's author reports that randomising <a href="https://www.revenuecat.com/blog/growth/how-did-you-hear-about-us-surveys">did not tend to change the distribution</a> in their experience, without sharing data. Those were app surveys. I would keep a fixed order with "Other or not sure" last.</p>
+<h2 id="where-ga4-fits-and-what-each-one-misses">Where GA4 fits, and what each one misses</h2>
+<p>Google Analytics has an <a href="https://support.google.com/analytics/answer/9756891">AI Assistant channel</a> in its default grouping. It collects visits arriving from tools such as ChatGPT, Gemini, Copilot and Grok. Google's AI Overviews and AI Mode are excluded from it and count as Organic Search.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Situation</th>
+<th>GA4 AI Assistant</th>
+<th>Form question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clicks a link inside ChatGPT, then enquires</td>
+<td>Yes, if the referrer is passed</td>
+<td>Yes, if they answer</td>
+</tr>
+<tr>
+<td>Sees your name in ChatGPT, then Googles you</td>
+<td>No, shows as search</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Copies your URL from an AI app into a browser</td>
+<td>Usually no, shows as direct</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Visits from an AI tool and never enquires</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Clicks from a Google AI Overview</td>
+<td>No, shows as organic</td>
+<td>Rarely, they say "Google"</td>
+</tr>
+<tr>
+<td>Forgets, or guesses</td>
+<td>Unaffected</td>
+<td>Wrong or blank</td>
+</tr>
+</tbody>
+</table></div>
+<p>So expect the two numbers to disagree. In HockeyStack's data, only <a href="https://www.hockeystack.com/lab-blog-posts/hockeystacks-sra-report-2024">53% of people whose last recorded touch was search</a> also named search themselves. Disagreement is normal. It does not mean the tracking is broken.</p>
+<p>The GA4 side is set out in <a href="/how-to-measure-ai-search-traffic-in-ga4/">how to measure AI search traffic in GA4</a>.</p>
+<div class="img-full-ctm"><img src="/images/pexels/hand-holding-a-phone-with-an-ai-chat-31466991.jpg" alt="Hand holding a phone with an AI chat app open" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="australian-privacy-rules-for-one-extra-field">Australian privacy rules for one extra field</h2>
+<p>An answer such as "ChatGPT" stored beside a name and email becomes part of that person's record. Treat it the way you treat the rest of the form. This is general information, so check your own position with your adviser.</p>
+<p><strong>Does the Privacy Act apply to you?</strong> Businesses with annual turnover of <a href="https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/organisations/small-business">$3 million or less</a> are often outside it. There are exceptions regardless of turnover, including health service providers and businesses that trade in personal information. The steps below are sensible even if you are exempt.</p>
+<p><strong>Collect only what you need.</strong> Under APP 3, collection has to be reasonably necessary for what you do, and the regulator says <a href="https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-3-app-3-collection-of-solicited-personal-information">"merely helpful, desirable or convenient"</a> does not meet that test. That is a good argument for one optional question and against six compulsory ones.</p>
+<p><strong>Tell people at the time.</strong> APP 5 asks you to take <a href="https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-5-app-5-notification-of-the-collection-of-personal-information">reasonable steps to explain</a> who you are, why you are collecting the information and where your privacy policy is, at or before collection. A line under the form can do much of this:</p>
+<div class="code-pen"><pre><code>We use these details to reply to you, and your answer about how you
+found us to understand which marketing works. See our privacy policy
+for how we store information and how to contact us about it.
+</code></pre></div>
+<p>Make sure the linked policy actually mentions it.</p>
+<p><strong>Do not ask what they typed into the AI tool.</strong> It is tempting, because prompts are useful. But somebody contacting a psychologist, family lawyer or insolvency accountant may paste in something very private. Sensitive information generally needs consent, and you do not want it sitting in a form inbox. If you want prompt ideas, ask a willing client in conversation.</p>
+<p><strong>Keep personal details out of GA4.</strong> Google's policy forbids sending <a href="https://support.google.com/analytics/answer/6366371">information that identifies a person</a>, and it warns about what people type into form fields. If you pass the answer to Analytics, send only the fixed option, such as <code>ai_tool</code>. Never send the name, email or free text.</p>
+<h2 id="a-basic-version-for-your-developer">A basic version for your developer</h2>
+<div class="code-pen"><pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;How did you first find us? (optional)&lt;/legend&gt;
+  &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;found_via&quot; value=&quot;search&quot;&gt; Google or another search engine&lt;/label&gt;
+  &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;found_via&quot; value=&quot;ai_tool&quot;&gt; ChatGPT, Gemini, Perplexity, Claude or another AI tool&lt;/label&gt;
+  &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;found_via&quot; value=&quot;referral&quot;&gt; Someone recommended you&lt;/label&gt;
+  &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;found_via&quot; value=&quot;social&quot;&gt; Social media&lt;/label&gt;
+  &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;found_via&quot; value=&quot;content_event&quot;&gt; An article, directory, podcast or event&lt;/label&gt;
+  &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;found_via&quot; value=&quot;existing&quot;&gt; I already knew you&lt;/label&gt;
+  &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;found_via&quot; value=&quot;other&quot;&gt; Other or not sure&lt;/label&gt;
+&lt;/fieldset&gt;
+</code></pre></div>
+<p>Leave everything unselected by default. Put the question last, just above the button, so it never stands between a customer and their message. The rest of the page matters more than this field, and I cover that in <a href="/service-page-seo-the-exact-structure-that-gets-enquiries/">service page structure</a>. Then send a test enquiry and confirm the answer arrives in your inbox or CRM. Forms that quietly drop a new field are common enough to check.</p>
+<h2 id="read-the-results-once-a-month">Read the results once a month</h2>
+<p>Keep one row per enquiry. Seven columns are enough: date, service wanted, form answer, AI tool named, GA4 channel if you can match it, qualified yes or no, won yes or no.</p>
+<p>Here is an illustrative month for a business with 40 enquiries. Thirty people answered. Three chose an AI tool. GA4 recorded one enquiry from the AI Assistant channel.</p>
+<ul>
+<li>Report it as "3 of the 30 who answered", with the blanks shown.</li>
+<li>Do not turn it into "10% of our leads come from AI". Three people is too few, and those who skipped the question may differ.</li>
+<li>Look at quality. If two of the three were a good fit, note it and wait for more.</li>
+<li>Read the total over a quarter before you move any budget.</li>
+</ul>
+<p>What would change my mind about spending? A steady count over three or more months, from people who fit, asking for a service I want to sell. One excited mention of ChatGPT would not.</p>
+<p>For the wider picture, use <a href="/measuring-ai-search-visibility-with-incomplete-data/">measuring AI visibility with incomplete data</a>. If AI tools never name you, more tracking will not help. That is a job for your pages, or for an <a href="/aeo-audit-australia/">SEO + AEO audit</a>, which I sell.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Will an extra question reduce the number of enquiries?</h3>
+<p>It could, and I have no figure that would apply to your form. Make it optional, put it last and compare your enquiry numbers for a month before and after. If they fall and nothing else changed, ask the question in your reply or on the first call.</p>
+<h3>Should I ask "How did you hear about us?" instead?</h3>
+<p>It works, and people know it. I prefer "first find us" because it points to the beginning of the journey. Whichever you choose, keep the wording fixed. Changing it halfway through the year makes the months impossible to compare.</p>
+<h3>Can I trust what people say?</h3>
+<p>Partly. Memory is unreliable and some people click anything. The answers are useful for spotting sources that analytics cannot see and poor for precise percentages. Use them beside GA4 and Search Console, never as the only evidence.</p>
+<h3>Can GA4 tell me which prompt someone used?</h3>
+<p>No. The AI Assistant channel shows that a visit came from a recognised AI tool. It does not reveal the conversation. You can test your own set of questions to see where you appear, using a list of <a href="/prompts-to-track-ai-visibility/">prompts to track</a>.</p>
+<h3>Do I need consent to add this field?</h3>
+<p>For an ordinary, optional answer, the main duties for businesses covered by the Privacy Act are to collect only what is reasonably necessary and to explain why. Sensitive information is different and generally needs consent. If you work in health, get advice on your whole form.</p>
+`;
+
+const faq = [
+  { q: "Will an extra question reduce the number of enquiries?", a: "It could, and I have no figure that would apply to your form. Make it optional, put it last and compare your enquiry numbers for a month before and after. If they fall and nothing else changed, ask the question in your reply or on the first call." },
+  { q: "Should I ask \"How did you hear about us?\" instead?", a: "It works, and people know it. I prefer \"first find us\" because it points to the beginning of the journey. Whichever you choose, keep the wording fixed. Changing it halfway through the year makes the months impossible to compare." },
+  { q: "Can I trust what people say?", a: "Partly. Memory is unreliable and some people click anything. The answers are useful for spotting sources that analytics cannot see and poor for precise percentages. Use them beside GA4 and Search Console, never as the only evidence." },
+  { q: "Can GA4 tell me which prompt someone used?", a: "No. The AI Assistant channel shows that a visit came from a recognised AI tool. It does not reveal the conversation. You can test your own set of questions to see where you appear, using a list of prompts to track." },
+  { q: "Do I need consent to add this field?", a: "For an ordinary, optional answer, the main duties for businesses covered by the Privacy Act are to collect only what is reasonably necessary and to explain why. Sensitive information is different and generally needs consent. If you work in health, get advice on your whole form." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"The enquiry form question that shows when AI sent you a lead"}
+  metaTitle={"Enquiry Form Question to Track AI Leads: Copy It"}
+  description={"Copy an enquiry form question that captures leads from ChatGPT, Perplexity and Google AI, with answer options, Australian privacy notes and a GA4 comparison."}
+  answer={"Add one optional question to your enquiry form: \"How did you first find us?\" Include \"ChatGPT, Gemini, Perplexity or another AI tool\" as its own answer, separate from Google search. If someone picks it, ask which tool. Then compare the answers with GA4's AI Assistant channel each month, because each one catches leads the other misses."}
+  slug="enquiry-form-ai-attribution"
+  alternateSlug="formulario-contacto-atribucion-ia"
+  image="/images/pexels/florist-taking-a-phone-call-in-her-shop-5410092.jpg"
+  imageAlt={"Florist taking a phone call in her shop"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "copy-this-question-and-these-options", label: "Copy this question and these options" },
+    { href: "what-to-do-about-google-s-ai-overviews", label: "What to do about Google's AI Overviews" },
+    { href: "dropdown-buttons-or-an-open-text-box", label: "Dropdown, buttons or an open text box?" },
+    { href: "where-ga4-fits-and-what-each-one-misses", label: "Where GA4 fits, and what each one misses" },
+    { href: "australian-privacy-rules-for-one-extra-field", label: "Australian privacy rules for one extra field" },
+    { href: "a-basic-version-for-your-developer", label: "A basic version for your developer" },
+    { href: "read-the-results-once-a-month", label: "Read the results once a month" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/how-to-measure-ai-search-traffic-in-ga4/", label: "How to Measure AI Search Traffic in GA4" },
+    { href: "/measuring-ai-search-visibility-with-incomplete-data/", label: "Measuring AI Search Visibility" },
+    { href: "/ai-citation-tracking-for-small-businesses-how-to-measure-ai-search-visibility/", label: "AI Citation Tracking for Small Businesses" },
+    { href: "/service-page-seo-the-exact-structure-that-gets-enquiries/", label: "Service Page SEO: The Exact Structure That Gets Enquiries" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

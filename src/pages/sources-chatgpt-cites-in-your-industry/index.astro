@@ -1,0 +1,176 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>There is a shortcut that does not work: asking ChatGPT "which sources do you use for my industry?" You will get a tidy list of respectable names. It is an answer about your industry, written on the spot, and it is no record of what ChatGPT has linked to for anyone else.</p>
+<p>The list you want has to be built from the outside, by asking real questions and keeping the links. Two features of ChatGPT make that trickier than it is with Google or Perplexity: it often answers without searching at all, and it looks at pages it never cites.</p>
+`;
+
+const body = String.raw`
+<h2 id="know-when-chatgpt-has-sources-to-show">Know when ChatGPT has sources to show</h2>
+<p>If ChatGPT did not search, there is nothing to log.</p>
+<p>OpenAI says it <a href="https://help.openai.com/en/articles/9237897-chatgpt-search">searches automatically when a question might benefit from the web</a>, and you can also trigger a search yourself. How often it chooses to is lower than many people assume. Ahrefs looked at 66.6 million free, logged-out ChatGPT responses from August and September 2026 and found <a href="https://ahrefs.com/blog/query-fan-out-chatgpt/">search sub-queries in 14.4% of them</a>. Paid and reasoning models search more, and the sample covers every kind of prompt, homework included.</p>
+<p>That gives you two separate questions to answer about your industry:</p>
+<ol>
+<li><strong>Does ChatGPT search for this at all?</strong> Ask with search left on automatic and record yes or no.</li>
+<li><strong>When it searches, who does it cite?</strong> Force search on and log the sources.</li>
+</ol>
+<p>Do not mix the two. If you force search every time, you will have a good list of sources and a false idea of how often buyers see them.</p>
+<h2 id="start-from-a-blank-chat">Start from a blank chat</h2>
+<p>Use a temporary chat for each run. OpenAI describes it as a blank slate that <a href="https://help.openai.com/en/articles/8914046-temporary-chat-faq">does not use memories or earlier conversations</a>. It does still follow custom instructions, so clear those first if you have told ChatGPT what you do or which sites you like.</p>
+<p>Location matters as well. ChatGPT can use a general location worked out from your IP address, according to the same OpenAI search page. If you are checking the Australian market through an overseas VPN, you are checking a different market.</p>
+<p>Temporary chats do not appear in your history. Copy the answer and links before you close the window.</p>
+<p>Write down the model name each time. A run on one model and a run on another are not repeats of the same test.</p>
+<h2 id="ask-what-the-buyer-asks">Ask what the buyer asks</h2>
+<p>Fifteen questions are enough for a first map. (If you want to track them long term, see <a href="/prompts-to-track-ai-visibility/">how to build a prompt set</a>.) Spread them over the buying process so the list is not all beginner guides:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Question pattern</th>
+<th>Sources you will tend to see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Understanding the problem</td>
+<td>"Why does X happen and does it matter?"</td>
+<td>Institutions, reference sites, explainers</td>
+</tr>
+<tr>
+<td>Rules and risk</td>
+<td>"Is X required in my state?"</td>
+<td>Regulators, legislation, law firms</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>"How much does X cost for a business my size?"</td>
+<td>Service pages, marketplaces, price guides</td>
+</tr>
+<tr>
+<td>Shortlist</td>
+<td>"Who are good providers of X in Y?"</td>
+<td>Provider sites, directories, reviews</td>
+</tr>
+<tr>
+<td>Comparison</td>
+<td>"Is A or B better for Z?"</td>
+<td>Vendor pages, review sites, forums</td>
+</tr>
+</tbody>
+</table></div>
+<p>The right-hand column is my expectation, a prompt for what to look for and no substitute for your own log.</p>
+<p>Write each question the way a customer would say it, with the detail they would include: the size of the business, the suburb, the deadline. "Accounting software" and "which accounting software suits a cafe with six casual staff" will send ChatGPT to different places.</p>
+<h2 id="log-cited-and-uncited-links-separately">Log cited and uncited links separately</h2>
+<p>Under a searched answer there is a Sources button. OpenAI says it contains <a href="https://help.openai.com/en/articles/9237897-chatgpt-search">the cited sources and other relevant links</a>. Those are two kinds of evidence:</p>
+<ul>
+<li><strong>Cited in the text:</strong> ChatGPT attached this page to a specific statement.</li>
+<li><strong>Listed only:</strong> the page was offered as related and supports nothing you can point to.</li>
+</ul>
+<p>The gap is large. In a study of 1.4 million ChatGPT prompts published in April 2026, Ahrefs reported that <a href="https://ahrefs.com/blog/why-chatgpt-cites-pages/">about half of the retrieved URLs were cited</a>. It varied sharply by type: pages from general search results were cited 88% of the time, Reddit threads under 2%. The authors warn that ChatGPT is a closed system and that part of their labelling is inferred.</p>
+<p>A page of yours that is listed but not cited is a useful find. It was close enough to be shown and no statement leaned on it. Start with the content: is the answer near the top, is there a number, is there a clear claim to attach a link to?</p>
+<p>Use one row per link:</p>
+<div class="code-pen"><pre><code>date,model,search_mode,prompt_id,run,searched_yes_no,url,domain,cited_or_listed,claim_supported,page_type,names_a_competitor
+</code></pre></div>
+<p><code>claim_supported</code> is worth the typing. Copy the sentence the link was attached to. After 50 rows you can see what kinds of statement ChatGPT feels the need to back up in your field, which is close to a brief for your next page.</p>
+<div class="img-full-ctm"><img src="/images/pexels/library-shelf-with-a-section-labelled-internet-256517.jpg" alt="Library shelf with a section labelled Internet" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="repeat-until-the-list-settles">Repeat until the list settles</h2>
+<p>Run each question five times, over at least two days. Then ask a simple question of the sheet: in the last ten runs, how many new domains reached the top 20? When the answer is none or one, stop.</p>
+<p>Fifteen questions by five runs is 75 answers. By hand that is a day of dull work, so split it over a week, which also gives you the spread of dates.</p>
+<p>Expect movement. An <a href="https://arxiv.org/html/2603.08924v2">arXiv preprint from 2026</a> that repeated identical queries found that two runs of OpenAI's search product typically shared well under half of their combined cited domains. In its example, two well-known sites at roughly 9.5% and 6% of citations could not be separated once the margins of error were included. So rank your sources in bands, such as "most answers", "some answers" and "seen once". Position 4 versus position 6 means nothing.</p>
+<h2 id="collect-at-volume-through-the-api">Collect at volume through the API</h2>
+<p>If you can run a short script, OpenAI's API returns something the app only partly shows. Its <a href="https://developers.openai.com/api/docs/guides/tools-web-search">web search documentation</a> says the <code>sources</code> field contains every URL the model consulted, while the inline citations show the most relevant ones.</p>
+<p>This is a starting point to adapt, using the fields described in that documentation. Put in a current model name and your own location:</p>
+<div class="code-pen"><pre><code>from openai import OpenAI
+client = OpenAI()
+
+r = client.responses.create(
+    model=&quot;CURRENT_MODEL&quot;,
+    tools=[{
+        &quot;type&quot;: &quot;web_search&quot;,
+        &quot;user_location&quot;: {
+            &quot;type&quot;: &quot;approximate&quot;,
+            &quot;country&quot;: &quot;AU&quot;,
+            &quot;region&quot;: &quot;New South Wales&quot;,
+            &quot;city&quot;: &quot;Newcastle&quot;,
+        },
+    }],
+    include=[&quot;web_search_call.action.sources&quot;],
+    input=&quot;How much does a commercial fit-out cost for a small cafe?&quot;,
+)
+print(r.model_dump_json(indent=2))
+</code></pre></div>
+<p>Searches and tokens are billed, so start with one question. And label the results "API". The app has its own settings and interface, so what a customer sees may differ. Use the API to discover sources and the app to confirm them.</p>
+<h2 id="compare-your-list-with-your-industry-s-usual-pattern">Compare your list with your industry's usual pattern</h2>
+<p>Industries behave differently, so borrowed lists of "top ChatGPT sources" can mislead you.</p>
+<p>BrightEdge measured US prompts in one week of August 2026. In <a href="https://www.brightedge.com/resources/weekly-ai-search-insights/ai-overviews-chatgpt-authority-health-finance">healthcare, a few institutions dominated ChatGPT's citations</a>: nih.gov appeared for 43% of the tracked prompts and medlineplus.gov for 33%. In finance the top domain reached only 19%, and the fifth still had 11%. The company calls the findings directional, and they cover one country.</p>
+<p>For your own list, work out the same thing. What share of answers cite your top source, and what share cite your fifth?</p>
+<ul>
+<li><strong>Steep drop:</strong> a few institutions own the subject. Aim for narrower questions where they have nothing specific to say, such as your region, your trade or a particular type of customer.</li>
+<li><strong>Gentle slope:</strong> no one owns it. A clear, specific page has a more realistic opening, and being present on several of the mid-table sites is a sensible goal.</li>
+</ul>
+<p>General lists still have one use, as a sanity check. Ahrefs' monthly ranking of <a href="https://ahrefs.com/blog/most-cited-domains-in-chatgpt/">domains cited in ChatGPT for US queries</a> had Wikipedia first and Reddit second in November 2026. If neither shows up in your industry sheet, that is normal for specialist topics and no sign that you did it wrong.</p>
+<h2 id="turn-the-source-list-into-three-decisions">Turn the source list into three decisions</h2>
+<p><strong>Which page to write or fix.</strong> Look for claims backed by weak pages: an old post, a thin directory entry, an overseas source answering an Australian question. If you can support that claim better, that is your page. The local gap is often the best one, since a US page rarely tells a Newcastle business what the NSW rule is. Always check the regulator yourself before writing about a rule.</p>
+<p><strong>Where to be listed.</strong> Industry bodies, supplier directories and software partner pages that recur are worth an hour each. Fill in the fields fully, with the same business name and description you use everywhere else. <a href="/entity-seo-and-why-it-matters-for-ai-search/">Entity SEO</a> explains why that consistency helps.</p>
+<p><strong>What to leave.</strong> Encyclopedias, regulators and large publishers will stay where they are. Link to them, learn from them and move on.</p>
+<p>Before you decide your own site is being ignored, check that it can be reached. OpenAI's <a href="https://developers.openai.com/api/docs/bots">crawler page</a> says sites that block OAI-SearchBot will not appear in ChatGPT search answers, although they may still turn up as navigation links. Blocking GPTBot is a separate choice about model training. People often block both without meaning to.</p>
+<p>Then rerun the same questions in three months. For the reasons one page gets picked over another, read <a href="/how-chatgpt-chooses-sources/">how ChatGPT chooses sources</a>. To do this exercise on Google, use the separate method for <a href="/find-sources-ai-overviews-cite/">AI Overviews and AI Mode</a>, because the source lists should not be assumed to match.</p>
+<p>If you have the list and want someone to turn it into page-level fixes, the <a href="/aeo-audit-australia/">SEO + AEO audit</a> covers structure, proof gaps and a 90-day plan. No audit can promise that ChatGPT will cite you.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Why does ChatGPT sometimes give an answer with no sources?</h3>
+<p>It answered from what the model already knows and did not search the web. Switch on search from the message box and ask again if you need links. Record the unsearched answers too, because they show how often customers would see no sources at all.</p>
+<h3>Can I just ask ChatGPT where it got its information?</h3>
+<p>You can, but only trust links attached to an answer where a search took place. A list of sources produced afterwards may be reconstructed, incomplete or wrong. Open every URL and confirm the page exists and says what is claimed.</p>
+<h3>Does ChatGPT cite the same sites as Google?</h3>
+<p>There is some overlap, but do not assume it. Treat them as two lists and check your own questions in both. A strong Google ranking is worth having for its own sake, whatever ChatGPT does with the page.</p>
+<h3>Do I need a paid ChatGPT account for this?</h3>
+<p>No, search is available without one. Your customers may be on different plans, though, and models differ in how often they search. If you can, run a small sample on both a free and a paid account and keep the results apart.</p>
+<h3>Is Reddit worth the effort for ChatGPT visibility?</h3>
+<p>Check your sheet first. In the Ahrefs study above, Reddit pages were retrieved often and cited rarely. If threads do recur for your questions, read them for customer language and answer openly under your own name where you can help.</p>
+`;
+
+const faq = [
+  { q: "Why does ChatGPT sometimes give an answer with no sources?", a: "It answered from what the model already knows and did not search the web. Switch on search from the message box and ask again if you need links. Record the unsearched answers too, because they show how often customers would see no sources at all." },
+  { q: "Can I just ask ChatGPT where it got its information?", a: "You can, but only trust links attached to an answer where a search took place. A list of sources produced afterwards may be reconstructed, incomplete or wrong. Open every URL and confirm the page exists and says what is claimed." },
+  { q: "Does ChatGPT cite the same sites as Google?", a: "There is some overlap, but do not assume it. Treat them as two lists and check your own questions in both. A strong Google ranking is worth having for its own sake, whatever ChatGPT does with the page." },
+  { q: "Do I need a paid ChatGPT account for this?", a: "No, search is available without one. Your customers may be on different plans, though, and models differ in how often they search. If you can, run a small sample on both a free and a paid account and keep the results apart." },
+  { q: "Is Reddit worth the effort for ChatGPT visibility?", a: "Check your sheet first. In the Ahrefs study above, Reddit pages were retrieved often and cited rarely. If threads do recur for your questions, read them for customer language and answer openly under your own name where you can help." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"How to Find Which Sources ChatGPT Cites in Your Industry"}
+  metaTitle={"Which Sources Does ChatGPT Cite in Your Industry?"}
+  description={"How to map the sites ChatGPT cites in your industry: force a web search, open the Sources panel, repeat, and tell cited pages from pages it only looked at."}
+  answer={"Start a temporary chat, switch on web search, and ask ChatGPT the questions your buyers ask. Open the Sources panel under each answer and log every link, noting whether it was cited in the text or only listed. Repeat each question at least five times on different days. The domains that keep returning are the working source list for your industry."}
+  slug="sources-chatgpt-cites-in-your-industry"
+  alternateSlug="que-fuentes-cita-chatgpt-en-tu-sector"
+  image="/images/pexels/phone-with-an-ai-chatbot-app-beside-a-16380906.jpg"
+  imageAlt={"Phone with an AI chatbot app beside a book on AI"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "know-when-chatgpt-has-sources-to-show", label: "Know when ChatGPT has sources to show" },
+    { href: "start-from-a-blank-chat", label: "Start from a blank chat" },
+    { href: "ask-what-the-buyer-asks", label: "Ask what the buyer asks" },
+    { href: "log-cited-and-uncited-links-separately", label: "Log cited and uncited links separately" },
+    { href: "repeat-until-the-list-settles", label: "Repeat until the list settles" },
+    { href: "collect-at-volume-through-the-api", label: "Collect at volume through the API" },
+    { href: "compare-your-list-with-your-industry-s-usual-pattern", label: "Compare your list with your industry's usual pattern" },
+    { href: "turn-the-source-list-into-three-decisions", label: "Turn the source list into three decisions" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/how-chatgpt-chooses-sources/", label: "How ChatGPT Chooses Sources" },
+    { href: "/find-sources-ai-overviews-cite/", label: "How to Find the Sources AI Overviews Cite in Your Niche" },
+    { href: "/see-brand-mentions-in-perplexity/", label: "How to See If Perplexity Mentions Your Brand" },
+    { href: "/prompts-to-track-ai-visibility/", label: "Which Prompts to Track for AI Visibility (and How Many)" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

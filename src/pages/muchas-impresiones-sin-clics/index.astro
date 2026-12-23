@@ -1,0 +1,224 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Nueve mil impresiones y cuarenta clics. Lo primero que se piensa es que el título no engancha. Lo segundo, que hay que cambiarlos todos.</p>
+<p>Antes de hacerlo, mira desde dónde te buscan. En una web en español, la explicación más simple puede estar a nueve mil kilómetros.</p>
+`;
+
+const body = String.raw`
+<h2 id="empieza-por-el-pais">Empieza por el país</h2>
+<p>Escribes en español y el español no termina en los Pirineos. Un artículo sobre facturas o aceite de oliva puede salir en México, Argentina o Colombia sin que lo hayas buscado. Allí quizá ocupes la posición 60, no vendas nada y acumules impresiones a miles.</p>
+<p>Ejemplo ilustrativo de una almazara inventada de Jaén, con tres meses de datos:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>País</th>
+<th>Impresiones</th>
+<th>Clics</th>
+<th>CTR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>México</td>
+<td>5.600</td>
+<td>4</td>
+<td>0,07 %</td>
+</tr>
+<tr>
+<td>España</td>
+<td>2.100</td>
+<td>38</td>
+<td>1,81 %</td>
+</tr>
+<tr>
+<td>Argentina</td>
+<td>1.300</td>
+<td>1</td>
+<td>0,08 %</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>9.000</strong></td>
+<td><strong>43</strong></td>
+<td><strong>0,48 %</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>El total parece un desastre. España, que es donde envía sus garrafas, va razonablemente. Cambiar títulos por ese 0,48 % sería resolver un problema de otro continente.</p>
+<p>En Rendimiento, añade el filtro País: España antes de mirar nada más. Si vendes también fuera, analiza cada mercado por separado.</p>
+<h2 id="que-cuenta-google-como-impresion">Qué cuenta Google como impresión</h2>
+<p>Tu resultado suma una impresión en cuanto está en la página que ha cargado el usuario, <a href="https://support.google.com/webmasters/answer/7042828">aunque no baje lo suficiente para verlo</a>. Alguien pulsa el primer enlace, se va, y el noveno también suma.</p>
+<p>La posición media tampoco describe un puesto real. Toma tu resultado más alto en cada consulta y hace la media de todas. Un 12 puede ser un tercer puesto en una búsqueda y un sexagésimo en otras diez.</p>
+<p>Y cuidado con las comparaciones interanuales. Google admite que <a href="https://support.google.com/webmasters/answer/6211453">registró mal las impresiones entre el 13 de mayo de 2025 y el 27 de abril de 2026</a>, lo que altera también el CTR y la posición. Los clics de esas fechas sí valen.</p>
+<h2 id="son-pocos-clics-o-son-los-normales">¿Son pocos clics o son los normales?</h2>
+<p>Haz esta cuenta: divide 3 entre las impresiones. Si no tienes ningún clic, tu CTR real todavía podría llegar más o menos hasta ese valor.</p>
+<ul>
+<li>Con 100 impresiones y cero clics, podría ser de hasta un 3 %. No sabes nada todavía.</li>
+<li>Con 1.000 impresiones y cero clics, ronda el 0,3 % como mucho. Ahí sí hay algo que explicar.</li>
+</ul>
+<p>Tampoco esperes las cifras de hace unos años. SE Ranking analizó búsquedas sin marca en 33.553 webs de cinco países, España entre ellos. La <a href="https://seranking.com/blog/google-organic-ctr-benchmarks/">mediana de CTR de mayo a agosto de 2026 fue del 9,0 % en primera posición, 4,0 % en segunda y 3,0 % en tercera</a>. A principios de 2025 la primera estaba en el 15,9 %. Los dos periodos caen a ambos lados del error de registro, así que úsalo como orden de magnitud.</p>
+<p>Otra referencia, a nivel de web completa: Ahrefs calcula una <a href="https://ahrefs.com/blog/es/cual-es-un-buen-ctr-organico/">mediana del 0,85 % en la categoría de negocios e industria</a> y del 0,43 % en dominios con muy poca autoridad. Un CTR global bajo es lo habitual en una web pequeña.</p>
+<h2 id="encuentra-tu-caso">Encuentra tu caso</h2>
+<p>Con el filtro de España puesto, elige una página importante y abre la pestaña Consultas. Busca la fila que corresponde.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Posición media</th>
+<th>¿Es una búsqueda de cliente?</th>
+<th>Qué suele pasar</th>
+<th>Qué haría</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Más de 20</td>
+<td>Sí</td>
+<td>Google apenas te tiene en cuenta</td>
+<td>Mejorar la página o fusionarla con otra</td>
+</tr>
+<tr>
+<td>Más de 20</td>
+<td>No</td>
+<td>Coincidencia de palabras</td>
+<td>Ignorarla</td>
+</tr>
+<tr>
+<td>De 10 a 20</td>
+<td>Sí</td>
+<td>Estás a las puertas</td>
+<td>Prioridad número uno</td>
+</tr>
+<tr>
+<td>De 1 a 10</td>
+<td>No</td>
+<td>Palabras correctas, persona equivocada</td>
+<td>Aclarar de qué va la página o dejarlo</td>
+</tr>
+<tr>
+<td>De 1 a 10</td>
+<td>Sí, pero pide un dato rápido</td>
+<td>Google da la respuesta</td>
+<td>Aportar algo que no quepa en un resumen</td>
+</tr>
+<tr>
+<td>De 1 a 10</td>
+<td>Sí, quiere contratar o comprar</td>
+<td>Anuncios, mapa o un fragmento flojo</td>
+<td>Mirar los resultados reales y rehacer el fragmento</td>
+</tr>
+<tr>
+<td>De 1 a 3</td>
+<td>Busca tu marca</td>
+<td>Alguien se lleva el clic</td>
+<td>Revisar anuncios, directorios y páginas viejas</td>
+</tr>
+</tbody>
+</table></div>
+<p>La franja de 10 a 20 suele ser la que más rinde, porque Google ya te considera pertinente. Aquí explico <a href="/por-que-estas-atascado-en-la-pagina-2-de-google/">por qué te quedas atascado en la página 2</a>.</p>
+<div class="img-full-ctm"><img src="/images/pexels/close-up-of-a-green-line-graph-on-4604639.jpg" alt="Primer plano de un gráfico de líneas verde en una pantalla" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="cuando-la-respuesta-la-da-la-propia-google">Cuando la respuesta la da la propia Google</h2>
+<p>Hay clics que ya no existen. Ahrefs revisó 3,3 millones de palabras clave españolas en noviembre de 2026 y encontró <a href="https://ahrefs.com/es/blog/ai-overviews-busquedas-marca-espana/">AI Overviews en el 43 % de las genéricas y en el 31 % de las de marca</a>. La diferencia por sectores es enorme: en salud, el 64,5 % de las genéricas; en compras, el 13,3 %.</p>
+<p>¿Cuánto quitan? Otro estudio de la misma empresa asocia la presencia de ese resumen con <a href="https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/">un CTR un 58 % menor para el primer resultado</a>. Es una correlación, solo con datos de escritorio, y conviene recordar que Ahrefs vende herramientas de SEO.</p>
+<p>El resumen también distorsiona tu posición media. Todos los enlaces que contiene reciben la posición del bloque. Si está arriba del todo, una cita pequeña cuenta como un primer puesto.</p>
+<p>Para saber si es tu caso, abre el <a href="https://support.google.com/webmasters/answer/16984139">informe de IA generativa de Search Console</a>, que reúne clics e impresiones de AI Overviews y del Modo IA. Luego decide según la búsqueda:</p>
+<ul>
+<li><strong>Dato puro</strong> ("cuánto dura el aceite de oliva abierto"): acepta menos clics. Te citan, te ven y poco más.</li>
+<li><strong>Dato con decisión detrás</strong> ("qué aceite comprar para freír"): ofrece una comparativa propia, precios por litro, una recomendación clara según el uso.</li>
+<li><strong>Compra</strong> ("comprar aceite de oliva virgen extra 5 litros"): aquí es donde merece la pena trabajar.</li>
+</ul>
+<p>Si quieres aumentar las opciones de que te citen, lee <a href="/como-elige-google-ai-overviews-sus-fuentes/">cómo elige Google sus fuentes en AI Overviews</a>.</p>
+<h2 id="ahora-si-el-titulo">Ahora sí, el título</h2>
+<p>Has llegado hasta aquí porque la búsqueda encaja, sales en la primera página y tienes impresiones suficientes. Haz la búsqueda en una ventana privada y fíjate en qué hay alrededor de tu resultado.</p>
+<p>Google puede cambiarte el título. Lo hace cuando es <a href="https://developers.google.com/search/docs/appearance/title-link">genérico, está anticuado, se repite en varias páginas o no coincide con el contenido</a>. La descripción <a href="https://developers.google.com/search/docs/appearance/snippet">la saca normalmente del texto de la página</a>, y recurre a la tuya si describe mejor el contenido. Por eso conviene revisar a la vez el título, el encabezado visible y el primer párrafo.</p>
+<p>Ejemplo ilustrativo:</p>
+<div class="code-pen"><pre><code>ANTES
+Título: Tienda - Almazara Cerro Alto
+Descripción: Somos una empresa familiar con pasión por la calidad y
+el trabajo bien hecho. Descubre nuestros productos.
+
+DESPUÉS
+Título: Aceite de oliva virgen extra, garrafa de 5 L - Cosecha 2026
+Descripción: Picual de Jaén, directo de la almazara. Precio por litro,
+gastos de envío a península y Baleares y plazo de entrega.
+</code></pre></div>
+<p>La segunda versión adelanta lo que el comprador va a querer saber. Y tiene una condición: el precio por litro, los gastos de envío y el plazo deben verse al entrar.</p>
+<p>Cuando el problema es la página entera, un título nuevo no basta. Compárala con esta <a href="/seo-para-paginas-de-servicio-estructura-que-genera-consultas/">estructura para páginas de servicio</a>.</p>
+<h2 id="revision-trimestral-en-20-minutos">Revisión trimestral en 20 minutos</h2>
+<div class="code-pen"><pre><code>[ ] Rendimiento &gt; Tipo: Web &gt; País: España &gt; Últimos 3 meses
+[ ] Páginas: las 10 con más impresiones
+[ ] En cada una: consultas, posición y ¿es una búsqueda de cliente?
+[ ] Tachar las que no te traerían una llamada o un pedido
+[ ] Tachar las que tienen menos de 100 impresiones
+[ ] Comparar móvil con ordenador
+[ ] Mirar las mismas páginas en el informe de IA generativa
+[ ] Etiquetar: PAÍS / POSICIÓN / INTENCIÓN / RESPONDIDA / TÍTULO
+[ ] Elegir UNA página. Apuntar fecha, título viejo y título nuevo
+[ ] Revisar a las 4 semanas completas
+</code></pre></div>
+<p>Una página cada vez. Si cambias treinta títulos el mismo lunes, no sabrás cuál funcionó ni qué repetir.</p>
+<h2 id="los-clics-que-no-aparecen-en-la-lista">Los clics que no aparecen en la lista</h2>
+<p>Puede que una página tenga 40 clics y que al sumar sus consultas te salgan 12. No es un fallo. Search Console <a href="https://support.google.com/webmasters/answer/17011259">oculta las consultas poco frecuentes por privacidad, pero las cuenta en el total</a>. En cuanto añades un filtro de consulta, desaparecen también del total.</p>
+<p>La parte oculta es grande: <a href="https://ahrefs.com/blog/gsc-anonymized-queries/">cerca del 47 % de los clics en 887.534 propiedades</a>, según datos de abril de 2025. Antes de decir que una página no recibe clics, mira su total sin filtros de consulta.</p>
+<h2 id="cuando-no-hacer-nada">Cuándo no hacer nada</h2>
+<p>Si las impresiones llegan de países a los que no vendes, de búsquedas que no te interesan o de la posición 45, déjalo estar. No has perdido ventas.</p>
+<p>Actúa cuando tus páginas de servicio o de producto lleven meses entre los puestos 8 y 20 en España. Es el tipo de trabajo que cubre mi servicio de <a href="/precios-y-paquetes/">SEO de intención de compra, desde 1.500 €</a>. Si primero quieres saber qué falla, una auditoría sale más barata. Nadie puede asegurarte una posición concreta en ninguno de los dos casos.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Cuál es un buen CTR en Search Console?</h3>
+<p>No hay una cifra que sirva para todos. Depende de la posición, el dispositivo, la intención y lo que haya en la página de resultados. Compara cada página consigo misma, en una posición parecida, y separa siempre las búsquedas de tu marca, que tienen un CTR mucho más alto.</p>
+<h3>¿Tener pocos clics me hace bajar posiciones?</h3>
+<p>Con los datos de Search Console no puedes concluir eso. A menudo, un CTR bajo y una mala posición tienen la misma causa: la página no encaja con lo que se busca. Trabaja ese encaje. Comprar clics o pedírselos a conocidos no lo arregla y te expone a problemas.</p>
+<h3>¿Por qué han subido las impresiones y no los clics?</h3>
+<p>Lo más probable es que hayas empezado a salir en búsquedas más amplias, en posiciones bajas, en otro país o en una función de IA. Compara los dos periodos y ordena por diferencia de impresiones, primero por país y después por consulta.</p>
+<h3>¿Debo impedir que me vean desde Latinoamérica?</h3>
+<p>No hace falta. Esas impresiones no perjudican a tu web en España. Basta con excluirlas de tus informes. Si más adelante quieres vender allí, crea contenido con precios, términos y condiciones de cada país en lugar de confiar en la misma página.</p>
+<h3>¿Cuánto espero después de cambiar un título?</h3>
+<p>Google puede tardar días o semanas en volver a rastrear la página. Desde que veas el título nuevo en los resultados, yo dejaría cuatro semanas completas y las compararía con las cuatro anteriores. Procura que no haya en medio <a href="/actualizacion-core-google-pequena-empresa/">una core update</a>, el Black Friday o las rebajas.</p>
+`;
+
+const faq = [
+  { q: "¿Cuál es un buen CTR en Search Console?", a: "No hay una cifra que sirva para todos. Depende de la posición, el dispositivo, la intención y lo que haya en la página de resultados. Compara cada página consigo misma, en una posición parecida, y separa siempre las búsquedas de tu marca, que tienen un CTR mucho más alto." },
+  { q: "¿Tener pocos clics me hace bajar posiciones?", a: "Con los datos de Search Console no puedes concluir eso. A menudo, un CTR bajo y una mala posición tienen la misma causa: la página no encaja con lo que se busca. Trabaja ese encaje. Comprar clics o pedírselos a conocidos no lo arregla y te expone a problemas." },
+  { q: "¿Por qué han subido las impresiones y no los clics?", a: "Lo más probable es que hayas empezado a salir en búsquedas más amplias, en posiciones bajas, en otro país o en una función de IA. Compara los dos periodos y ordena por diferencia de impresiones, primero por país y después por consulta." },
+  { q: "¿Debo impedir que me vean desde Latinoamérica?", a: "No hace falta. Esas impresiones no perjudican a tu web en España. Basta con excluirlas de tus informes. Si más adelante quieres vender allí, crea contenido con precios, términos y condiciones de cada país en lugar de confiar en la misma página." },
+  { q: "¿Cuánto espero después de cambiar un título?", a: "Google puede tardar días o semanas en volver a rastrear la página. Desde que veas el título nuevo en los resultados, yo dejaría cuatro semanas completas y las compararía con las cuatro anteriores. Procura que no haya en medio una core update, el Black Friday o las rebajas." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"Muchas impresiones y ningún clic en Search Console: qué está pasando"}
+  metaTitle={"Muchas impresiones sin clics: causas y solución"}
+  description={"Por qué Search Console muestra impresiones sin clics, cómo separar un problema de posición, país, intención o título, y qué cuentas hacer antes de tocar nada."}
+  answer={"Tener muchas impresiones y pocos clics suele indicar que apareces demasiado abajo, en países donde no vendes o en búsquedas que Google ya resuelve sin que nadie entre en tu web. Filtra por España y por página y mira la posición media. Si pasas de la 10, trabaja el contenido. Si estás en la primera página y la búsqueda encaja contigo, revisa entonces el título y el fragmento."}
+  slug="muchas-impresiones-sin-clics"
+  alternateSlug="high-impressions-no-clicks"
+  image="/images/pexels/laptop-showing-a-spiky-line-graph-in-an-3861957.jpg"
+  imageAlt={"Portátil con un gráfico de líneas con picos en una oficina"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "empieza-por-el-pais", label: "Empieza por el país" },
+    { href: "que-cuenta-google-como-impresion", label: "Qué cuenta Google como impresión" },
+    { href: "son-pocos-clics-o-son-los-normales", label: "¿Son pocos clics o son los normales?" },
+    { href: "encuentra-tu-caso", label: "Encuentra tu caso" },
+    { href: "cuando-la-respuesta-la-da-la-propia-google", label: "Cuando la respuesta la da la propia Google" },
+    { href: "ahora-si-el-titulo", label: "Ahora sí, el título" },
+    { href: "revision-trimestral-en-20-minutos", label: "Revisión trimestral en 20 minutos" },
+    { href: "los-clics-que-no-aparecen-en-la-lista", label: "Los clics que no aparecen en la lista" },
+    { href: "cuando-no-hacer-nada", label: "Cuándo no hacer nada" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/por-que-estas-atascado-en-la-pagina-2-de-google/", label: "Por qué estás atascado en la página 2 de Google" },
+    { href: "/como-elige-google-ai-overviews-sus-fuentes/", label: "Cómo Elige Google AI Overviews sus Fuentes" },
+    { href: "/actualizacion-core-google-pequena-empresa/", label: "Core update de Google: cómo recuperarse si tienes una pequeña empresa" },
+    { href: "/rastreada-actualmente-sin-indexar-solucion/", label: "Rastreada: actualmente sin indexar. Qué significa y cómo solucionarlo" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

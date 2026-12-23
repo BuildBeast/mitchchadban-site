@@ -1,0 +1,238 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>On an iPhone in most countries, this is barely a decision. On a Mac it is a real one. Apple supports software from the web, users are used to it, and plenty of respected apps are sold that way.</p>
+<p>I am planning both routes for <a href="/digr/">Digr</a>, my desktop music player. Right now it is a public alpha that you download from its own site, so what follows is a decision guide, not a report on store sales I do not have.</p>
+`;
+
+const body = String.raw`
+<h2 id="rule-the-store-in-or-out-first">Rule the store in or out first</h2>
+<p>Before comparing fees, check whether your app is allowed in. Apple's <a href="https://developer.apple.com/app-store/review/guidelines/">App Review Guidelines</a>, section 2.4.5, set extra rules for Mac apps. Work through these:</p>
+<ul>
+<li>The app must be sandboxed.</li>
+<li>It must be a single self-contained bundle, with no third-party installer.</li>
+<li>It cannot ask for root privileges.</li>
+<li>It cannot download extra code that significantly changes what was reviewed.</li>
+<li>It cannot start at login or keep processes running after the user quits, unless they consent.</li>
+<li>It cannot show a licence screen at launch, require licence keys or use its own copy protection.</li>
+<li>It must update through the Mac App Store and nowhere else.</li>
+</ul>
+<p>One hard "no" and the question is answered. Backup tools, deep system utilities and anything that installs drivers will struggle. Editors, converters, players and planners usually have a fair chance.</p>
+<p>The guidelines allow plug-ins and extensions that are enabled by mechanisms other than the App Store. If your product is a host for plug-ins, read that clause closely.</p>
+<h2 id="the-two-routes-side-by-side">The two routes side by side</h2>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th></th>
+<th>Mac App Store</th>
+<th>Direct download</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apple's checks</td>
+<td>App Review</td>
+<td>Automated notarisation</td>
+</tr>
+<tr>
+<td>Sandbox</td>
+<td>Required</td>
+<td>Your choice</td>
+</tr>
+<tr>
+<td>Payment</td>
+<td>Apple's system</td>
+<td>Any provider you choose</td>
+</tr>
+<tr>
+<td>Commission or fee</td>
+<td>15% or 30% outside the EU</td>
+<td>Payment fee, commonly a few per cent plus a fixed amount</td>
+</tr>
+<tr>
+<td>Licence keys</td>
+<td>Not allowed</td>
+<td>Allowed, and you build them</td>
+</tr>
+<tr>
+<td>Updates</td>
+<td>Store only</td>
+<td>Your own updater</td>
+</tr>
+<tr>
+<td>Trial</td>
+<td>Time-based trial through in-app purchase</td>
+<td>Anything you like</td>
+</tr>
+<tr>
+<td>Customer's first impression</td>
+<td>A familiar install button</td>
+<td>A download, then a Gatekeeper prompt</td>
+</tr>
+<tr>
+<td>You are responsible for</td>
+<td>Listing, review and a store build</td>
+<td>Hosting, payments, tax, updates and keys</td>
+</tr>
+</tbody>
+</table></div>
+<p>Neither column is free. The store charges in commission and constraints. Direct distribution charges in plumbing.</p>
+<h2 id="what-the-commission-really-costs">What the commission really costs</h2>
+<p>Apple's standard rate is <a href="https://www.apple.com/newsroom/2020/11/apple-announces-app-store-small-business-program/">30%, with 15%</a> for developers in the Small Business Program. That programme covers <a href="https://developer.apple.com/app-store/small-business-program/">new developers and those with up to US$1 million in proceeds</a> in the previous calendar year. You have to enrol. It is not automatic, and the lower rate starts 15 days after the end of the fiscal month in which you are approved.</p>
+<p>If you own or control more than one developer account, the proceeds are added together. Check that before you assume you qualify.</p>
+<p>EU storefronts are different. Under the terms that took effect on 1 October 2026, Apple lists <a href="https://developer.apple.com/support/dma-and-apps-in-the-eu/">26% for in-app purchases, or 15%</a> for small business members. The page says these terms include macOS apps.</p>
+<p>For direct sales, <a href="https://www.paddle.com/pricing">Paddle charges 5% plus 50 cents</a> and handles sales tax as the legal seller. <a href="https://stripe.com/au/pricing">Stripe in Australia</a> charges 1.65% plus 30 cents on domestic cards and 3.5% plus 30 cents on international ones, but leaves tax to you unless you add a service.</p>
+<p>Here is an illustrative $49 sale, before tax, treating Paddle's fixed fee as if it were in the same currency.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Route</th>
+<th style="text-align: right;">You keep</th>
+<th style="text-align: right;">Extra sales needed to match Paddle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direct through Paddle</td>
+<td style="text-align: right;">$46.05</td>
+<td style="text-align: right;">-</td>
+</tr>
+<tr>
+<td>Mac App Store at 15%</td>
+<td style="text-align: right;">$41.65</td>
+<td style="text-align: right;">11%</td>
+</tr>
+<tr>
+<td>Mac App Store at 30%</td>
+<td style="text-align: right;">$34.30</td>
+<td style="text-align: right;">34%</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is the number to argue about. At the small business rate, the store pays for itself if it brings about one extra sale for every nine or ten you would have made anyway. At the standard rate it needs one for every three.</p>
+<p>On cheaper apps the gap narrows. For a $9 sale, Paddle's fee comes to 95 cents, or almost 11%, against $1.35 for Apple at 15%.</p>
+<h2 id="what-the-sandbox-changes-in-practice">What the sandbox changes in practice</h2>
+<p>A sandboxed app only gets <a href="https://developer.apple.com/documentation/security/app-sandbox.md">the access it requests through entitlements</a>. Network connections, camera, microphone and certain folders each have their own.</p>
+<p>Files are where most desktop apps feel it. According to <a href="https://developer.apple.com/documentation/security/accessing-files-from-the-macos-app-sandbox.md">Apple's file access guide</a>:</p>
+<ul>
+<li>When someone picks a folder in a standard open panel, your app can reach that folder and those nested in it.</li>
+<li>To keep that access after a restart, you must store a security-scoped bookmark.</li>
+<li>The Music, Movies and Pictures folders have their own capabilities.</li>
+<li>Full disk access cannot be granted by your code. The user has to turn it on in System Settings.</li>
+</ul>
+<p>For a music player this is workable on paper. The user chooses a folder and the app remembers it. The awkward cases are libraries spread across several drives, playlists that point to files outside the chosen folder, and a local server for casting, which needs its own network entitlement.</p>
+<p>I would build a small sandboxed prototype of your riskiest file operation before writing a store listing. It is a day's work that can save a rewrite.</p>
+<p>There is a good argument for turning the sandbox on even in a direct build. It limits the damage if something goes wrong, and you maintain one behaviour instead of two.</p>
+<div class="img-full-ctm"><img src="/images/pexels/laptop-on-a-wooden-desk-between-a-camera-265144.jpg" alt="Laptop on a wooden desk between a camera and a coffee" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="notarisation-is-not-app-review">Notarisation is not App Review</h2>
+<p>For direct distribution you sign the app with a Developer ID certificate and send it to Apple's notary service. Apple says plainly that <a href="https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution.md">notarisation is not App Review</a>. An automated system scans for malicious content and signing problems, usually in less than an hour. It does not judge your design, business model or pricing.</p>
+<p>You need valid code signatures, the hardened runtime and a secure timestamp. Then you staple the ticket to the app so Gatekeeper can check it.</p>
+<p>Skipping this is not realistic. Apple's <a href="https://support.apple.com/en-au/102445">support page</a> shows what users see with an app that has not been notarised: a warning that Apple cannot check it for malicious software, with buttons to move it to the Bin or close the message. Opening it anyway means a trip through Privacy &amp; Security settings. Most people will not make that trip for an app they met two minutes ago.</p>
+<p>Both routes require <a href="https://developer.apple.com/support/compare-memberships/">enrolment in the Apple Developer Program</a>, so budget for the membership either way.</p>
+<h2 id="updates-and-licence-keys-on-your-own-site">Updates and licence keys on your own site</h2>
+<p>The store handles updates for you. Outside it, you need a way to deliver fixes.</p>
+<p><a href="https://sparkle-project.github.io/documentation/">Sparkle</a> is a widely used framework for this. It reads an update feed called an appcast, verifies signatures, and by default checks once a day after asking permission on the second launch. Keep the signing key off the server that hosts your downloads, as its documentation advises.</p>
+<p>That updater must not be in your store build. The guideline on updates leaves no room for it.</p>
+<p>Licence keys are the other piece. Decide early:</p>
+<ul>
+<li>How many devices a licence covers.</li>
+<li>Whether the app works offline, and for how long.</li>
+<li>What happens if your licence server disappears.</li>
+<li>How a customer recovers a lost key without waiting for you to wake up.</li>
+</ul>
+<p>If privacy is part of your pitch, an app that contacts a server on every launch undermines it. Signed keys that can be checked offline are a better fit. There is more on that in <a href="/marketing-an-app-with-no-data/">marketing an app that collects no data</a>.</p>
+<h2 id="how-each-route-affects-marketing">How each route affects marketing</h2>
+<p>The store gives you a listing, a trusted purchase flow and some chance of being found while browsing. It does not give you demand. An unknown app in a crowded category is still unknown, so you need a plan for <a href="/launch-without-an-audience/">launching without an audience</a> whichever route you pick.</p>
+<p>Your own site gives you everything around the sale: comparison pages, documentation, search traffic, email from customers who agreed to it, and full control of the pricing page. If search is a main channel for you, you need those pages even if every purchase ends in the store.</p>
+<p>So build the site regardless. One page per real use case, a clear price, system requirements in text, and a changelog. The principles are the same as for <a href="/seo-for-saas-startups/">any software site trying to be found</a>.</p>
+<p>If you sell in both places, answer the obvious question on your download page: "Which version should I get?" Two sentences will do. State any feature differences and say that licences do not transfer, if they do not.</p>
+<h2 id="a-sequence-for-a-small-team">A sequence for a small team</h2>
+<p>This is the order I would follow with limited hours.</p>
+<ol>
+<li><strong>Alpha: direct download.</strong> Notarised, free, with fast fixes. You will be changing things too often to enjoy review cycles.</li>
+<li><strong>Beta: test the sandbox.</strong> Keep a build configuration that turns it on, and note everything that breaks.</li>
+<li><strong>First paid version: one route.</strong> Choose the one with fewer blockers from the first section.</li>
+<li><strong>Second route: after two or three quiet releases.</strong> Add it when fixes have slowed down.</li>
+<li><strong>Review after six months.</strong> Compare net revenue, support time and refunds per route. Drop one if it does not earn its upkeep.</li>
+</ol>
+<h2 id="release-checklist-for-both-builds">Release checklist for both builds</h2>
+<div class="code-pen"><pre><code>SHARED
+[ ] Same version number and release notes
+[ ] Tested on a clean Mac, not the development machine
+[ ] Privacy statement matches what each build does
+
+DIRECT BUILD
+[ ] Signed with Developer ID, hardened runtime on
+[ ] Notarised, ticket stapled
+[ ] Downloaded through a browser and opened normally
+[ ] Update from the previous version tested
+[ ] Purchase, key delivery, refund and lost-key flow tested
+
+STORE BUILD
+[ ] Sandbox on, only the entitlements you use
+[ ] Folder access survives a restart
+[ ] No external updater, no licence keys
+[ ] Purchases and restore tested
+[ ] Listing says what the app does in its first line
+</code></pre></div>
+<p>The browser download matters. An app copied over from your development folder may not trigger the same checks a customer will meet.</p>
+<p>If you want help with the positioning, listing copy or launch page, my <a href="/pricing-and-packages/">services and prices</a> are public. The certificates are all yours.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Can I sell the same Mac app in the store and on my website?</h3>
+<p>Yes. Many developers do. Treat them as two builds of one product, because the store version needs the sandbox, Apple's purchase system and store updates. Explain any differences on your download page and decide in advance what you will tell someone who bought one and wants the other.</p>
+<h3>Does notarisation cost extra?</h3>
+<p>I found no separate charge in Apple's notarisation documentation. You need a Developer ID certificate, which comes through the Apple Developer Program. The real cost is setting it up once in your build process and dealing with signing errors when a dependency changes.</p>
+<h3>Can I link to my website's checkout from a store app?</h3>
+<p>It depends on the storefront. Apple's guidelines treat the United States differently from other regions, where you may need an entitlement and extra terms apply. The European Union has separate rules again. Read section 3.1.1 of the guidelines on the day you submit, because this area keeps changing.</p>
+<h3>Is the Mac App Store worth it for a free app?</h3>
+<p>It can be. There is no commission on a free download, and automatic updates are useful. You still accept the sandbox and review. If your app is free because it is an early test, direct download usually lets you fix things faster and speak to users without an extra step.</p>
+<h3>Will being in the store make people trust my app more?</h3>
+<p>It probably helps with cautious buyers, though I have no figures to offer. On your own site you can earn similar confidence with notarisation, a real name and contact address, clear refund terms, a visible changelog and an exact description of what the app can access.</p>
+`;
+
+const faq = [
+  { q: "Can I sell the same Mac app in the store and on my website?", a: "Yes. Many developers do. Treat them as two builds of one product, because the store version needs the sandbox, Apple's purchase system and store updates. Explain any differences on your download page and decide in advance what you will tell someone who bought one and wants the other." },
+  { q: "Does notarisation cost extra?", a: "I found no separate charge in Apple's notarisation documentation. You need a Developer ID certificate, which comes through the Apple Developer Program. The real cost is setting it up once in your build process and dealing with signing errors when a dependency changes." },
+  { q: "Can I link to my website's checkout from a store app?", a: "It depends on the storefront. Apple's guidelines treat the United States differently from other regions, where you may need an entitlement and extra terms apply. The European Union has separate rules again. Read section 3.1.1 of the guidelines on the day you submit, because this area keeps changing." },
+  { q: "Is the Mac App Store worth it for a free app?", a: "It can be. There is no commission on a free download, and automatic updates are useful. You still accept the sandbox and review. If your app is free because it is an early test, direct download usually lets you fix things faster and speak to users without an extra step." },
+  { q: "Will being in the store make people trust my app more?", a: "It probably helps with cautious buyers, though I have no figures to offer. On your own site you can earn similar confidence with notarisation, a real name and contact address, clear refund terms, a visible changelog and an exact description of what the app can access." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"Selling a Mac App Outside the App Store: Direct Download vs Mac App Store"}
+  metaTitle={"Sell a Mac App Outside the App Store, or Inside It?"}
+  description={"Sell a Mac app outside the App Store or through it? Fees, sandbox limits, notarisation, updates and licence keys compared, with a developer checklist."}
+  answer={"You can sell a Mac app outside the App Store if you sign it with a Developer ID, have Apple notarise it, and handle payment, licences and updates yourself. Choose that route when the app needs broad system access or fast fixes. Choose the Mac App Store when it fits Apple's sandbox and buyers value simple purchase and updates. Launch one first, because each needs its own build."}
+  slug="mac-app-store-vs-direct-download"
+  alternateSlug="mac-app-store-vs-descarga-directa"
+  image="/images/pexels/laptop-with-a-code-editor-notebook-and-water-34803967.jpg"
+  imageAlt={"Laptop with a code editor, notebook and water bottle"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "rule-the-store-in-or-out-first", label: "Rule the store in or out first" },
+    { href: "the-two-routes-side-by-side", label: "The two routes side by side" },
+    { href: "what-the-commission-really-costs", label: "What the commission really costs" },
+    { href: "what-the-sandbox-changes-in-practice", label: "What the sandbox changes in practice" },
+    { href: "notarisation-is-not-app-review", label: "Notarisation is not App Review" },
+    { href: "updates-and-licence-keys-on-your-own-site", label: "Updates and licence keys on your own site" },
+    { href: "how-each-route-affects-marketing", label: "How each route affects marketing" },
+    { href: "a-sequence-for-a-small-team", label: "A sequence for a small team" },
+    { href: "release-checklist-for-both-builds", label: "Release checklist for both builds" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/indie-app-pricing/", label: "Indie app pricing: free, subscription or lifetime?" },
+    { href: "/open-source-engine-paid-app/", label: "Open-source engine, paid app: where to draw the line" },
+    { href: "/marketing-an-app-with-no-data/", label: "App Analytics Without Tracking Users: What You Can Still Measure" },
+    { href: "/launch-without-an-audience/", label: "How to launch a product without an audience: a 6-week plan" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

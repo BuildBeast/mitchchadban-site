@@ -543,3 +543,15 @@ footer {
     min-height: auto;
   }
 }
+
+/* Table headers: the single-green palette left header text the same green as its
+   background. White text restores it; wrapped cells keep tables readable on phones. */
+.table-ctm thead th { color: #fff; }
+
+@media (max-width: 768px) {
+  .table-ctm td { white-space: normal !important; }
+}
+
+/* Contents menu button label on Spanish pages */
+html:lang(es) .blog-menu[open] .blog-menu__toggle::before{ content:"Ocultar"; }
+html:lang(es) .blog-menu:not([open]) .blog-menu__toggle::before{ content:"Mostrar"; }

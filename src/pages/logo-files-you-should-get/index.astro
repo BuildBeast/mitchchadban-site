@@ -1,0 +1,287 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Most people find out their logo files are incomplete when somebody else asks for one. The signwriter wants vector. The uniform shop wants a one-colour version. All you have is <code>logo_final2.png</code>, and the designer changed email address in 2023.</p>
+<p>It takes ten minutes to prevent. Ask for the right folder before the final invoice is paid, while everyone still has the file open.</p>
+`;
+
+const body = String.raw`
+<h2 id="logo-file-formats-in-one-table">Logo file formats in one table</h2>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Format</th>
+<th>Type</th>
+<th>Use it for</th>
+<th>Do not use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SVG</td>
+<td>Vector</td>
+<td>Websites, apps, cutting machines</td>
+<td>Email signatures, Word documents on older setups</td>
+</tr>
+<tr>
+<td>PDF</td>
+<td>Vector if made from vector</td>
+<td>Printers, signwriters, sharing with anyone</td>
+<td>Website header</td>
+</tr>
+<tr>
+<td>AI</td>
+<td>Vector, Illustrator's own format</td>
+<td>The editable master, future changes</td>
+<td>Sending to people without Illustrator</td>
+</tr>
+<tr>
+<td>EPS</td>
+<td>Vector, older exchange format</td>
+<td>Suppliers whose equipment asks for it</td>
+<td>Anything a PDF already handles</td>
+</tr>
+<tr>
+<td>PNG</td>
+<td>Pixels, can be transparent</td>
+<td>Documents, slides, social, email</td>
+<td>Signs, vehicles, embroidery, enlarging</td>
+</tr>
+<tr>
+<td>JPG</td>
+<td>Pixels, no transparency</td>
+<td>Places that accept nothing else</td>
+<td>Coloured backgrounds, archiving</td>
+</tr>
+<tr>
+<td>ICO</td>
+<td>Pixels, several sizes in one file</td>
+<td>Old-style website favicon</td>
+<td>Everything else</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Vector</strong> means the shape is stored as instructions for lines and curves. It can be printed on a pen or a building with no loss. <strong>Pixels</strong> means a fixed grid of dots, which goes soft when stretched.</p>
+<p>Some of the table comes straight from the references. <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types">MDN's guide to image types</a> recommends SVG for icons and diagrams that must be drawn accurately at any size, and notes that JPEG has no transparency. <a href="https://www.adobe.com/creativecloud/file-types/image/comparison/ai-vs-eps.html">Adobe's comparison of AI and EPS</a> describes AI as better for later editing and EPS as the more widely compatible of the two.</p>
+<p>Is EPS still necessary? For many businesses, no. A vector PDF does the same job in most print shops. Ask for one anyway if you use embroiderers, engravers or an older sign shop, since it takes the designer a minute to export.</p>
+<h2 id="what-your-suppliers-will-ask-for">What your suppliers will ask for</h2>
+<p>Real supplier specs settle most arguments. Signwave's <a href="https://www.signwave.com.au/sub/63293/documents/Signwave-Supplied-Art-Requirements.pdf">supplied art requirements</a> prefer vector PDF, AI or EPS with text converted to outlines, and rule out PNG and GIF. So the one format most small businesses have is the one a signwriter cannot use.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Job</th>
+<th>File to send</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shop sign or vehicle</td>
+<td>Vector PDF, AI or EPS, text outlined</td>
+<td>Full colour, plus one-colour for cut vinyl</td>
+</tr>
+<tr>
+<td>Brochure or business card</td>
+<td>Vector PDF in CMYK or spot colour</td>
+<td>Full colour or black</td>
+</tr>
+<tr>
+<td>Embroidery</td>
+<td>Vector PDF or EPS, for the digitiser to redraw</td>
+<td>Simplified, one or two colours</td>
+</tr>
+<tr>
+<td>Website header</td>
+<td>SVG</td>
+<td>Main, horizontal</td>
+</tr>
+<tr>
+<td>Dark website footer</td>
+<td>SVG</td>
+<td>White</td>
+</tr>
+<tr>
+<td>Word, Google Docs, invoice</td>
+<td>PNG, transparent, about 1,500 px wide</td>
+<td>Full colour</td>
+</tr>
+<tr>
+<td>Social profile picture</td>
+<td>PNG, square</td>
+<td>Icon on a solid background</td>
+</tr>
+<tr>
+<td>Rubber stamp or engraving</td>
+<td>Vector PDF</td>
+<td>Solid black, no tints</td>
+</tr>
+</tbody>
+</table></div>
+<p>When you get to the brochure row, use the <a href="/print-ready-file-checklist/">print-ready file checklist</a> as well. A good logo file can still be placed badly.</p>
+<h2 id="the-folder-to-ask-for">The folder to ask for</h2>
+<p>Send this to your designer with the brief, or now if the project is ending. Change <code>acme</code> to your name.</p>
+<div class="code-pen"><pre><code>acme-logo/
+|-- 00-read-me.pdf          which file to use, colours, fonts
+|-- 01-main/
+|   |-- vector/
+|   |   |-- acme-main-colour.svg
+|   |   |-- acme-main-colour-cmyk.pdf
+|   |   |-- acme-main-black.svg  + .pdf
+|   |   &#96;-- acme-main-white.svg  + .pdf
+|   &#96;-- png/
+|       |-- acme-main-colour-3000px.png
+|       |-- acme-main-black-3000px.png
+|       &#96;-- acme-main-white-3000px.png
+|-- 02-stacked/             same set as 01
+|-- 03-icon/                same set, square
+|-- 04-web-icons/
+|   |-- favicon.svg
+|   |-- favicon-96.png
+|   |-- apple-touch-icon-180.png
+|   |-- icon-192.png
+|   &#96;-- icon-512.png
+|-- 05-social/
+|   &#96;-- acme-profile-1000px.png
+&#96;-- 06-master/
+    |-- acme-master.ai      editable, text live
+    &#96;-- acme-master-outlined.ai
+</code></pre></div>
+<p>Three things make this folder useful in five years' time.</p>
+<p><strong>Names that say what is inside.</strong> <code>acme-main-white.svg</code> can be found by someone who has never met you. <code>Artboard 4 copy.svg</code> cannot.</p>
+<p><strong>CMYK and RGB kept apart.</strong> Screen files are RGB. Print files are CMYK or a named spot colour. Mixing them is why the blue on your card never matches the blue on your site.</p>
+<p><strong>Two masters.</strong> One with editable text, for changes. One outlined, so it opens correctly on a computer without the font.</p>
+<div class="img-full-ctm"><img src="/images/pexels/illustrator-drawing-on-paper-at-a-wooden-desk-4219148.jpg" alt="Illustrator drawing on paper at a wooden desk" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="versions-matter-more-than-formats">Versions matter more than formats</h2>
+<p>People ask for more formats when they need more versions. A business with SVG, PDF, EPS and PNG copies of one wide, full-colour logo still cannot fill a square profile picture.</p>
+<p>Four versions cover almost everything:</p>
+<ul>
+<li><strong>Main.</strong> The layout you use by default.</li>
+<li><strong>Stacked.</strong> For narrow or square spaces.</li>
+<li><strong>Icon.</strong> A symbol or initial that works very small.</li>
+<li><strong>One-colour.</strong> Solid black and solid white, drawn as flat shapes. A greyscale conversion does not count, because tints cannot be stamped, engraved or cut from vinyl.</li>
+</ul>
+<p>Look closely at the white version. It sometimes needs slightly different proportions, because white shapes on black look heavier than the reverse.</p>
+<h2 id="website-icon-and-social-sizes">Website icon and social sizes</h2>
+<p>These change more often than the logo does. The first three rows come from Google's developer documentation, checked in December 2026.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Where</th>
+<th>Size</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google Search favicon</td>
+<td>Square, above 48 x 48 px advised, 8 x 8 minimum</td>
+<td><a href="https://developers.google.com/search/docs/appearance/favicon-in-search">Google's favicon guide</a> says meeting the rules does not guarantee it shows</td>
+</tr>
+<tr>
+<td>iPhone home screen</td>
+<td>180 x 180 px, solid background</td>
+<td><a href="https://developer.chrome.com/docs/lighthouse/pwa/apple-touch-icon">Chrome's documentation</a> also allows 192 x 192</td>
+</tr>
+<tr>
+<td>Android and installed web apps</td>
+<td>192 x 192 and 512 x 512 px</td>
+<td><a href="https://web.dev/articles/add-manifest.md.txt">web.dev's manifest guide</a></td>
+</tr>
+<tr>
+<td>LinkedIn company logo</td>
+<td>400 x 400 px</td>
+<td>Third-party figure from <a href="https://sproutsocial.com/insights/social-media-image-sizes/">Sprout Social's size guide</a>, updated 3 December 2026</td>
+</tr>
+<tr>
+<td>Instagram and Facebook profile</td>
+<td>320 x 320 px</td>
+<td>Same guide</td>
+</tr>
+</tbody>
+</table></div>
+<p>Google's list of favicon formats does not include SVG. Keep a PNG favicon beside the SVG one so both browsers and search results are covered.</p>
+<p>For social profiles, ask for one square PNG at 1,000 pixels or more and let each platform shrink it. Keep the mark well inside a circle, since many platforms crop the corners. If the profile picture is only the start, <a href="/social-media-design-that-doesnt-look-like-everyone-else/">social media design</a> covers templates.</p>
+<h2 id="five-checks-before-you-pay-the-final-invoice">Five checks before you pay the final invoice</h2>
+<p>You do not need design software.</p>
+<ol>
+<li><strong>Zoom test.</strong> Open the SVG in a browser and the PDF in any reader. Zoom in as far as it goes. Edges should stay sharp. If you see blocks or blur, a PNG has been placed inside a vector file, which is a common shortcut.</li>
+<li><strong>Dark background test.</strong> Drop the white PNG onto a black slide. Look for a white box or a pale fringe.</li>
+<li><strong>Small test.</strong> Shrink the icon to about 16 pixels. You should still recognise it.</li>
+<li><strong>Stranger's computer test.</strong> Open the PDF on a phone. If the lettering changes, the text was not outlined.</li>
+<li><strong>Paperwork test.</strong> You have the colour codes, font names with licence details, and the copyright assignment.</li>
+</ol>
+<p>The last one is easily missed. Having the files does not mean you own the artwork. In Australia, <a href="https://www6.austlii.edu.au/au/legis/cth/consol_act/ca1968133/s196.html">an assignment of copyright only takes effect in writing, signed by or for the person assigning it</a>. The <a href="/logo-design-brief/">logo brief template</a> has a rights section to settle that at the start. Check anything unusual with your adviser.</p>
+<h2 id="if-you-only-have-a-png">If you only have a PNG</h2>
+<p>Try these in order, cheapest first.</p>
+<ul>
+<li><strong>Search old email</strong> for <code>.ai</code>, <code>.eps</code>, <code>.svg</code> and <code>.pdf</code>. Printers and signwriters often still hold a vector file from an old job.</li>
+<li><strong>Ask the original designer.</strong> Offer to pay for the export time.</li>
+<li><strong>Check an old PDF.</strong> A brochure may contain the vector logo. Zoom in to find out.</li>
+<li><strong>Have it redrawn by hand.</strong> A simple mark is a short job for a designer.</li>
+<li><strong>Automatic tracing</strong> comes last. It produces lumpy curves and hundreds of extra points, which show up on a sign.</li>
+</ul>
+<p>If the redraw reveals that the logo never worked at small sizes, it may be time to fix the design as well as the file.</p>
+<h2 id="what-is-included-at-different-prices">What is included at different prices</h2>
+<p>A low price often means fewer files, which is fair when it is stated. My own <a href="/pricing-and-packages/">published packages</a> show the gap. The $400 simple logo is one concept, one revision and one PNG, with no vectors. The $1,200 logo design includes main, stacked and icon versions, colour variations and SVG, PNG and PDF files, with AI and EPS on request.</p>
+<p>Neither is a trick. The first suits a side project that lives on a screen. If a van, a shopfront or uniforms are coming, buy the second kind, from me or anyone else. There is more on tiers in <a href="/logo-design-cost-in-australia-what-you-actually-get/">what a logo costs in Australia</a>, and examples of finished marks on the <a href="/branding-designer-logos-and-visual-identity/">branding page</a>.</p>
+<h2 id="faq">FAQ</h2>
+<h3>What is the single most important logo file?</h3>
+<p>An editable vector master, with a vector PDF close behind. Every other format can be exported from it. If you can only rescue one file from a designer who is closing down, make it that one.</p>
+<h3>Can I convert a PNG to SVG myself?</h3>
+<p>You can change the extension or run a tracer, and both can produce a file ending in <code>.svg</code>. The first often just wraps the pixels. The second guesses at the edges. Neither restores the original curves, so check it with the zoom test.</p>
+<h3>Should the designer give me the AI file?</h3>
+<p>Agree on it before work starts. Many designers include it with a finished logo and some charge for editable source files. If it is refused, a clean vector PDF with outlined text still lets another designer work on it.</p>
+<h3>How big should the PNG be?</h3>
+<p>About 3,000 pixels on the long side is a safe master for a logo. Shrink it for documents and web pages. Avoid enlarging it. Make sure the background is transparent and not simply white.</p>
+<h3>Do I need separate files for light and dark backgrounds?</h3>
+<p>Yes. At minimum, a full-colour version for light backgrounds and a white version for dark ones. Adding a white box behind the logo is the usual workaround when these are missing, and it looks like one.</p>
+<h3>Where should I store logo files?</h3>
+<p>In a shared folder the business owns, with one more backup elsewhere. Do not rely on a staff member's laptop or the designer's cloud link, which can expire. Give suppliers a link to the folder so nobody copies the logo off your website.</p>
+`;
+
+const faq = [
+  { q: "What is the single most important logo file?", a: "An editable vector master, with a vector PDF close behind. Every other format can be exported from it. If you can only rescue one file from a designer who is closing down, make it that one." },
+  { q: "Can I convert a PNG to SVG myself?", a: "You can change the extension or run a tracer, and both can produce a file ending in .svg. The first often just wraps the pixels. The second guesses at the edges. Neither restores the original curves, so check it with the zoom test." },
+  { q: "Should the designer give me the AI file?", a: "Agree on it before work starts. Many designers include it with a finished logo and some charge for editable source files. If it is refused, a clean vector PDF with outlined text still lets another designer work on it." },
+  { q: "How big should the PNG be?", a: "About 3,000 pixels on the long side is a safe master for a logo. Shrink it for documents and web pages. Avoid enlarging it. Make sure the background is transparent and not simply white." },
+  { q: "Do I need separate files for light and dark backgrounds?", a: "Yes. At minimum, a full-colour version for light backgrounds and a white version for dark ones. Adding a white box behind the logo is the usual workaround when these are missing, and it looks like one." },
+  { q: "Where should I store logo files?", a: "In a shared folder the business owns, with one more backup elsewhere. Do not rely on a staff member's laptop or the designer's cloud link, which can expire. Give suppliers a link to the folder so nobody copies the logo off your website." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"Which logo files should your designer give you?"}
+  metaTitle={"Logo files you should get from your designer"}
+  description={"SVG, PDF, EPS, AI, PNG and ICO explained in one table, with a folder structure to request, icon sizes for web and social, and five checks before you pay."}
+  answer={"You should get a vector master (SVG and PDF, with AI or EPS if your suppliers ask), transparent PNGs, and versions in full colour, black and white. Ask for the main, stacked and icon layouts of each, plus colour codes, font names and a signed copyright assignment. A single PNG or JPG is not a finished logo handover."}
+  slug="logo-files-you-should-get"
+  alternateSlug="archivos-de-logo-que-debes-recibir"
+  image="/images/pexels/two-red-lever-arch-files-on-a-wooden-265024.jpg"
+  imageAlt={"Two red lever arch files on a wooden desk"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "logo-file-formats-in-one-table", label: "Logo file formats in one table" },
+    { href: "what-your-suppliers-will-ask-for", label: "What your suppliers will ask for" },
+    { href: "the-folder-to-ask-for", label: "The folder to ask for" },
+    { href: "versions-matter-more-than-formats", label: "Versions matter more than formats" },
+    { href: "website-icon-and-social-sizes", label: "Website icon and social sizes" },
+    { href: "five-checks-before-you-pay-the-final-invoice", label: "Five checks before you pay the final invoice" },
+    { href: "if-you-only-have-a-png", label: "If you only have a PNG" },
+    { href: "what-is-included-at-different-prices", label: "What is included at different prices" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/logo-design-cost-in-australia-what-you-actually-get/", label: "Logo Design Cost in Australia: What You Actually Get" },
+    { href: "/logo-design-brief/", label: "How to brief a logo designer (with a template you can copy)" },
+    { href: "/print-ready-file-checklist/", label: "Print-ready file checklist: bleed, colour, resolution and PDF settings" },
+    { href: "/branding-designer-logos-and-visual-identity/", label: "Freelance Brand Designer & Logo Design" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

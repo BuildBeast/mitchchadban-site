@@ -1,0 +1,219 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Someone walks past a wall with fourteen posters on it. Yours has about as long as it takes to wait for a coffee order, and probably less. They may already like the band. They still need to notice it, recognise the name and know which night.</p>
+<p>That is the whole job. Everything below serves it, including the parts where a poster is allowed to be strange.</p>
+`;
+
+const body = String.raw`
+<h2 id="build-three-reading-distances">Build three reading distances</h2>
+<p>I would design a gig poster as three layers, each for a different distance.</p>
+<p><strong>Across the street.</strong> One shape, image or piece of lettering. Colour does most of the work here. Nobody is reading yet.</p>
+<p><strong>A few steps away.</strong> The headliner and the date. If a person can read only two things before the lights change, make it those.</p>
+<p><strong>Right in front.</strong> Venue, doors, supports, tickets, age restriction and credits.</p>
+<p>You can estimate type size for each layer. Washington University's Knight ADRC publishes <a href="https://knightadrc.wustl.edu/professionals-clinicians/poster-printing/fonts-posters/">minimum comfortable sizes by reading distance</a>: 32 point at 1.5 metres and 160 point at 7.5 metres. Those guidelines were written for display and research posters, and both work out at a little over 21 points per metre. They describe comfortable minimums, so go larger for street conditions.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Reading distance</th>
+<th>Minimum size at about 21 pt per metre</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.7 m</td>
+<td>16 pt</td>
+<td>Credits, age restriction, sponsor line</td>
+</tr>
+<tr>
+<td>1.5 m</td>
+<td>32 pt</td>
+<td>Venue, doors, tickets</td>
+</tr>
+<tr>
+<td>3 m</td>
+<td>64 pt</td>
+<td>Supports, date</td>
+</tr>
+<tr>
+<td>5 m</td>
+<td>107 pt</td>
+<td>Headliner on an A3</td>
+</tr>
+<tr>
+<td>7.5 m</td>
+<td>160 pt</td>
+<td>Headliner on an A2 street poster</td>
+</tr>
+</tbody>
+</table></div>
+<p>Point size measures the whole font body, so two typefaces at the same setting can look very different. Print the poster at full size, tape it up and walk backwards. That test settles more arguments than any table.</p>
+<h2 id="decide-what-the-poster-is-allowed-to-hide">Decide what the poster is allowed to hide</h2>
+<p>Some of the best-known concert posters are hard to read on purpose. Wes Wilson's 1967 Fillmore poster for Otis Rush, Grateful Dead and Canned Heat stretches its hand lettering until words turn into shapes. <a href="https://www.cooperhewitt.org/2018/10/23/deliberately-disorienting/">Cooper Hewitt's note on the poster</a> points out how much attention it asks for.</p>
+<p>It is a fair trade if the viewer wants to belong to the scene and will stop to decode it. It is a poor trade for a new band's first Thursday night.</p>
+<p>My rule: the image or the band name can be difficult, but never both. The date, venue and ticket link are always plain. If you want melted lettering, put the name again in clear type beside the date.</p>
+<p>Capital letters need the same care. The University of York's <a href="https://subjectguides.york.ac.uk/posters/text">poster guide</a> warns that several lines of upper case are harder to read. A short band name can take capitals. A five-act line-up set in them turns into a brick.</p>
+<h2 id="pick-one-idea-and-commit">Pick one idea and commit</h2>
+<p>A poster holds one idea well. Three clever ones compete, and the wall behind it will win.</p>
+<p>There are several reliable starting points:</p>
+<ul>
+<li><strong>Lettering as the image.</strong> The name is drawn large and fills the sheet. Good for short names and small budgets.</li>
+<li><strong>One illustrated object or character.</strong> It suggests the sound without showing a guitar.</li>
+<li><strong>Pattern or geometry.</strong> Useful for a series, because you can change colour and arrangement each week.</li>
+<li><strong>A photograph with a strong crop.</strong> It needs a good photo and permission to use it.</li>
+</ul>
+<p>My <a href="/various-posters/">poster collection</a> shows more event and party posters. For <a href="/monoduo/">MonoDuo</a>, a music and arts festival at Speers Point Park on Lake Macquarie, the scope covered posters, banners, artist tiles and video assets. That kind of project needs a system: the same idea has to survive a tall poster, a wide banner and a square tile.</p>
+<p>If you use AI for the image, check rights and terms before the tour depends on it. I compare the options in <a href="/custom-illustration-vs-ai-images/">custom illustration vs AI images</a>.</p>
+<h2 id="three-real-posters-and-the-decision-behind-each">Three real posters, and the decision behind each</h2>
+<p>These are from my own portfolio. I am describing what you can see, and I make no claim about ticket sales.</p>
+<p><strong>MonoDuo, one idea in every shape.</strong> The festival artwork is a column of flowers and moss wrapped in chain. The wide version at the top of this page puts it on the left with type on the right. On the street poster the same object sits in the middle and the text stacks around it. Nothing was squashed to fit.</p>
+<div class="img-full-ctm"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;align-items:start"><img src="/images/MD-15.jpg" alt="MonoDuo festival poster pasted on a timber wall between older posters" loading="lazy" decoding="async" width="809" height="1080" /><img src="/images/P-1.jpg" alt="Pink Skin on Skin party poster with black hands and purple cherries" loading="lazy" decoding="async" width="809" height="1080" /></div></div>
+
+<p>Look at the poster on that wall. Its neighbours are mostly grey and torn, so a flat blue and green background does the first job before anybody reads a word.</p>
+<p><strong>Skin on Skin, a name you can read at a glance.</strong> Pink, purple, green and black, two hands and some cherries. The artwork is loud, so the act's name and the date are set in plain heavy type. This version still has placeholder text in the venue line, which is a useful habit: fix the position early and fill it in later.</p>
+<p><strong>The Star Hotel, a series.</strong> Each poster has a big headline, one cut-paper style illustration and the details in a short line. Only the drawing and palette change.</p>
+<div class="img-full-ctm"><img src="/images/Star-4.jpg" alt="The Star Hotel posters for Jazz Lane and Street Eats, built on the same layout" loading="lazy" decoding="async" width="1080" height="692" /></div>
+
+<p>If you run a weekly night, copy the third approach. A layout you can refill beats a masterpiece you have to redo every Thursday.</p>
+<h2 id="put-the-information-in-this-order">Put the information in this order</h2>
+<p>Most weak gig posters have the right details in the wrong order. For a normal club show, I would rank them like this:</p>
+<ol>
+<li>Headliner</li>
+<li>Date, with the day of the week</li>
+<li>Venue and suburb</li>
+<li>Supports, in billing order</li>
+<li>Doors or start time</li>
+<li>Ticket link, short enough to type</li>
+<li>Price, or "free entry"</li>
+<li>Age restriction and accessibility contact</li>
+<li>Presenter and sponsor logos, small and in one colour</li>
+</ol>
+<p>Write "Fri 12 March" and skip the year unless the poster will be up in December for a show in January. For the price, show what the buyer will pay. The <a href="https://www.accc.gov.au/consumers/pricing/price-displays">ACCC says a displayed price</a> must include taxes and unavoidable fees, so a compulsory booking fee belongs in the figure.</p>
+<p>QR codes help people standing right in front. They do nothing for a passing car. Keep one at 25 mm or larger, put a readable link beside it and test it from a printed copy.</p>
+<h2 id="set-up-the-file-for-print">Set up the file for print</h2>
+<p>Ask your printer for a template first, because the specifications differ more than you would expect. <a href="https://www.vistaprint.com.au/hub/poster-size-guide">Vistaprint Australia's A2 guide</a> allows 2 mm of bleed on each side. <a href="https://printshop.paperlust.co/blog?p=2590">Paperlust's event poster guide</a> asks for 10 mm on each side, with key text at least 5 mm inside the trim and 300 dpi at final size.</p>
+<p>If you do not know the printer yet, start with these figures. I have used 3 mm of bleed, a middle setting you can extend later.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Format</th>
+<th>Trim size</th>
+<th>With 3 mm bleed</th>
+<th>Pixels at 300 dpi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A3</td>
+<td>297 x 420 mm</td>
+<td>303 x 426 mm</td>
+<td>3,579 x 5,031</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>420 x 594 mm</td>
+<td>426 x 600 mm</td>
+<td>5,031 x 7,087</td>
+</tr>
+<tr>
+<td>A1</td>
+<td>594 x 841 mm</td>
+<td>600 x 847 mm</td>
+<td>7,087 x 10,004</td>
+</tr>
+</tbody>
+</table></div>
+<p>A3 is easiest to place in cafes, record shops and venue toilets. A2 has more presence on a wall. Work at the largest size you will print, since A sizes share proportions and scale down cleanly.</p>
+<p>Draw the background and artwork past the trim from the beginning. Extending a finished illustration by 10 mm the night before printing is nobody's favourite job. The <a href="/print-ready-file-checklist/">print-ready file checklist</a> covers colour profiles, black text and export settings.</p>
+<h2 id="make-the-phone-version-separately">Make the phone version separately</h2>
+<p>Most people will see the poster on a screen, where an A3 shrinks to the width of a hand. At that size, the venue line and support acts vanish.</p>
+<p>So do not simply resize it. Keep the artwork, drop the small print and enlarge three things: name, date, city. Put the rest in the caption, where it can be tapped, copied and read by a screen reader.</p>
+<p>I would plan a small set from the start:</p>
+<ul>
+<li>A3 or A2 print file</li>
+<li>4:5 feed image</li>
+<li>9:16 story, with space at the top and bottom for the app's buttons</li>
+<li>Wide event header</li>
+<li>One artist tile per act, for a festival or a line-up announcement</li>
+</ul>
+<h2 id="check-where-you-can-put-it-up">Check where you can put it up</h2>
+<p>A poster on a power pole can cost more than the print run. In the City of Sydney, taping or pasting commercial advertising on public property is an offence, with on-the-spot fines of $330 for individuals and $400 for businesses. The council also runs seven free poster pillars for sheets up to A2, first come, first served and cleared every Tuesday. The details and locations are on the <a href="https://www.cityofsydney.nsw.gov.au/report-issue/report-illegal-bill-posters">City of Sydney bill posters page</a>.</p>
+<p>Other councils are stricter. <a href="https://www.campbelltown.nsw.gov.au/Your-Neighbourhood/Neighbourhood-Issues-Restrictions-and-Info/Posters-On-Poles">Campbelltown</a> describes a zero-tolerance approach to posters on poles or in any public place. Look up your own council before you buy tape. A shop window with the owner's yes is legal, dry and seen by people who live nearby.</p>
+<h2 id="a-brief-you-can-copy">A brief you can copy</h2>
+<p>This is enough for a designer to quote and start. Details in it are illustrative.</p>
+<div class="code-pen"><pre><code>SHOW: The Example Band, supported by Second Act and Opener
+DATE: Friday 12 March, doors 7.30 pm
+VENUE: Example Hall, Newcastle, 18+
+TICKETS: example.com/show, $35 including booking fee
+AUDIENCE: people who already know the single
+SOUND IN THREE WORDS: slow, loud, coastal
+MUST INCLUDE: two sponsor logos, supplied as vector files
+AVOID: guitars, crowd silhouettes
+FORMATS: A3 print, 4:5, 9:16
+PRINTER AND BLEED: to confirm
+REUSE: may become a T-shirt, so quote rights for merchandise
+DEADLINE: files by 1 February
+WHO APPROVES: one named person
+</code></pre></div>
+<p>The reuse line matters. Artwork agreed for a poster is not automatically cleared for a shirt, and a design made for full-colour print may need redrawing for ink on fabric. See <a href="/band-merch-artwork/">band merch artwork</a> before you promise both.</p>
+<p>For budget, my custom illustration starts at $450 on the <a href="/pricing-and-packages/">pricing page</a>, with final cost depending on complexity and rights. Printing is separate. If money is short, choose a lettering-led poster in two colours and spend what is left on more copies.</p>
+<h2 id="faq">FAQ</h2>
+<h3>What size should a gig poster be?</h3>
+<p>A3 for shop windows, noticeboards and small venues, A2 for walls where people stand further back. In Sydney, the council's free poster pillars accept up to A2. Design at the larger size, check it at the smaller one, and make separate artwork for phone formats.</p>
+<h3>What software should I use?</h3>
+<p>Whatever lets you export the right size with bleed and embedded fonts. Illustrator and Affinity suit vector lettering, Photoshop and Procreate suit painted artwork, and InDesign is comfortable for text. Procreate files are pixel-based, so set the full print dimensions before you draw the first line.</p>
+<h3>How many fonts should a gig poster have?</h3>
+<p>One or two. Use an expressive face for the headliner and a plain one for everything else. Size and weight can handle the order of information. If the supporting details need a third typeface to stand out, the layout is probably the thing to fix.</p>
+<h3>How far ahead should posters go up?</h3>
+<p>There is no proven figure. I would have them up when tickets go on sale if you can afford a second round, or three to four weeks before a local show if you can only print once. Posters get covered, so budget a few replacements for the best spots.</p>
+<h3>Can I sell the poster as merchandise?</h3>
+<p>Yes, if your agreement with the designer covers sale and nobody else's photo, logo or artwork is in it. Say so in the brief. A limited edition usually needs heavier stock, a different finish and a version without sponsor logos.</p>
+`;
+
+const faq = [
+  { q: "What size should a gig poster be?", a: "A3 for shop windows, noticeboards and small venues, A2 for walls where people stand further back. In Sydney, the council's free poster pillars accept up to A2. Design at the larger size, check it at the smaller one, and make separate artwork for phone formats." },
+  { q: "What software should I use?", a: "Whatever lets you export the right size with bleed and embedded fonts. Illustrator and Affinity suit vector lettering, Photoshop and Procreate suit painted artwork, and InDesign is comfortable for text. Procreate files are pixel-based, so set the full print dimensions before you draw the first line." },
+  { q: "How many fonts should a gig poster have?", a: "One or two. Use an expressive face for the headliner and a plain one for everything else. Size and weight can handle the order of information. If the supporting details need a third typeface to stand out, the layout is probably the thing to fix." },
+  { q: "How far ahead should posters go up?", a: "There is no proven figure. I would have them up when tickets go on sale if you can afford a second round, or three to four weeks before a local show if you can only print once. Posters get covered, so budget a few replacements for the best spots." },
+  { q: "Can I sell the poster as merchandise?", a: "Yes, if your agreement with the designer covers sale and nobody else's photo, logo or artwork is in it. Say so in the brief. A limited edition usually needs heavier stock, a different finish and a version without sponsor logos." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"How to Design a Gig Poster: Layout, Sizes and Real Examples"}
+  metaTitle={"How to Design a Gig Poster: Layout, Sizes, Examples"}
+  description={"How to design a gig poster step by step: three reading distances, real examples, A3 and A2 pixel specs, where you can put it up and a brief to copy."}
+  answer={"To design a gig poster, pick one image or lettering idea, make the headliner readable at a glance, then rank the details: date, venue, supports, doors, tickets. Build it at A3 or A2 with bleed and check it from across the street at full size. Then make a separate phone version with only the name, date and city enlarged. Allow roughly 21 points of type per metre of viewing distance."}
+  slug="gig-poster-design"
+  alternateSlug="diseno-carteles-conciertos"
+  image="/images/MD-12.jpg"
+  imageAlt={"MonoDuo festival artwork in its wide format, with chained flowers and the line-up"}
+  imageWidth={1080}
+  imageHeight={692}
+  sections={[
+    { href: "build-three-reading-distances", label: "Build three reading distances" },
+    { href: "decide-what-the-poster-is-allowed-to-hide", label: "Decide what the poster is allowed to hide" },
+    { href: "pick-one-idea-and-commit", label: "Pick one idea and commit" },
+    { href: "three-real-posters-and-the-decision-behind-each", label: "Three real posters, and the decision behind each" },
+    { href: "put-the-information-in-this-order", label: "Put the information in this order" },
+    { href: "set-up-the-file-for-print", label: "Set up the file for print" },
+    { href: "make-the-phone-version-separately", label: "Make the phone version separately" },
+    { href: "check-where-you-can-put-it-up", label: "Check where you can put it up" },
+    { href: "a-brief-you-can-copy", label: "A brief you can copy" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/various-posters/", label: "Various Posters" },
+    { href: "/monoduo/", label: "MonoDuo" },
+    { href: "/band-merch-artwork/", label: "How to Design Band Merch That Prints Well" },
+    { href: "/commercial-illustration-digital-and-print/", label: "Custom Illustration Services for Brands, Bands & Campaigns" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

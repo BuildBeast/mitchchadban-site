@@ -1,0 +1,223 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Schema is an easy thing to sell. It is technical, invisible to the client, and finished in an afternoon. That makes "we'll add schema so AI can cite you" a very comfortable line in a proposal.</p>
+<p>The evidence for it is thin, and since May 2026 there has been decent evidence against it. Here is what has been said, what has been tested, and where nobody knows yet.</p>
+`;
+
+const body = String.raw`
+<h2 id="what-google-says">What Google says</h2>
+<p>Google's guide to <a href="https://developers.google.com/search/docs/appearance/ai-features">optimising for its AI features</a> is plain on this. Structured data is not required for generative AI search, and there is no special schema.org markup to add. A page needs to be indexed and eligible to appear with a snippet, and the site has to be included in generative AI features in Search Console.</p>
+<p>The same page still recommends structured data as part of ordinary SEO, because it makes pages eligible for rich results. Its <a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data">introduction to structured data</a> says Google uses the markup to understand content and to gather information about people, books and companies.</p>
+<p>People quote one half or the other. Both are true. Google reads schema and finds it useful in Search, and Google does not say it gets you into an AI answer.</p>
+<h2 id="what-microsoft-says">What Microsoft says</h2>
+<p>Microsoft is warmer. In March 2025, Fabrice Canel of Bing was <a href="https://www.seroundtable.com/schema-llms-copilot-bing-microsoft-39093.html">reported as confirming that schema helps Microsoft's LLMs understand content</a>. The report rests on an attendee's LinkedIn post about a conference talk, which Canel replied to without disputing. That is decent evidence of what he said, and no evidence of how much it matters.</p>
+<p>Microsoft later put something similar in writing. Its October 2025 post on <a href="https://about.ads.microsoft.com/en/blog/post/october-2025/optimizing-your-content-for-inclusion-in-ai-search-answers">getting content into AI search answers</a> describes schema as helping search engines and AI systems understand what a page contains. It also says there is no secret that guarantees selection.</p>
+<p>"Helps us understand" and "makes us cite you" are separate claims. Only the first has been made.</p>
+<p>I found no equivalent public statement from OpenAI, Anthropic or Perplexity saying that schema affects which pages they cite. If someone tells you ChatGPT prefers schema, ask for the link.</p>
+<h2 id="what-the-tests-found">What the tests found</h2>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Source</th>
+<th>What they did</th>
+<th>Result</th>
+<th>How far to trust it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://ahrefs.com/blog/schema-ai-citations/">Ahrefs, May 2026</a></td>
+<td>Tracked 1,885 pages that added JSON-LD against about 4,000 matched pages that did not, 30 days either side</td>
+<td>AI Mode +2.4% and ChatGPT +2.2%, neither distinguishable from zero. AI Overviews -4.6%</td>
+<td>Best available. Only covers pages already cited often</td>
+</tr>
+<tr>
+<td><a href="https://ahrefs.com/blog/schema-ai-citations/">Ahrefs, same study, first stage</a></td>
+<td>Compared about 6 million URLs</td>
+<td>Cited pages were nearly three times as likely to have JSON-LD</td>
+<td>Correlation. Better maintained sites tend to have both</td>
+</tr>
+<tr>
+<td><a href="https://www.searchviu.com/en/schema-markup-and-ai-in-2025-what-chatgpt-claude-perplexity-gemini-really-see/">searchVIU, October 2025</a></td>
+<td>Hid eight product prices in eight different places on one page and asked five assistants</td>
+<td>No assistant reported a price that existed only in JSON-LD</td>
+<td>Neat, tiny. One page, one day</td>
+</tr>
+<tr>
+<td><a href="https://otterly.ai/blog/schema-markup-real-impact-ai-search/">OtterlyAI, December 2025 to March 2026</a></td>
+<td>Added five schema types to its own site and followed 319 prompts</td>
+<td>Coverage rose slightly, but competitors without changes moved the same way. No platform used a fact placed only in schema</td>
+<td>One site, and the vendor sells tracking software</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two of those rows come from the same Ahrefs article, and they explain why this argument never ends. If you only look at cited pages, schema looks powerful. When you follow pages before and after adding it, and compare them with similar pages that did nothing, the effect goes away.</p>
+<p>That is what you would expect if schema is a sign of a well-run site rather than the cause of the citations.</p>
+<p>The small AI Overviews drop was statistically significant, but the authors say they cannot explain it and that other factors may be behind it. I would not remove schema because of it.</p>
+<div class="img-full-ctm"><img src="/images/pexels/catalogued-books-on-the-shelves-of-a-modern-256374.jpg" alt="Catalogued books on the shelves of a modern library" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="what-is-still-unproven">What is still unproven</h2>
+<p>The Ahrefs test is good, and it has edges. The authors list most of these themselves.</p>
+<ul>
+<li><strong>Pages nobody cites yet.</strong> Every page in the test already had more than 100 AI Overview citations. Schema might matter more, or not at all, for an unknown page. Nobody has shown either.</li>
+<li><strong>Longer periods.</strong> Thirty days is short if the benefit comes through Google slowly building a clearer picture of a business.</li>
+<li><strong>Individual types.</strong> Article, FAQ, Product and Organization were pooled. A difference between them would be hidden.</li>
+<li><strong>Training data.</strong> Tests of live retrieval cannot tell you what happens when a page is used to train a model.</li>
+<li><strong>Merchant data.</strong> Product feeds are a separate system from page markup. Google's <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">AI optimisation guide</a> points shops to Merchant Center and local businesses to Business Profile.</li>
+</ul>
+<p>There is also a conflict in the small tests. OtterlyAI found Gemini could return a page's JSON-LD when asked to, while searchVIU found no assistant that used a JSON-LD-only price. Different prompts, different pages, different months. Neither is large enough to settle it.</p>
+<h2 id="the-markup-i-would-still-add">The markup I would still add</h2>
+<p>Schema costs little and has proven uses. Google cites its own case studies of <a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data">higher click-through on pages with rich results</a>, although those are selected success stories from large sites.</p>
+<p>For a service business I would do four things and stop.</p>
+<ol>
+<li><strong>Organization or a LocalBusiness subtype</strong>, on the homepage or about page. Google says its <a href="https://developers.google.com/search/docs/appearance/structured-data/organization">Organization markup</a> helps it tell your business apart from others, and that you do not need it on every page.</li>
+<li><strong>Article with a real author</strong>, linked to an about page that shows who they are.</li>
+<li><strong>Breadcrumb</strong>, because it is simple and supported.</li>
+<li><strong>Product, Event, Job posting or Recipe</strong> if you truly have those things. Check the <a href="https://developers.google.com/search/docs/appearance/structured-data/search-gallery">current gallery of supported types</a> first.</li>
+</ol>
+<p>FAQ markup is no longer on that list. Google <a href="https://developers.google.com/search/docs/appearance/structured-data/faqpage">stopped showing FAQ rich results in May 2026</a>. Written questions and answers can still help readers. The markup around them does not earn anything visible in Google now.</p>
+<p>Here is a starting point for a service business. The details are illustrative, so replace every value.</p>
+<div class="code-pen"><pre><code>{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;ProfessionalService&quot;,
+  &quot;@id&quot;: &quot;https://example.com.au/#business&quot;,
+  &quot;name&quot;: &quot;Example Surveying&quot;,
+  &quot;url&quot;: &quot;https://example.com.au/&quot;,
+  &quot;description&quot;: &quot;Land surveying for builders and architects in the Hunter region.&quot;,
+  &quot;telephone&quot;: &quot;+61 2 0000 0000&quot;,
+  &quot;address&quot;: {
+    &quot;@type&quot;: &quot;PostalAddress&quot;,
+    &quot;addressLocality&quot;: &quot;Newcastle&quot;,
+    &quot;addressRegion&quot;: &quot;NSW&quot;,
+    &quot;postalCode&quot;: &quot;2300&quot;,
+    &quot;addressCountry&quot;: &quot;AU&quot;
+  },
+  &quot;sameAs&quot;: [
+    &quot;https://www.linkedin.com/company/example-surveying&quot;
+  ]
+}
+</code></pre></div>
+<p>The rule that catches people out: <a href="https://developers.google.com/search/docs/appearance/structured-data/sd-policies">do not mark up anything visitors cannot see</a>. Breaking the guidelines can bring a manual action that removes rich result eligibility. It is also self-defeating here, because the tests above suggest assistants mostly read the visible page.</p>
+<h2 id="put-the-fact-on-the-page-first">Put the fact on the page first</h2>
+<p>This is the practical lesson from searchVIU and OtterlyAI. A fact that lives only in the code is a fact most assistants will miss.</p>
+<p>If your price, service area, turnaround or licence number matters to a buyer, write it in a normal sentence near the heading it belongs to. Then mark it up if a supported type exists.</p>
+<p>An illustrative before and after:</p>
+<ul>
+<li><strong>Before:</strong> the page says "Contact us for a tailored quote", and the schema contains <code>"priceRange": "$$"</code>.</li>
+<li><strong>After:</strong> the page says "Boundary surveys for a standard house block start at $1,800 including GST and take about two weeks", and the schema matches.</li>
+</ul>
+<p>The second version gives a person something to act on and a machine something to quote. The schema adds a tidy copy.</p>
+<p>The order I would spend money in: get the page indexed, answer the question directly, add proof nobody else has, earn mentions elsewhere, then tidy the schema. There is more on each in <a href="/how-google-ai-overviews-choose-sources/">how Google AI Overviews choose sources</a> and <a href="/how-chatgpt-chooses-sources/">how ChatGPT chooses sources</a>.</p>
+<h2 id="check-a-proposal-that-sells-schema-for-ai">Check a proposal that sells schema for AI</h2>
+<p>This is the use I would make of all the evidence above. Copy the sentence from the proposal and find its row.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>The proposal says</th>
+<th>Fair, stretched or false?</th>
+<th>Ask for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Schema makes you eligible for certain rich results"</td>
+<td>Fair</td>
+<td>Which result, for which pages</td>
+</tr>
+<tr>
+<td>"Schema helps search engines understand the page"</td>
+<td>Fair. Google and Microsoft both say so</td>
+<td>Which facts are unclear today</td>
+</tr>
+<tr>
+<td>"Cited pages use more schema"</td>
+<td>True, but correlation</td>
+<td>What else those sites have in common</td>
+</tr>
+<tr>
+<td>"Schema will increase your AI citations"</td>
+<td>Not shown. The best controlled test found no gain</td>
+<td>A test with matched pages that did not change</td>
+</tr>
+<tr>
+<td>"AI assistants require schema"</td>
+<td>False for Google, by its own documentation</td>
+<td>The link that says so</td>
+</tr>
+<tr>
+<td>"FAQ schema gets you into AI Overviews"</td>
+<td>No evidence I could find</td>
+<td>The same</td>
+</tr>
+</tbody>
+</table></div>
+<p>If two or more lines land in the bottom half, strike the schema item and spend the hours on the page itself. If the price is small and the promise is only eligibility for rich results, it is ordinary maintenance and worth doing.</p>
+<h2 id="run-your-own-test-without-fooling-yourself">Run your own test without fooling yourself</h2>
+<p>If you have twenty or more similar pages, you can check this on your own site.</p>
+<ol>
+<li>Pick 20 pages with similar topics and traffic. Split them at random into two groups of 10.</li>
+<li>Write 2 prompts per page that a buyer might ask. Record whether the page is cited, on the same assistants, in the same week, three times each.</li>
+<li>Add valid JSON-LD to group A only. Change nothing else on either group for six weeks. No rewrites, no new links from the homepage.</li>
+<li>Repeat the prompts in week 3 and week 6.</li>
+<li>Compare the change in A with the change in B. If both rise, the platform changed. If only A rises, repeat with the groups swapped before you believe it.</li>
+</ol>
+<p>Step 3 is where these tests usually fall apart. Schema tends to arrive with a redesign, new copy and faster pages, and then gets the credit. Answers also vary between runs, so one before-and-after screenshot proves nothing. My guide to <a href="/ai-citation-tracking-for-small-businesses-how-to-measure-ai-search-visibility/">tracking AI citations for small businesses</a> has a simple way to log this.</p>
+<p>If you would like someone to sort the useful fixes from the decorative ones, the <a href="/aeo-audit-australia/">SEO + AEO audit</a> covers structure, extractable answers and proof gaps for $1,290. Schema gets checked. It is rarely the headline. If you are not sure you need the AI half at all, start with <a href="/aeo-audit-vs-seo-audit/">AEO audit vs SEO audit</a>.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Does ChatGPT read schema markup?</h3>
+<p>There is no public confirmation that ChatGPT uses schema to choose citations. In searchVIU's single-page test, ChatGPT reported only prices visible on the page. Ahrefs measured a 2.2% change in ChatGPT citations after pages added JSON-LD, which was indistinguishable from no change.</p>
+<h3>Is FAQ schema worth keeping?</h3>
+<p>It does no harm if it matches visible content, but Google no longer shows FAQ rich results. I would not pay anyone to add it. Keep the questions on the page if readers find them useful, and spend the time making the answers more specific.</p>
+<h3>Which schema type is best for AI search?</h3>
+<p>No type has been shown to win more citations. Organization or LocalBusiness is the most sensible starting point because it states who you are and where. Pick types that describe what is truly on the page, not types you hope an AI system favours.</p>
+<h3>Can schema hurt my AI visibility?</h3>
+<p>There is no good evidence that valid markup hurts. Ahrefs recorded a small fall in AI Overview citations after schema was added, with no clear cause. Misleading markup is a different matter, because it can lead to a manual action and loss of rich results.</p>
+<h3>Should I remove schema I already have?</h3>
+<p>No. Valid, accurate markup still supports rich results and helps Google identify your business. Remove or fix anything that is wrong, out of date or describes content visitors cannot see. Otherwise leave it alone and work on the page itself.</p>
+`;
+
+const faq = [
+  { q: "Does ChatGPT read schema markup?", a: "There is no public confirmation that ChatGPT uses schema to choose citations. In searchVIU's single-page test, ChatGPT reported only prices visible on the page. Ahrefs measured a 2.2% change in ChatGPT citations after pages added JSON-LD, which was indistinguishable from no change." },
+  { q: "Is FAQ schema worth keeping?", a: "It does no harm if it matches visible content, but Google no longer shows FAQ rich results. I would not pay anyone to add it. Keep the questions on the page if readers find them useful, and spend the time making the answers more specific." },
+  { q: "Which schema type is best for AI search?", a: "No type has been shown to win more citations. Organization or LocalBusiness is the most sensible starting point because it states who you are and where. Pick types that describe what is truly on the page, not types you hope an AI system favours." },
+  { q: "Can schema hurt my AI visibility?", a: "There is no good evidence that valid markup hurts. Ahrefs recorded a small fall in AI Overview citations after schema was added, with no clear cause. Misleading markup is a different matter, because it can lead to a manual action and loss of rich results." },
+  { q: "Should I remove schema I already have?", a: "No. Valid, accurate markup still supports rich results and helps Google identify your business. Remove or fix anything that is wrong, out of date or describes content visitors cannot see. Otherwise leave it alone and work on the page itself." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"Does schema help AI citations? What the docs and tests show"}
+  metaTitle={"Does Schema Help AI Citations? The Evidence"}
+  description={"Google says no special schema is needed for AI search. One large controlled study found no citation lift. What schema still does, and how to test it."}
+  answer={"Probably not directly. Google says structured data is not required for its generative AI features, and the largest controlled test so far, by Ahrefs in 2026, found no meaningful citation gain after pages added JSON-LD. Microsoft says schema helps its AI systems understand content. Schema is still worth having for rich results and clear business details, but it is not a citation switch."}
+  slug="does-schema-help-ai-citations"
+  alternateSlug="datos-estructurados-citas-ia"
+  image="/images/pexels/hand-on-a-laptop-keyboard-with-html-code-574069.jpg"
+  imageAlt={"Hand on a laptop keyboard with HTML code on screen"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "what-google-says", label: "What Google says" },
+    { href: "what-microsoft-says", label: "What Microsoft says" },
+    { href: "what-the-tests-found", label: "What the tests found" },
+    { href: "what-is-still-unproven", label: "What is still unproven" },
+    { href: "the-markup-i-would-still-add", label: "The markup I would still add" },
+    { href: "put-the-fact-on-the-page-first", label: "Put the fact on the page first" },
+    { href: "check-a-proposal-that-sells-schema-for-ai", label: "Check a proposal that sells schema for AI" },
+    { href: "run-your-own-test-without-fooling-yourself", label: "Run your own test without fooling yourself" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/how-google-ai-overviews-choose-sources/", label: "How Google AI Overviews Choose Sources" },
+    { href: "/how-chatgpt-chooses-sources/", label: "How ChatGPT Chooses Sources" },
+    { href: "/entity-seo-and-why-it-matters-for-ai-search/", label: "Entity SEO and Why It Matters for AI Search" },
+    { href: "/does-llms-txt-work/", label: "Does llms.txt Work? What the Evidence Shows" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

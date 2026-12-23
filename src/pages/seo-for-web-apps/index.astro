@@ -1,0 +1,285 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>A web app is two things sharing a domain: a shopfront for strangers and a workroom for customers. Most SEO trouble in apps comes from treating them as one.</p>
+<p>Either the workroom leaks into Google, with login screens, empty states and other people's documents, or the shopfront is built like the workroom and strangers find a blank page waiting for JavaScript. The fix starts with a list of routes and a decision about each.</p>
+`;
+
+const body = String.raw`
+<h2 id="one-question-decides-most-routes">One question decides most routes</h2>
+<p>Would a stranger who landed here from a search get something useful without signing in?</p>
+<p>If yes, the page is a candidate for the index. If no, it should not be there. If the page contains anybody's personal or business data, the question changes: it needs access control, and SEO settings are beside the point.</p>
+<p>That gives you three states and not two:</p>
+<ul>
+<li><strong>Public and indexed:</strong> made for strangers.</li>
+<li><strong>Public and <code>noindex</code>:</strong> works for anyone with the link, but has no business in search.</li>
+<li><strong>Private:</strong> needs a login or permission check on the server.</li>
+</ul>
+<p>Google added advice along these lines to its abuse-prevention guide in October 2026. For <a href="https://developers.google.com/search/docs/monitor-debug/prevent-abuse">pages made for sharing, collaboration or utility</a>, it suggests keeping them out of search by default through <code>noindex</code> or a crawl block.</p>
+<h2 id="the-route-by-route-decision-table">The route-by-route decision table</h2>
+<p>Copy this and swap in your own paths. "Sitemap" means listing the URL in your XML sitemap.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Route</th>
+<th>State</th>
+<th>How</th>
+<th>Sitemap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code>, <code>/features</code>, <code>/pricing</code></td>
+<td>Index</td>
+<td>Server-rendered, self-canonical</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>/vs/competitor</code>, <code>/for/industry</code></td>
+<td>Index if each says something different</td>
+<td>Same</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>/docs</code>, <code>/help</code>, <code>/changelog</code></td>
+<td>Index</td>
+<td>Same. <code>noindex</code> old versions of docs</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>/templates/name</code></td>
+<td>Index the good ones</td>
+<td>Unique text and a preview without login</td>
+<td>Good ones only</td>
+</tr>
+<tr>
+<td><code>/u/username</code> public profiles</td>
+<td><code>noindex</code> by default, index once earned</td>
+<td>Rule based on real content or reputation</td>
+<td>Only indexed ones</td>
+</tr>
+<tr>
+<td><code>/share/long-token</code></td>
+<td><code>noindex</code></td>
+<td><code>X-Robots-Tag</code> header, not blocked in robots.txt</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>/login</code></td>
+<td>Index one, with a line about the product</td>
+<td>One URL, no parameter variants</td>
+<td>Optional</td>
+</tr>
+<tr>
+<td><code>/signup</code></td>
+<td>Usually index</td>
+<td>Canonical without plan or referral parameters</td>
+<td>Optional</td>
+</tr>
+<tr>
+<td><code>/reset-password</code>, <code>/invite/token</code></td>
+<td><code>noindex</code></td>
+<td>Header, plus short-lived tokens</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>/app/*</code>, <code>/dashboard</code>, <code>/settings</code></td>
+<td>Private</td>
+<td>401 or redirect to login, plus <code>noindex</code> header</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>/search?q=</code></td>
+<td><code>noindex</code></td>
+<td>Header or meta tag</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Filters and sorting on public lists</td>
+<td>Usually keep out</td>
+<td>See below</td>
+<td>Base page only</td>
+</tr>
+<tr>
+<td><code>/api/*</code></td>
+<td>Private or irrelevant</td>
+<td>Authentication. <code>noindex</code> header if public</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Missing records</td>
+<td>Neither</td>
+<td>A real 404</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>staging.</code>, previews</td>
+<td>Private</td>
+<td>Password or access protection</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two rows cause arguments. <strong>Templates</strong> are the biggest opportunity and the easiest to overdo. Four hundred pages that differ by one noun are what Google calls <a href="https://developers.google.com/search/docs/essentials/spam-policies">scaled content abuse</a> or doorway pages. Index the ones where a person could copy something useful. <strong>Profiles</strong> attract spammers who want the link. Google suggests <code>noindex</code> for accounts with no track record and <code>nofollow</code> or <code>ugc</code> on links they add.</p>
+<h2 id="why-robots-txt-is-the-wrong-lock">Why robots.txt is the wrong lock</h2>
+<p><code>robots.txt</code> asks crawlers not to fetch a URL. It does not remove the URL from results, and <a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro">Google says it can still list a blocked address</a> when other sites link to it.</p>
+<p>It also cancels your <code>noindex</code>. Google has to <a href="https://developers.google.com/search/docs/crawling-indexing/block-indexing">fetch a page to see the rule</a>, and you have told it not to.</p>
+<p>A public example came in July 2026, when shared Claude chats turned up in Google. Search Engine Journal found that the share pages <a href="https://searchenginejournal.com/indexed-claude-chats-show-why-disallow-is-not-noindex/583852">sent a noindex header, but robots.txt blocked the same path</a>, so Googlebot could not read it. Both settings were there. Together they failed.</p>
+<p>Choose the control by the job:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>You want to</th>
+<th>Use</th>
+<th>Avoid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keep data private</td>
+<td>Login and server-side permission checks</td>
+<td>Any SEO setting</td>
+</tr>
+<tr>
+<td>Keep a public page out of results</td>
+<td><code>noindex</code>, crawlable</td>
+<td>robots.txt</td>
+</tr>
+<tr>
+<td>Stop crawling of endless filter URLs</td>
+<td>robots.txt</td>
+<td><code>noindex</code>, which still costs a crawl</td>
+</tr>
+<tr>
+<td>Pick one of several duplicates</td>
+<td>Canonical or redirect</td>
+<td><code>noindex</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>If you hold personal information about Australians, privacy law may apply too. The regulator's guidance on APP 11 expects covered organisations to take <a href="https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-11-app-11-security-of-personal-information">reasonable steps against unauthorised access and disclosure</a>. An unguessable link is a thin defence if the document behind it is sensitive. Check with your adviser about your own obligations.</p>
+<h2 id="login-pages-need-one-small-decision">Login pages need one small decision</h2>
+<p>When hundreds of private URLs all redirect to the same sign-in screen, Google folds them together and may index the login page. John Mueller and Martin Splitt discussed this in 2025, and Mueller admitted that <a href="https://www.searchenginejournal.com/google-your-login-pages-may-be-hurting-your-seo-performance/555292/">Google's own services regularly get it wrong</a>.</p>
+<p>Their suggestions are practical: put <code>noindex</code> on private endpoints, or send logged-out visitors to a page that explains the product. Add a sentence about what the service is to the login page itself.</p>
+<p>Then search your brand name in a private window. If the first result is a bare login form, a potential customer's first impression is a locked door.</p>
+<div class="img-full-ctm"><img src="/images/pexels/blue-padlock-on-a-wooden-garden-gate-284923.jpg" alt="Blue padlock on a wooden garden gate" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="make-the-public-pages-readable-without-javascript">Make the public pages readable without JavaScript</h2>
+<p>Google can run JavaScript, but it queues pages for rendering, and it still <a href="https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics">recommends server-side or pre-rendering because not every bot can</a>. For your shopfront pages, treat it as a requirement. The dashboard can be as client-side as you like.</p>
+<p>Four faults show up in single-page apps:</p>
+<ol>
+<li><strong>Every URL returns 200.</strong> A deleted template that says "Not found" with a success code is a soft 404. Return a real 404 from the server. In Next.js, <a href="https://nextjs.org/docs/app/api-reference/functions/not-found"><code>notFound()</code> gives a 404 only if it runs before the response starts streaming</a>. After that the status stays 200 and a <code>noindex</code> tag is added instead.</li>
+<li><strong>Routes after a <code>#</code>.</strong> Google advises against using fragments to load different content. Use proper paths.</li>
+<li><strong>Buttons instead of links.</strong> Google finds pages through <code>&lt;a&gt;</code> elements with an <code>href</code>. An <code>onClick</code> on a card is invisible as a link.</li>
+<li><strong>Content that depends on saved state.</strong> Google's renderer <a href="https://developers.google.com/search/docs/crawling-indexing/javascript/fix-search-javascript">starts each page load without cookies or local storage</a>. If a page needs a workspace, region or consent choice before it shows anything, Google sees the empty version.</li>
+</ol>
+<h2 id="set-safe-defaults-in-code">Set safe defaults in code</h2>
+<p>Do not count on someone remembering a tag on each new screen. Put the app under one path and apply the rule to the path. In Next.js:</p>
+<div class="code-pen"><pre><code>// next.config.js
+const noindex = [{ key: 'X-Robots-Tag', value: 'noindex' }]
+
+module.exports = {
+  async headers() {
+    return [
+      { source: '/app/:path*', headers: noindex },
+      { source: '/share/:path*', headers: noindex },
+      { source: '/invite/:path*', headers: noindex },
+      { source: '/search', headers: noindex },
+    ]
+  },
+}
+</code></pre></div>
+<p>The <a href="https://nextjs.org/docs/app/api-reference/config/next-config-js/headers"><code>:path*</code> pattern matches the folder itself and everything below it</a>. This header is a second layer behind your authentication, not a replacement for it.</p>
+<p>For user-made content, make <code>noindex</code> the default and let a rule lift it, for example "published by the owner, more than 200 words, account older than 30 days". Those thresholds are illustrative. Forgetting the rule then costs you some traffic, not somebody's private notes.</p>
+<p>On marketing pages, do the opposite: index by default and test that nothing adds a <code>noindex</code>. Those tests are in my <a href="/seo-checks-before-deploying-ai-code/">SEO checks before deploying AI-written code</a>.</p>
+<h3>Subdomain or folder?</h3>
+<p><code>app.example.com</code> keeps rules, cookies and deployments separate, which is a good engineering reason to choose it. I would keep public content, such as docs, templates and the blog, on the main domain, close to the pages that sell. Decide early, because moving later means redirects.</p>
+<h2 id="filters-tabs-and-endless-combinations">Filters, tabs and endless combinations</h2>
+<p>A public directory with six filters can create thousands of addresses. Decide which combinations people really search for, give those proper pages with their own text, and keep crawlers out of the rest.</p>
+<p>Google's <a href="https://developers.google.com/crawling/docs/faceted-navigation">guide to faceted URLs</a> favours a robots.txt block for filter parameters you do not need crawled, treats canonicals and <code>nofollow</code> as weaker long-term options, and asks for a 404 when a combination has no results.</p>
+<p>Do not lose sleep over crawl budget on a small app. Google aims that advice at <a href="https://developers.google.com/crawling/docs/crawl-budget">sites with roughly a million pages, or 10,000 that change daily</a>.</p>
+<h2 id="how-i-split-it-on-my-own-products">How I split it on my own products</h2>
+<p><a href="/sortie/">Sortie</a>, my travel planner, has a public side and a private one. Destination pages, pricing, the blog and sample itineraries are open to anyone. A comparison such as <a href="https://gosortie.app/blog/sortie-vs-wanderlog">Sortie vs Wanderlog</a> belongs there too, since people search for it before they have an account. Trips are personal, so the drafts created through its ChatGPT connection are private.</p>
+<p><a href="/digr/">Digr</a> is simpler because it is a desktop player with no account. The library index sits on the user's own disk, so there are no user pages to hide. Its <a href="https://getdigr.app/">public site</a> covers features, pricing, comparisons, the changelog and support.</p>
+<p>The pattern is the same in both: public pages answer questions people have before they sign up.</p>
+<h2 id="a-logged-out-test-you-can-run-today">A logged-out test you can run today</h2>
+<div class="code-pen"><pre><code>IN A PRIVATE WINDOW, SIGNED OUT
+[ ] Open 5 app URLs copied from a real account. None shows any data
+[ ] Open a shared link. It works, and the header says noindex
+[ ] Open a deleted or made-up record. The status is 404
+[ ] Search your brand. The first result explains the product
+[ ] Search site:yourdomain.com plus &quot;login&quot;, &quot;share&quot;, &quot;invite&quot;, &quot;test&quot;
+
+WITH JAVASCRIPT OFF
+[ ] Home, pricing, one feature and one template still show main text
+[ ] Navigation links still work
+
+FROM THE COMMAND LINE
+[ ] curl -sI https://example.com/share/abc | grep -i x-robots-tag
+[ ] curl -s -o /dev/null -w '%{http_code}' https://example.com/nope
+[ ] robots.txt does not block any path that relies on noindex
+[ ] Sitemap contains only rows marked &quot;Yes&quot; in the table
+</code></pre></div>
+<p>If private data is showing in Google, fix access first. Then use Search Console's Removals tool, which <a href="https://developers.google.com/search/docs/crawling-indexing/remove-information">hides a URL quickly but only for about six months</a>, and make sure the page is permanently gone or locked by then.</p>
+<h2 id="what-to-build-next">What to build next</h2>
+<p>Once the split is clean, growth comes from the public side. I would write in this order: pricing that states prices, one page per main use case, comparisons you can stand behind, then docs good enough to answer a buyer's question. <a href="/seo-for-saas-australia-what-works-in-2026/">SEO for SaaS in Australia</a> covers that programme, and <a href="/how-comparison-content-affects-aeo-rankings/">comparison content</a> deserves its own read.</p>
+<p>If you would like someone to go through your routes with you, that is part of what I do for <a href="/seo-for-saas-startups/">SaaS startups</a>. Bring the route list. It makes the first conversation much shorter.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Can Google index pages behind a login?</h3>
+<p>Not if the server really refuses access. Googlebot has no account, so it gets the same refusal as any stranger. Problems start when the data loads first and a script hides it, or when a share link skips the check. Test while signed out, looking at the source as well as the screen.</p>
+<h3>Should I block /app/ in robots.txt?</h3>
+<p>You can, to reduce crawling, provided nothing there relies on <code>noindex</code>. With both in place, Google cannot read the <code>noindex</code>. For most apps I would leave the path crawlable, return a 401 or a redirect, and send the <code>noindex</code> header as a backup.</p>
+<h3>Is client-side rendering bad for SEO?</h3>
+<p>For a dashboard it makes no difference. For public pages it adds risk: Google renders JavaScript, but later and not without failures, and many other crawlers do not. Server-render or pre-render anything you want found, and check that the main text is in the page source.</p>
+<h3>Should template pages be indexed?</h3>
+<p>Index them when each has its own purpose, a usable preview and text that explains when to use it. Keep the near-duplicates out. A gallery of 30 strong templates is easier to maintain than 400 thin ones, and it avoids looking like pages made only to rank.</p>
+<h3>Do free tools inside my app need separate pages?</h3>
+<p>Yes, if people search for them. Give each a permanent URL, explain what it does in plain text, and let visitors use it or see a sample result before signing up. The result pages users generate should usually be <code>noindex</code>.</p>
+`;
+
+const faq = [
+  { q: "Can Google index pages behind a login?", a: "Not if the server really refuses access. Googlebot has no account, so it gets the same refusal as any stranger. Problems start when the data loads first and a script hides it, or when a share link skips the check. Test while signed out, looking at the source as well as the screen." },
+  { q: "Should I block /app/ in robots.txt?", a: "You can, to reduce crawling, provided nothing there relies on noindex. With both in place, Google cannot read the noindex. For most apps I would leave the path crawlable, return a 401 or a redirect, and send the noindex header as a backup." },
+  { q: "Is client-side rendering bad for SEO?", a: "For a dashboard it makes no difference. For public pages it adds risk: Google renders JavaScript, but later and not without failures, and many other crawlers do not. Server-render or pre-render anything you want found, and check that the main text is in the page source." },
+  { q: "Should template pages be indexed?", a: "Index them when each has its own purpose, a usable preview and text that explains when to use it. Keep the near-duplicates out. A gallery of 30 strong templates is easier to maintain than 400 thin ones, and it avoids looking like pages made only to rank." },
+  { q: "Do free tools inside my app need separate pages?", a: "Yes, if people search for them. Give each a permanent URL, explain what it does in plain text, and let visitors use it or see a sample result before signing up. The result pages users generate should usually be noindex." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"SEO for Web Apps: What to Index and What to Hide"}
+  metaTitle={"SEO for Web Apps: What to Index, What to Hide"}
+  description={"A route-by-route guide to SEO for web apps: which pages to index, which need noindex or a login, how to handle shared links, and a logged-out test to run."}
+  answer={"Index the pages of a web app that help someone who has never heard of it: the home page, features, pricing, comparisons, docs, and public templates with real content. Keep dashboards and customer data behind a login, and put noindex on login variants, shared links and internal search. Never rely on robots.txt for privacy, because a blocked URL can still appear in Google."}
+  slug="seo-for-web-apps"
+  alternateSlug="seo-para-aplicaciones-web"
+  image="/images/pexels/laptop-and-monitors-showing-design-and-code-tools-285814.jpg"
+  imageAlt={"Laptop and monitors showing design and code tools"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "one-question-decides-most-routes", label: "One question decides most routes" },
+    { href: "the-route-by-route-decision-table", label: "The route-by-route decision table" },
+    { href: "why-robots-txt-is-the-wrong-lock", label: "Why robots.txt is the wrong lock" },
+    { href: "login-pages-need-one-small-decision", label: "Login pages need one small decision" },
+    { href: "make-the-public-pages-readable-without-javascript", label: "Make the public pages readable without JavaScript" },
+    { href: "set-safe-defaults-in-code", label: "Set safe defaults in code" },
+    { href: "filters-tabs-and-endless-combinations", label: "Filters, tabs and endless combinations" },
+    { href: "how-i-split-it-on-my-own-products", label: "How I split it on my own products" },
+    { href: "a-logged-out-test-you-can-run-today", label: "A logged-out test you can run today" },
+    { href: "what-to-build-next", label: "What to build next" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/seo-for-saas-startups/", label: "SaaS SEO Consultant in Australia" },
+    { href: "/seo-checks-before-deploying-ai-code/", label: "SEO Checks Before Deploying AI-Written Code" },
+    { href: "/seo-for-saas-australia-what-works-in-2026/", label: "SEO for SaaS in Australia: What Actually Works in 2026" },
+    { href: "/crawled-currently-not-indexed-fix/", label: "Crawled - Currently Not Indexed: How to Fix It, and When to Leave It Alone" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

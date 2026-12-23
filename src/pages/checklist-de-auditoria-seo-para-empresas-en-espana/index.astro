@@ -9,9 +9,9 @@ const pageContent = `<script type="application/ld+json">
     "headline": "Checklist de Auditoría SEO para Empresas en España",
     "description": "Una auditoría SEO práctica: qué revisar primero, qué ignorar y cómo priorizar arreglos sin perder tiempo en informes inflados.",
     "datePublished": "2026-06-28",
-    "dateModified": "2026-06-28",
+    "dateModified": "2026-12-23",
     "inLanguage": "es-ES",
-    "author": { "@type": "Person", "name": "Mitch Chadban" },
+    "author": { "@type": "Person", "name": "Mitch Chadban", "@id": "https://mitchchadban.com/#person", "url": "https://mitchchadban.com/acerca-de/" },
     "mainEntityOfPage": { "@type": "WebPage", "@id": "https://mitchchadban.com/checklist-de-auditoria-seo-para-empresas-en-espana/" }
   }
 ]
@@ -20,7 +20,7 @@ const pageContent = `<script type="application/ld+json">
 <div class="service-ctm blog-ctm">
   <div class="service-ctm__body">
     <p style="font-size: 13px; color: #888; margin: 0 0 12px; letter-spacing: 0.02em;">
-Por <strong>Mitch Chadban</strong> — Estratega SEO y Marketing, España  |  <time datetime=\"2026-06-28\">Actualizado junio de 2026</time>
+Por <strong><a href="/acerca-de/">Mitch Chadban</a></strong> | Estrategia SEO y marketing | <time datetime="2026-12-23">Actualizado el 23 de diciembre de 2026</time>
     </p>
 
     <h1>Checklist de Auditoría SEO para Empresas en España</h1>
@@ -29,10 +29,28 @@ Por <strong>Mitch Chadban</strong> — Estratega SEO y Marketing, España  |  <t
       <p>La mayoría de auditorías SEO fallan por exceso. Mucho checklist, poca prioridad. Una buena auditoría responde a una pregunta simple: <strong>qué arreglar primero para mejorar visibilidad y negocio</strong>.</p>
     </blockquote>
 
-    <h2>La versión corta</h2>
+    <details class="blog-menu" open>
+      <summary class="blog-menu__header"><span class="blog-menu__title">En esta página</span><span aria-hidden="true" class="blog-menu__toggle"></span></summary>
+      <div class="blog-menu__body">
+        <a class="blog-menu__item" href="#la-version-corta">La versión corta</a>
+        <a class="blog-menu__item" href="#para-que-sirve-de-verdad-una">Para qué sirve de verdad una auditoría SEO</a>
+        <a class="blog-menu__item" href="#checklist-que-si-importa">Checklist que sí importa</a>
+        <a class="blog-menu__item" href="#que-cambia-en-una-empresa-espanola">Qué cambia en una empresa española</a>
+        <a class="blog-menu__item" href="#que-ignorar-en-una-auditoria-inflada">Qué ignorar en una auditoría inflada</a>
+        <a class="blog-menu__item" href="#triage-de-30-minutos">Triage de 30 minutos</a>
+        <a class="blog-menu__item" href="#como-deberia-verse-un-buen-informe">Cómo debería verse un buen informe</a>
+        <a class="blog-menu__item" href="#cuando-puedes-hacerlo-tu-y-cuando">Cuándo puedes hacerlo tú y cuándo no</a>
+        <a class="blog-menu__item" href="#g-una-auditoria-pequena-de-principio-a-fin">Una auditoría pequeña, de principio a fin</a>
+        <a class="blog-menu__item" href="#g-hoja-de-trabajo-para-tus-diez-paginas-importan">Hoja de trabajo para tus diez páginas importantes</a>
+        <a class="blog-menu__item" href="#g-que-pedir-si-contratas-la-auditoria">Qué pedir si contratas la auditoría</a>
+        <a class="blog-menu__item" href="#faq">FAQ</a>
+      </div>
+    </details>
+
+    <h2 id="la-version-corta">La versión corta</h2>
     <p>Empieza por lo que bloquea indexación, intención, páginas importantes y enlazado interno. Deja para más tarde el ruido que no cambia nada.</p>
 
-    <h2>Para qué sirve de verdad una auditoría SEO</h2>
+    <h2 id="para-que-sirve-de-verdad-una">Para qué sirve de verdad una auditoría SEO</h2>
     <ul>
       <li>detectar bloqueos técnicos reales,</li>
       <li>ver si las páginas correctas están indexadas,</li>
@@ -40,30 +58,35 @@ Por <strong>Mitch Chadban</strong> — Estratega SEO y Marketing, España  |  <t
       <li>priorizar acciones con impacto.</li>
     </ul>
 
-    <h2>Checklist que sí importa</h2>
+    <h2 id="checklist-que-si-importa">Checklist que sí importa</h2>
 
+    <p>Revisa los puntos en este orden. Si el primero falla, los demás pueden esperar.</p>
     <h3>1. Indexación</h3>
-    <p>¿Las páginas que importan están indexadas? Si no, todo lo demás va detrás.</p>
-
-    <h3>2. Rastreabilidad y bloqueos</h3>
-    <p>Revisa noindex, robots, canonicals raras, errores de servidor y redirecciones que rompen flujo.</p>
-
+    <p>Haz una lista con tus páginas de negocio: servicios, categorías, contacto y las guías que atraen clientes. Comprueba cada una con la inspección de URL de Search Console. No te quedes en el total de páginas indexadas: un sitio puede tener 200 dentro y dejar fuera la que vende. Así lo planteé en el <a href="/caida-indexacion-diagnostico-no-redirecciones/">diagnóstico de indexación de esta misma web</a>.</p>
+    <h3>2. Rastreo y bloqueos</h3>
+    <p>Busca <code>noindex</code> olvidados, reglas de robots, canonicals que apuntan a otra URL, errores de servidor y cadenas de redirecciones. Un error frecuente es bloquear en robots.txt una página con <code>noindex</code>: Google <a href="https://developers.google.com/search/docs/crawling-indexing/block-indexing?hl=es">no puede leer esa etiqueta si no accede a la página</a>.</p>
     <h3>3. Intención de búsqueda</h3>
-    <p>¿La página responde a lo que la búsqueda realmente necesita? Una página técnicamente correcta puede seguir sin posicionar si la intención es mala.</p>
-
+    <p>Busca tu consulta principal y mira qué tipo de página aparece. Si Google muestra comparativas y tú ofreces una página de servicio, retocar el título no lo arregla. Falta la página adecuada.</p>
     <h3>4. Contenido débil, duplicado o canibalizado</h3>
-    <p>Detecta páginas que compiten entre sí o que dicen muy poco para el término que intentan cubrir.</p>
+    <p>En Search Console, filtra por consulta y mira cuántas URL reciben impresiones. Si dos páginas se turnan para la misma búsqueda, decide cuál debe quedarse. Une el contenido útil y redirige la otra.</p>
+    <h3>5. Enlaces internos hacia páginas de negocio</h3>
+    <p>Cuenta cuántas páginas enlazan a cada servicio desde el cuerpo del texto. Si tu servicio principal recibe dos enlaces y un artículo antiguo recibe veinte, la web está señalando la prioridad equivocada.</p>
+    <h3>6. Experiencia de página</h3>
+    <p>Usa los datos reales de Core Web Vitals, no solo la puntuación de laboratorio. Los <a href="https://web.dev/articles/vitals?hl=es">umbrales recomendados</a> son LCP de 2,5 segundos, INP de 200 milisegundos y CLS de 0,1, medidos en el percentil 75. Arregla primero las plantillas que generan consultas.</p>
+    <h3>7. Confianza</h3>
+    <p>Autor identificable, datos de empresa, casos, fuentes y contacto claro. Google aclara que <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content?hl=es">E-E-A-T no es un factor de ranking en sí mismo</a>, pero sitúa la confianza como el aspecto más importante. Para el cliente también lo es.</p>
 
-    <h3>5. Enlazado interno a páginas money</h3>
-    <p>Si una página importa comercialmente, la web tiene que tratarla como importante.</p>
+    <h2 id="que-cambia-en-una-empresa-espanola">Qué cambia en una empresa española</h2>
 
-    <h3>6. Experiencia de página donde realmente importa</h3>
-    <p>No hace falta convertir cada auditoría en una guerra de décimas de velocidad. Prioriza páginas estratégicas.</p>
+    <p>La lógica es la misma en cualquier país. Estos puntos merecen una revisión específica si vendes en España:</p>
+    <ul>
+    <li><strong>Versiones de idioma:</strong> si publicas en castellano, catalán, euskera, gallego o inglés, comprueba que cada versión tenga su propia URL y que las etiquetas hreflang sean recíprocas.</li>
+    <li><strong>Español de otros mercados:</strong> filtra Search Console por país. Miles de impresiones desde México o Argentina no ayudan a un negocio que solo atiende en Zaragoza.</li>
+    <li><strong>Páginas por ciudad:</strong> mantén las que aportan equipo, proyectos o condiciones locales. Veinte copias con el nombre de la provincia cambiado son un problema, no una estrategia.</li>
+    <li><strong>Vocabulario del cliente:</strong> gestoría, asesoría y despacho no siempre responden a la misma búsqueda. Compruébalo en los resultados antes de elegir el título.</li>
+    </ul>
 
-    <h3>7. Contexto y confianza</h3>
-    <p>Google necesita entender de qué va el sitio, quién lo respalda y por qué merece confianza.</p>
-
-    <h2>Qué ignorar en una auditoría inflada</h2>
+    <h2 id="que-ignorar-en-una-auditoria-inflada">Qué ignorar en una auditoría inflada</h2>
     <ul>
       <li>métricas sin impacto claro,</li>
       <li>listas enormes de recomendaciones sin orden,</li>
@@ -71,7 +94,7 @@ Por <strong>Mitch Chadban</strong> — Estratega SEO y Marketing, España  |  <t
       <li>obsesión por puntuaciones en vez de negocio.</li>
     </ul>
 
-    <h2>Triage de 30 minutos</h2>
+    <h2 id="triage-de-30-minutos">Triage de 30 minutos</h2>
     <h3>Primeros 10 minutos</h3>
     <p>Indexación, páginas importantes, Search Console.</p>
 
@@ -81,36 +104,92 @@ Por <strong>Mitch Chadban</strong> — Estratega SEO y Marketing, España  |  <t
     <h3>Últimos 10 minutos</h3>
     <p>Enlazado interno, CTA, señales de prueba y claridad.</p>
 
-    <h2>Cómo debería verse un buen informe</h2>
-    <table class="table-ctm">
-      <thead>
-        <tr>
-          <th>Sección</th>
-          <th>Qué debería incluir</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Problema</td>
-          <td>Qué está mal y dónde</td>
-        </tr>
-        <tr>
-          <td>Impacto</td>
-          <td>Por qué importa</td>
-        </tr>
-        <tr>
-          <td>Prioridad</td>
-          <td>Ahora, después o más tarde</td>
-        </tr>
-        <tr>
-          <td>Acción</td>
-          <td>Qué hacer exactamente</td>
-        </tr>
-      </tbody>
-    </table>
+    <h2 id="como-deberia-verse-un-buen-informe">Cómo debería verse un buen informe</h2>
 
-    <h2>Cuándo puedes hacerlo tú y cuándo no</h2>
+    <p>Un buen informe permite que otra persona haga el trabajo sin llamarte. Cada hallazgo necesita cinco datos. Este es un ejemplo ilustrativo:</p>
+    <div class="table-scroll" style="overflow-x:auto"><table class="table-ctm"><thead><tr><th>Campo</th><th>Ejemplo débil</th><th>Ejemplo útil</th></tr></thead><tbody>
+    <tr><td>Problema</td><td>Enlazado interno mejorable</td><td>La página de asesoría laboral solo recibe un enlace, desde el pie</td></tr>
+    <tr><td>Prueba</td><td>Ninguna</td><td>Rastreo del 10 de diciembre, columna de enlaces entrantes</td></tr>
+    <tr><td>Impacto</td><td>Alto</td><td>Es el segundo servicio en facturación y está en la posición 14</td></tr>
+    <tr><td>Acción</td><td>Añadir enlaces</td><td>Enlazar desde estas cuatro guías con un texto descriptivo</td></tr>
+    <tr><td>Comprobación</td><td>Ninguna</td><td>Revisar impresiones y posición a las seis semanas</td></tr></tbody></table></div>
+    <p>Limita la primera fase a cinco acciones. Un informe con 80 tareas de prioridad alta no tiene prioridades.</p>
+
+    <h2 id="cuando-puedes-hacerlo-tu-y-cuando">Cuándo puedes hacerlo tú y cuándo no</h2>
     <p>Si el sitio es pequeño y el problema es acotado, se puede hacer internamente siguiendo una <a href="/seo-en-espana-para-empresas-pequenas/">guía de SEO para pymes</a>. Si hay tráfico serio, migraciones, muchas páginas o impacto comercial alto, conviene hacerlo con más rigor.</p>
+
+    <h2 id="g-una-auditoria-pequena-de-principio-a-fin">Una auditoría pequeña, de principio a fin</h2>
+<p>Ejemplo ilustrativo. Una empresa de reformas de Valladolid tiene 48 páginas y pocas consultas. Esto es lo que saldría siguiendo el orden de la lista.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Paso</th>
+<th>Hallazgo</th>
+<th>Gravedad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Indexación</td>
+<td>«Reforma de baños», su servicio más rentable, no está en Google</td>
+<td>Crítica</td>
+</tr>
+<tr>
+<td>Rastreo</td>
+<td>Esa página tiene una canonical hacia la portada</td>
+<td>Crítica, es la causa</td>
+</tr>
+<tr>
+<td>Intención</td>
+<td>La guía de precios responde bien, pero no enlaza al servicio</td>
+<td>Media</td>
+</tr>
+<tr>
+<td>Duplicados</td>
+<td>Once páginas de pueblos con el mismo texto</td>
+<td>Media</td>
+</tr>
+<tr>
+<td>Enlaces internos</td>
+<td>El servicio principal solo recibe un enlace</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td>Velocidad</td>
+<td>Portada lenta por un vídeo de fondo</td>
+<td>Baja</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lo que más se ve, la portada lenta, es lo que menos importa. Lo que más importa es invisible para el dueño: una etiqueta mal puesta en la página que le da de comer.</p>
+<p>El plan quedaría así. Primera semana, corregir la canonical y pedir la indexación. Segunda, enlazar el servicio desde la guía de precios y desde cuatro proyectos. Tercera y cuarta, convertir las once páginas de pueblos en una sola de zona de trabajo, con redirecciones. El vídeo puede esperar.</p>
+<h2 id="g-hoja-de-trabajo-para-tus-diez-paginas-importan">Hoja de trabajo para tus diez páginas importantes</h2>
+<p>No audites 200 URL a la vez. Rellena esto con las diez que traen clientes o deberían traerlos.</p>
+<div class="code-pen"><pre><code>URL:
+Qué vende o a qué lleva:
+¿Indexada? (sí / no / motivo):
+Canónica que ha elegido Google:
+Búsqueda principal:
+Tipo de página que sale primero para esa búsqueda:
+Clics e impresiones, últimos 3 meses:
+Enlaces internos que recibe:
+¿Quién firma? ¿Qué prueba hay?
+Decisión: mejorar / fusionar / dejar / eliminar
+Responsable y fecha:
+</code></pre></div>
+<p>Con diez filas completas suele aparecer el patrón. Si siete no están indexadas, tienes un problema de base, y conviene leer qué hacer con las páginas <a href="/rastreada-actualmente-sin-indexar-solucion/">rastreadas pero sin indexar</a>. Si están indexadas y reciben impresiones sin clics, el camino es <a href="/muchas-impresiones-sin-clics/">otro diagnóstico</a>.</p>
+<h2 id="g-que-pedir-si-contratas-la-auditoria">Qué pedir si contratas la auditoría</h2>
+<p>Antes de comparar precios, compara entregables. Yo pediría por escrito:</p>
+<ul>
+<li><strong>Alcance.</strong> Cuántas plantillas e idiomas se revisan, y si incluye la visibilidad en asistentes de IA.</li>
+<li><strong>Acceso.</strong> Que trabajen con tu Search Console y tu analítica, no solo con una herramienta externa.</li>
+<li><strong>Priorización.</strong> Un orden de tareas con motivo, no una lista por colores.</li>
+<li><strong>Evidencia.</strong> La URL y la prueba de cada fallo.</li>
+<li><strong>Ejecución.</strong> Quién aplica los cambios y cuánto cuesta si no eres tú.</li>
+<li><strong>Revisión.</strong> Una fecha para comprobar qué pasó después.</li>
+</ul>
+<p>Desconfía de quien promete posiciones o te entrega el informe automático de un programa con su logotipo encima. Ese informe puedes sacarlo tú.</p>
+<p>Sobre tarifas, he recogido lo que publican varios proveedores en <a href="/cuanto-cuesta-el-seo-en-espana/">cuánto cuesta el SEO en España</a>. Y si dudas entre revisar la web para Google o también para respuestas de IA, la diferencia está en <a href="/auditoria-aeo-vs-auditoria-seo/">auditoría AEO y auditoría SEO</a>.</p>
 
     <h2 id="faq">FAQ</h2>
     <h3>¿Qué parte es la más importante?</h3>
@@ -122,7 +201,12 @@ Por <strong>Mitch Chadban</strong> — Estratega SEO y Marketing, España  |  <t
     <h3>¿Una auditoría sirve si no prioriza?</h3>
     <p>No mucho. Una lista sin orden rara vez se ejecuta bien.</p>
 
-    <h2>¿Necesitas una auditoría práctica y priorizada?</h2>
+    <h3>¿Basta con una herramienta automática?</h3>
+    <p>Sirve para detectar errores, no para decidir. Una herramienta puede dar un 100 a una web cuyas páginas importantes no están indexadas o responden a la intención equivocada.</p>
+    <h3>¿Cuánto tarda una auditoría?</h3>
+    <p>El triage de 30 minutos encuentra bloqueos evidentes. Una revisión completa depende del número de plantillas, idiomas y páginas de negocio, no solo del total de URL.</p>
+
+    <h2 id="necesitas-una-auditoria-practica-y-priorizada">¿Necesitas una auditoría práctica y priorizada?</h2>
     <p>Si no quieres otro PDF largo con 200 observaciones y poca claridad, puedo ayudarte a encontrar los bloqueos reales y el orden correcto.</p>
 
     <a href="mailto:mitch.chadban@hotmail.com">
@@ -135,6 +219,7 @@ Por <strong>Mitch Chadban</strong> — Estratega SEO y Marketing, España  |  <t
         <li class="further-reading-ctm__item"><a class="further-reading-ctm__link" href="/por-que-estas-atascado-en-la-pagina-2-de-google/">Por Qué Estás Atascado en la Página 2 de Google</a></li>
         <li class="further-reading-ctm__item"><a class="further-reading-ctm__link" href="/que-hacer-cuando-tus-rankings-de-google-caen-de-repente/">Qué Hacer Cuando tus Rankings de Google Caen de Repente</a></li>
         <li class="further-reading-ctm__item"><a class="further-reading-ctm__link" href="/seo-para-servicios-profesionales-en-espana/">SEO para Servicios Profesionales en España</a></li>
+        <li class="further-reading-ctm__item"><a class="further-reading-ctm__link" href="/auditoria-aeo-vs-auditoria-seo/">Auditoría AEO o auditoría SEO: cuál necesita tu web</a></li>
       </ul>
     </div>
   </div>

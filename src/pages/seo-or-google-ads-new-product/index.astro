@@ -1,0 +1,218 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>The usual advice is "do both". That is fine if you have the budget of a company that already has customers. With a new product you are choosing what to learn first, and the two channels teach different things at different speeds.</p>
+<p>Ads tell you within weeks whether a stranger who typed a particular phrase will pay you. Search optimisation tells you much later whether Google thinks your page deserves to be shown for that phrase. Confusing those two questions is how people end up with twelve articles ranking for terms that never sell anything.</p>
+`;
+
+const body = String.raw`
+<h2 id="three-checks-before-you-spend-on-either">Three checks before you spend on either</h2>
+<p><strong>Is there existing demand?</strong> Google's <a href="https://support.google.com/google-ads/answer/7337243">Keyword Planner</a> shows estimated monthly searches and the average cost of showing an ad for each keyword. You need an Ads account with billing details to use it. Very low-volume phrases may return nothing, so treat a blank as "small", not as "zero".</p>
+<p><strong>Does the page say what you sell?</strong> If a visitor cannot tell within a few seconds what the product does, who it is for and what it costs, paid traffic will only confirm that the page is unclear. That is a <a href="/positioning-vs-messaging-why-your-ads-arent-working/">positioning problem, and it can look exactly like an ads problem</a>.</p>
+<p><strong>Can one sale pay for the clicks that produce it?</strong> This is the check people skip. It takes two minutes and it is the next section.</p>
+<h2 id="the-break-even-sum-that-decides-it">The break-even sum that decides it</h2>
+<p>The most you can pay for a click is what you keep from a sale multiplied by the share of clicks that become sales.</p>
+<p><strong>Break-even cost per click = contribution per sale x conversion rate</strong></p>
+<p>Contribution is the price minus GST, payment fees, refunds and any cost of delivering the product. For a subscription, use what you realistically expect to keep from a customer over a period you can afford to wait for. I would use three to six months for a new product, because you do not have retention data yet.</p>
+<p>The numbers below are illustrative. Assume you keep $100 from each sale.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Clicks that buy</th>
+<th style="text-align: right;">Break-even cost per click</th>
+<th style="text-align: right;">Sales from 500 clicks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1%</td>
+<td style="text-align: right;">$1.00</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>2%</td>
+<td style="text-align: right;">$2.00</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>4%</td>
+<td style="text-align: right;">$4.00</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>6%</td>
+<td style="text-align: right;">$6.00</td>
+<td style="text-align: right;">30</td>
+</tr>
+</tbody>
+</table></div>
+<p>Now compare that with a market price. WordStream's <a href="https://www.wordstream.com/blog/2025-google-ads-benchmarks">2025 benchmark of 16,446 US search campaigns</a> put the typical cost per click at US$5.26 and the typical conversion rate at 7.52%. Two warnings: the data is American, and a "conversion" there is usually a lead, not a sale. Leads that never pay do not cover clicks.</p>
+<p>Even so, it shows the shape of the problem. At a $5.26 click and 2% of clicks buying, each customer costs $263. A $29 utility cannot survive that. A $1,500 service or an annual B2B contract can.</p>
+<p>So price decides more than preference does. Low-priced products usually need SEO, word of mouth, marketplaces or a cheaper channel. High-value products can afford to learn through ads.</p>
+<h2 id="what-the-evidence-says-about-seo-on-a-new-site">What the evidence says about SEO on a new site</h2>
+<p>Expect a wide range. Google's <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">SEO Starter Guide</a> says changes can take from a few hours to several months to be reflected, and suggests waiting a few weeks before judging whether something worked.</p>
+<p>The best large dataset I know of is from Ahrefs. In its <a href="https://ahrefs.com/blog/how-long-does-it-take-to-rank/">2025 study of ranking times</a>, 6.11% of a sample of two million English pages reached Google's top 10 within a year. Among the results already in the top 10 for 1.3 million US keywords, 72.9% were on pages more than three years old.</p>
+<p>That sounds bleak, but there is a second finding in the same study: of the pages that did make the top 10, about 41% got there within the first month. Some searches are open to a new page quickly. Most are not.</p>
+<p>I would be careful with how that is read. The sample includes plenty of pages nobody tried to rank, so 6% is not your probability of success. The age data is a correlation, too. Old pages tend to have more links and more edits behind them, and age itself may not be doing the work.</p>
+<p>The practical lesson is to pick narrow targets. A new product should go after specific phrases where current results are weak, which I cover in <a href="/what-low-dr-sites-can-rank-for/">what a low-authority site can rank for</a>.</p>
+<h2 id="pick-your-order-with-this-table">Pick your order with this table</h2>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Your situation</th>
+<th>First money</th>
+<th>Alongside it</th>
+<th>Hold off on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>People search for it, sale worth hundreds or more</td>
+<td>Search ads on 5-15 exact phrases</td>
+<td>One strong page per use case</td>
+<td>Broad match, display, a blog calendar</td>
+</tr>
+<tr>
+<td>People search for it, sale worth under about $50</td>
+<td>SEO on specific phrases</td>
+<td>A tiny ads test to compare messages</td>
+<td>Scaling ads</td>
+</tr>
+<tr>
+<td>Nobody searches for this category</td>
+<td>Outreach, communities, partners</td>
+<td>Pages on the problem people do search for</td>
+<td>Ads on invented category terms</td>
+</tr>
+<tr>
+<td>Established rivals own every main term</td>
+<td>Comparison and alternative pages</td>
+<td>Exact-match ads on narrow use cases</td>
+<td>Head terms in either channel</td>
+</tr>
+<tr>
+<td>Fixed launch date or season</td>
+<td>Ads, booked around the date</td>
+<td>Launch page live and indexed early</td>
+<td>Expecting SEO to hit the date</td>
+</tr>
+<tr>
+<td>Unsure the product solves the problem</td>
+<td>Interviews and a manual pilot</td>
+<td>A clear one-page site</td>
+<td>Both channels</td>
+</tr>
+</tbody>
+</table></div>
+<p>The third row is more common than founders admit. If you are in it, read about <a href="/seo-for-product-nobody-searches/">SEO for a product nobody searches for</a> before you open an Ads account.</p>
+<div class="img-full-ctm"><img src="/images/pexels/hand-typing-on-a-laptop-in-an-office-36985767.jpg" alt="Hand typing on a laptop in an office" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="a-four-week-ads-test-that-ends-with-a-decision">A four-week ads test that ends with a decision</h2>
+<p>The goal is to buy enough clicks to learn something, then stop. Copy this and fill in the brackets.</p>
+<div class="code-pen"><pre><code>PRODUCT TEST: [name]
+Question: Will people searching [phrase type] buy [product] at [price]?
+
+Budget cap: $[total]           Daily average: $[total / 28]
+Contribution per sale: $[x]    Break-even CPC: $[x * assumed rate]
+Main conversion: paid order / qualified enquiry (one only)
+
+Keywords: 5-15, exact match, each with clear buying intent
+Negatives on day 1: free, jobs, course, template, [other]
+Ads: 2 messages, one per main reason to buy
+Landing page: 1, with price, proof, and one action
+
+Week 1: check tracking with a real test order; read search terms
+Week 2: add negatives; change nothing else
+Week 3: read enquiries or orders, note objections
+Week 4: decide
+
+Continue if: cost per sale is below $[x]
+Fix page if: right searches, engaged visitors, no orders
+Stop if: [150] relevant clicks and no sale
+</code></pre></div>
+<p>A few of those choices matter more than they look.</p>
+<p><strong>Exact match.</strong> Google's <a href="https://support.google.com/google-ads/answer/2497836">match type guide</a> says broad match is the default and can show your ad for searches that do not contain your words. Exact match gives the most control. On a test budget, control is what you are paying for.</p>
+<p><strong>The search terms report.</strong> It shows <a href="https://support.google.com/google-ads/answer/2472708">what people actually typed</a>, minus low-volume searches withheld for privacy. This is the most valuable output of the whole exercise, because those phrases become your page titles later.</p>
+<p><strong>The spending cap.</strong> Google can <a href="https://support.google.com/google-ads/answer/2375423">spend up to twice your average daily budget</a> on a busy day, while the month is limited to 30.4 times that average. If you set $20 a day, a $40 day is normal.</p>
+<p><strong>The stopping rule.</strong> The 150-click figure is arithmetic, not folklore. If the true rate were 2%, you would see zero sales in 150 clicks only about 5% of the time. If your break-even rate is 4%, you can stop at roughly 75.</p>
+<p>Be patient with automated bidding. Google says a bid strategy needs around <a href="https://support.google.com/google-ads/answer/13020501">one to two conversion cycles to settle</a>, and that low budgets can slow it. With a handful of sales a month it has very little to learn from, so I would start with manual bids or a clicks strategy with a bid limit.</p>
+<h2 id="comparing-the-full-cost-of-each-route">Comparing the full cost of each route</h2>
+<p>This comparison is illustrative too. It uses my published Buyer-Intent SEO Build price, which starts <a href="/pricing-and-packages/">from $2,500</a>, the same $100 contribution, and a 2% conversion rate for both channels.</p>
+<ul>
+<li><strong>SEO:</strong> $2,500 divided by $100 is 25 sales to break even. At 2%, that needs 1,250 organic visits from people with buying intent.</li>
+<li><strong>Ads at $4 a click:</strong> 1,250 clicks cost $5,000 and also produce 25 sales, worth $2,500. You lose $2,500.</li>
+<li><strong>Ads at $1.50 a click:</strong> the same clicks cost $1,875. You make $625, and you have it this quarter.</li>
+</ul>
+<p>If the pages eventually bring 100 suitable visits a month, SEO takes 12.5 months of traffic to pay back, plus the time it took to get there. It might also bring none. Paid clicks are close to certain and stop the day you do. Organic visits are uncertain and can continue after the invoice is paid.</p>
+<p>That trade is why I would not put a new product's entire budget into content. For more on timing, see <a href="/how-long-does-seo-take-an-honest-answer-for-australian-businesses/">how long SEO takes in Australia</a>.</p>
+<h2 id="what-to-build-for-search-while-the-ads-run">What to build for search while the ads run</h2>
+<p>Keep this short. These five things cost little and stop you losing months:</p>
+<ol>
+<li>A product page that can be crawled, with the price and the main use case in plain text.</li>
+<li>One page for each distinct use case you are testing in ads.</li>
+<li>A comparison page against the option buyers already know, including where that option is better.</li>
+<li>Search Console set up and a sitemap submitted, so you have a baseline.</li>
+<li>Answers to the objections you hear in week three, written on the product page and not hidden in a blog post.</li>
+</ol>
+<p>Google says a good time to bring in SEO help is <a href="https://developers.google.com/search/docs/fundamentals/do-i-need-seo">when planning a new site</a>, because early structural decisions are cheap to get right. It does not have to be me. If you do hire someone, <a href="/how-to-brief-an-seo-consultant/">write a proper brief</a> so quotes are comparable.</p>
+<h2 id="moving-the-money-after-the-test">Moving the money after the test</h2>
+<p>When ads work, increase them slowly and send the phrases that produced sales to the top of the SEO list. You have proof those searches pay, which almost no keyword tool can give you.</p>
+<p>When ads fail on price but the visitors were right, SEO becomes more attractive. The demand is real and you simply cannot afford to rent it.</p>
+<p>When the right people arrive and leave, stop both. More traffic will not fix an offer they do not want. Go back to <a href="/validate-software-idea/">validating the idea</a> with conversations.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Do Google Ads improve my organic rankings?</h3>
+<p>No. Google states that advertising has no effect on a site's presence in its search results. Ads can help indirectly by showing you which phrases lead to sales and which messages people respond to. You still have to build pages that deserve to rank for those phrases.</p>
+<h3>How much should I spend on a first Google Ads test?</h3>
+<p>Work backwards from clicks. Multiply the number you need for a decision, often 75 to 150, by the cost per click in Keyword Planner. At $4 a click that is $300 to $600. If you cannot afford enough clicks to reach a decision, test a cheaper channel or a narrower phrase.</p>
+<h3>Should I bid on my own brand name?</h3>
+<p>Usually not at launch, because hardly anyone is searching for it yet. Check the results for your name first. If a competitor or an unrelated company appears above you, a small brand campaign can be sensible. Report it separately so it does not flatter the results of the real test.</p>
+<h3>Can I just do SEO if I have no ad budget?</h3>
+<p>Yes, provided you accept slower feedback. Choose very specific phrases, publish a small number of strong pages, and use direct conversations to learn whether the offer sells. Waiting months for rankings before speaking to a single potential buyer is the expensive way to save money.</p>
+<h3>Is it worth running ads after I rank well?</h3>
+<p>Sometimes. Pause ads on a phrase you rank for and watch total sales from that phrase, not just clicks. If the total holds, you were paying for visitors you would have had anyway. If it falls, the ad was adding something. The answer differs by keyword.</p>
+`;
+
+const faq = [
+  { q: "Do Google Ads improve my organic rankings?", a: "No. Google states that advertising has no effect on a site's presence in its search results. Ads can help indirectly by showing you which phrases lead to sales and which messages people respond to. You still have to build pages that deserve to rank for those phrases." },
+  { q: "How much should I spend on a first Google Ads test?", a: "Work backwards from clicks. Multiply the number you need for a decision, often 75 to 150, by the cost per click in Keyword Planner. At $4 a click that is $300 to $600. If you cannot afford enough clicks to reach a decision, test a cheaper channel or a narrower phrase." },
+  { q: "Should I bid on my own brand name?", a: "Usually not at launch, because hardly anyone is searching for it yet. Check the results for your name first. If a competitor or an unrelated company appears above you, a small brand campaign can be sensible. Report it separately so it does not flatter the results of the real test." },
+  { q: "Can I just do SEO if I have no ad budget?", a: "Yes, provided you accept slower feedback. Choose very specific phrases, publish a small number of strong pages, and use direct conversations to learn whether the offer sells. Waiting months for rankings before speaking to a single potential buyer is the expensive way to save money." },
+  { q: "Is it worth running ads after I rank well?", a: "Sometimes. Pause ads on a phrase you rank for and watch total sales from that phrase, not just clicks. If the total holds, you were paying for visitors you would have had anyway. If it falls, the ad was adding something. The answer differs by keyword." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"SEO or Google Ads first for a new product?"}
+  metaTitle={"SEO or Google Ads First for a New Product?"}
+  description={"How to choose between SEO and Google Ads for a new product, with break-even arithmetic, a budget table and a four-week test plan you can copy."}
+  answer={"Run a small, capped Google Ads test first if people already search for what you sell and one sale can cover the clicks. Build the basic SEO pages at the same time, because they take longer to show results. If nobody searches for the product yet, neither channel should come first: start with direct outreach, communities and partners."}
+  slug="seo-or-google-ads-new-product"
+  alternateSlug="seo-o-google-ads-producto-nuevo"
+  image="/images/pexels/calculator-notebook-banknotes-and-coins-on-a-table-5466800.jpg"
+  imageAlt={"Calculator, notebook, banknotes and coins on a table"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "three-checks-before-you-spend-on-either", label: "Three checks before you spend on either" },
+    { href: "the-break-even-sum-that-decides-it", label: "The break-even sum that decides it" },
+    { href: "what-the-evidence-says-about-seo-on-a-new-site", label: "What the evidence says about SEO on a new site" },
+    { href: "pick-your-order-with-this-table", label: "Pick your order with this table" },
+    { href: "a-four-week-ads-test-that-ends-with-a-decision", label: "A four-week ads test that ends with a decision" },
+    { href: "comparing-the-full-cost-of-each-route", label: "Comparing the full cost of each route" },
+    { href: "what-to-build-for-search-while-the-ads-run", label: "What to build for search while the ads run" },
+    { href: "moving-the-money-after-the-test", label: "Moving the money after the test" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/seo-for-product-nobody-searches/", label: "SEO for a product nobody searches for: use adjacent demand" },
+    { href: "/what-low-dr-sites-can-rank-for/", label: "What can a low-DR site realistically rank for?" },
+    { href: "/validate-software-idea/", label: "How to validate a software idea before you build it" },
+    { href: "/launch-without-an-audience/", label: "How to launch a product without an audience: a 6-week plan" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

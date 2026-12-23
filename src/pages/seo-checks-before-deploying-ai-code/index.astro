@@ -1,0 +1,270 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>You asked the agent to restyle the header. It did, the build passed, and the page looks right. It also tidied up a shared layout file that sets the canonical tag on every page.</p>
+<p>Nothing on screen tells you that. Search engines read parts of a page that nobody looks at in a browser, so the usual "looks good to me" review does not cover them. You need a different kind of check, and it is a simple one: compare what the site said before with what it says now.</p>
+`;
+
+const body = String.raw`
+<h2 id="why-a-passing-build-proves-so-little">Why a passing build proves so little</h2>
+<p>A build checks that code compiles. It has no opinion on whether 60 pages just told Google to ignore them, because <code>noindex</code> is perfectly valid HTML.</p>
+<p>AI agents add a particular risk: they make plausible changes near the thing you asked for. Search Engine Land published a useful example in September 2026. SEO consultant Bryson Meunier described how <a href="https://searchengineland.com/claude-derail-seo-491298">Claude added noindex to demo pages he wanted indexed and kept pointing their canonicals at the demo home page</a>, even after being told otherwise. That is one practitioner's account and not a measured failure rate. I have not found a reliable study of how often this happens. The failure is cheap to check for, so you do not need the rate.</p>
+<p>Shared files do most of the damage. In Next.js, for instance, <a href="https://nextjs.org/docs/app/api-reference/functions/generate-metadata">metadata set in a layout is inherited by the pages below it unless they define the same field</a>, and nested fields such as <code>robots</code> are replaced whole, not combined. One canonical added to the root layout can become the canonical of every page that lacks its own.</p>
+<h2 id="what-to-block-and-what-to-merely-question">What to block and what to merely question</h2>
+<p>Not every difference is a fault. Decide in advance which ones stop a release.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Difference between live and new</th>
+<th>Verdict</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A page that returned 200 now returns 404 or 500</td>
+<td><strong>Block</strong></td>
+<td>Google <a href="https://developers.google.com/search/docs/crawling-indexing/http-network-errors">drops missing pages over time</a></td>
+</tr>
+<tr>
+<td><code>noindex</code> appears in a tag or header</td>
+<td><strong>Block</strong></td>
+<td>Removes the page from Search once it is recrawled</td>
+</tr>
+<tr>
+<td>Canonical now points to another page</td>
+<td><strong>Block</strong></td>
+<td>Tells Google to prefer a different URL</td>
+</tr>
+<tr>
+<td>An old redirect is gone or became temporary</td>
+<td><strong>Block</strong></td>
+<td>Visitors and signals from old links are lost or weakened</td>
+</tr>
+<tr>
+<td>Word count or link count collapses</td>
+<td><strong>Block</strong></td>
+<td>Content may have moved behind JavaScript</td>
+</tr>
+<tr>
+<td>Structured data block disappears</td>
+<td><strong>Question</strong></td>
+<td>Rarely fatal, usually accidental</td>
+</tr>
+<tr>
+<td>Title or description changed</td>
+<td><strong>Question</strong></td>
+<td>Fine if you asked for it</td>
+</tr>
+<tr>
+<td>Hreflang count changed</td>
+<td><strong>Question</strong></td>
+<td>Language versions need <a href="https://developers.google.com/search/docs/specialty/international/localized-versions">matching return links</a></td>
+</tr>
+<tr>
+<td>Word count moves by a few per cent</td>
+<td><strong>Accept</strong></td>
+<td>Normal for a copy edit</td>
+</tr>
+</tbody>
+</table></div>
+<p>The rule I would write on the wall: if you cannot say who asked for a difference, it does not ship.</p>
+<h2 id="step-1-list-the-urls-that-matter">Step 1: list the URLs that matter</h2>
+<p>You need one path per line in a text file. Your live sitemap gives you most of them. If the address below returns an index of several sitemaps, run the command on each child file and combine the results.</p>
+<div class="code-pen"><pre><code>curl -s https://www.example.com.au/sitemap.xml \
+  | grep -o '&lt;loc&gt;[^&lt;]*' \
+  | sed -E 's#&lt;loc&gt;https?://[^/]+##' \
+  | sort -u &gt; paths.txt
+</code></pre></div>
+<p>Then add by hand what a sitemap leaves out:</p>
+<ul>
+<li>Old URLs that should redirect, especially any with external links</li>
+<li>One URL that should return 404, such as <code>/this-should-not-exist/</code></li>
+<li>Pages that must stay out of Google, such as <code>/login/</code> or <code>/thank-you/</code></li>
+</ul>
+<p>On a large site, take every money page plus three to five examples of each template. Templates break as a group, so samples find most problems.</p>
+<h2 id="step-2-take-a-snapshot-of-both-versions">Step 2: take a snapshot of both versions</h2>
+<p>Save this as <code>seo_snapshot.py</code>. It uses only Python's standard library (3.9 or later), changes nothing, and prints what each page tells a search engine before JavaScript runs.</p>
+<div class="code-pen"><pre><code>import sys, urllib.request, urllib.error
+from html.parser import HTMLParser
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.d = {&quot;title&quot;: &quot;&quot;, &quot;desc&quot;: &quot;&quot;, &quot;robots&quot;: &quot;&quot;, &quot;canonical&quot;: &quot;&quot;}
+        self.n = {&quot;h1&quot;: 0, &quot;hreflang&quot;: 0, &quot;jsonld&quot;: 0, &quot;links&quot;: 0, &quot;words&quot;: 0}
+        self.tag = &quot;&quot;
+    def handle_starttag(self, tag, attrs):
+        a = {k: v or &quot;&quot; for k, v in attrs}
+        if tag not in (&quot;meta&quot;, &quot;link&quot;, &quot;img&quot;, &quot;br&quot;, &quot;hr&quot;, &quot;input&quot;): self.tag = tag
+        if tag == &quot;meta&quot; and a.get(&quot;name&quot;, &quot;&quot;).lower() == &quot;description&quot;: self.d[&quot;desc&quot;] = a.get(&quot;content&quot;, &quot;&quot;)
+        if tag == &quot;meta&quot; and a.get(&quot;name&quot;, &quot;&quot;).lower() in (&quot;robots&quot;, &quot;googlebot&quot;): self.d[&quot;robots&quot;] += a.get(&quot;content&quot;, &quot;&quot;) + &quot; &quot;
+        if tag == &quot;link&quot; and a.get(&quot;rel&quot;, &quot;&quot;).lower() == &quot;canonical&quot;: self.d[&quot;canonical&quot;] += a.get(&quot;href&quot;, &quot;&quot;) + &quot; &quot;
+        if tag == &quot;link&quot; and &quot;hreflang&quot; in a: self.n[&quot;hreflang&quot;] += 1
+        if tag == &quot;script&quot; and a.get(&quot;type&quot;) == &quot;application/ld+json&quot;: self.n[&quot;jsonld&quot;] += 1
+        if tag == &quot;h1&quot;: self.n[&quot;h1&quot;] += 1
+        if tag == &quot;a&quot; and a.get(&quot;href&quot;): self.n[&quot;links&quot;] += 1
+    def handle_endtag(self, tag): self.tag = &quot;&quot;
+    def handle_data(self, text):
+        if self.tag == &quot;title&quot;: self.d[&quot;title&quot;] += text.strip()
+        elif self.tag not in (&quot;script&quot;, &quot;style&quot;): self.n[&quot;words&quot;] += len(text.split())
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args): return None
+
+base, paths = sys.argv[1].rstrip(&quot;/&quot;), open(sys.argv[2]).read().split()
+opener = urllib.request.build_opener(NoRedirect)
+for path in sorted(set(paths)):
+    try: r = opener.open(base + path, timeout=20)
+    except urllib.error.HTTPError as e: r = e
+    p = Page(); p.feed(r.read().decode(&quot;utf-8&quot;, &quot;replace&quot;))
+    print(f&quot;\n[{path}]\nstatus: {r.status}&quot;)
+    print(f&quot;location: {(r.headers.get('Location') or '').replace(base, '')}&quot;)
+    print(f&quot;x-robots: {r.headers.get('X-Robots-Tag') or ''}&quot;)
+    for k, v in {**p.d, **p.n}.items(): print(f&quot;{k}: {str(v).strip()}&quot;)
+</code></pre></div>
+<p>Run it against the live site and against the new version, then compare:</p>
+<div class="code-pen"><pre><code>python3 seo_snapshot.py https://www.example.com.au paths.txt &gt; before.txt
+python3 seo_snapshot.py http://localhost:4321 paths.txt &gt; after.txt
+diff -U 14 before.txt after.txt
+</code></pre></div>
+<p>Lines starting with <code>-</code> are what you have now. Lines starting with <code>+</code> are what you are about to publish. No output means no difference in anything it measures.</p>
+<p>This is an illustrative result for a "restyle the header" task, trimmed to the lines that changed:</p>
+<div class="code-pen"><pre><code> [/services/]
+ status: 200
+-robots:
+-canonical: https://www.example.com.au/services/
++robots: noindex
++canonical: https://www.example.com.au/
+-links: 48
++links: 31
+</code></pre></div>
+<p>Three unrequested changes on one page. The missing 17 links suggest the new menu loads its items with JavaScript. Google only follows <a href="https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics">real anchor elements with an href</a>, so a menu of clickable <code>div</code>s gives it nothing to follow.</p>
+<p>Test the production build, not the development server. Dev servers can skip redirects, headers and prerendering. If your redirects live in your host's configuration, they only exist on a deployed preview.</p>
+<div class="img-full-ctm"><img src="/images/pexels/blue-network-cables-plugged-into-a-switch-4818711.jpg" alt="Blue network cables plugged into a switch" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="step-3-three-quick-checks-for-specific-worries">Step 3: three quick checks for specific worries</h2>
+<p><strong>Did a noindex get into the build?</strong> Point this at your output folder. It lists every file with one.</p>
+<div class="code-pen"><pre><code>grep -rliE 'name=&quot;robots&quot;[^&gt;]*noindex' dist/ --include='*.html'
+</code></pre></div>
+<p><strong>Do old URLs still redirect in one hop?</strong> You want a 301 or 308 and the final address.</p>
+<div class="code-pen"><pre><code>curl -sI 'https://preview.example.com.au/old-page/' \
+  | grep -iE '^(HTTP|location|x-robots-tag)'
+</code></pre></div>
+<p><strong>Which SEO-related files did the agent touch?</strong> Read these diffs yourself, line by line, even if you skim the rest.</p>
+<div class="code-pen"><pre><code>git diff --stat main -- '*robots*' '*sitemap*' '*redirect*' \
+  '*layout*' '*head*' '*middleware*' 'vercel.json' '*.config.*'
+</code></pre></div>
+<p>One false alarm to expect: Vercel <a href="https://vercel.com/kb/guide/are-vercel-preview-deployment-indexed-by-search-engines">adds a noindex header to preview deployments on purpose</a>, so <code>x-robots: noindex</code> on a preview is normal there. It is not added to a custom domain attached to a branch, which means a <code>staging.</code> address can be indexed unless you protect it. If previews sit behind a login, the script will record a 401 for everything.</p>
+<h2 id="redirects-deserve-their-own-pass">Redirects deserve their own pass</h2>
+<p>Redirect files look like clutter, which makes them a tempting thing to clean up. They also fail silently, because nobody clicks a five-year-old link during testing.</p>
+<p>When I moved this site from Cargo to Astro in June 2026, the redirect file ended up with 176 permanent redirects pointing to 54 pages. Of those rules, 68 contain special characters, because the old URLs had brackets, plus signs and apostrophes in them. In <code>vercel.json</code>, brackets and plus signs had to be escaped with a double backslash. Each old address also has two rules, with and without the trailing slash, because Vercel rejected my attempt to match an optional slash with <code>/?</code>.</p>
+<p>To anyone who does not know that history, half of the file looks redundant. An agent asked to simplify the config would have a reasonable-sounding case for removing it. So write the reason in a comment or a README next to the file, and test every old URL, not three of them.</p>
+<p>Know what your framework does too. Astro's own redirects, for example, become <a href="https://docs.astro.build/en/guides/routing/">HTML files with a meta refresh when you build a static site without a host adapter</a>. Those return 200, not 301.</p>
+<h2 id="the-pre-deploy-checklist-to-copy">The pre-deploy checklist to copy</h2>
+<p>Paste this into your pull request template.</p>
+<div class="code-pen"><pre><code>SCOPE
+[ ] The diff only touches files the task needed
+[ ] Unrelated changes moved to a separate branch
+[ ] I read every change to layouts, head, robots, sitemap, redirects
+
+CRAWL AND INDEX
+[ ] Snapshot diff run on the production build or a preview
+[ ] No page lost its 200 status
+[ ] No unexpected noindex in a tag or X-Robots-Tag header
+[ ] robots.txt is identical, or the change was requested
+[ ] A made-up URL returns a real 404
+
+SIGNALS
+[ ] Each canonical is absolute, live and points to the right page
+[ ] Titles and descriptions unchanged unless requested
+[ ] Hreflang pairs still point at each other
+[ ] Structured data still present and passes the Rich Results Test
+
+CONTENT AND LINKS
+[ ] Main text is in the raw HTML
+[ ] Navigation and body links are real &lt;a href&gt; links
+[ ] Every old URL redirects once, permanently, to the right page
+[ ] Sitemap lists only live, canonical, indexable URLs
+
+RELEASE
+[ ] Someone other than the author (or the agent) approved the diff
+[ ] I know how to roll back, and who will do it
+[ ] Snapshot repeated on the live site after deploy
+</code></pre></div>
+<p>The first two lines matter more than they look. The first working branch for one of my own features, a ChatGPT connection for <a href="/sortie/">Sortie</a>, carried unrelated changes in 56 files. I cut a clean branch with only the feature in it. Nobody reviews 56 surprise files properly, and SEO regressions hide in the ones nobody reads.</p>
+<p>Check structured data with Google's <a href="https://search.google.com/test/rich-results">Rich Results Test</a>. It accepts pasted code, so you can use it before the page is public.</p>
+<h2 id="give-the-agent-the-rules-up-front">Give the agent the rules up front</h2>
+<p>Checking afterwards is essential. Telling the agent what it may not touch saves you some of the work. Put something like this in your project instructions file:</p>
+<div class="code-pen"><pre><code>SEO rules for this repository
+- Do not add, remove or edit: robots rules, canonical tags, redirects,
+  hreflang, sitemap config or structured data, unless the task names them.
+- If a task needs such a change, stop and list the affected URLs first.
+- Never delete a redirect because it looks unused.
+- Never change a published URL or slug.
+- Keep main content and links in server-rendered HTML.
+- After any change to a shared layout, list every route that uses it.
+</code></pre></div>
+<p>Instructions like these reduce mistakes. Anthropic's own documentation says the project file is <a href="https://code.claude.com/docs/en/memory">context, not enforced configuration</a>, and Meunier's example shows an agent ignoring a direct one. Keep deployment behind a human approval, and run the snapshot in your automated checks if you ship often. Test that check by breaking a canonical on purpose. If the release still goes through, you have a report and not a gate.</p>
+<h2 id="after-the-deploy">After the deploy</h2>
+<p>Run the snapshot once more against the live domain, because caching, headers and environment settings can differ from the preview. Then inspect two or three key URLs in Search Console with the live test.</p>
+<p>If something did slip through, revert first and investigate second. A bad <code>noindex</code> that lasts an hour may never be seen by Google. One that lasts a month probably will be. Once fixed, request indexing for the few pages that matter, and use the <a href="/technical-seo-checklist-plain-english/">general technical checklist</a> to look for anything older hiding underneath.</p>
+<p>If you are building an app and not a brochure site, decide first which routes should be public at all. I cover that in <a href="/seo-for-web-apps/">SEO for web apps</a>. For using AI on the content and research side, here is <a href="/best-seo-and-ai-workflow-for-2026/">a practical SEO and AI workflow</a>. And if you have already shipped a pile of AI-written changes with no snapshot to compare against, a <a href="/pricing-and-packages/">Technical SEO Audit ($790)</a> is the slower way to find out what moved.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Does Google penalise sites built with AI code?</h3>
+<p>I know of no Google policy against AI-written code. Google sees the output: status codes, HTML, links and speed. Its policies on AI concern mass-produced content that adds nothing for readers. Broken canonicals hurt you equally whether a person or an agent wrote them.</p>
+<h3>Can I ask the AI agent to run these checks itself?</h3>
+<p>Yes, and it is a good use of one. Ask it to run the script and show you the raw diff, not a summary. Then read the diff yourself. An agent reviewing its own work can explain away a change it should have flagged.</p>
+<h3>How often should I take a snapshot?</h3>
+<p>Before every release that touches templates, routing, configuration or dependencies. For a text edit on one page, checking that page is enough. Keep the latest <code>before.txt</code> in the repository so you always have a known good version to compare with.</p>
+<h3>Does this script see content rendered by JavaScript?</h3>
+<p>No, and that is deliberate. It shows the raw HTML, which is what simpler crawlers get. Google can run JavaScript, so a low word count is a warning and not proof of failure. Use the live test in URL Inspection to see what Google renders.</p>
+<h3>What if my site is on WordPress, Shopify or Webflow?</h3>
+<p>The method still works, because the script only needs URLs. Take the snapshot before and after you change a theme, plugin or app, and use the staging copy if your plan includes one. You will not have a build folder to search, so skip that command.</p>
+`;
+
+const faq = [
+  { q: "Does Google penalise sites built with AI code?", a: "I know of no Google policy against AI-written code. Google sees the output: status codes, HTML, links and speed. Its policies on AI concern mass-produced content that adds nothing for readers. Broken canonicals hurt you equally whether a person or an agent wrote them." },
+  { q: "Can I ask the AI agent to run these checks itself?", a: "Yes, and it is a good use of one. Ask it to run the script and show you the raw diff, not a summary. Then read the diff yourself. An agent reviewing its own work can explain away a change it should have flagged." },
+  { q: "How often should I take a snapshot?", a: "Before every release that touches templates, routing, configuration or dependencies. For a text edit on one page, checking that page is enough. Keep the latest before.txt in the repository so you always have a known good version to compare with." },
+  { q: "Does this script see content rendered by JavaScript?", a: "No, and that is deliberate. It shows the raw HTML, which is what simpler crawlers get. Google can run JavaScript, so a low word count is a warning and not proof of failure. Use the live test in URL Inspection to see what Google renders." },
+  { q: "What if my site is on WordPress, Shopify or Webflow?", a: "The method still works, because the script only needs URLs. Take the snapshot before and after you change a theme, plugin or app, and use the staging copy if your plan includes one. You will not have a build folder to search, so skip that command." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"SEO Checks Before Deploying AI-Written Code"}
+  metaTitle={"SEO Checks Before You Deploy AI-Written Code"}
+  description={"A copyable pre-deploy checklist and simple commands to catch noindex tags, broken canonicals and lost redirects before AI-written code changes go live."}
+  answer={"Before deploying AI-written code, compare the new build with your live site URL by URL. Check status codes, redirects, noindex rules, canonicals, titles, structured data, internal links and visible text in the raw HTML. Treat any difference you did not ask for as a blocker. The comparison takes minutes, and it catches faults that a passing build and a quick look in the browser both miss."}
+  slug="seo-checks-before-deploying-ai-code"
+  alternateSlug="revisar-seo-codigo-ia-antes-de-publicar"
+  image="/images/pexels/code-editor-on-a-laptop-next-to-a-34803977.jpg"
+  imageAlt={"Code editor on a laptop next to a coffee mug"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "why-a-passing-build-proves-so-little", label: "Why a passing build proves so little" },
+    { href: "what-to-block-and-what-to-merely-question", label: "What to block and what to merely question" },
+    { href: "step-1-list-the-urls-that-matter", label: "Step 1: list the URLs that matter" },
+    { href: "step-2-take-a-snapshot-of-both-versions", label: "Step 2: take a snapshot of both versions" },
+    { href: "step-3-three-quick-checks-for-specific-worries", label: "Step 3: three quick checks for specific worries" },
+    { href: "redirects-deserve-their-own-pass", label: "Redirects deserve their own pass" },
+    { href: "the-pre-deploy-checklist-to-copy", label: "The pre-deploy checklist to copy" },
+    { href: "give-the-agent-the-rules-up-front", label: "Give the agent the rules up front" },
+    { href: "after-the-deploy", label: "After the deploy" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/technical-seo-checklist-plain-english/", label: "Technical SEO Checklist (Plain English): Speed, Indexing & Site Health" },
+    { href: "/seo-for-web-apps/", label: "SEO for Web Apps: What to Index and What to Hide" },
+    { href: "/crawled-currently-not-indexed-fix/", label: "Crawled - Currently Not Indexed: How to Fix It, and When to Leave It Alone" },
+    { href: "/best-seo-and-ai-workflow-for-2026/", label: "Best SEO + AI Workflow for 2026 (How to Use AI Without Sounding Like AI)" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

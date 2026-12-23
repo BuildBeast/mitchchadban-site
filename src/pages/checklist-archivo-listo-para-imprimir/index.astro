@@ -1,0 +1,220 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>La imprenta te llama un jueves: "Falta la sangre". Si no sabes qué significa, la entrega del viernes ya está en peligro.</p>
+<p>La sangre, o sangrado, es el trozo de fondo que sobresale del corte. Es el fallo más conocido y el más fácil de evitar. Otros se ven peor venir: un negro con cuatro tintas en letra pequeña, un logo blanco que desaparece o una foto bajada de WhatsApp.</p>
+<p>Empieza por la lista. Debajo explico los puntos que suelen generar dudas.</p>
+`;
+
+const body = String.raw`
+<h2 id="checklist-antes-de-enviar-el-pdf">Checklist antes de enviar el PDF</h2>
+<p><strong>Antes de diseñar</strong></p>
+<ul>
+<li>☐ Tengo la ficha técnica de la imprenta</li>
+<li>☐ Sé el formato final, abierto y cerrado</li>
+<li>☐ Sé si el papel es estucado o sin estucar</li>
+<li>☐ He confirmado digital, offset o gran formato</li>
+</ul>
+<p><strong>Documento</strong></p>
+<ul>
+<li>☐ La página mide lo mismo que la pieza cortada</li>
+<li>☐ Hay sangrado en los cuatro lados</li>
+<li>☐ Fondos y fotos llegan hasta el final del sangrado</li>
+<li>☐ Textos y logos están a 3 mm del corte como mínimo, y a más en lomos y espirales</li>
+<li>☐ El número de páginas cuadra con la encuadernación</li>
+</ul>
+<p><strong>Color y tinta</strong></p>
+<ul>
+<li>☐ Todo está en CMYK o en una tinta plana acordada</li>
+<li>☐ El perfil es el que pide la imprenta</li>
+<li>☐ El texto pequeño es 100 % negro (K)</li>
+<li>☐ Los fondos negros llevan la mezcla que recomienda la imprenta</li>
+<li>☐ He preguntado el límite total de tinta y no lo supero</li>
+<li>☐ Ningún elemento blanco está en sobreimpresión</li>
+</ul>
+<p><strong>Imágenes y textos</strong></p>
+<ul>
+<li>☐ Las fotos rondan los 300 ppp a tamaño de impresión</li>
+<li>☐ El logo es vectorial</li>
+<li>☐ Las fuentes van incrustadas o trazadas</li>
+<li>☐ Alguien que no ha diseñado la pieza ha leído los textos</li>
+<li>☐ Teléfono, web, QR y precios comprobados uno a uno</li>
+</ul>
+<p><strong>PDF</strong></p>
+<ul>
+<li>☐ He exportado en la versión PDF/X que me piden</li>
+<li>☐ El sangrado aparece en el PDF</li>
+<li>☐ Las marcas de corte van solo si las piden</li>
+<li>☐ He abierto el PDF final y lo he repasado al 100 %</li>
+</ul>
+<h2 id="lo-que-piden-distintas-fuentes-en-espana">Lo que piden distintas fuentes en España</h2>
+<p>No hay una cifra única. Fíjate en el sangrado:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Fuente</th>
+<th>Sangrado</th>
+<th>Imágenes</th>
+<th>Color</th>
+<th>PDF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.soloimprenta.es/upload/guia_impresion.pdf">Soloimprenta</a></td>
+<td>2 mm</td>
+<td>300 ppp, 1.200 en línea</td>
+<td>PSO Coated v3 o PSO Uncoated v3</td>
+<td>PDF/X-4 o X-1a en su checklist</td>
+</tr>
+<tr>
+<td><a href="https://bod.com.es/bodfiles/ES-Storage/documents/Downloads/Graficos_y_gestion_del_color.pdf">BoD, autoedición de libros</a></td>
+<td>5 mm</td>
+<td>300 ppp, 1.200 en línea</td>
+<td>ISO Coated v2 (FOGRA39)</td>
+<td>Transparencias acopladas</td>
+</tr>
+<tr>
+<td><a href="https://umh2127.umh.es/files/2023/11/3.2.-Checklist-para-imprenta-y-otras-consideraciones.pdf">Universidad Miguel Hernández, material docente</a></td>
+<td>De 3 a 5 mm</td>
+<td>Alta resolución</td>
+<td>Pide indicar las tintas</td>
+<td>PDF/X-4 con marcas de corte</td>
+</tr>
+</tbody>
+</table></div>
+<p>La propia guía de Soloimprenta nombra versiones de PDF distintas según el apartado, y además no admite transparencias. Es un buen ejemplo de por qué conviene preguntar en lugar de suponer.</p>
+<p>Si aún no has elegido imprenta, trabaja con 5 mm. Exportar menos es un clic. Añadir fondo donde no lo hay puede obligarte a rehacer la pieza.</p>
+<h2 id="sangrado-corte-y-margen-con-un-ejemplo">Sangrado, corte y margen con un ejemplo</h2>
+<p>Para una tarjeta de 85 x 55 mm con 3 mm de sangrado:</p>
+<div class="code-pen"><pre><code>Con sangrado:       91 x 61 mm   (el fondo llega hasta aquí)
+Corte:              85 x 55 mm   (tamaño final)
+Zona segura:        79 x 49 mm   (textos y logo, dentro)
+</code></pre></div>
+<p>La guillotina corta muchas hojas a la vez y puede desviarse un poco. Con sangrado, ese desvío enseña más fondo. Sin él, deja un filo blanco.</p>
+<p>Un consejo práctico: evita los marcos finos pegados al borde. Un desvío que nadie notaría en un fondo liso salta a la vista en cuanto un lado del marco queda más estrecho que el otro.</p>
+<p>En revistas y catálogos hace falta más aire hacia el lomo. La guía de Soloimprenta recomienda 10 mm en encuadernación encolada y 20 mm en espiral.</p>
+<h2 id="fogra39-o-fogra51-que-perfil-elegir">FOGRA39 o FOGRA51: qué perfil elegir</h2>
+<p>El perfil ICC le dice al programa cómo se comportan una máquina, una tinta y un papel. Los dos que más verás para papel estucado son estos:</p>
+<ul>
+<li><strong>ISO Coated v2</strong>, basado en los datos FOGRA39.</li>
+<li><strong>PSO Coated v3</strong>, basado en FOGRA51 y <a href="https://print.app/resources/icc-profiles/pso-coated-v3">sucesor del anterior, medido teniendo en cuenta los blanqueantes ópticos de los papeles actuales</a>.</li>
+</ul>
+<p>Para papel sin estucar existe PSO Uncoated v3, sobre FOGRA52. Los <a href="https://eci.org/doku.php_id=en:downloads.html">perfiles se descargan en la web de la ECI</a>.</p>
+<p>La tabla de arriba demuestra que ambos siguen vivos en España: una empresa pide el nuevo y otra mantiene el anterior como estándar. Usa el que te indiquen. No conviertas de uno a otro por tu cuenta, y menos con imágenes que ya están en CMYK, porque cada conversión altera las mezclas.</p>
+<p>Si tu color de marca es un naranja o un verde muy vivo, en CMYK perderá fuerza con cualquiera de los dos. Pide precio con una tinta plana Pantone antes de aprobar.</p>
+<div class="img-full-ctm"><img src="/images/pexels/tin-of-ink-on-a-printing-press-41088463.jpg" alt="Bote de tinta sobre una máquina de impresión" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="negros-y-sobreimpresion">Negros y sobreimpresión</h2>
+<h3>Texto</h3>
+<p>El texto pequeño va solo con tinta negra: C0 M0 Y0 K100. Si lleva cuatro tintas y una se desplaza una décima, verás un halo de color alrededor de cada letra.</p>
+<h3>Fondos</h3>
+<p>Un fondo grande solo con negro puede quedar gris oscuro. Por eso se le añaden otras tintas. El material de la Universidad Miguel Hernández propone C30 M30 Y30 K100, que suma un 190 % de tinta. Tu imprenta puede preferir otra mezcla.</p>
+<p>No uses el negro "de registro" de los programas de maquetación. Lleva el 100 % de todas las tintas y está pensado solo para las marcas de corte.</p>
+<h3>Límite total de tinta</h3>
+<p>Es la suma de los cuatro porcentajes en un punto. Si te pasas, el papel tarda en secar y puede manchar la hoja siguiente. El perfil PSO Coated v3 trabaja con un máximo del 300 %, y algunas imprentas piden menos. Ninguna de las tres fuentes de la tabla publica su límite en esos documentos, así que toca preguntarlo.</p>
+<h3>Sobreimpresión</h3>
+<p>Un objeto en sobreimpresión se imprime encima de lo que hay debajo, sin dejar hueco. Va bien para texto negro pequeño. Con blanco es un desastre: el blanco es ausencia de tinta, así que el elemento desaparece. El mismo material docente aconseja sobreimprimir solo el negro.</p>
+<h2 id="como-comprobarlo-en-cada-programa">Cómo comprobarlo en cada programa</h2>
+<p><strong>Acrobat Pro.</strong> Es la revisión que más vale, porque miras el archivo que vas a enviar. En las herramientas de producción de impresión, abre la <a href="https://helpx.adobe.com/acrobat/using/previewing-output-acrobat-pro.html">previsualización de salida</a>. Haz cuatro cosas:</p>
+<ol>
+<li>Apaga la plancha negra. El texto pequeño debe desaparecer entero.</li>
+<li>Activa la cobertura total e introduce el límite de tu imprenta. Se resaltan las zonas que lo superan.</li>
+<li>Simula la sobreimpresión y mira si falta algo.</li>
+<li>Pasa el inspector de objetos por las fotos para ver su resolución.</li>
+</ol>
+<p><strong>InDesign.</strong> El panel de <a href="https://helpx.adobe.com/indesign/using/preflighting-files-handoff.html">comprobación preliminar, en Ventana &gt; Salida</a>, avisa de fuentes que faltan, enlaces modificados, texto desbordado e imágenes con poca resolución. No conoce las normas de tu imprenta, así que un punto verde no es un visto bueno definitivo.</p>
+<p><strong>Illustrator.</strong> Revisa las tintas con su <a href="https://helpx.adobe.com/illustrator/desktop/manage-colors/learn-color-basics/preview-color-separations.html">previsualización de separaciones</a>, borra muestras que no uses y mira si hay objetos fuera de la mesa de trabajo.</p>
+<p><strong>Canva.</strong> Descarga en PDF para impresión y activa las <a href="https://www.canva.com/en_au/help/margins-bleed-crop-marks-variantb/">marcas de corte y sangrado, que vienen desactivadas</a>. El sangrado es fijo, de 3,175 mm. Cumple con quien pide 2 o 3 mm y se queda corto si te piden 5. Si te pasa a menudo, mira <a href="/canva-vs-disenador-cuando-el-diy-te-cuesta-dinero/">cuándo compensa pasar de Canva a un diseñador</a>.</p>
+<h2 id="resolucion-una-cuenta-de-diez-segundos">Resolución: una cuenta de diez segundos</h2>
+<p>Divide los píxeles de ancho entre las pulgadas que ocupará impresa. Una pulgada son 2,54 cm.</p>
+<p>Una foto de 2.400 píxeles:</p>
+<ul>
+<li>a 20 cm de ancho, da unos 305 ppp: perfecta para un folleto;</li>
+<li>a 40 cm, unos 152 ppp: válida para un cartel;</li>
+<li>a 85 cm, unos 72 ppp: solo para algo que se vea de lejos.</li>
+</ul>
+<p>Escribir "300" en el programa no arregla una foto pequeña. Añade píxeles inventados. Pide el original, y pídelo por correo o por enlace, ya que las aplicaciones de mensajería suelen comprimir las imágenes.</p>
+<p>Con el logo no debería haber cuentas que hacer, porque tendría que ser vectorial. Si solo tienes un PNG, lee <a href="/archivos-de-logo-que-debes-recibir/">qué archivos de logo debes recibir</a>.</p>
+<h2 id="mensaje-para-la-imprenta">Mensaje para la imprenta</h2>
+<div class="code-pen"><pre><code>Asunto: Archivo para imprimir: [trabajo], [formato], [cantidad]
+
+Hola, [nombre]:
+
+Te envío el archivo [nombre y versión].
+
+Formato final:
+Sangrado incluido:
+Páginas / caras:
+Papel y gramaje:
+Acabado (plastificado, plegado, troquel):
+Tintas: CMYK / CMYK + [Pantone]
+Cantidad:
+Fecha de entrega:
+
+¿Me confirmas el perfil ICC y el límite total de tinta?
+Envíame una prueba antes de imprimir, por favor.
+Da el visto bueno: [nombre y teléfono]
+</code></pre></div>
+<p>Pide prueba en papel si la tirada es grande o el color es delicado. La prueba en PDF sirve para el texto y la composición, pero la pantalla no enseña cómo se comporta la tinta en ese papel.</p>
+<p>Si prefieres que alguien se ocupe de todo, preparo archivos para imprenta dentro de mis trabajos de <a href="/diseno-grafico-para-empresas/">diseño gráfico para empresas</a>. El <a href="/precios-y-paquetes/">pack de material comercial</a> parte de 900 €. Para un documento largo, empieza por <a href="/dossier-de-empresa-diseno/">cómo plantear el dossier</a>.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Sangre y sangrado son lo mismo?</h3>
+<p>Sí. En los talleres se dice mucho "sangre" y en los programas aparece "sangrado". Cuidado con la sangría, que es otra cosa: el espacio con el que empieza la primera línea de un párrafo.</p>
+<h3>¿PDF/X-1a o PDF/X-4?</h3>
+<p>El que diga la imprenta. X-1a es más antiguo y obliga a acoplar las transparencias. X-4 las conserva. Si aceptan los dos, yo enviaría X-4 y guardaría el archivo de trabajo por si piden cambios.</p>
+<h3>¿Por qué el color impreso no coincide con mi pantalla?</h3>
+<p>La pantalla emite luz y el papel la refleja, así que nunca serán iguales. Influyen también el brillo del monitor y el tipo de papel. Para decidir un color, usa una carta Pantone o una prueba impresa.</p>
+<h3>¿Tengo que trazar las fuentes?</h3>
+<p>Normalmente basta con incrustarlas en el PDF. Si la imprenta pide textos trazados, conviértelos en una copia y guarda el original editable. Después ya no podrás corregir una errata tecleando.</p>
+<h3>¿La imprenta revisa el archivo por mí?</h3>
+<p>Depende del servicio contratado. Algunas hacen solo una comprobación automática de formato y resolución, y cobran aparte la revisión completa. Pregunta qué incluye. Las faltas de ortografía casi nunca entran.</p>
+<h3>¿Puedo mandar un Word o un PowerPoint?</h3>
+<p>Mejor que no. El texto puede moverse al abrirlo en otro equipo y trabajan en RGB. Exporta a PDF y, si la pieza importa, móntala en un programa de maquetación.</p>
+`;
+
+const faq = [
+  { q: "¿Sangre y sangrado son lo mismo?", a: "Sí. En los talleres se dice mucho \"sangre\" y en los programas aparece \"sangrado\". Cuidado con la sangría, que es otra cosa: el espacio con el que empieza la primera línea de un párrafo." },
+  { q: "¿PDF/X-1a o PDF/X-4?", a: "El que diga la imprenta. X-1a es más antiguo y obliga a acoplar las transparencias. X-4 las conserva. Si aceptan los dos, yo enviaría X-4 y guardaría el archivo de trabajo por si piden cambios." },
+  { q: "¿Por qué el color impreso no coincide con mi pantalla?", a: "La pantalla emite luz y el papel la refleja, así que nunca serán iguales. Influyen también el brillo del monitor y el tipo de papel. Para decidir un color, usa una carta Pantone o una prueba impresa." },
+  { q: "¿Tengo que trazar las fuentes?", a: "Normalmente basta con incrustarlas en el PDF. Si la imprenta pide textos trazados, conviértelos en una copia y guarda el original editable. Después ya no podrás corregir una errata tecleando." },
+  { q: "¿La imprenta revisa el archivo por mí?", a: "Depende del servicio contratado. Algunas hacen solo una comprobación automática de formato y resolución, y cobran aparte la revisión completa. Pregunta qué incluye. Las faltas de ortografía casi nunca entran." },
+  { q: "¿Puedo mandar un Word o un PowerPoint?", a: "Mejor que no. El texto puede moverse al abrirlo en otro equipo y trabajan en RGB. Exporta a PDF y, si la pieza importa, móntala en un programa de maquetación." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"Checklist para enviar un archivo a imprenta: sangrado, tinta, perfiles y PDF"}
+  metaTitle={"Archivo listo para imprimir: checklist de imprenta"}
+  description={"Checklist para mandar un PDF a imprenta en España: sangrado, márgenes, perfiles FOGRA39 y FOGRA51, negros, sobreimpresión y cómo comprobarlo en Acrobat."}
+  answer={"Un archivo listo para imprimir es un PDF al tamaño final, con sangrado en los cuatro lados (de 2 a 5 mm según la imprenta), textos alejados del corte, imágenes a unos 300 ppp a tamaño real, colores en CMYK o tintas planas, fuentes incrustadas y texto negro solo con tinta negra. La ficha técnica de tu imprenta manda sobre cualquier regla general."}
+  slug="checklist-archivo-listo-para-imprimir"
+  alternateSlug="print-ready-file-checklist"
+  image="/images/pexels/row-of-colour-units-on-an-offset-printing-41088462.jpg"
+  imageAlt={"Fila de cuerpos de color en una máquina offset"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "checklist-antes-de-enviar-el-pdf", label: "Checklist antes de enviar el PDF" },
+    { href: "lo-que-piden-distintas-fuentes-en-espana", label: "Lo que piden distintas fuentes en España" },
+    { href: "sangrado-corte-y-margen-con-un-ejemplo", label: "Sangrado, corte y margen con un ejemplo" },
+    { href: "fogra39-o-fogra51-que-perfil-elegir", label: "FOGRA39 o FOGRA51: qué perfil elegir" },
+    { href: "negros-y-sobreimpresion", label: "Negros y sobreimpresión" },
+    { href: "como-comprobarlo-en-cada-programa", label: "Cómo comprobarlo en cada programa" },
+    { href: "resolucion-una-cuenta-de-diez-segundos", label: "Resolución: una cuenta de diez segundos" },
+    { href: "mensaje-para-la-imprenta", label: "Mensaje para la imprenta" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/archivos-de-logo-que-debes-recibir/", label: "Qué archivos de logo debe entregarte tu diseñador" },
+    { href: "/diseno-grafico-para-empresas/", label: "Diseño gráfico para empresas (limpio, premium y listo para usar)" },
+    { href: "/dossier-de-empresa-diseno/", label: "Dossier de empresa" },
+    { href: "/canva-vs-disenador-cuando-el-diy-te-cuesta-dinero/", label: "Canva vs Diseñador: Cuándo el DIY te Empieza a Costar Dinero" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

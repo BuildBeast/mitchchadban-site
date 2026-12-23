@@ -1,0 +1,227 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Most app marketing advice begins with "install an analytics SDK". If your promise is that the app keeps people's data on their own machine, that first step breaks the promise.</p>
+<p>My music player, <a href="/digr/">Digr</a>, is in this position. Its desktop app has no account, no analytics and no crash reporting service. I still have to work out whether the marketing is any good. This is the approach I would take, and where its limits are.</p>
+`;
+
+const body = String.raw`
+<h2 id="separate-the-app-from-the-website-and-the-business">Separate the app from the website and the business</h2>
+<p>"We collect nothing" is usually too broad to be true. You probably have three systems with different rules:</p>
+<ul>
+<li><strong>The app.</strong> It may collect nothing at all.</li>
+<li><strong>The website.</strong> It has server logs and perhaps an analytics tool.</li>
+<li><strong>The business.</strong> It holds emails, orders, refunds and support messages.</li>
+</ul>
+<p>Write a separate statement for each. Digr's <a href="https://getdigr.app/privacy">privacy page</a> does this. It says the desktop app sends no telemetry, then explains that the website uses cookie-free Ahrefs Web Analytics and loads Google Analytics only if a visitor agrees. That is less catchy than "zero tracking" and it survives somebody checking.</p>
+<h2 id="what-no-telemetry-takes-away">What no telemetry takes away</h2>
+<p>Be clear about the loss before looking for substitutes. Without data from inside the app you cannot know:</p>
+<ul>
+<li>How many people opened it today.</li>
+<li>Which features they use, or where they give up.</li>
+<li>How many are still using it after a month.</li>
+<li>Which campaign produced long-term users instead of curious ones.</li>
+</ul>
+<p>No clever spreadsheet fixes this. Downloads are not users, because one person can download five times and another can copy the installer to three machines. When you report numbers, call them downloads.</p>
+<p>What you can do is decide whether those gaps change any decision you are about to make. For a small app, they often do not. "Did the new page lead to more sales?" can be answered without knowing who clicked the equaliser.</p>
+<h2 id="what-you-can-still-measure">What you can still measure</h2>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Question</th>
+<th>Evidence you can use</th>
+<th>How far to trust it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Are people finding us?</td>
+<td>Search Console impressions and clicks</td>
+<td>Good for search, silent on everything else</td>
+</tr>
+<tr>
+<td>Does the page persuade?</td>
+<td>Visits compared with downloads</td>
+<td>Good for trends, rough for exact rates</td>
+</tr>
+<tr>
+<td>Which version do people take?</td>
+<td>Download counts per release file</td>
+<td>Good for files, not for people</td>
+</tr>
+<tr>
+<td>Do they value it?</td>
+<td>Purchases, renewals, refunds</td>
+<td>Strongest signal you have</td>
+</tr>
+<tr>
+<td>Where did buyers hear of us?</td>
+<td>One optional question after purchase</td>
+<td>Useful, but memory is unreliable</td>
+</tr>
+<tr>
+<td>What gets in their way?</td>
+<td>Tagged support messages</td>
+<td>Rich detail, over-represents trouble</td>
+</tr>
+<tr>
+<td>Why did they stop?</td>
+<td>Refund reasons, opt-in interviews</td>
+<td>Small and slanted, still worth reading</td>
+</tr>
+</tbody>
+</table></div>
+<p>If you publish releases through GitHub, its API returns a <a href="https://docs.github.com/en/rest/releases/assets">download count for each release file</a>. GitHub's page does not explain how the figure is calculated, so treat it as a trend line.</p>
+<p>Traffic from AI assistants has its own gaps on the website side. I have covered those in <a href="/measuring-ai-search-visibility-with-incomplete-data/">measuring AI search visibility with incomplete data</a>.</p>
+<h2 id="the-hidden-signals-update-checks-and-crash-reports">The hidden signals: update checks and crash reports</h2>
+<p>Two ordinary features can quietly contradict a privacy claim.</p>
+<p><strong>Update checks.</strong> Any request to a server exposes an IP address to that server. The OAIC lists <a href="https://www.oaic.gov.au/privacy/your-privacy-rights/your-personal-information/what-is-personal-information">IP addresses among its examples of personal information</a>, depending on whether someone is reasonably identifiable. An app that checks daily also gives you, whether you want it or not, a rough count of active installations.</p>
+<p>Sparkle, a common updater for Mac apps, <a href="https://sparkle-project.github.io/documentation/">checks once a day by default</a> after asking permission. It also has an <a href="https://sparkle-project.github.io/documentation/system-profiling/">optional system profile</a> with details such as macOS version, Mac model, memory and language. A developer has to switch that on.</p>
+<p>Digr takes the strict route. It checks only when you press the button in Settings, and its privacy page says that GitHub receives your IP address when you do. The trade-off is real: some people will stay on old versions.</p>
+<p><strong>Crash reports.</strong> They are useful, and they may contain file paths, user names or document titles. A middle way is to write diagnostics locally and let the user export and send them. Digr works like that. You will get fewer reports, but each one comes from someone willing to talk to you.</p>
+<p>There is no single right setting here. A daily check with a clear prompt and short log retention is defensible. An undisclosed one is not.</p>
+<div class="img-full-ctm"><img src="/images/pexels/finger-touching-an-app-icon-on-a-phone-2142424.jpg" alt="Finger touching an app icon on a phone screen" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="what-apple-s-privacy-label-counts-as-collecting">What Apple's privacy label counts as collecting</h2>
+<p>If you list on an Apple store, use Apple's definition and not your own. Its <a href="https://developer.apple.com/app-store/app-privacy-details/">privacy details page</a> treats data as collected when it leaves the device and you or a partner can access it for longer than needed to handle the request in real time.</p>
+<p>Three consequences follow:</p>
+<ol>
+<li>Data processed only on the device does not have to be declared.</li>
+<li>An IP address sent with a request and not kept does not have to be declared. Keep the logs and the answer may change.</li>
+<li>Code from other companies counts. A crash or advertising SDK can put entries on your label.</li>
+</ol>
+<p>Apple also has an exception for some opt-in product improvement data, with conditions such as no link to identity and no loss of features for people who refuse.</p>
+<p>Xcode can produce a <a href="https://developer.apple.com/documentation/bundleresources/describing-data-use-in-privacy-manifests.md">privacy report from the manifests</a> of your app and its third-party SDKs. Generate it before you write the marketing copy, not after.</p>
+<h2 id="australian-privacy-law-in-brief">Australian privacy law in brief</h2>
+<p>Many small developers fall outside the Privacy Act. The OAIC puts the general threshold at <a href="https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/organisations/small-business">annual turnover of $3 million or less</a>, with exceptions that include health service providers and businesses that trade in personal information.</p>
+<p>I would follow the principles anyway. They describe what careful customers expect, and larger buyers will ask. The <a href="https://www.oaic.gov.au/privacy/australian-privacy-principles/read-the-australian-privacy-principles">Australian Privacy Principles</a> call for a clear privacy policy, collection limited to what is reasonably necessary, and a simple way to opt out of direct marketing.</p>
+<p>Take care with advertising pixels. The OAIC's <a href="https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/organisations/tracking-pixels-and-privacy-obligations">2024 guidance</a> does not ban them, but it expects data minimisation and clear disclosure. A page that sells privacy while loading four ad trackers will be noticed. If you sell overseas, other laws can apply, so check with your adviser.</p>
+<h2 id="run-a-campaign-you-can-judge-without-tracking-people">Run a campaign you can judge without tracking people</h2>
+<p>Here is a method that uses only totals.</p>
+<ol>
+<li><strong>Change one thing at a time.</strong> A new comparison page, a podcast mention or a small ad campaign.</li>
+<li><strong>Record four normal weeks first.</strong> Downloads, sales and visits per week.</li>
+<li><strong>Give each campaign its own page or discount code.</strong> You learn which offer was used without following a person around.</li>
+<li><strong>Wait for the full buying cycle.</strong> If people try the free version for two weeks, a one-week reading is useless.</li>
+<li><strong>Compare totals.</strong> Look at net sales as well as clicks.</li>
+</ol>
+<p>An illustrative example: in a normal month you have 2,000 visits, 160 downloads and 16 sales. A podcast mention brings 600 extra visits, 70 extra downloads and 3 extra sales. The visits converted well to downloads, but three sales could easily be chance. The sensible conclusion is "promising, repeat it", not "podcasts convert at 0.5%".</p>
+<p>Small numbers are the real limitation for most new apps, and telemetry would not fix that.</p>
+<h2 id="ask-people-but-make-it-optional">Ask people, but make it optional</h2>
+<p>A single question on the purchase confirmation page gives you more than most dashboards:</p>
+<div class="code-pen"><pre><code>How did you first hear about [app]?
+( ) Search engine
+( ) AI assistant such as ChatGPT
+( ) Friend or colleague
+( ) Forum or social post
+( ) Article, video or podcast
+( ) Other: ____________
+
+Optional. We store this with the order month, not your name.
+</code></pre></div>
+<p>Only write that last line if it is true. Then add one open question thirty days later, to buyers who agreed to hear from you: "What nearly stopped you from buying?"</p>
+<p>Tag each support email with a theme and count them monthly. If "cannot find my library" appears nine times, you have a design priority and a line for your landing page.</p>
+<h2 id="turn-the-limit-into-a-clear-message">Turn the limit into a clear message</h2>
+<p>Privacy matters most when it solves a worry the buyer already has. For many people it is a reason to believe you, after the app has shown that it does the job. I would lead with the job and use privacy as support.</p>
+<p>Keep the claims specific:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Vague</th>
+<th>Specific</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>We respect your privacy</td>
+<td>The app has no account and sends no usage data</td>
+</tr>
+<tr>
+<td>100% private</td>
+<td>Your library index is stored on your own disk</td>
+</tr>
+<tr>
+<td>No tracking</td>
+<td>Update checks run only when you press the button</td>
+</tr>
+<tr>
+<td>Your data is safe</td>
+<td>Here are the only three times the app uses the network</td>
+</tr>
+</tbody>
+</table></div>
+<p>Say what the app does connect to, and why. Digr's page names casting on the local network, update checks and optional metadata lookups. A short list like that can be verified by anyone with a network monitor, which makes it stronger than an adjective.</p>
+<p>Then publish the material that helps strangers find you: a page for each problem, comparisons and plain documentation. That is ordinary <a href="/seo-for-product-nobody-searches/">search work for a product</a>, and it needs nothing from inside the app. Your <a href="/indie-app-pricing/">pricing page</a> belongs on that list too. If the wording is the hard part, that is what my <a href="/pricing-and-packages/">messaging workshop</a> is for.</p>
+<h2 id="a-monthly-scorecard-you-can-copy">A monthly scorecard you can copy</h2>
+<div class="code-pen"><pre><code>MONTH: ________                    This    Last    3-mo avg
+Search clicks (non-brand)          ____    ____    ____
+Website visits                     ____    ____    ____
+Downloads, latest version          ____    ____    ____
+New sales                          ____    ____    ____
+Renewals                           ____    ____    ____
+Refunds                            ____    ____    ____
+Top 3 answers to &quot;how did you hear&quot;  ______________________
+Top 3 support themes                 ______________________
+One thing changed this month         ______________________
+Decision for next month              ______________________
+</code></pre></div>
+<p>Ten lines is enough. If a number never changes what you do, delete it. That rule makes for better marketing, and it is a good test for data collection in general.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Can I say my app collects no data if it checks for updates?</h3>
+<p>Only with an explanation. The request shows an IP address to whoever runs the server. If nothing is kept, say so. If a hosting company receives it, name the company. "The app sends no usage data, and update checks contact GitHub" is clear. "Collects nothing" leaves out something a careful user will find.</p>
+<h3>How do I measure retention without analytics?</h3>
+<p>You cannot measure it directly. Use proxies: renewals, paid upgrades, downloads of a new version by the same licence holders where they agreed to it, and support messages from long-term customers. For free apps, an occasional opt-in survey is better than pretending that download totals show active use.</p>
+<h3>Is cookie-free website analytics always anonymous?</h3>
+<p>No. Cookies are one method of recognising visitors. A tool can still process IP addresses or device details. Read what the vendor collects, how long it is kept and whether it is combined with other data. Then describe that on your privacy page instead of relying on the phrase "cookie-free".</p>
+<h3>Can I run Google Ads for a privacy-focused app?</h3>
+<p>Yes. You can advertise on search terms without putting trackers in the app. Without conversion tags you will rely on totals, campaign pages and codes, so results will be less precise. Consider whether tags on your website fit your promise, and disclose them if you use them.</p>
+<h3>Should I offer opt-in telemetry?</h3>
+<p>It can work if the choice is clear, off by default and easy to reverse. Show people an example of what is sent. Remember that those who agree are not typical, so use the data to find problems and not to estimate how everybody behaves.</p>
+`;
+
+const faq = [
+  { q: "Can I say my app collects no data if it checks for updates?", a: "Only with an explanation. The request shows an IP address to whoever runs the server. If nothing is kept, say so. If a hosting company receives it, name the company. \"The app sends no usage data, and update checks contact GitHub\" is clear. \"Collects nothing\" leaves out something a careful user will find." },
+  { q: "How do I measure retention without analytics?", a: "You cannot measure it directly. Use proxies: renewals, paid upgrades, downloads of a new version by the same licence holders where they agreed to it, and support messages from long-term customers. For free apps, an occasional opt-in survey is better than pretending that download totals show active use." },
+  { q: "Is cookie-free website analytics always anonymous?", a: "No. Cookies are one method of recognising visitors. A tool can still process IP addresses or device details. Read what the vendor collects, how long it is kept and whether it is combined with other data. Then describe that on your privacy page instead of relying on the phrase \"cookie-free\"." },
+  { q: "Can I run Google Ads for a privacy-focused app?", a: "Yes. You can advertise on search terms without putting trackers in the app. Without conversion tags you will rely on totals, campaign pages and codes, so results will be less precise. Consider whether tags on your website fit your promise, and disclose them if you use them." },
+  { q: "Should I offer opt-in telemetry?", a: "It can work if the choice is clear, off by default and easy to reverse. Show people an example of what is sent. Remember that those who agree are not typical, so use the data to find problems and not to estimate how everybody behaves." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"App Analytics Without Tracking Users: What You Can Still Measure"}
+  metaTitle={"App Analytics Without Tracking: What You Can Measure"}
+  description={"App analytics without tracking users: what you can still measure with no telemetry, how update checks and crash reports count, and a scorecard to copy."}
+  answer={"You can still measure search visibility, website visits, downloads by version, sales, refunds, support themes and voluntary survey answers. You lose in-app behaviour, retention curves and reliable attribution from an ad to an active user. Judge marketing on downloads and revenue over time, ask buyers how they found you, and state exactly which network requests the app makes."}
+  slug="marketing-an-app-with-no-data"
+  alternateSlug="marketing-app-sin-datos"
+  image="/images/pexels/hand-holding-a-small-brass-padlock-36740854.jpg"
+  imageAlt={"Hand holding a small brass padlock"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "separate-the-app-from-the-website-and-the-business", label: "Separate the app from the website and the business" },
+    { href: "what-no-telemetry-takes-away", label: "What no telemetry takes away" },
+    { href: "what-you-can-still-measure", label: "What you can still measure" },
+    { href: "the-hidden-signals-update-checks-and-crash-reports", label: "The hidden signals: update checks and crash reports" },
+    { href: "what-apple-s-privacy-label-counts-as-collecting", label: "What Apple's privacy label counts as collecting" },
+    { href: "australian-privacy-law-in-brief", label: "Australian privacy law in brief" },
+    { href: "run-a-campaign-you-can-judge-without-tracking-people", label: "Run a campaign you can judge without tracking people" },
+    { href: "ask-people-but-make-it-optional", label: "Ask people, but make it optional" },
+    { href: "turn-the-limit-into-a-clear-message", label: "Turn the limit into a clear message" },
+    { href: "a-monthly-scorecard-you-can-copy", label: "A monthly scorecard you can copy" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/indie-app-pricing/", label: "Indie app pricing: free, subscription or lifetime?" },
+    { href: "/mac-app-store-vs-direct-download/", label: "Selling a Mac App Outside the App Store: Direct Download vs Mac App Store" },
+    { href: "/launch-without-an-audience/", label: "How to launch a product without an audience: a 6-week plan" },
+    { href: "/open-source-engine-paid-app/", label: "Open-source engine, paid app: where to draw the line" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

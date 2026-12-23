@@ -1,0 +1,268 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>I moved this site from Cargo to Astro in June 2026. The page templates were the predictable part. The redirect file is where the odd problems lived: 176 permanent redirects pointing to 54 destination pages, and 68 of those rules contain characters that mean something special to Vercel.</p>
+<p>That happened because my old Cargo addresses looked like this:</p>
+<div class="code-pen"><pre><code>/branding-designer-(logos-+-visual-identity)
+/ai-seo-vs-traditional-seo-what's-changed
+</code></pre></div>
+<p>If you built your portfolio on Cargo and gave your pages human titles, you probably have a few of your own.</p>
+`;
+
+const body = String.raw`
+<h2 id="why-cargo-addresses-get-messy">Why Cargo addresses get messy</h2>
+<p>Cargo builds a page's address from its title. Its <a href="https://cargo.site/docs/pages-and-sets">documentation on pages</a> also says that renaming a page changes the URL, and that two pages with the same title get a number added to the second one, as in <code>/projects-1</code>.</p>
+<p>So a title such as "Logos + Visual Identity (2023)" can carry its punctuation into the address. Browsers cope with that. Redirect pattern matchers do not, because brackets and plus signs are instructions to them.</p>
+<p>The second constraint is that you can't take the site with you as a package. Cargo's docs are blunt: <a href="https://cargo.site/docs/managing-sites">it has no export option</a> and keeps no version history of the published site. Keep the Cargo site live, and paid for, until the replacement has been checked. Cancelling the subscription can take it offline.</p>
+<h2 id="inventory-first-before-you-touch-a-template">Inventory first, before you touch a template</h2>
+<p>Build one spreadsheet with a row per old address. Pull addresses from four places, because none of them is complete:</p>
+<ol>
+<li><strong>The Cargo page list</strong>, including pages that are published but missing from the menu.</li>
+<li><strong>Search Console</strong>, both the performance report and the page indexing report. This is where you find addresses from titles you changed years ago.</li>
+<li><strong>Your analytics</strong>, filtered to landing pages.</li>
+<li><strong>Backlinks</strong>, from the Search Console links report or an SEO tool.</li>
+</ol>
+<p>Google's <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes">site move guide</a> recommends much the same sources and adds one people forget: image and file URLs count too, if other sites or image search send people to them.</p>
+<p>Then give each row a decision.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Old page</th>
+<th>Decision</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Still relevant, gets visits or links</td>
+<td>Keep</td>
+<td>Rebuild it, redirect to the new clean address</td>
+</tr>
+<tr>
+<td>Two or three thin pages on one subject</td>
+<td>Merge</td>
+<td>One better page, all old addresses redirect to it</td>
+</tr>
+<tr>
+<td>Dead project, no visits, no links, no close match</td>
+<td>Retire</td>
+<td>Let it return a 404 or 410</td>
+</tr>
+<tr>
+<td>Old address of a page you renamed</td>
+<td>Redirect</td>
+<td>Straight to the current page, not via the middle one</td>
+</tr>
+<tr>
+<td>Page that has a rough match only</td>
+<td>Judgement call</td>
+<td>Redirect only if a visitor would accept the new page as an answer</td>
+</tr>
+</tbody>
+</table></div>
+<p>The rule count in my file needs reading with care. Each old address has two rules, with and without the slash, so 176 rules is about 88 old addresses going to 54 pages. Several old addresses sharing one destination is fine when that page covers the same subject. Sending everything to the homepage is a different thing, and Google warns that it may treat those redirects as soft 404s.</p>
+<h2 id="rebuild-the-content-in-astro">Rebuild the content in Astro</h2>
+<p>Astro turns files into addresses. A file at <code>src/pages/about.astro</code> <a href="https://docs.astro.build/en/guides/routing/">becomes <code>/about</code></a>, and dynamic routes in square brackets can generate a page for each entry in a collection. For a portfolio I would put case studies and articles in Markdown with typed front matter, and keep one-off pages such as the homepage as <code>.astro</code> files.</p>
+<p>There is no Cargo guide on <a href="https://docs.astro.build/en/guides/migrate-to-astro/">Astro's migration page</a>, so plan for manual copying. Three things deserve care:</p>
+<ul>
+<li><strong>Images.</strong> Go back to your original files instead of saving the versions Cargo serves. Put them in <code>src/</code> so Astro can resize and convert them, as <a href="https://docs.astro.build/en/guides/images/">files in <code>public/</code> are copied untouched</a>.</li>
+<li><strong>Alt text.</strong> Astro's image component throws an error if <code>alt</code> is missing, which is a helpful nag when you have years of unlabelled project shots.</li>
+<li><strong>Titles, descriptions and headings.</strong> Copy the existing ones into the spreadsheet before you improve anything. When something shifts later, you will want to know what the page used to say.</li>
+</ul>
+<p>Resist redesigning, rewriting and restructuring all in the same week. Google advises changing one thing at a time during a move, and it makes faults much easier to trace.</p>
+<p>Set the <code>site</code> value in <code>astro.config.mjs</code> early. The <a href="https://docs.astro.build/en/guides/integrations-guide/sitemap/">sitemap integration</a> needs it, and it produces <code>sitemap-index.xml</code>, not the <code>sitemap.xml</code> you may have submitted to Search Console previously.</p>
+<div class="img-full-ctm"><img src="/images/pexels/moving-boxes-stacked-in-a-living-room-8962864.jpg" alt="Moving boxes stacked in a living room" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="where-the-redirects-should-live">Where the redirects should live</h2>
+<p>You have a choice, and one option is quietly weaker.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Method</th>
+<th>What the visitor gets</th>
+<th>When I would use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>redirects</code> in <code>astro.config.mjs</code>, static build, no adapter</td>
+<td>An HTML page with a meta refresh</td>
+<td>A handful of links on a host with no redirect support</td>
+</tr>
+<tr>
+<td><code>redirects</code> in Astro with a supporting adapter</td>
+<td>A real HTTP redirect</td>
+<td>Small sites with tidy old addresses</td>
+</tr>
+<tr>
+<td><code>redirects</code> in <code>vercel.json</code></td>
+<td>HTTP 308 from the network edge</td>
+<td>Most Cargo moves to Vercel</td>
+</tr>
+<tr>
+<td>Vercel bulk redirects file</td>
+<td>HTTP redirect, no pattern matching</td>
+<td>Thousands of old addresses</td>
+</tr>
+</tbody>
+</table></div>
+<p>Astro's docs explain that a plain static build <a href="https://docs.astro.build/en/reference/configuration-reference/">writes a meta refresh tag and can't send a status code</a>. Google does read an instant meta refresh as permanent, but it <a href="https://developers.google.com/search/docs/crawling-indexing/301-redirects">recommends server-side redirects where you can use them</a>.</p>
+<p>In <code>vercel.json</code>, <code>permanent: true</code> sends a 308. Google treats 308 and 301 the same way. The file accepts <a href="https://vercel.com/docs/routing/redirects/configuration-redirects">up to 2,048 redirects</a>, which is plenty for a portfolio.</p>
+<h2 id="escaping-brackets-and-plus-signs-in-vercel-json">Escaping brackets and plus signs in vercel.json</h2>
+<p>The <code>source</code> field is a pattern, not a plain address. Vercel says it <a href="https://vercel.com/docs/errors/error-list">follows path-to-regexp syntax</a>, version 6.1.0. In <a href="https://raw.githubusercontent.com/pillarjs/path-to-regexp/v6.1.0/Readme.md">that syntax</a>, round brackets create a matching group, a colon starts a named parameter, and <code>+</code>, <code>*</code> and <code>?</code> are modifiers.</p>
+<p>Each literal character needs a backslash in front of it. JSON then needs that backslash escaped too, so you type two:</p>
+<div class="code-pen"><pre><code>{
+  &quot;trailingSlash&quot;: true,
+  &quot;redirects&quot;: [
+    {
+      &quot;source&quot;: &quot;/branding-designer-\\(logos-\\+-visual-identity\\)/&quot;,
+      &quot;destination&quot;: &quot;/branding-designer-logos-and-visual-identity/&quot;,
+      &quot;permanent&quot;: true
+    },
+    {
+      &quot;source&quot;: &quot;/best-seo-\\+-ai-workflow-for-2026/&quot;,
+      &quot;destination&quot;: &quot;/best-seo-and-ai-workflow-for-2026/&quot;,
+      &quot;permanent&quot;: true
+    }
+  ]
+}
+</code></pre></div>
+<p>Apostrophes need nothing. They are ordinary characters in both JSON and the pattern.</p>
+<p>The failure to watch for is the silent one. An unescaped <code>+</code> in the middle of an address is rejected as an invalid pattern, so you find out at deploy time. A matched pair of unescaped brackets is perfectly valid syntax. It deploys, it looks right in the file, and it never matches the address you meant.</p>
+<h3>Generate the rules, don't type them</h3>
+<p>This script reads a two-column CSV with a header row (<code>old,new</code>), escapes the special characters and writes both slash versions. <code>JSON.stringify</code> doubles the backslashes for you.</p>
+<div class="code-pen"><pre><code>// build-redirects.mjs
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const escapeSource = (path) =&gt; path.replace(/[\\(){}:*+?]/g, '\\$&amp;');
+
+const rows = readFileSync('redirect-map.csv', 'utf8')
+  .trim().split('\n').slice(1)
+  .map((line) =&gt; line.split(',').map((cell) =&gt; cell.trim()));
+
+const redirects = rows.flatMap(([oldPath, newPath]) =&gt; {
+  const source = escapeSource(oldPath.replace(/\/$/, ''));
+  return [source, &#96;&#36;{source}/&#96;].map((s) =&gt; ({
+    source: s, destination: newPath, permanent: true,
+  }));
+});
+
+const config = JSON.parse(readFileSync('vercel.json', 'utf8'));
+writeFileSync('vercel.json', JSON.stringify({ ...config, redirects }, null, 2));
+console.log(&#96;&#36;{redirects.length} rules written&#96;);
+</code></pre></div>
+<p>It replaces any existing <code>redirects</code> array and assumes no commas in your addresses, so commit the file before you run it.</p>
+<h2 id="trailing-slashes-choose-once">Trailing slashes: choose once</h2>
+<p>I tried to cover both slash versions of each address with one rule ending in <code>/?</code>. Vercel rejected it as an invalid source pattern, because <code>?</code> has to modify a group. That is why my file has two rules per old address, one with the slash and one without.</p>
+<p>There is a tidier form. Wrapping the slash in braces, <code>/old-page{/}?</code>, is valid in path-to-regexp 6. Two plain rules are longer but easier for the next person to read. Either is fine.</p>
+<p>The site-wide setting matters more. With <code>trailingSlash</code> left undefined, Vercel serves the same static page at both addresses and <a href="https://vercel.com/docs/project-configuration/vercel-json">advises against it</a> because search engines may index duplicates. I locked it to <code>true</code>. Set Astro to match, so your generated canonicals and links agree with the host:</p>
+<div class="code-pen"><pre><code>// astro.config.mjs
+import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+
+export default defineConfig({
+  site: 'https://example.com',
+  trailingSlash: 'always',
+  integrations: [sitemap()],
+});
+</code></pre></div>
+<p>One side effect: with that policy on, a request for <code>/old-page</code> can be sent to <code>/old-page/</code> first and to the new page second. Two hops is within Google's suggested limit of fewer than three, but don't add a third by pointing at a destination without its slash.</p>
+<h2 id="test-every-old-address-then-switch-the-domain">Test every old address, then switch the domain</h2>
+<p><code>npm run dev</code> won't apply <code>vercel.json</code>, so test on a Vercel preview deployment. Save this as <code>test.sh</code> and run it against the same CSV:</p>
+<div class="code-pen"><pre><code>BASE=&quot;https://your-preview.vercel.app&quot;
+tail -n +2 redirect-map.csv | while IFS=, read -r old new; do
+  got=$(curl -sgL -o /dev/null \
+    -w '%{http_code} hops=%{num_redirects} %{url_effective}' &quot;$BASE$old&quot; &lt;/dev/null)
+  echo &quot;$old | want $new | got $got&quot;
+done
+</code></pre></div>
+<p>You want a 200, one or two hops, and the right final address on every line. Also test the percent-encoded form of any odd character (<code>%2B</code> for a plus sign, <code>%27</code> for an apostrophe), as links get copied around in both forms. Add a rule if one fails.</p>
+<p>Then work through launch day:</p>
+<ul>
+<li>☐ Every row in the map returns the expected page</li>
+<li>☐ Each page's canonical is its own new address, on the live domain</li>
+<li>☐ No internal link points at an old address or a redirect</li>
+<li>☐ No leftover <code>noindex</code> from staging</li>
+<li>☐ <code>robots.txt</code> names the new sitemap</li>
+<li>☐ New sitemap submitted in Search Console, old one removed</li>
+<li>☐ Domain disconnected in Cargo, DNS pointed at Vercel, HTTPS working</li>
+<li>☐ Contact form and analytics tested on the live domain</li>
+<li>☐ A copy of the old page text and metadata stored somewhere safe</li>
+</ul>
+<p>Two of those are on the list because I fixed them after launch: canonicals and internal links. A crawl of the preview would show both beforehand. My <a href="/technical-seo-checklist-plain-english/">plain English technical SEO checklist</a> covers the wider set of checks, and if an AI coding tool is writing the templates, run <a href="/seo-checks-before-deploying-ai-code/">these SEO checks before you deploy</a> as well.</p>
+<h2 id="what-to-expect-after-launch">What to expect after launch</h2>
+<p>Google says a small or medium site can take a few weeks for most pages to move across in its index, with rankings wobbling meanwhile. Keep the redirects for at least a year. I would keep them for as long as you own the domain, since they cost nothing.</p>
+<p>Watch the page indexing report, 404s in your logs, and the handful of pages that bring in enquiries. If one drops, check its redirect, canonical and content before rewriting anything. There is a longer process in <a href="/what-to-do-when-your-google-rankings-drop-suddenly/">what to do when rankings drop suddenly</a>.</p>
+<p>If you are changing your name or domain at the same time, treat that as its own project. The order of work is different, and I cover it in <a href="/rebrand-without-losing-seo/">rebranding without losing SEO</a>.</p>
+<h2 id="should-you-leave-cargo-at-all">Should you leave Cargo at all?</h2>
+<p>Stay if the site is a visual portfolio, you like editing it by eye, and clients come from referrals. Cargo is good at that, and a move would cost you time for no obvious gain.</p>
+<p>Move if you publish regularly, need clean addresses and structured data, run two languages, or want the site under version control. You also need to be comfortable editing files, or have somebody who is.</p>
+<p>If you want the redirect map and launch checked by a second person, that sits inside my <a href="/pricing-and-packages/">Technical SEO Audit at $790 on the pricing page</a>. Send the old and new addresses through the <a href="/contact-form/">contact form</a> before the domain switches, when mistakes are still cheap.</p>
+<h2 id="if-you-are-leaving-cargo-for-something-other-than-astro">If you are leaving Cargo for something other than Astro</h2>
+<p>The inventory and the redirect map do not change if you choose WordPress, Webflow, Squarespace or Framer. Only the place you enter the redirects does. Before you commit to a platform, ask it four questions:</p>
+<ol>
+<li>Can I add redirects myself, on the plan I am paying for, and how many?</li>
+<li>Are they real 301 or 308 responses, or a page that forwards the visitor?</li>
+<li>Does it accept brackets, plus signs and apostrophes in the old address? Test one real example during the trial.</li>
+<li>Can I choose whether addresses end in a slash, and does it apply to every page?</li>
+</ol>
+<p>If the answer to the third is no, find out before you cancel Cargo.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Can I export my Cargo site as HTML?</h3>
+<p>No. Cargo states that it doesn't offer an export. You can save pages from your browser as a reference copy, but the markup depends on Cargo's own scripts and styles. Use it as a record of your text and metadata, and rebuild the pages properly.</p>
+<h3>Do I need the same URLs on the new site?</h3>
+<p>Keep any that are already clean, because an unchanged address needs no redirect. For addresses with brackets, plus signs or apostrophes, I would move to lowercase words and hyphens once, redirect permanently, and never touch them again.</p>
+<h3>Is a 308 redirect as good as a 301 for SEO?</h3>
+<p>Google lists both as permanent redirects and uses both as a signal for the canonical address. Vercel sends 308 when <code>permanent</code> is true. If another system you use only understands 301, set <code>statusCode</code> to 301 instead of using <code>permanent</code>.</p>
+<h3>What happens to my domain if I bought it through Cargo?</h3>
+<p>It stays registered to you separately from the site subscription, and Cargo's support team can help transfer it to another registrar. You don't have to transfer it before launch. Pointing the DNS records at the new host is enough.</p>
+<h3>How long does a Cargo to Astro migration take?</h3>
+<p>It depends on page count and on how much you rewrite. Your inventory is the best predictor: count the pages marked keep and merge, time yourself rebuilding two of them, and multiply. Then add a day or so for redirects and testing.</p>
+`;
+
+const faq = [
+  { q: "Can I export my Cargo site as HTML?", a: "No. Cargo states that it doesn't offer an export. You can save pages from your browser as a reference copy, but the markup depends on Cargo's own scripts and styles. Use it as a record of your text and metadata, and rebuild the pages properly." },
+  { q: "Do I need the same URLs on the new site?", a: "Keep any that are already clean, because an unchanged address needs no redirect. For addresses with brackets, plus signs or apostrophes, I would move to lowercase words and hyphens once, redirect permanently, and never touch them again." },
+  { q: "Is a 308 redirect as good as a 301 for SEO?", a: "Google lists both as permanent redirects and uses both as a signal for the canonical address. Vercel sends 308 when permanent is true. If another system you use only understands 301, set statusCode to 301 instead of using permanent." },
+  { q: "What happens to my domain if I bought it through Cargo?", a: "It stays registered to you separately from the site subscription, and Cargo's support team can help transfer it to another registrar. You don't have to transfer it before launch. Pointing the DNS records at the new host is enough." },
+  { q: "How long does a Cargo to Astro migration take?", a: "It depends on page count and on how much you rewrite. Your inventory is the best predictor: count the pages marked keep and merge, time yourself rebuilding two of them, and multiply. Then add a day or so for redirects and testing." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"Moving a Cargo.site Website to Astro Without Breaking Its URLs"}
+  metaTitle={"Move a Cargo.site Website to Astro: Keep Your URLs"}
+  description={"How to move a Cargo site to Astro on Vercel: URL inventory, content, redirects for brackets and plus signs, trailing slashes and post-launch checks."}
+  answer={"To move a Cargo site to Astro, list every published Cargo URL, rebuild the pages in Astro by hand because Cargo has no export, then map each old address to its closest new page with a permanent server-side redirect. Escape brackets and plus signs in vercel.json, pick one trailing slash policy, and test every old URL before and after you switch the domain."}
+  slug="cargo-to-astro-migration"
+  alternateSlug="migrar-cargo-a-astro"
+  image="/images/pexels/laptop-with-code-on-screen-beside-a-phone-48606.jpg"
+  imageAlt={"Laptop with code on screen beside a phone"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "why-cargo-addresses-get-messy", label: "Why Cargo addresses get messy" },
+    { href: "inventory-first-before-you-touch-a-template", label: "Inventory first, before you touch a template" },
+    { href: "rebuild-the-content-in-astro", label: "Rebuild the content in Astro" },
+    { href: "where-the-redirects-should-live", label: "Where the redirects should live" },
+    { href: "escaping-brackets-and-plus-signs-in-vercel-json", label: "Escaping brackets and plus signs in vercel.json" },
+    { href: "trailing-slashes-choose-once", label: "Trailing slashes: choose once" },
+    { href: "test-every-old-address-then-switch-the-domain", label: "Test every old address, then switch the domain" },
+    { href: "what-to-expect-after-launch", label: "What to expect after launch" },
+    { href: "should-you-leave-cargo-at-all", label: "Should you leave Cargo at all?" },
+    { href: "if-you-are-leaving-cargo-for-something-other-than-astro", label: "If you are leaving Cargo for something other than Astro" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/technical-seo-checklist-plain-english/", label: "Technical SEO Checklist (Plain English): Speed, Indexing & Site Health" },
+    { href: "/rebrand-without-losing-seo/", label: "How to rebrand without losing SEO" },
+    { href: "/seo-checks-before-deploying-ai-code/", label: "SEO Checks Before Deploying AI-Written Code" },
+    { href: "/what-to-do-when-your-google-rankings-drop-suddenly/", label: "What to Do When Your Google Rankings Drop Suddenly" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

@@ -1,0 +1,265 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>El 16 de diciembre Google contó que llevaba dos semanas desplegando una actualización de su algoritmo. Si tenías una tienda en plena campaña de Navidad, te enteraste tarde y seguramente por las ventas.</p>
+<p>Aquí tienes cómo saber si te ha afectado de verdad y qué hacer con pocas horas y poco presupuesto. Si aún no tienes claro que la causa sea un cambio de algoritmo, pasa antes por <a href="/que-hacer-cuando-tus-rankings-de-google-caen-de-repente/">qué hacer cuando tus rankings caen de repente</a>.</p>
+`;
+
+const body = String.raw`
+<h2 id="que-ha-lanzado-google-este-otono">Qué ha lanzado Google este otoño</h2>
+<p>Son tres actualizaciones en menos de seis semanas. Las fechas salen del panel oficial de estado de Google, en hora del Pacífico de Estados Unidos.</p>
+<ul>
+<li><strong><a href="https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc">Core update de noviembre</a>:</strong> del 10 al 24 de noviembre. Terminó <a href="https://marketing4ecommerce.net/google-lanza-la-november-2026-core-update/">tres días antes del Black Friday</a>.</li>
+<li><strong><a href="https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X">Core update de diciembre</a>:</strong> del 2 al 18 de diciembre. Verás citado el 24 de noviembre como inicio, pero ese día solo se avisó de que llegaría.</li>
+<li><strong><a href="https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z">Spam update de diciembre</a>:</strong> 8 y 9 de diciembre, dentro del despliegue anterior y con el festivo de la Inmaculada de por medio.</li>
+</ul>
+<p>Todas son mundiales y afectan a todos los idiomas. Y no será la última: Google ya ha <a href="https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp">preavisado de otra core update para enero de 2027</a>, sin concretar el día.</p>
+<h2 id="compara-las-semanas-correctas">Compara las semanas correctas</h2>
+<p>La recomendación oficial es <a href="https://developers.google.com/search/docs/appearance/core-updates">dejar pasar una semana entera desde el final</a> y compararla con la semana previa al inicio. Este año el calendario español lo complica: tienes Black Friday, el puente de la Constitución y la Inmaculada, Navidad, Reyes y después las rebajas.</p>
+<p>Según a qué te dediques, yo compararía así:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Tu negocio</th>
+<th>Semana "antes"</th>
+<th>Semana "después"</th>
+<th>Qué lo puede falsear</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Servicios a empresas, asesorías</td>
+<td>3 a 9 de noviembre</td>
+<td>Cuatro semanas desde el 11 de enero</td>
+<td>Entre el 24 de diciembre y Reyes casi nadie busca</td>
+</tr>
+<tr>
+<td>Tienda online</td>
+<td>3 a 9 de noviembre</td>
+<td>19 a 25 de diciembre, y otra vez a finales de enero</td>
+<td>Campaña de regalos y rebajas</td>
+</tr>
+<tr>
+<td>Hostelería y turismo</td>
+<td>Mismo periodo del año pasado, solo clics</td>
+<td>19 de diciembre en adelante</td>
+<td>Puentes y tiempo</td>
+</tr>
+<tr>
+<td>Reformas, clínicas, talleres</td>
+<td>3 a 9 de noviembre</td>
+<td>Segunda quincena de enero</td>
+<td>Parón navideño</td>
+</tr>
+</tbody>
+</table></div>
+<p>Si la core update de enero empieza antes, apunta la fecha y no saques conclusiones de esos días.</p>
+<p>Hay una trampa al mirar el año pasado. Google reconoce un <a href="https://support.google.com/webmasters/answer/6211453">error de registro en las impresiones entre el 13 de mayo de 2025 y el 27 de abril de 2026</a>. Arrastra también el CTR y la posición media de ese periodo. Los clics están bien, así que compara solo clics.</p>
+<h2 id="has-caido-o-es-que-tienes-pocas-visitas">¿Has caído o es que tienes pocas visitas?</h2>
+<p>Con 40 clics semanales, un 30 % menos puede ser simple azar. Esta cuenta aproximada te orienta:</p>
+<ol>
+<li>Suma los clics de los dos periodos.</li>
+<li>Calcula la raíz cuadrada.</li>
+<li>Multiplícala por dos.</li>
+<li>Si la diferencia de clics es menor que ese número, no puedes distinguirla del azar.</li>
+</ol>
+<p>Ejemplo ilustrativo con dos negocios inventados que pierden el mismo porcentaje:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th></th>
+<th>Antes</th>
+<th>Después</th>
+<th>Diferencia</th>
+<th>Límite de ruido</th>
+<th>Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fisioterapeuta en Cuenca</td>
+<td>40</td>
+<td>28</td>
+<td>12</td>
+<td>16</td>
+<td>Puede ser azar</td>
+</tr>
+<tr>
+<td>Tienda de menaje</td>
+<td>400</td>
+<td>280</td>
+<td>120</td>
+<td>52</td>
+<td>Ha pasado algo</td>
+</tr>
+</tbody>
+</table></div>
+<p>Es estadística de andar por casa: no tiene en cuenta la temporada ni explica la causa. Pero evita rehacer una web entera por doce clics. Si tienes muy pocas visitas, usa bloques de cuatro semanas.</p>
+<p>La misma cuenta, resuelta al revés para que no tengas que hacerla. Busca tus clics del periodo anterior. Si la caída es menor que la de la tabla, puede ser azar.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th style="text-align: right;">Clics antes</th>
+<th style="text-align: right;">Caída mínima para tomarla en serio</th>
+<th style="text-align: right;">En porcentaje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">54 %</td>
+</tr>
+<tr>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">36 %</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">26 %</td>
+</tr>
+<tr>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">19 %</td>
+</tr>
+<tr>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">12 %</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">9 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Por eso los consejos pensados para grandes medios engañan a una web pequeña. Un 15 % menos es una noticia para ellos. Con 50 clics no es nada.</p>
+<h2 id="mira-que-ha-caido-no-solo-cuanto">Mira qué ha caído, no solo cuánto</h2>
+<p>Abre Rendimiento en Search Console, compara los dos periodos y ordena por diferencia de clics, primero en Páginas y luego en Consultas.</p>
+<p><strong>Has pasado de segundo a cuarto en unas pocas páginas.</strong> No toques nada. Google desaconseja los cambios drásticos ante movimientos así.</p>
+<p><strong>Se ha hundido un bloque entero, por ejemplo el blog.</strong> Ese tipo de contenido sale peor parado que el de tus rivales. Revísalo como conjunto, no artículo por artículo.</p>
+<p><strong>Cae el blog pero aguantan los servicios.</strong> Mira los contactos recibidos. Quizá has perdido lectores de Buenos Aires o de Lima que nunca iban a contratarte en Zaragoza. Filtra por país antes de alarmarte.</p>
+<p><strong>Ha caído hasta el nombre de tu empresa.</strong> No parece una core update. Busca un <code>noindex</code>, un bloqueo, un problema de seguridad o una acción manual.</p>
+<p><strong>Mantienes las impresiones y pierdes clics.</strong> Ha cambiado la página de resultados más que tu posición. Lo trato en <a href="/muchas-impresiones-sin-clics/">muchas impresiones y ningún clic</a>.</p>
+<p><strong>La caída empieza justo el 8 o el 9 de diciembre.</strong> Podría ser la spam update, aunque coincidió con la otra y no se pueden separar con certeza. En ese caso Google habla de <a href="https://developers.google.com/search/updates/spam-updates">meses hasta que sus sistemas comprueban que cumples</a>, y lo que ganaste con enlaces artificiales no vuelve.</p>
+<div class="img-full-ctm"><img src="/images/pexels/hikers-climbing-a-steep-rocky-slope-35641255.jpg" alt="Montañeros subiendo por una pendiente rocosa" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="que-revisar-en-las-paginas-que-han-perdido">Qué revisar en las páginas que han perdido</h2>
+<p>Una core update no castiga un fallo concreto. Google ha cambiado su forma de valorar, y ahora otras páginas le parecen mejores para esa búsqueda. Tu tarea es averiguar por qué podrían serlo.</p>
+<p>Busca la consulta que has perdido y abre los tres primeros resultados. Escribe para cada uno: "un cliente preferiría esta página porque...". Después pídele lo mismo a alguien que no trabaje contigo.</p>
+<p>Estos son los huecos que miraría primero en una pyme:</p>
+<ul>
+<li><strong>No se ve quién eres.</strong> Falta el nombre del profesional, su titulación o número de colegiado, la dirección, el equipo.</li>
+<li><strong>Los precios no aparecen ni de forma orientativa.</strong> "Pide presupuesto sin compromiso" no resuelve ninguna duda.</li>
+<li><strong>El texto vale para cualquiera.</strong> Cambia tu marca por la del competidor. Si sigue encajando, no dice nada de ti.</li>
+<li><strong>El blog es para Google.</strong> Artículos sobre temas que jamás comentarías con un cliente. Las <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">preguntas de autoevaluación de Google</a> apuntan justo ahí: si el contenido existe sobre todo para captar visitas de buscadores.</li>
+</ul>
+<p>Para pasar de la teoría a los cambios, usa la <a href="/checklist-eeat-paginas-servicios-espana/">checklist de E-E-A-T para páginas de servicios</a>.</p>
+<h2 id="plan-de-90-dias-con-pocas-horas">Plan de 90 días con pocas horas</h2>
+<p>Cópialo y tacha lo que no te toque.</p>
+<div class="code-pen"><pre><code>SEMANA 1 - MEDIR SIN TOCAR NADA
+[ ] Exportar páginas y consultas de los dos periodos (filtro: España)
+[ ] Pasar la prueba de ruido al total y a las 10 páginas principales
+[ ] Contar llamadas, formularios y pedidos de esos periodos
+[ ] Descartar fallos técnicos y acciones manuales
+[ ] Elegir las 5 páginas cuya caída te cuesta dinero
+
+SEMANAS 2-3 - DIAGNOSTICAR
+[ ] Comparar cada página con los 3 primeros resultados
+[ ] Pedir la misma comparación a alguien de fuera
+[ ] Decidir: mejorar / fusionar / dejar
+
+SEMANAS 4-8 - MEJORAR DE UNA EN UNA
+[ ] Respuesta clara arriba
+[ ] Precios orientativos, plazos, fotos propias, límites del servicio
+[ ] Autor con nombre y ficha
+[ ] Artículos repetidos: fusionar y redirigir
+[ ] Apuntar fecha y cambio en un registro
+
+SEMANAS 9-12 - ESPERAR Y REVISAR
+[ ] No volver a editar lo mejorado
+[ ] Comparar clics, contactos y posición por página
+[ ] Anotar nuevas actualizaciones de Google
+[ ] Seguir con otras 5 o cambiar de enfoque
+</code></pre></div>
+<p>Guarda el registro de cambios. Con otra actualización anunciada para enero, es lo único que te permitirá saber qué fue antes y qué después.</p>
+<h2 id="lo-que-yo-no-haria">Lo que yo no haría</h2>
+<ul>
+<li><strong>Borrar artículos antiguos por sistema.</strong> Para Google es el último recurso, cuando el contenido no tiene arreglo. Primero decide con <a href="/rastreada-actualmente-sin-indexar-solucion/">esta tabla de mejorar, fusionar o eliminar</a>.</li>
+<li><strong>Tocar las páginas que han aguantado.</strong> Son las que te están dando de comer.</li>
+<li><strong>Publicar treinta artículos con IA en dos semanas.</strong> Producir en cadena para posicionar puede encajar en el <a href="https://developers.google.com/search/docs/essentials/spam-policies">abuso de contenido a escala</a>, y entonces tendrás dos problemas.</li>
+<li><strong>Quitar elementos de la web porque lo dice un hilo.</strong> Google pide expresamente evitar esos arreglos rápidos.</li>
+<li><strong>Firmar una "recuperación garantizada".</strong> Nadie puede garantizarla.</li>
+</ul>
+<h2 id="plazos-realistas">Plazos realistas</h2>
+<p>Google habla de días para algunos cambios y de meses para otros. Si pasado ese tiempo no ves nada, sugiere que quizá haya que esperar a la siguiente core update. También hay actualizaciones más pequeñas que no anuncia, así que puedes mejorar entre medias.</p>
+<p>John Mueller añadió en 2024 un matiz que conviene asumir: <a href="https://www.searchenginejournal.com/googles-mueller-outlines-path-to-recovery-for-sites-hit-by-core-update/515591">volver exactamente al nivel anterior no es realista</a>, porque tanto la web como los usuarios han cambiado, y las caídas grandes pueden necesitar uno o varios ciclos.</p>
+<p>Yo haría cuentas a seis meses y buscaría ingresos por otro lado mientras tanto: clientes antiguos, recomendaciones, una campaña pequeña para el servicio con más margen. Depender de un solo canal ya era un riesgo antes.</p>
+<h2 id="contratar-ayuda-o-hacerlo-tu">¿Contratar ayuda o hacerlo tú?</h2>
+<p>Hazlo tú si la caída no supera la prueba de ruido o si los contactos siguen igual. Busca ayuda si han bajado los contactos, el patrón no te cuadra y hay páginas de servicio afectadas.</p>
+<p>Mi <a href="/precios-y-paquetes/">auditoría SEO + AEO cuesta 780 €</a>: revisión técnica y de estructura, carencias de confianza y un plan a 30, 60 y 90 días. No incluye redactar ni implantar los cambios, así que cuenta con ese gasto aparte.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿La core update de diciembre de 2026 perjudica a las pymes?</h3>
+<p>Google no ha dicho nada parecido. Su aviso habla de ordenar mejor el contenido relevante, con atención a preguntas largas y complejas y a resultados personalizados. No señala sectores ni tamaños. Las listas de ganadores y perdedores salen de la muestra de cada herramienta.</p>
+<h3>¿Espero a la actualización de enero para hacer cambios?</h3>
+<p>No hace falta. Si un cambio ayuda a tus clientes, hazlo ya y apunta el día. Lo que sí conviene esperar es la medición: necesitas al menos una semana limpia, sin ningún despliegue en marcha, para comparar con sentido.</p>
+<h3>¿Puedo reclamar a Google?</h3>
+<p>No por una core update. Puedes enviar comentarios desde Search Console, pero se leen en conjunto y no corrigen el caso de una web concreta. La solicitud de reconsideración solo existe para acciones manuales, que aparecen en su propio informe.</p>
+<h3>¿Es lo mismo una core update que una spam update?</h3>
+<p>No. La primera revisa cómo se valora el contenido en general. La segunda mejora la detección automática de prácticas contrarias a las políticas de spam. En diciembre coincidieron unos días, por lo que atribuir una caída a una u otra exige prudencia.</p>
+<h3>He perdido visitas pero no clientes. ¿Qué hago?</h3>
+<p>Nada urgente. Comprueba de qué páginas vienen los contactos y refuerza esas. Muchas webs en español reciben visitas de países donde no venden, y perderlas empeora el gráfico sin afectar a la facturación.</p>
+<h3>¿Me ayuda comprar enlaces para recuperarme?</h3>
+<p>No te lo recomiendo. Los enlaces comprados van contra las políticas de spam y añaden riesgo a una web que ya está en revisión. Una mención de un proveedor, un gremio o la prensa local tiene más sentido y además puede traerte clientes.</p>
+`;
+
+const faq = [
+  { q: "¿La core update de diciembre de 2026 perjudica a las pymes?", a: "Google no ha dicho nada parecido. Su aviso habla de ordenar mejor el contenido relevante, con atención a preguntas largas y complejas y a resultados personalizados. No señala sectores ni tamaños. Las listas de ganadores y perdedores salen de la muestra de cada herramienta." },
+  { q: "¿Espero a la actualización de enero para hacer cambios?", a: "No hace falta. Si un cambio ayuda a tus clientes, hazlo ya y apunta el día. Lo que sí conviene esperar es la medición: necesitas al menos una semana limpia, sin ningún despliegue en marcha, para comparar con sentido." },
+  { q: "¿Puedo reclamar a Google?", a: "No por una core update. Puedes enviar comentarios desde Search Console, pero se leen en conjunto y no corrigen el caso de una web concreta. La solicitud de reconsideración solo existe para acciones manuales, que aparecen en su propio informe." },
+  { q: "¿Es lo mismo una core update que una spam update?", a: "No. La primera revisa cómo se valora el contenido en general. La segunda mejora la detección automática de prácticas contrarias a las políticas de spam. En diciembre coincidieron unos días, por lo que atribuir una caída a una u otra exige prudencia." },
+  { q: "He perdido visitas pero no clientes. ¿Qué hago?", a: "Nada urgente. Comprueba de qué páginas vienen los contactos y refuerza esas. Muchas webs en español reciben visitas de países donde no venden, y perderlas empeora el gráfico sin afectar a la facturación." },
+  { q: "¿Me ayuda comprar enlaces para recuperarme?", a: "No te lo recomiendo. Los enlaces comprados van contra las políticas de spam y añaden riesgo a una web que ya está en revisión. Una mención de un proveedor, un gremio o la prensa local tiene más sentido y además puede traerte clientes." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"Core update de Google: cómo recuperarse si tienes una pequeña empresa"}
+  metaTitle={"Core update de Google: recuperarse siendo pyme"}
+  description={"Qué hacer si tu pyme ha perdido visitas con las core updates de noviembre y diciembre de 2026: fechas para comparar, prueba de ruido y plan de 90 días."}
+  answer={"Para recuperarte de una core update, espera una semana completa desde que termina, comprueba que la caída supera la variación normal de tu web y mejora en conjunto las páginas que más han perdido. No hay un botón que lo arregle. Google dice que algunos cambios se notan en días y otros tardan meses, a veces hasta otra actualización, y no promete que vuelvas a donde estabas."}
+  slug="actualizacion-core-google-pequena-empresa"
+  alternateSlug="google-core-update-small-business-recovery"
+  image="/images/pexels/person-studying-a-line-graph-on-a-laptop-3912976.jpg"
+  imageAlt={"Persona revisando un gráfico de líneas en un portátil"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "que-ha-lanzado-google-este-otono", label: "Qué ha lanzado Google este otoño" },
+    { href: "compara-las-semanas-correctas", label: "Compara las semanas correctas" },
+    { href: "has-caido-o-es-que-tienes-pocas-visitas", label: "¿Has caído o es que tienes pocas visitas?" },
+    { href: "mira-que-ha-caido-no-solo-cuanto", label: "Mira qué ha caído, no solo cuánto" },
+    { href: "que-revisar-en-las-paginas-que-han-perdido", label: "Qué revisar en las páginas que han perdido" },
+    { href: "plan-de-90-dias-con-pocas-horas", label: "Plan de 90 días con pocas horas" },
+    { href: "lo-que-yo-no-haria", label: "Lo que yo no haría" },
+    { href: "plazos-realistas", label: "Plazos realistas" },
+    { href: "contratar-ayuda-o-hacerlo-tu", label: "¿Contratar ayuda o hacerlo tú?" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/que-hacer-cuando-tus-rankings-de-google-caen-de-repente/", label: "Qué Hacer Cuando tus Rankings de Google Caen de Repente" },
+    { href: "/rastreada-actualmente-sin-indexar-solucion/", label: "Rastreada: actualmente sin indexar. Qué significa y cómo solucionarlo" },
+    { href: "/muchas-impresiones-sin-clics/", label: "Muchas impresiones y ningún clic en Search Console: qué está pasando" },
+    { href: "/como-mejorar-el-e-e-a-t-en-2026/", label: "Cómo Mejorar el E-E-A-T en 2026" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

@@ -1,0 +1,183 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Entra en la página para proveedores de Capterra España y fíjate en los enlaces de acceso y de condiciones legales. <a href="https://www.capterra.es/company/vendors">Llevan a dominios de G2</a>. Ese detalle resume el año: G2 anunció en enero de 2026 <a href="https://company.g2.com/news/g2-acquires-capterra-software-advice-getapp">la compra de Capterra, Software Advice y GetApp a Gartner</a>, y la operación <a href="https://thenextweb.com/news/gartner-110m-sale-of-digital-markets-division-in-latest-sec-filing">se cerró el 5 de febrero</a>.</p>
+<p>Para un fabricante de software, la consecuencia es sencilla. Quien repartía el presupuesto entre Capterra y G2 creía tener dos proveedores. Tiene uno.</p>
+<p>No propongo darse de baja. A esos sitios llega gente que está comparando, y eso vale dinero. Lo que conviene evitar es que tu trimestre dependa de una subasta que no controlas.</p>
+`;
+
+const body = String.raw`
+<h2 id="que-pagas-cuando-pagas-a-un-directorio">Qué pagas cuando pagas a un directorio</h2>
+<p>Capterra lo explica en su propia web en español: el uso es gratuito para compradores, y los ingresos vienen de proveedores con <a href="https://www.capterra.es/blog/7595/capterra-espana-garantiza-la-transparencia">perfiles patrocinados, que ocupan los primeros puestos</a> del listado. El usuario puede reordenarlo por precio o valoración.</p>
+<p>Hay cuatro fórmulas habituales:</p>
+<ul>
+<li><strong>Clic.</strong> Pujas por categoría y país y pagas por cada visita. Es el modelo que ofrece Capterra a <a href="https://www.capterra.es/company/vendors">proveedores en España</a>, junto a un perfil básico sin coste.</li>
+<li><strong>Contacto.</strong> Un asesor cualifica al comprador y te lo envía. Así funciona <a href="https://www.softwareadvice.com/legal-page/ppl-service-description">Software Advice</a>.</li>
+<li><strong>Suscripción.</strong> G2 publica un plan gratuito y otro <a href="https://sell.g2.com/hubfs/G2-External-Pricing-Guide-PDF-FY26.pdf?hsLang=en">desde 299 dólares al mes</a> para empresas nuevas de hasta 100 empleados. El resto va con presupuesto.</li>
+<li><strong>Consultoría para el comprador.</strong> En España está también SoftDoit, que <a href="https://www.softwaredoit.es/software-marketing/directorio-proveedores.html">orienta gratis a las empresas y mantiene un directorio de fabricantes</a>. En la página que he consultado no se detalla qué paga el proveedor, así que pregúntalo antes de firmar.</li>
+</ul>
+<p>Mira los plazos del contrato. En Capterra, <a href="https://www.capterra.com/legal/ppc-service-description/">los cambios de presupuesto y las pausas se aplican al mes siguiente</a>. Si decides parar el día 3, pagas hasta fin de mes.</p>
+<h2 id="lo-que-sabemos-sobre-su-trafico-y-lo-que-no">Lo que sabemos sobre su tráfico, y lo que no</h2>
+<p>Un estudio de SE Ranking estimó, para Estados Unidos y solo en búsqueda orgánica, <a href="https://seranking.com/blog/review-platforms-in-ai-overviews/">caídas de alrededor del 84 % en G2 y del 89 % en Capterra</a> entre principios de 2024 y finales de 2025. G2, por su parte, afirma que <a href="https://learn.g2.com/g2-traffic-momentum">supera sus objetivos anuales de tráfico en más de un 20 %</a>, sin publicar totales.</p>
+<p>No miden lo mismo, y ninguno habla de España. No extrapoles esos porcentajes a tu categoría. Tienes un dato mejor: los clics y las demos que recibes tú, mes a mes, durante los últimos dos años.</p>
+<p>Ese estudio aporta otra cifra útil. El 34,5 % de los resúmenes de IA analizados citaba alguna plataforma de opiniones. Es una buena razón para mantener el perfil gratuito al día, aunque recortes lo demás.</p>
+<h2 id="tu-nivel-de-dependencia-en-una-hoja-de-calculo">Tu nivel de dependencia, en una hoja de cálculo</h2>
+<p>Necesitas seis meses de datos del CRM con el origen de cada cliente. Copia esto:</p>
+<div class="code-pen"><pre><code>Peso en demos     = demos de directorios / demos totales
+Peso en clientes  = clientes de directorios / clientes nuevos
+Peso en gasto     = gasto en directorios / gasto de captación
+Coste por cliente = gasto en directorios / clientes de directorios
+Prueba de susto   = clientes que pierdes si esas demos bajan a la mitad
+</code></pre></div>
+<p>Ejemplo ilustrativo, con cifras inventadas de un software de control horario:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Al mes</th>
+<th>Directorios</th>
+<th>Otros canales</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Demos</td>
+<td>20</td>
+<td>20</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Clientes nuevos</td>
+<td>5</td>
+<td>7</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Gasto</td>
+<td>6.000 €</td>
+<td>3.500 €</td>
+<td>9.500 €</td>
+</tr>
+<tr>
+<td>Coste por cliente</td>
+<td>1.200 €</td>
+<td>500 €</td>
+<td>792 €</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los directorios aportan la mitad de las demos, el 42 % de los clientes y el 63 % del gasto. Si sus demos cayeran a la mitad, se perderían entre dos y tres clientes al mes.</p>
+<p>La lectura fácil sería pasar todo el dinero a «otros canales», que salen a 500 €. Cuidado: ahí dentro están las recomendaciones, que casi no cuestan y no se pueden comprar en cantidad. Compara siempre con lo que costará el próximo cliente y no con la media.</p>
+<p>Mi criterio personal, que no es un estándar del sector:</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Peso en clientes</th>
+<th>Qué haría</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menos del 25 %</td>
+<td>Nada. Dedica el tiempo a otra cosa</td>
+</tr>
+<tr>
+<td>Entre 25 % y 40 %</td>
+<td>Empezar a construir alternativas</td>
+</tr>
+<tr>
+<td>Más del 40 %</td>
+<td>Tratarlo como riesgo de negocio y ponerle responsable</td>
+</tr>
+</tbody>
+</table></div>
+<p>Suma juntos G2, Capterra, Software Advice y GetApp. El propietario es el mismo.</p>
+<div class="img-full-ctm"><img src="/images/pexels/businesswoman-reading-a-tablet-in-an-office-9304669.jpg" alt="Profesional leyendo una tableta en una oficina" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="plan-de-sustitucion-por-trimestres">Plan de sustitución por trimestres</h2>
+<p>La regla es añadir primero y quitar después.</p>
+<h3>Primer trimestre: limpiar</h3>
+<p>Arregla el origen de los contactos y añade la pregunta <a href="/formulario-contacto-atribucion-ia/">«¿cómo nos conociste?»</a>. Pausa las categorías y países que no han dado un cliente en seis meses. Entrevista a diez clientes llegados por directorios y apunta con qué te comparaban. Esas respuestas son el índice de tu contenido del siguiente trimestre, y encajan bien en un <a href="/brief-contenido-demo-cualificada-saas/">brief orientado a demos</a>.</p>
+<h3>Segundo trimestre: tus propias comparativas</h3>
+<p>Publica las comparaciones que ya hace tu comprador: tú frente a cada rival, alternativas al líder y tu categoría para un sector concreto, como «control horario para hostelería». Añade precios visibles. Si tu rival esconde el suyo tras un formulario, enseñarlo te distingue.</p>
+<h3>Tercer trimestre: llegar antes</h3>
+<p>Quien busca «mejor software de» ya tiene una lista. Aparece cuando todavía busca «plantilla de registro horario» o pregunta qué exige una norma. Trabaja también una vía de socios: gestorías, consultoras, integradores o distribuidores. En programas de gestión para pymes, la recomendación de la asesoría puede pesar más que cualquier listado.</p>
+<h3>Cuarto trimestre: negociar</h3>
+<p>Repite el cálculo. Baja la puja donde tus páginas ya traen demos. Antes de una renovación anual, pide mejores condiciones con los datos en la mano, porque ahora puedes decir que no.</p>
+<p>El SEO necesita meses, así que no hagas coincidir el recorte con la publicación de las páginas. Aquí tienes qué tipos de página priorizar en <a href="/seo-para-saas-en-espana-que-funciona-en-2026/">SEO para SaaS en España</a>, y cómo convertir esas visitas en reuniones en <a href="/de-trafico-a-demos-embudo-practico-para-saas-b2b/">de tráfico a demos</a>.</p>
+<h2 id="una-comparativa-que-no-de-verguenza">Una comparativa que no dé vergüenza</h2>
+<p>El atajo consiste en publicar «Los 10 mejores programas de…» y ponerse el primero. Search Engine Land informó en febrero de 2026 de empresas SaaS con <a href="https://searchengineland.com/google-cracking-down-self-promotional-best-of-listicles-468227">pérdidas de visibilidad del 30 % al 50 %</a> tras abusar de esas listas. Google no confirmó la causa y pudo haber otras. En cualquier caso, el lector se da cuenta.</p>
+<p>Las recomendaciones de Google para reseñas piden <a href="https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews">pruebas de uso real, ventajas e inconvenientes, y para quién es cada opción</a>. Aplicado a un fabricante, quedaría así:</p>
+<div class="code-pen"><pre><code>[ ] Primera línea: «Somos los creadores de X»
+[ ] Un apartado: cuándo elegir al otro
+[ ] Fecha de comprobación y enlace en cada dato ajeno
+[ ] Capturas propias de los dos productos
+[ ] Tu punto débil, dicho sin rodeos
+[ ] Próxima revisión en el calendario
+</code></pre></div>
+<p>Tengo un ejemplo a mano porque lo escribí yo. La <a href="https://gosortie.app/blog/sortie-vs-wanderlog">comparativa de Sortie y Wanderlog</a>, en inglés, enfrenta mi planificador de viajes con uno más completo, y así lo reconoce: para grupos y presupuestos recomienda Wanderlog. Le falta la tercera casilla, la fecha de comprobación, y es lo primero que corregiría.</p>
+<p>Si comparas tu producto con otro en España, usa datos objetivos y verificables, y pide a tu asesor legal que revise la página antes de publicarla.</p>
+<h2 id="lo-que-no-tocaria-del-directorio">Lo que no tocaría del directorio</h2>
+<ul>
+<li><strong>El perfil gratuito</strong>, con capturas, precios e integraciones actuales.</li>
+<li><strong>La petición de opiniones</strong>, siempre en el mismo momento del ciclo y a todos los clientes. Elegir solo a los contentos da una imagen falsa.</li>
+<li><strong>Las respuestas a las críticas</strong>, breves y con datos.</li>
+<li><strong>La lectura mensual de reseñas propias y ajenas.</strong> El vocabulario que usan tus clientes debería estar en tu web.</li>
+</ul>
+<p>Con eso sigues presente para quien ya tiene tu nombre y quiere confirmar que eres de fiar.</p>
+<p>Si quieres ayuda con el primer trimestre, en mis <a href="/precios-y-paquetes/">precios</a> hay un mapeo de funnel por 475 € y un plan a 90 días por 595 €. Con un peso inferior al 25 %, yo me ahorraría ambos.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Debería dejar de pagar en Capterra de golpe?</h3>
+<p>No lo haría sin una prueba. Pausa una categoría o un país durante un ciclo de venta completo y observa el total de demos, no solo las del directorio. Si el total apenas cambia, muchos compradores te habrían encontrado igual y puedes seguir reduciendo.</p>
+<h3>¿Qué directorios merecen un perfil gratuito en España?</h3>
+<p>Los que aparezcan cuando buscas tu categoría en español y los que mencionen tus clientes en las entrevistas. Suelen bastar dos o tres bien cuidados. Un perfil abandonado con capturas de hace cuatro años perjudica más que no tenerlo.</p>
+<h3>¿Cuánto tarda en notarse el cambio?</h3>
+<p>Calcula un año, con revisiones trimestrales. Los socios pueden traer reuniones en semanas. Las páginas de búsqueda tardan más y dependen de tu categoría y de la autoridad del dominio. Mantén el gasto hasta que el canal nuevo lleve un trimestre entero generando clientes.</p>
+<h3>¿Las opiniones de los directorios ayudan a salir en ChatGPT o en Google con IA?</h3>
+<p>Pueden contribuir, porque algunas respuestas citan plataformas de opiniones. No hay forma de garantizarlo y pagar un plan no asegura una cita. Un perfil completo, opiniones recientes y una web con información clara son una apuesta razonable por sí mismos.</p>
+<h3>¿Puedo copiar en mi web las opiniones de G2 o Capterra?</h3>
+<p>Revisa antes las condiciones, ya que el uso de reseñas y distintivos puede requerir licencia o plan de pago. Lo más limpio es pedir el testimonio directamente al cliente, con permiso escrito para usar nombre, cargo y empresa, y guardar la prueba.</p>
+`;
+
+const faq = [
+  { q: "¿Debería dejar de pagar en Capterra de golpe?", a: "No lo haría sin una prueba. Pausa una categoría o un país durante un ciclo de venta completo y observa el total de demos, no solo las del directorio. Si el total apenas cambia, muchos compradores te habrían encontrado igual y puedes seguir reduciendo." },
+  { q: "¿Qué directorios merecen un perfil gratuito en España?", a: "Los que aparezcan cuando buscas tu categoría en español y los que mencionen tus clientes en las entrevistas. Suelen bastar dos o tres bien cuidados. Un perfil abandonado con capturas de hace cuatro años perjudica más que no tenerlo." },
+  { q: "¿Cuánto tarda en notarse el cambio?", a: "Calcula un año, con revisiones trimestrales. Los socios pueden traer reuniones en semanas. Las páginas de búsqueda tardan más y dependen de tu categoría y de la autoridad del dominio. Mantén el gasto hasta que el canal nuevo lleve un trimestre entero generando clientes." },
+  { q: "¿Las opiniones de los directorios ayudan a salir en ChatGPT o en Google con IA?", a: "Pueden contribuir, porque algunas respuestas citan plataformas de opiniones. No hay forma de garantizarlo y pagar un plan no asegura una cita. Un perfil completo, opiniones recientes y una web con información clara son una apuesta razonable por sí mismos." },
+  { q: "¿Puedo copiar en mi web las opiniones de G2 o Capterra?", a: "Revisa antes las condiciones, ya que el uso de reseñas y distintivos puede requerir licencia o plan de pago. Lo más limpio es pedir el testimonio directamente al cliente, con permiso escrito para usar nombre, cargo y empresa, y guardar la prueba." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"¿Merece la pena pagar Capterra y G2? Cómo depender menos de ellos"}
+  metaTitle={"¿Merece la pena pagar Capterra y G2? Guía para SaaS"}
+  description={"¿Merece la pena pagar Capterra o G2? Cómo cobran, cómo calcular lo que te cuesta cada cliente y un plan por trimestres para depender menos de ellos."}
+  answer={"Capterra y G2 merecen la pena mientras cada cliente que traen cueste menos de lo que te deja. El perfil gratuito compensa siempre. Calcula el coste por cliente, no por clic. Si de ahí sale la mayor parte de tu demanda, crea antes comparativas, contenido de búsqueda, correo y socios, y baja la inversión cuando esos canales ya traigan clientes."}
+  slug="depender-menos-de-directorios-software"
+  alternateSlug="less-reliance-on-software-directories"
+  image="/images/pexels/person-reviewing-a-chart-on-a-laptop-beside-7947638.jpg"
+  imageAlt={"Persona revisando un gráfico en el portátil junto a informes impresos"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "que-pagas-cuando-pagas-a-un-directorio", label: "Qué pagas cuando pagas a un directorio" },
+    { href: "lo-que-sabemos-sobre-su-trafico-y-lo-que-no", label: "Lo que sabemos sobre su tráfico, y lo que no" },
+    { href: "tu-nivel-de-dependencia-en-una-hoja-de-calculo", label: "Tu nivel de dependencia, en una hoja de cálculo" },
+    { href: "plan-de-sustitucion-por-trimestres", label: "Plan de sustitución por trimestres" },
+    { href: "una-comparativa-que-no-de-verguenza", label: "Una comparativa que no dé vergüenza" },
+    { href: "lo-que-no-tocaria-del-directorio", label: "Lo que no tocaría del directorio" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/de-trafico-a-demos-embudo-practico-para-saas-b2b/", label: "Embudo B2B SaaS: De Tráfico a Demos" },
+    { href: "/seo-para-saas-en-espana-que-funciona-en-2026/", label: "SEO para SaaS en España: Qué funciona de verdad en 2026" },
+    { href: "/brief-contenido-demo-cualificada-saas/", label: "Brief de Contenido a Demo Cualificada SaaS" },
+    { href: "/mejor-contenido-de-demand-gen-para-2026/", label: "Mejor Contenido de Demand Gen para 2026" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

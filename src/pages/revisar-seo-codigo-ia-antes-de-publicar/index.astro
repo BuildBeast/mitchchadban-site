@@ -1,0 +1,269 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Le pides a la IA que cambie el color de un botón y te devuelve el botón nuevo, tres archivos "ordenados" y un resumen muy convincente. Compila. En el móvil se ve bien. Lo publicas un viernes a las seis.</p>
+<p>El problema de los fallos de SEO es que no se ven. Una etiqueta <code>noindex</code> no descoloca nada en pantalla. Por eso hace falta una revisión distinta de la visual, y la más útil es también la más tonta: poner la versión de antes al lado de la de después.</p>
+`;
+
+const body = String.raw`
+<h2 id="que-puede-romper-una-ia-sin-que-lo-notes">Qué puede romper una IA sin que lo notes</h2>
+<p>Los agentes de programación suelen hacer cambios razonables cerca de lo que les has pedido. Ahí está el riesgo: lo razonable para el código no siempre lo es para Google.</p>
+<p>Hay un caso documentado. En septiembre de 2026, el consultor Bryson Meunier contó en Search Engine Land que <a href="https://searchengineland.com/claude-derail-seo-491298">Claude puso noindex a unas páginas de demostración que él quería indexar</a> y que insistía en dirigir sus canónicas a la portada de la demo. Es la experiencia de una persona, no una estadística. No he encontrado ningún estudio fiable que mida con qué frecuencia ocurre.</p>
+<p>Las piezas delicadas son las compartidas: la plantilla general, la cabecera, el middleware, la configuración. En Next.js, por ejemplo, <a href="https://nextjs.org/docs/app/api-reference/functions/generate-metadata">las páginas heredan los metadatos del layout superior si no definen los suyos</a>. Una canónica añadida en el layout raíz puede acabar en todas las páginas que no tengan una propia.</p>
+<h2 id="paso-1-prepara-la-lista-de-url">Paso 1: prepara la lista de URL</h2>
+<p>Una ruta por línea. El sitemap publicado te da casi todas. Si al abrirlo ves un índice con varios archivos, repite el comando con cada uno y junta los resultados.</p>
+<div class="code-pen"><pre><code>curl -s https://www.ejemplo.es/sitemap.xml \
+  | grep -o '&lt;loc&gt;[^&lt;]*' \
+  | sed -E 's#&lt;loc&gt;https?://[^/]+##' \
+  | sort -u &gt; rutas.txt
+</code></pre></div>
+<p>Añade a mano lo que un sitemap no trae:</p>
+<ul>
+<li>Direcciones antiguas que deben redirigir, sobre todo si alguien las enlaza.</li>
+<li>Una inventada, como <code>/esto-no-existe/</code>, que debe devolver un 404.</li>
+<li>Las que no quieres en Google: <code>/mi-cuenta/</code>, <code>/carrito/</code>, <code>/gracias/</code>.</li>
+<li>Alguna con <code>ñ</code> o tilde, si las usas. <code>/diseño/</code> viaja por la red como <code>/dise%C3%B1o/</code>, y así debes escribirla en el archivo.</li>
+</ul>
+<p>En una tienda con miles de fichas no hace falta incluirlas todas. Coge las páginas que más venden y entre tres y cinco de cada plantilla: categoría, producto, artículo, marca.</p>
+<h2 id="paso-2-haz-una-foto-del-antes-y-otra-del-despues">Paso 2: haz una foto del antes y otra del después</h2>
+<p>Guarda este código como <code>instantanea_seo.py</code>. Necesita Python 3.9 o posterior, sin instalar nada más. No modifica la web: solo lee lo que cada página le dice a un buscador antes de ejecutar JavaScript.</p>
+<div class="code-pen"><pre><code>import sys, urllib.request, urllib.error
+from html.parser import HTMLParser
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.d = {&quot;titulo&quot;: &quot;&quot;, &quot;descripcion&quot;: &quot;&quot;, &quot;robots&quot;: &quot;&quot;, &quot;canonical&quot;: &quot;&quot;}
+        self.n = {&quot;h1&quot;: 0, &quot;hreflang&quot;: 0, &quot;jsonld&quot;: 0, &quot;enlaces&quot;: 0, &quot;palabras&quot;: 0}
+        self.tag = &quot;&quot;
+    def handle_starttag(self, tag, attrs):
+        a = {k: v or &quot;&quot; for k, v in attrs}
+        if tag not in (&quot;meta&quot;, &quot;link&quot;, &quot;img&quot;, &quot;br&quot;, &quot;hr&quot;, &quot;input&quot;): self.tag = tag
+        if tag == &quot;meta&quot; and a.get(&quot;name&quot;, &quot;&quot;).lower() == &quot;description&quot;: self.d[&quot;descripcion&quot;] = a.get(&quot;content&quot;, &quot;&quot;)
+        if tag == &quot;meta&quot; and a.get(&quot;name&quot;, &quot;&quot;).lower() in (&quot;robots&quot;, &quot;googlebot&quot;): self.d[&quot;robots&quot;] += a.get(&quot;content&quot;, &quot;&quot;) + &quot; &quot;
+        if tag == &quot;link&quot; and a.get(&quot;rel&quot;, &quot;&quot;).lower() == &quot;canonical&quot;: self.d[&quot;canonical&quot;] += a.get(&quot;href&quot;, &quot;&quot;) + &quot; &quot;
+        if tag == &quot;link&quot; and &quot;hreflang&quot; in a: self.n[&quot;hreflang&quot;] += 1
+        if tag == &quot;script&quot; and a.get(&quot;type&quot;) == &quot;application/ld+json&quot;: self.n[&quot;jsonld&quot;] += 1
+        if tag == &quot;h1&quot;: self.n[&quot;h1&quot;] += 1
+        if tag == &quot;a&quot; and a.get(&quot;href&quot;): self.n[&quot;enlaces&quot;] += 1
+    def handle_endtag(self, tag): self.tag = &quot;&quot;
+    def handle_data(self, text):
+        if self.tag == &quot;title&quot;: self.d[&quot;titulo&quot;] += text.strip()
+        elif self.tag not in (&quot;script&quot;, &quot;style&quot;): self.n[&quot;palabras&quot;] += len(text.split())
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args): return None
+
+base, paths = sys.argv[1].rstrip(&quot;/&quot;), open(sys.argv[2]).read().split()
+opener = urllib.request.build_opener(NoRedirect)
+for path in sorted(set(paths)):
+    try: r = opener.open(base + path, timeout=20)
+    except urllib.error.HTTPError as e: r = e
+    p = Page(); p.feed(r.read().decode(&quot;utf-8&quot;, &quot;replace&quot;))
+    print(f&quot;\n[{path}]\nestado: {r.status}&quot;)
+    print(f&quot;destino: {(r.headers.get('Location') or '').replace(base, '')}&quot;)
+    print(f&quot;x-robots: {r.headers.get('X-Robots-Tag') or ''}&quot;)
+    for k, v in {**p.d, **p.n}.items(): print(f&quot;{k}: {str(v).strip()}&quot;)
+</code></pre></div>
+<p>Se lanza dos veces y se comparan los resultados:</p>
+<div class="code-pen"><pre><code>python3 instantanea_seo.py https://www.ejemplo.es rutas.txt &gt; antes.txt
+python3 instantanea_seo.py http://localhost:4321 rutas.txt &gt; despues.txt
+diff -U 14 antes.txt despues.txt
+</code></pre></div>
+<p>Con <code>-</code> aparece lo que tienes publicado y con <code>+</code> lo que vas a publicar. Si no sale nada, no ha cambiado ninguna de las cosas que mide.</p>
+<p>Ejemplo ilustrativo, recortado, de una tarea que solo pedía cambiar el menú:</p>
+<div class="code-pen"><pre><code> [/servicios/]
+ estado: 200
+-canonical: https://www.ejemplo.es/servicios/
++canonical: https://www.ejemplo.es/
+-hreflang: 3
++hreflang: 0
+-enlaces: 52
++enlaces: 29
+</code></pre></div>
+<p>Ha perdido la canónica correcta, la relación con la versión en inglés y 23 enlaces. Lo último suele indicar que el menú nuevo se monta con JavaScript y sin enlaces de verdad. Google solo descubre <a href="https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics">enlaces con etiqueta a y atributo href</a>.</p>
+<p>Un consejo: no hagas la foto con el servidor de desarrollo. Compila para producción o usa una vista previa desplegada. Las redirecciones que gestiona el alojamiento no existen en tu ordenador.</p>
+<h2 id="paso-3-decide-que-frena-la-publicacion">Paso 3: decide qué frena la publicación</h2>
+<p>Hazlo antes de ver el resultado. Con prisa, todo parece aceptable.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Diferencia</th>
+<th>¿Se publica?</th>
+<th>Motivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Una página pasa de 200 a 404 o 500</td>
+<td>No</td>
+<td>Google <a href="https://developers.google.com/search/docs/crawling-indexing/http-network-errors">acaba retirándola del índice</a></td>
+</tr>
+<tr>
+<td>Aparece un <code>noindex</code> que nadie pidió</td>
+<td>No</td>
+<td>La página saldrá de los resultados tras el siguiente rastreo</td>
+</tr>
+<tr>
+<td>La canónica apunta a otra URL</td>
+<td>No</td>
+<td>Le dices a Google que prefiera otra página</td>
+</tr>
+<tr>
+<td>Una redirección desaparece o pasa a 302</td>
+<td>No</td>
+<td>Los enlaces antiguos dejan de llevar a la gente donde toca, o la señal se debilita</td>
+</tr>
+<tr>
+<td>El número de palabras o enlaces se desploma</td>
+<td>No</td>
+<td>El contenido puede depender ahora de JavaScript</td>
+</tr>
+<tr>
+<td>Cambia el número de hreflang</td>
+<td>Pregunta</td>
+<td>Las versiones de idioma <a href="https://developers.google.com/search/docs/specialty/international/localized-versions">deben enlazarse entre sí</a></td>
+</tr>
+<tr>
+<td>Desaparece un bloque de datos estructurados</td>
+<td>Pregunta</td>
+<td>No suele ser grave, pero tampoco intencionado</td>
+</tr>
+<tr>
+<td>Cambian títulos o descripciones</td>
+<td>Pregunta</td>
+<td>Correcto si formaba parte del encargo</td>
+</tr>
+<tr>
+<td>Varían unas pocas palabras</td>
+<td>Sí</td>
+<td>Es lo normal al editar un texto</td>
+</tr>
+</tbody>
+</table></div>
+<p>La regla se resume en una frase: si nadie sabe quién pidió ese cambio, no sale.</p>
+<div class="img-full-ctm"><img src="/images/pexels/blue-network-cables-plugged-into-a-switch-4818711.jpg" alt="Cables de red azules conectados a un switch" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="tres-comandos-para-dudas-concretas">Tres comandos para dudas concretas</h2>
+<p><strong>¿Se ha colado un noindex al compilar?</strong> Busca en la carpeta de salida:</p>
+<div class="code-pen"><pre><code>grep -rliE 'name=&quot;robots&quot;[^&gt;]*noindex' dist/ --include='*.html'
+</code></pre></div>
+<p><strong>¿Funciona una redirección antigua?</strong> Debe salir un 301 o un 308 y la dirección definitiva, en un solo salto:</p>
+<div class="code-pen"><pre><code>curl -sI 'https://preview.ejemplo.es/pagina-antigua/' \
+  | grep -iE '^(HTTP|location|x-robots-tag)'
+</code></pre></div>
+<p><strong>¿Qué archivos sensibles ha tocado?</strong> Estos léelos línea a línea:</p>
+<div class="code-pen"><pre><code>git diff --stat main -- '*robots*' '*sitemap*' '*redirect*' \
+  '*layout*' '*head*' '*middleware*' 'vercel.json' '*.config.*'
+</code></pre></div>
+<p>Si usas Vercel, no te asustes al ver un <code>noindex</code> en la vista previa: <a href="https://vercel.com/kb/guide/are-vercel-preview-deployment-indexed-by-search-engines">lo añade la propia plataforma</a>. En cambio, no lo pone en un dominio propio asociado a una rama. Un <code>pruebas.tudominio.es</code> sin proteger puede acabar en Google.</p>
+<h2 id="las-redirecciones-aparte">Las redirecciones, aparte</h2>
+<p>Son lo primero que alguien ordenado querría limpiar y lo último que se prueba. Nadie pincha en un enlace de hace cinco años antes de publicar.</p>
+<p>En junio de 2026 pasé esta web de Cargo a Astro. El archivo quedó con 176 redirecciones permanentes hacia 54 páginas, y 68 de esas reglas llevan caracteres especiales, porque las direcciones viejas tenían paréntesis, signos <code>+</code> y apóstrofos. En <code>vercel.json</code> tuve que escapar los paréntesis y los <code>+</code> con doble barra invertida. Además, cada dirección antigua tiene dos reglas, con barra final y sin ella: intenté resolverlo con <code>/?</code> y Vercel no admitía ese patrón.</p>
+<p>Vista desde fuera, la mitad del archivo sobra. Una IA a la que le pidas "simplificar la configuración" tendría buenos argumentos para borrarla. Deja escrito por qué está ahí y comprueba todas las rutas antiguas, no una muestra.</p>
+<p>Revisa también cómo redirige tu herramienta. Astro, en una web estática sin adaptador, genera <a href="https://docs.astro.build/en/guides/routing/">páginas HTML con meta refresh</a>, que responden 200 en lugar de 301.</p>
+<h2 id="checklist-para-copiar-en-cada-publicacion">Checklist para copiar en cada publicación</h2>
+<div class="code-pen"><pre><code>ALCANCE
+[ ] Solo cambian los archivos que necesitaba el encargo
+[ ] Lo que no tiene relación va en otra rama
+[ ] He leído los cambios en plantillas, robots, sitemap y redirecciones
+
+RASTREO E INDEXACIÓN
+[ ] Comparación hecha con la compilación de producción o la vista previa
+[ ] Ninguna página ha perdido el 200
+[ ] Ningún noindex nuevo, ni en etiqueta ni en cabecera HTTP
+[ ] robots.txt idéntico, salvo que se pidiera cambiarlo
+[ ] Una URL inventada devuelve un 404 real
+
+SEÑALES
+[ ] Canónicas absolutas y hacia la página correcta
+[ ] Hreflang recíproco entre español y el resto de idiomas
+[ ] Títulos y descripciones intactos, salvo encargo
+[ ] Datos estructurados presentes y validados
+
+CONTENIDO
+[ ] El texto principal está en el HTML inicial
+[ ] Menú y enlaces internos con &lt;a href&gt;
+[ ] Cada URL antigua redirige una vez, de forma permanente
+[ ] El sitemap solo incluye URL canónicas que quiero indexar
+[ ] Aviso legal, privacidad y cookies siguen enlazados en el pie
+
+PUBLICACIÓN
+[ ] Una persona ha aprobado las diferencias
+[ ] Sé cómo volver a la versión anterior
+[ ] Repito la comparación con la web ya publicada
+</code></pre></div>
+<p>El bloque de alcance ahorra más disgustos que los demás. En una función de <a href="/sortie/">Sortie</a>, mi planificador de viajes, la primera rama que funcionaba arrastraba cambios ajenos en 56 archivos. La descarté y abrí otra limpia, solo con lo necesario. Con 56 archivos imprevistos, nadie revisa bien ninguno.</p>
+<p>Para los datos estructurados usa la <a href="https://search.google.com/test/rich-results">prueba de resultados enriquecidos de Google</a>. Admite pegar el código, así que sirve antes de publicar.</p>
+<h2 id="pon-normas-antes-de-empezar">Pon normas antes de empezar</h2>
+<p>Incluye algo así en el archivo de instrucciones del proyecto:</p>
+<div class="code-pen"><pre><code>Normas de SEO de este repositorio
+- No añadas, quites ni modifiques robots, canónicas, redirecciones,
+  hreflang, sitemap o datos estructurados si la tarea no lo menciona.
+- Si hace falta, para y enséñame antes la lista de URL afectadas.
+- No borres una redirección porque parezca que no se usa.
+- No cambies ninguna URL publicada.
+- El texto y los enlaces principales deben estar en el HTML del servidor.
+</code></pre></div>
+<p>Ayuda, pero no obliga. La documentación de Claude Code aclara que ese archivo es <a href="https://code.claude.com/docs/en/memory">contexto y no una configuración de cumplimiento forzoso</a>. La barrera real es que nada se publique sin que una persona lo apruebe. Si también usas IA para investigar o redactar, aquí tienes <a href="/mejor-flujo-de-trabajo-seo-con-ia-2026/">un flujo de trabajo SEO con IA</a> que separa bien lo que puede hacer sola de lo que no.</p>
+<h2 id="si-ya-lo-has-publicado">Si ya lo has publicado</h2>
+<p>Vuelve atrás primero e investiga después. Un <code>noindex</code> que dura una hora quizá no lo vea nadie. Uno que dura un mes, sí. Con la web corregida, revisa las páginas importantes con la inspección de URL y pide su indexación una sola vez.</p>
+<p>Si después hay páginas que no vuelven, esta guía sobre <a href="/rastreada-actualmente-sin-indexar-solucion/">páginas rastreadas sin indexar</a> te ayuda a decidir. Si lo que construyes es una aplicación, empieza por definir <a href="/seo-para-aplicaciones-web/">qué rutas deben ser públicas</a>. Y si llevas meses publicando cambios sin ninguna foto anterior con la que comparar, una <a href="/precios-y-paquetes/">auditoría técnica SEO (475 €)</a> sirve para averiguar qué se ha movido.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Google penaliza las webs programadas con IA?</h3>
+<p>No conozco ninguna política de Google contra el código escrito con IA. Lo que recibe es el resultado: HTML, códigos de estado, enlaces y velocidad. Sus normas sobre IA se refieren al contenido producido en masa sin valor para el lector. Una canónica rota perjudica igual la escriba quien la escriba.</p>
+<h3>¿Puede la propia IA hacer esta revisión?</h3>
+<p>Puede ejecutar los comandos, y está bien que lo haga. Pídele las diferencias completas, no un resumen, y léelas tú. Quien ha hecho el cambio tiende a justificarlo, y eso también le pasa a un agente.</p>
+<h3>No sé programar. ¿Qué es lo mínimo que debería comprobar?</h3>
+<p>Tres cosas en cada página que te da clientes: que se abre, que en el código fuente (clic derecho, "Ver código fuente") no aparece la palabra <code>noindex</code> y que <code>canonical</code> lleva la dirección de esa misma página. Después abre dos o tres enlaces antiguos y mira adónde llegan.</p>
+<h3>¿Sirve para WordPress o PrestaShop?</h3>
+<p>Sí. El script solo necesita direcciones, no el código. Haz la foto antes de cambiar de tema, actualizar un módulo o instalar un plugin, y otra después. Si tu alojamiento ofrece una copia de pruebas, trabaja ahí y protégela con contraseña.</p>
+<h3>¿El script ve lo que carga JavaScript?</h3>
+<p>No, y es intencionado: enseña el HTML inicial, lo mismo que recibe un rastreador sencillo. Google sí puede ejecutar JavaScript, así que pocas palabras son un aviso y no una condena. Para ver la página como la procesa Google, usa la prueba en vivo de Search Console.</p>
+`;
+
+const faq = [
+  { q: "¿Google penaliza las webs programadas con IA?", a: "No conozco ninguna política de Google contra el código escrito con IA. Lo que recibe es el resultado: HTML, códigos de estado, enlaces y velocidad. Sus normas sobre IA se refieren al contenido producido en masa sin valor para el lector. Una canónica rota perjudica igual la escriba quien la escriba." },
+  { q: "¿Puede la propia IA hacer esta revisión?", a: "Puede ejecutar los comandos, y está bien que lo haga. Pídele las diferencias completas, no un resumen, y léelas tú. Quien ha hecho el cambio tiende a justificarlo, y eso también le pasa a un agente." },
+  { q: "No sé programar. ¿Qué es lo mínimo que debería comprobar?", a: "Tres cosas en cada página que te da clientes: que se abre, que en el código fuente (clic derecho, \"Ver código fuente\") no aparece la palabra noindex y que canonical lleva la dirección de esa misma página. Después abre dos o tres enlaces antiguos y mira adónde llegan." },
+  { q: "¿Sirve para WordPress o PrestaShop?", a: "Sí. El script solo necesita direcciones, no el código. Haz la foto antes de cambiar de tema, actualizar un módulo o instalar un plugin, y otra después. Si tu alojamiento ofrece una copia de pruebas, trabaja ahí y protégela con contraseña." },
+  { q: "¿El script ve lo que carga JavaScript?", a: "No, y es intencionado: enseña el HTML inicial, lo mismo que recibe un rastreador sencillo. Google sí puede ejecutar JavaScript, así que pocas palabras son un aviso y no una condena. Para ver la página como la procesa Google, usa la prueba en vivo de Search Console." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"Cómo revisar el SEO del código hecho con IA antes de publicarlo"}
+  metaTitle={"Revisar el SEO del código con IA antes de publicar"}
+  description={"Checklist y comandos sencillos para detectar un noindex, canónicas rotas o redirecciones perdidas antes de publicar cambios que ha escrito una IA."}
+  answer={"Antes de publicar código escrito por una IA, compara la versión nueva con la web actual, URL por URL. Mira códigos de estado, redirecciones, noindex, canónicas, títulos, datos estructurados, enlaces y texto en el HTML sin ejecutar JavaScript. Cualquier diferencia que no hayas pedido frena la publicación. Son unos minutos y detecta fallos que no se ven en el navegador ni impiden compilar."}
+  slug="revisar-seo-codigo-ia-antes-de-publicar"
+  alternateSlug="seo-checks-before-deploying-ai-code"
+  image="/images/pexels/code-editor-on-a-laptop-next-to-a-34803977.jpg"
+  imageAlt={"Editor de código en un portátil junto a una taza de café"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "que-puede-romper-una-ia-sin-que-lo-notes", label: "Qué puede romper una IA sin que lo notes" },
+    { href: "paso-1-prepara-la-lista-de-url", label: "Paso 1: prepara la lista de URL" },
+    { href: "paso-2-haz-una-foto-del-antes-y-otra-del-despues", label: "Paso 2: haz una foto del antes y otra del después" },
+    { href: "paso-3-decide-que-frena-la-publicacion", label: "Paso 3: decide qué frena la publicación" },
+    { href: "tres-comandos-para-dudas-concretas", label: "Tres comandos para dudas concretas" },
+    { href: "las-redirecciones-aparte", label: "Las redirecciones, aparte" },
+    { href: "checklist-para-copiar-en-cada-publicacion", label: "Checklist para copiar en cada publicación" },
+    { href: "pon-normas-antes-de-empezar", label: "Pon normas antes de empezar" },
+    { href: "si-ya-lo-has-publicado", label: "Si ya lo has publicado" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/checklist-de-seo-tecnico-en-lenguaje-claro/", label: "Checklist de SEO Técnico en Lenguaje Claro" },
+    { href: "/seo-para-aplicaciones-web/", label: "SEO para aplicaciones web: qué indexar y qué ocultar" },
+    { href: "/rastreada-actualmente-sin-indexar-solucion/", label: "Rastreada: actualmente sin indexar. Qué significa y cómo solucionarlo" },
+    { href: "/mejor-flujo-de-trabajo-seo-con-ia-2026/", label: "El mejor flujo de trabajo SEO + IA para 2026" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

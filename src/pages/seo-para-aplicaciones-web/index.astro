@@ -1,0 +1,250 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Imagina una aplicación de reservas para clubes de pádel. Tiene una página de precios, un calendario por club, fichas de jugadores y enlaces para invitar a un partido. ¿Cuántas de esas pantallas deberían salir en Google?</p>
+<p>Casi ninguna. Pero las pocas que sí deben salir son las que te traerán clubes nuevos, y suelen ser las peor hechas. Usaré esa aplicación inventada como ejemplo ilustrativo en toda la guía.</p>
+`;
+
+const body = String.raw`
+<h2 id="tres-estados-no-dos">Tres estados, no dos</h2>
+<p>Se suele hablar de "indexar o no indexar". En una aplicación falta un tercer caso, que es el más delicado.</p>
+<ol>
+<li><strong>Pública e indexable.</strong> Le sirve a un desconocido que llega desde una búsqueda.</li>
+<li><strong>Pública con <code>noindex</code>.</strong> Funciona para quien tiene el enlace, pero no pinta nada en Google.</li>
+<li><strong>Privada.</strong> Contiene datos de alguien. Necesita comprobar permisos en el servidor.</li>
+</ol>
+<p>El tercero no es un asunto de SEO. El Reglamento General de Protección de Datos exige, en su artículo 25.2, que <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32016R0679">por defecto los datos personales no queden accesibles a un número indeterminado de personas</a> sin que intervenga la persona. Un calendario con nombres y teléfonos abierto a cualquiera va contra esa idea, aparezca en Google o no. Consulta tu caso con tu asesor.</p>
+<p>Para el segundo estado, Google incorporó en octubre de 2026 una recomendación clara: lo creado para <a href="https://developers.google.com/search/docs/monitor-debug/prevent-abuse">compartir, colaborar o usar como herramienta</a> debería quedar fuera del buscador de entrada.</p>
+<h2 id="tabla-de-decision-por-rutas">Tabla de decisión por rutas</h2>
+<p>Cópiala y cambia las rutas por las tuyas.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Ruta</th>
+<th>Estado</th>
+<th>Cómo hacerlo</th>
+<th>¿En el sitemap?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code>, <code>/funciones</code>, <code>/precios</code></td>
+<td>Indexar</td>
+<td>HTML desde el servidor y canónica propia</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><code>/para/clubes-de-padel</code>, <code>/alternativa-a/...</code></td>
+<td>Indexar si cada una dice algo distinto</td>
+<td>Igual</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><code>/ayuda</code>, <code>/novedades</code></td>
+<td>Indexar</td>
+<td>Igual</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><code>/plantillas/nombre</code></td>
+<td>Indexar las buenas</td>
+<td>Texto propio y vista previa sin registro</td>
+<td>Solo las buenas</td>
+</tr>
+<tr>
+<td><code>/clubes/nombre</code> (ficha pública)</td>
+<td>Indexar si está completa</td>
+<td><code>noindex</code> mientras esté vacía</td>
+<td>Solo las completas</td>
+</tr>
+<tr>
+<td><code>/jugadores/nombre</code></td>
+<td>Privada o <code>noindex</code></td>
+<td>El jugador decide si es visible</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>/invitacion/token</code>, <code>/compartir/token</code></td>
+<td><code>noindex</code></td>
+<td>Cabecera <code>X-Robots-Tag</code> y token que caduca</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>/acceso</code></td>
+<td>Indexar una sola</td>
+<td>Con una frase que explique el producto</td>
+<td>Opcional</td>
+</tr>
+<tr>
+<td><code>/registro?plan=pro</code></td>
+<td>Canónica a <code>/registro</code></td>
+<td>Sin variantes por parámetros</td>
+<td>Opcional</td>
+</tr>
+<tr>
+<td><code>/panel/*</code>, <code>/ajustes</code></td>
+<td>Privada</td>
+<td>401 o redirección al acceso, más <code>noindex</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>/buscar?q=</code></td>
+<td><code>noindex</code></td>
+<td>Cabecera o etiqueta</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Pista o torneo que ya no existe</td>
+<td>Ninguno</td>
+<td>404 de verdad</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>pruebas.tudominio.es</code></td>
+<td>Privada</td>
+<td>Contraseña</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Aviso legal, privacidad, cookies</td>
+<td>Da igual que se indexen</td>
+<td>Enlazadas en el pie</td>
+<td>No hace falta</td>
+</tr>
+</tbody>
+</table></div>
+<p>Con las fichas de club hay que ser estricto. Quinientas páginas con el nombre y un mapa vacío no aportan nada, y si se crean solo para posicionar pueden encajar en el <a href="https://developers.google.com/search/docs/essentials/spam-policies">abuso de contenido a escala</a>. Una ficha con pistas, horarios, tarifas y fotos sí responde a una búsqueda.</p>
+<h2 id="robots-txt-no-es-una-cerradura">robots.txt no es una cerradura</h2>
+<p>El archivo robots.txt pide a los rastreadores que no entren. No borra la dirección de los resultados: <a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro">Google puede mostrarla si alguien la enlaza</a>.</p>
+<p>Además, anula el <code>noindex</code>. Para obedecerlo, <a href="https://developers.google.com/search/docs/crawling-indexing/block-indexing">Google necesita descargar la página</a>, y tú se lo has prohibido.</p>
+<p>En julio de 2026 se vio un caso muy comentado, cuando aparecieron en Google conversaciones compartidas de Claude. Según el análisis de Search Engine Journal, esas páginas <a href="https://searchenginejournal.com/indexed-claude-chats-show-why-disallow-is-not-noindex/583852">enviaban un noindex que Googlebot no podía leer porque robots.txt bloqueaba la ruta</a>. Dos medidas correctas por separado que se estorbaban.</p>
+<p>Quédate con esto:</p>
+<ul>
+<li><strong>¿Datos privados?</strong> Inicio de sesión y permisos en el servidor.</li>
+<li><strong>¿Página pública que no quieres en Google?</strong> <code>noindex</code>, sin bloquear el rastreo.</li>
+<li><strong>¿Miles de combinaciones de filtros?</strong> robots.txt.</li>
+<li><strong>¿Varias URL con lo mismo?</strong> Canónica o redirección.</li>
+</ul>
+<h2 id="la-pagina-de-acceso-tambien-se-ve">La página de acceso también se ve</h2>
+<p>Si cientos de direcciones privadas redirigen al mismo formulario, Google las agrupa y puede acabar indexando el formulario. John Mueller reconoció en 2025 que <a href="https://www.searchenginejournal.com/google-your-login-pages-may-be-hurting-your-seo-performance/555292/">a los propios servicios de Google les pasa a menudo</a>.</p>
+<p>La solución es barata. Explica en esa página qué hace el producto y enlaza a la portada, o envía a quien no ha iniciado sesión a una página informativa. Después busca tu marca en una ventana privada. Si lo primero que sale es "Usuario y contraseña", ya sabes qué ve un club que te acaba de descubrir.</p>
+<div class="img-full-ctm"><img src="/images/pexels/blue-padlock-on-a-wooden-garden-gate-284923.jpg" alt="Candado azul en una puerta de madera de un jardín" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="lo-publico-debe-leerse-sin-javascript">Lo público debe leerse sin JavaScript</h2>
+<p>Google ejecuta JavaScript, aunque pone las páginas en una cola para hacerlo. Aun así, <a href="https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics">sigue recomendando generar el HTML en el servidor o por adelantado</a>, porque no todos los robots pueden ejecutarlo. En tu panel interno, haz lo que quieras. En precios, funciones y plantillas, yo lo trataría como requisito.</p>
+<p>Comprueba estos cuatro puntos:</p>
+<ul>
+<li><strong>El error que responde 200.</strong> Una pista borrada que muestra "No encontrada" con código de éxito es un soft 404. En Next.js, <a href="https://nextjs.org/docs/app/api-reference/functions/not-found"><code>notFound()</code> devuelve un 404 si se ejecuta antes de empezar a enviar la respuesta</a>. Si llega tarde, el código se queda en 200 y se añade un <code>noindex</code>.</li>
+<li><strong>Las rutas con <code>#</code>.</strong> Google desaconseja usarlas para cargar contenido distinto. Pasa de <code>/#/precios</code> a <code>/precios</code>.</li>
+<li><strong>Las tarjetas que se pulsan pero no enlazan.</strong> Sin una etiqueta <code>&lt;a&gt;</code> con <code>href</code>, Google no descubre la página de destino.</li>
+<li><strong>La pantalla que pide elegir provincia.</strong> El sistema de Google <a href="https://developers.google.com/search/docs/crawling-indexing/javascript/fix-search-javascript">carga cada página sin cookies ni almacenamiento local</a>. Si no hay contenido hasta que se elige algo, verá una página vacía.</li>
+</ul>
+<h2 id="que-el-codigo-lo-haga-por-defecto">Que el código lo haga por defecto</h2>
+<p>No confíes en que alguien se acuerde de poner una etiqueta en cada pantalla nueva. Agrupa lo interno en una ruta y aplica ahí la norma. En Next.js:</p>
+<div class="code-pen"><pre><code>// next.config.js
+const noindex = [{ key: 'X-Robots-Tag', value: 'noindex' }]
+
+module.exports = {
+  async headers() {
+    return [
+      { source: '/panel/:path*', headers: noindex },
+      { source: '/compartir/:path*', headers: noindex },
+      { source: '/invitacion/:path*', headers: noindex },
+      { source: '/buscar', headers: noindex },
+    ]
+  },
+}
+</code></pre></div>
+<p><a href="https://nextjs.org/docs/app/api-reference/config/next-config-js/headers"><code>:path*</code> cubre la carpeta y todo lo que cuelga de ella</a>. Si usas prefijos de idioma como <code>/es/</code> o <code>/ca/</code>, comprueba que la regla también los alcanza.</p>
+<p>Con lo que crean los usuarios, empieza siempre en <code>noindex</code> y levántalo cuando se cumpla una condición. En la aplicación de pádel podría ser: ficha verificada, horarios completos y al menos tres fotos. Si alguien olvida la condición, pierdes alguna visita y no la confianza de un cliente.</p>
+<p>En las páginas comerciales, justo al revés: indexables por defecto y con una comprobación automática. Tienes los comandos en <a href="/revisar-seo-codigo-ia-antes-de-publicar/">cómo revisar el SEO del código hecho con IA</a>.</p>
+<h2 id="filtros-elige-unos-pocos">Filtros: elige unos pocos</h2>
+<p>Provincia, tipo de pista, precio, hora, nivel. Con cinco filtros salen miles de direcciones y casi nadie las busca. "Pistas de pádel cubiertas en Valencia" quizá sí. "Pistas cubiertas en Valencia a las 19:30 por menos de 24 €", no.</p>
+<p>Crea páginas propias para las combinaciones con demanda y deja el resto fuera del rastreo. La <a href="https://developers.google.com/crawling/docs/faceted-navigation">guía de Google sobre navegación por facetas</a> prefiere robots.txt para esos parámetros y pide un 404 cuando una combinación no tiene resultados.</p>
+<p>El presupuesto de rastreo no debería preocuparte al principio. Google dirige esa guía a <a href="https://developers.google.com/crawling/docs/crawl-budget">webs de más de un millón de páginas, o de más de 10.000 con cambios diarios</a>.</p>
+<h2 id="como-lo-aplico-en-mis-productos">Cómo lo aplico en mis productos</h2>
+<p><a href="/sortie/">Sortie</a> es mi planificador de viajes. Son públicas las páginas de destinos, los precios, el blog y los itinerarios de muestra: resuelven dudas de quien aún no tiene cuenta. Los borradores de viaje que se crean desde ChatGPT son privados, porque un itinerario dice dónde vas a estar y cuándo.</p>
+<p><a href="/digr/">Digr</a> es un reproductor de música de escritorio que no pide cuenta. El índice de la biblioteca se guarda en el disco del usuario, así que no hay páginas de usuarios que esconder. En <a href="https://getdigr.app/">su web pública</a> están las funciones, los precios, las comparativas y el soporte.</p>
+<p>En los dos casos la frontera es la misma. Fuera está lo que alguien pregunta antes de decidirse. Dentro, lo que hace después.</p>
+<h2 id="prueba-en-media-hora">Prueba en media hora</h2>
+<div class="code-pen"><pre><code>EN VENTANA PRIVADA, SIN INICIAR SESIÓN
+[ ] Abrir 5 direcciones internas copiadas de una cuenta real:
+    ninguna enseña datos
+[ ] Mirar también el código fuente, no solo la pantalla
+[ ] Abrir un enlace compartido: funciona y lleva noindex
+[ ] Abrir una dirección inventada: responde 404
+[ ] Buscar tu marca: el primer resultado explica qué haces
+[ ] Buscar site:tudominio.es con &quot;acceso&quot;, &quot;invitacion&quot;, &quot;pruebas&quot;
+
+SIN JAVASCRIPT
+[ ] Portada, precios, una función y una plantilla muestran su texto
+
+EN LA TERMINAL
+[ ] curl -sI https://ejemplo.es/compartir/abc | grep -i x-robots-tag
+[ ] curl -s -o /dev/null -w '%{http_code}' https://ejemplo.es/nada
+[ ] robots.txt no bloquea ninguna ruta que dependa de noindex
+[ ] El sitemap solo lleva las rutas marcadas con &quot;Sí&quot;
+</code></pre></div>
+<p>¿Has encontrado datos personales en Google? Cierra primero el acceso. Después usa la herramienta de retirada de Search Console, que <a href="https://developers.google.com/search/docs/crawling-indexing/remove-information">oculta la URL con rapidez, pero solo unos seis meses</a>. Y avisa a quien lleve la protección de datos en tu empresa, porque puede haber más pasos que dar.</p>
+<h2 id="y-ahora-la-parte-que-trae-clientes">Y ahora, la parte que trae clientes</h2>
+<p>Ordenar rutas evita problemas, pero no genera demanda. Para eso yo seguiría este orden: precios con cifras, una página por tipo de cliente, comparativas que puedas defender y una ayuda que resuelva dudas de compra. Lo desarrollo en <a href="/seo-para-saas-en-espana-que-funciona-en-2026/">SEO para SaaS en España</a>, y en esta guía tienes <a href="/de-trafico-a-demos-embudo-practico-para-saas-b2b/">cómo convertir ese tráfico en demos</a>.</p>
+<p>Si quieres repasarlo con alguien, trabajo como <a href="/consultor-seo-para-saas-en-espana/">consultor SEO para SaaS</a>. Trae tu lista de rutas y empezamos por ahí.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Puede Google ver lo que hay detrás del inicio de sesión?</h3>
+<p>No, si el servidor deniega el acceso de verdad. Googlebot no tiene cuenta. El peligro está en cargar los datos y taparlos después con un script, o en enlaces compartidos que se saltan el control. Haz la prueba sin sesión y revisa el código fuente.</p>
+<h3>¿Bloqueo el panel en robots.txt?</h3>
+<p>Puedes hacerlo para reducir el rastreo, siempre que nada de esa ruta dependa de un <code>noindex</code>, porque Google no lo leería. En la mayoría de aplicaciones yo dejaría la ruta accesible al rastreador, con un 401 o una redirección, y la cabecera <code>noindex</code> como segunda capa.</p>
+<h3>¿Conviene usar app.midominio.es o midominio.es/app?</h3>
+<p>Las dos opciones sirven. El subdominio separa cookies, despliegues y reglas, y eso facilita el trabajo técnico. Yo dejaría blog, ayuda y plantillas en el dominio principal, junto a las páginas que venden. Decídelo pronto: cambiarlo después implica redirecciones.</p>
+<h3>¿Tengo que traducir la aplicación entera para posicionar en otro idioma?</h3>
+<p>No. Para las búsquedas cuentan las páginas públicas. Puedes empezar por portada, precios y ayuda en catalán o en inglés, con sus hreflang, y avisar de en qué idioma está el producto. Prometer una versión que luego no existe solo te traerá bajas.</p>
+<h3>¿React o Vue son malos para el SEO?</h3>
+<p>El framework no es el problema. Importa que las páginas públicas lleguen con su texto en el HTML, y tanto React como Vue tienen formas de generarlo en el servidor o al compilar. Para el panel interno, el renderizado en el navegador no afecta al posicionamiento.</p>
+`;
+
+const faq = [
+  { q: "¿Puede Google ver lo que hay detrás del inicio de sesión?", a: "No, si el servidor deniega el acceso de verdad. Googlebot no tiene cuenta. El peligro está en cargar los datos y taparlos después con un script, o en enlaces compartidos que se saltan el control. Haz la prueba sin sesión y revisa el código fuente." },
+  { q: "¿Bloqueo el panel en robots.txt?", a: "Puedes hacerlo para reducir el rastreo, siempre que nada de esa ruta dependa de un noindex, porque Google no lo leería. En la mayoría de aplicaciones yo dejaría la ruta accesible al rastreador, con un 401 o una redirección, y la cabecera noindex como segunda capa." },
+  { q: "¿Conviene usar app.midominio.es o midominio.es/app?", a: "Las dos opciones sirven. El subdominio separa cookies, despliegues y reglas, y eso facilita el trabajo técnico. Yo dejaría blog, ayuda y plantillas en el dominio principal, junto a las páginas que venden. Decídelo pronto: cambiarlo después implica redirecciones." },
+  { q: "¿Tengo que traducir la aplicación entera para posicionar en otro idioma?", a: "No. Para las búsquedas cuentan las páginas públicas. Puedes empezar por portada, precios y ayuda en catalán o en inglés, con sus hreflang, y avisar de en qué idioma está el producto. Prometer una versión que luego no existe solo te traerá bajas." },
+  { q: "¿React o Vue son malos para el SEO?", a: "El framework no es el problema. Importa que las páginas públicas lleguen con su texto en el HTML, y tanto React como Vue tienen formas de generarlo en el servidor o al compilar. Para el panel interno, el renderizado en el navegador no afecta al posicionamiento." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"SEO para aplicaciones web: qué indexar y qué ocultar"}
+  metaTitle={"SEO para aplicaciones web: qué indexar y qué no"}
+  description={"Qué rutas de tu aplicación web deben salir en Google, cuáles llevan noindex y cuáles exigen iniciar sesión, con tabla de decisión, código y prueba final."}
+  answer={"En una aplicación web, indexa lo que ayuda a quien todavía no te conoce: portada, funciones, precios, comparativas, ayuda y plantillas públicas con contenido propio. Protege paneles y datos de clientes con inicio de sesión, y pon noindex a los enlaces compartidos, las invitaciones y el buscador interno. No uses robots.txt para proteger nada: una dirección bloqueada puede seguir apareciendo en Google."}
+  slug="seo-para-aplicaciones-web"
+  alternateSlug="seo-for-web-apps"
+  image="/images/pexels/laptop-and-monitors-showing-design-and-code-tools-285814.jpg"
+  imageAlt={"Portátil y monitores con herramientas de diseño y código"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "tres-estados-no-dos", label: "Tres estados, no dos" },
+    { href: "tabla-de-decision-por-rutas", label: "Tabla de decisión por rutas" },
+    { href: "robots-txt-no-es-una-cerradura", label: "robots.txt no es una cerradura" },
+    { href: "la-pagina-de-acceso-tambien-se-ve", label: "La página de acceso también se ve" },
+    { href: "lo-publico-debe-leerse-sin-javascript", label: "Lo público debe leerse sin JavaScript" },
+    { href: "que-el-codigo-lo-haga-por-defecto", label: "Que el código lo haga por defecto" },
+    { href: "filtros-elige-unos-pocos", label: "Filtros: elige unos pocos" },
+    { href: "como-lo-aplico-en-mis-productos", label: "Cómo lo aplico en mis productos" },
+    { href: "prueba-en-media-hora", label: "Prueba en media hora" },
+    { href: "y-ahora-la-parte-que-trae-clientes", label: "Y ahora, la parte que trae clientes" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/consultor-seo-para-saas-en-espana/", label: "Consultor SEO para SaaS en Australia" },
+    { href: "/revisar-seo-codigo-ia-antes-de-publicar/", label: "Cómo revisar el SEO del código hecho con IA antes de publicarlo" },
+    { href: "/seo-para-saas-en-espana-que-funciona-en-2026/", label: "SEO para SaaS en España: Qué funciona de verdad en 2026" },
+    { href: "/rastreada-actualmente-sin-indexar-solucion/", label: "Rastreada: actualmente sin indexar. Qué significa y cómo solucionarlo" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

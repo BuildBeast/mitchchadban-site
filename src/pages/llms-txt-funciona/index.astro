@@ -1,0 +1,212 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p>Si has pedido presupuesto de SEO este año, es posible que hayas visto una línea que dice "creación de llms.txt para aparecer en ChatGPT". Suena razonable. Es barato, se entiende rápido y parece técnico.</p>
+<p>El problema es que casi nadie abre ese archivo. Hay datos suficientes para decirlo, y también para señalar el caso en que sí lo pondría.</p>
+`;
+
+const body = String.raw`
+<h2 id="que-es-en-dos-minutos">Qué es, en dos minutos</h2>
+<p>llms.txt es un archivo de texto en formato Markdown que se coloca en la raíz de la web. Lleva el nombre del sitio, un resumen y una lista de enlaces a las páginas importantes.</p>
+<p>Lo <a href="https://llmstxt.org/">propuso Jeremy Howard en septiembre de 2024</a> para que un agente de IA pudiera orientarse sin tragarse el HTML entero. La idea era ayudar al agente en el momento de resolver una tarea. En la propuesta no se habla de posicionamiento.</p>
+<p>No lo confundas con dos archivos que sí hacen falta:</p>
+<ul>
+<li><strong>robots.txt</strong> indica a cada rastreador qué puede visitar. Los buscadores y varios bots de IA lo consultan.</li>
+<li><strong>sitemap.xml</strong> enumera las URL que quieres que se descubran.</li>
+</ul>
+<p>llms.txt no permite ni bloquea nada. Es una lista de lecturas recomendadas.</p>
+<h2 id="la-postura-de-google">La postura de Google</h2>
+<p>En su <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">guía sobre las funciones de IA generativa</a>, Google dice que no necesitas llms.txt, ni versiones en Markdown, ni otros archivos para máquinas, porque el buscador no los usa. Si lo creas para otro servicio, no te beneficia ni te perjudica en Google.</p>
+<p>Entonces, ¿por qué te sale en Lighthouse? Porque Chrome ha añadido una <a href="https://developer.chrome.com/docs/lighthouse/agentic-browsing/llms-txt">comprobación de llms.txt dentro de sus auditorías para agentes</a>. Si el archivo no existe y el servidor devuelve un 404, el resultado es "no aplicable". Solo avisa cuando el servidor da un error. La propia página lo describe como opcional por ahora.</p>
+<p>A John Mueller, de Google, le preguntaron por esa aparente contradicción en junio de 2026. Respondió que <a href="https://www.searchenginejournal.com/google-says-llms-txt-is-purely-speculative-for-now/577576/">de momento es algo especulativo</a> y que, si una plataforma de IA que te trae clientes te lo pide, lo hagas. Me parece un buen criterio.</p>
+<h2 id="los-datos-uno-por-uno">Los datos, uno por uno</h2>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Fuente</th>
+<th>Qué miró</th>
+<th>Resultado</th>
+<th>Limitación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://ahrefs.com/es/blog/estudio-llmstxt/">Ahrefs, mayo de 2026</a></td>
+<td>137.210 dominios</td>
+<td>El 97 % de los llms.txt no tuvo ninguna petición en el mes</td>
+<td>Sus clientes son más técnicos que la media</td>
+</tr>
+<tr>
+<td><a href="https://seranking.com/blog/llms-txt/">SE Ranking</a></td>
+<td>Casi 300.000 dominios</td>
+<td>Sin relación con las citas; quitar el dato mejoraba el modelo</td>
+<td>Es correlación; solo mira si existe el archivo</td>
+</tr>
+<tr>
+<td><a href="https://otterly.ai/blog/the-llms-txt-experiment/">OtterlyAI</a></td>
+<td>Registros de una web, 90 días</td>
+<td>84 visitas a llms.txt entre más de 62.100 de bots de IA</td>
+<td>Una sola web</td>
+</tr>
+<tr>
+<td><a href="https://www.rebootonline.com/geo/llms-txt-experiment/">Reboot Online</a></td>
+<td>Dos webs, tres meses</td>
+<td>Ningún bot de IA visitó las páginas que solo estaban en llms.txt</td>
+<td>Muestra muy pequeña</td>
+</tr>
+<tr>
+<td><a href="https://searchengineland.com/does-llms-txt-matter-467740">Search Engine Land</a></td>
+<td>10 webs, 90 días antes y después</td>
+<td>Ocho sin cambios, una bajó y dos subieron por otras causas probables</td>
+<td>Sin grupo de control</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ninguna prueba es perfecta, y casi todas las firman empresas que venden servicios de SEO o de visibilidad en IA. Pero han mirado cosas distintas con métodos distintos y ninguna ha encontrado el efecto.</p>
+<p>Del estudio de Ahrefs me quedo con otro detalle: ningún bot de IA pidió un llms.txt que no existiera. Si no lo tienes, no lo están echando de menos.</p>
+<p>Y pedir el archivo tampoco significa usarlo. Las cifras de visitas son un techo.</p>
+<h3>Una comprobación rápida: ¿lo tienen quienes venden SEO?</h3>
+<p>El 23 de diciembre de 2026 pedí <code>/llms.txt</code> a los siete proveedores españoles de mi <a href="/cuanto-cuesta-aeo-espana/">comparativa de precios de AEO</a>. Lo tienen los siete. Repetí la prueba con ocho proveedores de Newcastle, en Australia: cinco lo publican y tres devolvieron un error.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Grupo</th>
+<th style="text-align: right;">Con llms.txt</th>
+<th style="text-align: right;">Con error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>España</td>
+<td style="text-align: right;">7 de 7</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Newcastle (Australia)</td>
+<td style="text-align: right;">5 de 8</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table></div>
+<p>La muestra es minúscula y no dice nada de resultados. Lo curioso está dentro. El más corto tiene un par de enlaces y el más largo pasa de 300. La idea original era una lista breve y escogida. Muchos parecen un segundo sitemap generado por un plugin.</p>
+<p>Conclusión modesta: que tu proveedor lo tenga no demuestra que funcione. Demuestra que está de moda entre proveedores.</p>
+<h2 id="que-leen-de-verdad-los-bots">Qué leen de verdad los bots</h2>
+<p>Hay una observación española que ayuda a ponerlo en contexto. Carlos Sánchez publicó en el blog de Ahrefs los <a href="https://ahrefs.com/es/blog/robots-txt-y-sitemaps-alternativa-al-llms-txt/">registros de su propia web</a>: 39.761 peticiones de 12 bots de IA. De ellas, 4.826 fueron a robots.txt, y las diez URL que más rastreaba ClaudeBot eran sitemaps.</p>
+<p>Es una sola web y no se puede generalizar. Encaja, eso sí, con lo que documentan las empresas. OpenAI y Perplexity explican el acceso de sus rastreadores a través de robots.txt, en la <a href="https://developers.openai.com/api/docs/bots">página de bots de OpenAI</a> y en la <a href="https://docs.perplexity.ai/docs/resources/perplexity-crawlers">de Perplexity</a>.</p>
+<p>La conclusión práctica es cómoda: cuida los dos archivos que ya tienes.</p>
+<div class="img-full-ctm"><img src="/images/pexels/neatly-bundled-cables-in-a-server-rack-19166565.jpg" alt="Cables ordenados en un armario de servidores" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="cuando-si-lo-pondria">Cuándo sí lo pondría</h2>
+<p>En documentación técnica. API, librerías, herramientas para desarrolladores.</p>
+<p>Ahí sí hay lectores. El estudio Evil Martians analizó sus registros de septiembre y octubre de 2026 y contó <a href="https://evilmartians.com/chronicles/which-ai-actually-reads-your-site-two-months-of-llm-traffic-measured">47 peticiones de asistentes de IA identificados a llms.txt y llms-full.txt</a>. De esas, 43 eran de Claude Code, un agente de programación. ChatGPT lo pidió una vez.</p>
+<p>En esos dos meses, los agentes leyeron unas 34.300 veces las páginas normales de esa web en versión Markdown. O sea que incluso para ese público lo valioso son las páginas limpias, y el índice es un añadido.</p>
+<p>Mi criterio por tipo de web:</p>
+<ul>
+<li><strong>Documentación de API o SDK:</strong> sí, generado de forma automática.</li>
+<li><strong>Centro de ayuda grande:</strong> quizá, si tu sistema lo crea solo.</li>
+<li><strong>Web de SaaS:</strong> al final de la lista, después de precios, comparativas y producto.</li>
+<li><strong>Despacho, clínica, estudio, comercio local:</strong> no.</li>
+<li><strong>Tienda online:</strong> no. Antes van las fichas de producto.</li>
+<li><strong>Un cliente o una plataforma lo exige por contrato:</strong> sí, y sin darle más vueltas.</li>
+</ul>
+<h2 id="plantilla-minima">Plantilla mínima</h2>
+<p>Solo es obligatorio el título. Ejemplo ilustrativo para una API de facturación inventada:</p>
+<div class="code-pen"><pre><code># API de Facturación Ejemplo
+
+&gt; API REST para crear, enviar y consultar facturas de empresas en España. Versión actual: v3.
+
+Usa la v3 en proyectos nuevos. La v2 deja de aceptar peticiones el 30 de junio de 2027.
+
+## Empezar
+- [Guía rápida](https://docs.ejemplo.es/guia-rapida.md): autenticación y primera factura
+- [Autenticación](https://docs.ejemplo.es/autenticacion.md): claves, permisos y renovación
+
+## Referencia
+- [Facturas](https://docs.ejemplo.es/facturas.md): crear, rectificar, anular y listar
+- [Errores](https://docs.ejemplo.es/errores.md): códigos, causas y reintentos
+</code></pre></div>
+<p>Antes de publicarlo, repasa cuatro cosas:</p>
+<ol>
+<li>Que se genere desde la misma fuente que la documentación. Si lo mantienes a mano, se quedará viejo.</li>
+<li>Que no incluya borradores, entornos de pruebas ni zonas de cliente. Cualquiera puede leerlo.</li>
+<li>Que no contenga frases de anuncio. Un agente necesita saber qué hay en cada página.</li>
+<li>Que responda con código 200 y no redirija a la portada.</li>
+</ol>
+<h2 id="que-contestar-si-te-lo-incluyen-en-un-presupuesto">Qué contestar si te lo incluyen en un presupuesto</h2>
+<p>No hace falta discutir. Con tres preguntas basta:</p>
+<ul>
+<li>¿Qué asistente ha publicado que usa este archivo para elegir fuentes?</li>
+<li>¿Qué vais a medir antes y después, y durante cuánto tiempo?</li>
+<li>¿Qué parte del precio corresponde a esto?</li>
+</ul>
+<p>Si es un extra gratuito que genera un plugin, déjalo pasar. Si es una partida relevante, pide que esas horas vayan a otra cosa. En la guía para <a href="/como-redactar-un-brief-para-un-consultor-seo/">redactar un brief para un consultor SEO</a> tienes más formas de separar trabajo útil de relleno.</p>
+<p>También puedes comprobarlo en tu propia web. Pide a tu hosting los registros de acceso y busca las peticiones a <code>/llms.txt</code>. En un servidor Linux con el formato habitual, esto las agrupa por agente:</p>
+<div class="code-pen"><pre><code>grep &quot;GET /llms.txt&quot; access.log | awk -F'&quot;' '{print $6}' | sort | uniq -c | sort -nr
+</code></pre></div>
+<p>Si solo salen herramientas de SEO y scripts sin nombre, ya tienes la respuesta. Ten en cuenta que el nombre del agente se puede falsificar.</p>
+<h2 id="en-que-emplearia-yo-ese-rato">En qué emplearía yo ese rato</h2>
+<ul>
+<li><strong>Revisar bloqueos.</strong> Que robots.txt y el cortafuegos no cierren el paso a Googlebot, OAI-SearchBot o PerplexityBot sin que tú lo hayas decidido.</li>
+<li><strong>Cargar la web sin JavaScript.</strong> Si desaparecen los precios o el texto principal, ahí tienes un problema de verdad.</li>
+<li><strong>Mejorar una página.</strong> La respuesta arriba, un dato concreto, quién la firma y cuándo se revisó.</li>
+<li><strong>Actualizar tus fichas.</strong> Directorios y asociaciones que ya hablan de ti, con la misma información en todos.</li>
+</ul>
+<p>Los dos primeros puntos están en el <a href="/checklist-de-seo-tecnico-en-lenguaje-claro/">checklist de SEO técnico</a>. Para el tercero, mira <a href="/como-elige-chatgpt-sus-fuentes/">cómo elige ChatGPT sus fuentes</a>, y para el cuarto, <a href="/que-fuentes-cita-chatgpt-en-tu-sector/">qué fuentes cita en tu sector</a>. Si prefieres que lo revise yo, tienes las opciones en <a href="/precios-y-paquetes/">precios y paquetes</a>.</p>
+<p>Cambiaría de opinión si un buscador de IA importante documentara que lee el archivo, o si una prueba controlada mostrara más citas sin tocar nada más. En diciembre de 2026 no he encontrado ninguna de las dos cosas. Si llega, crear el archivo te llevará una tarde.</p>
+<h2 id="faq">FAQ</h2>
+<h3>¿Me puede perjudicar tener un llms.txt?</h3>
+<p>En Google no, según su propia documentación. Los riesgos son otros: que esté desactualizado, que enseñe URL que no querías publicar o que el servidor dé un error en esa dirección. Si ya tienes uno pequeño y correcto, puedes dejarlo.</p>
+<h3>Mi plugin de WordPress lo ha creado solo. ¿Lo borro?</h3>
+<p>Ábrelo antes en tudominio.es/llms.txt. Si lista etiquetas, borradores u ofertas caducadas, ajusta la configuración o desactívalo. Si está limpio y se actualiza sin tu ayuda, no te molesta. No esperes que te traiga visitas.</p>
+<h3>¿ChatGPT lee el llms.txt?</h3>
+<p>No he encontrado documentación de OpenAI que diga que su búsqueda lo utiliza. En los estudios citados, su rastreador de búsqueda apenas lo pide. Y aunque lo descargue, desde fuera no se puede saber si influye en las fuentes que elige.</p>
+<h3>¿Sirve para impedir que usen mi contenido para entrenar modelos?</h3>
+<p>No. No tiene ninguna función de bloqueo. Para eso se usan reglas en robots.txt dirigidas a cada rastreador de entrenamiento, como GPTBot. Cumplirlas depende del bot, así que lo confidencial debe estar detrás de un acceso con contraseña.</p>
+<h3>¿Es lo mismo que los datos estructurados?</h3>
+<p>No. Los datos estructurados van dentro de cada página y describen lo que contiene, y Google los usa para algunos resultados enriquecidos. llms.txt es un índice aparte. Sobre lo que aportan de cara a la IA hay un artículo específico: <a href="/datos-estructurados-citas-ia/">datos estructurados y citas en IA</a>.</p>
+`;
+
+const faq = [
+  { q: "¿Me puede perjudicar tener un llms.txt?", a: "En Google no, según su propia documentación. Los riesgos son otros: que esté desactualizado, que enseñe URL que no querías publicar o que el servidor dé un error en esa dirección. Si ya tienes uno pequeño y correcto, puedes dejarlo." },
+  { q: "Mi plugin de WordPress lo ha creado solo. ¿Lo borro?", a: "Ábrelo antes en tudominio.es/llms.txt. Si lista etiquetas, borradores u ofertas caducadas, ajusta la configuración o desactívalo. Si está limpio y se actualiza sin tu ayuda, no te molesta. No esperes que te traiga visitas." },
+  { q: "¿ChatGPT lee el llms.txt?", a: "No he encontrado documentación de OpenAI que diga que su búsqueda lo utiliza. En los estudios citados, su rastreador de búsqueda apenas lo pide. Y aunque lo descargue, desde fuera no se puede saber si influye en las fuentes que elige." },
+  { q: "¿Sirve para impedir que usen mi contenido para entrenar modelos?", a: "No. No tiene ninguna función de bloqueo. Para eso se usan reglas en robots.txt dirigidas a cada rastreador de entrenamiento, como GPTBot. Cumplirlas depende del bot, así que lo confidencial debe estar detrás de un acceso con contraseña." },
+  { q: "¿Es lo mismo que los datos estructurados?", a: "No. Los datos estructurados van dentro de cada página y describen lo que contiene, y Google los usa para algunos resultados enriquecidos. llms.txt es un índice aparte. Sobre lo que aportan de cara a la IA hay un artículo específico: datos estructurados y citas en IA." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="es"
+  title={"¿Funciona llms.txt? Lo que dicen los datos"}
+  metaTitle={"¿Funciona llms.txt? Lo que dicen los datos"}
+  description={"Qué dicen Google, los estudios de Ahrefs y SE Ranking y los registros de servidor sobre llms.txt, cuándo tiene sentido crearlo y qué hacer antes."}
+  answer={"Para que la IA cite tu web, no hay pruebas sólidas de que llms.txt funcione. Google dice que su buscador no lo usa, SE Ranking no vio relación con las citas en casi 300.000 dominios y Ahrefs comprobó que el 97 % de estos archivos no recibió ninguna petición en un mes. Sí puede ser útil en documentación técnica que consultan agentes de programación."}
+  slug="llms-txt-funciona"
+  alternateSlug="does-llms-txt-work"
+  image="/images/pexels/laptop-with-a-code-file-open-on-a-34804000.jpg"
+  imageAlt={"Portátil con un archivo de código abierto en una mesa de madera"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "que-es-en-dos-minutos", label: "Qué es, en dos minutos" },
+    { href: "la-postura-de-google", label: "La postura de Google" },
+    { href: "los-datos-uno-por-uno", label: "Los datos, uno por uno" },
+    { href: "que-leen-de-verdad-los-bots", label: "Qué leen de verdad los bots" },
+    { href: "cuando-si-lo-pondria", label: "Cuándo sí lo pondría" },
+    { href: "plantilla-minima", label: "Plantilla mínima" },
+    { href: "que-contestar-si-te-lo-incluyen-en-un-presupuesto", label: "Qué contestar si te lo incluyen en un presupuesto" },
+    { href: "en-que-emplearia-yo-ese-rato", label: "En qué emplearía yo ese rato" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/checklist-de-seo-tecnico-en-lenguaje-claro/", label: "Checklist de SEO Técnico en Lenguaje Claro" },
+    { href: "/datos-estructurados-citas-ia/", label: "¿Los datos estructurados ayudan a que te cite la IA?" },
+    { href: "/como-elige-chatgpt-sus-fuentes/", label: "Cómo elige ChatGPT sus fuentes" },
+    { href: "/guia-completa-de-estrategia-de-busqueda-con-ia-2026/", label: "Guía Completa de Estrategia de Búsqueda con IA (2026)" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>

@@ -1,0 +1,268 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+
+const intro = String.raw`
+<p><a href="/sortie/">Sortie</a> is my travel planner. It runs on Next.js, Supabase and Vercel. Sortie Connect is the piece that lets somebody ask ChatGPT about their own trips, then make approved edits, start a private draft trip or save a place without leaving the chat.</p>
+<p>This is a build account, with the decisions that mattered and the current rules from the people who write them. One naming note first: OpenAI's documentation now calls the thing you submit a plugin. "ChatGPT app" is still what most people search for, so I use it here.</p>
+`;
+
+const body = String.raw`
+<h2 id="what-you-are-actually-building">What you are actually building</h2>
+<p>MCP, the Model Context Protocol, is a shared way for an AI client to call tools on somebody else's server. ChatGPT is the client. You host the server.</p>
+<p>ChatGPT asks your server for its tool list, reads the names and descriptions, and picks one when a request seems to match. Your server checks who is asking, does the work, and returns structured data plus a short text summary. No interface is required, although you can add one.</p>
+<p>That means your tool descriptions do the job a menu does in a normal app. If two of them sound alike, the model will sometimes choose the wrong one.</p>
+<h2 id="decision-one-an-adapter-not-a-door-to-the-database">Decision one: an adapter, not a door to the database</h2>
+<p>I built the MCP server as a separate, authenticated layer that calls the services Sortie already uses. The model gets no direct database access.</p>
+<p>The tempting shortcut is a generic "run this query" tool. It would demo beautifully. It would also skip every permission check, validation rule and side effect in the app, and leave the model to guess at your schema. OpenAI now rules it out for public listings as well: its <a href="https://developers.openai.com/apps-sdk/app-submission-guidelines">plugin guidelines</a> reject generic executors and want each tool to do one stated thing.</p>
+<p>An adapter gives you one more benefit. If a rule changes in the app, the ChatGPT version changes with it, because both call the same code.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Design choice</th>
+<th>What I chose for Sortie Connect</th>
+<th>The reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Access to data</td>
+<td>Existing app services</td>
+<td>Same rules as the app, no second copy of the logic</td>
+</tr>
+<tr>
+<td>Transport</td>
+<td>Streamable HTTP over HTTPS</td>
+<td>The remote option in the MCP spec</td>
+</tr>
+<tr>
+<td>First release</td>
+<td>Two read-only tools</td>
+<td>A mistake shows wrong text, it doesn't change a trip</td>
+</tr>
+<tr>
+<td>Sign-in</td>
+<td>OAuth authorisation code with PKCE (S256)</td>
+<td>The user never gives ChatGPT a Sortie password</td>
+</tr>
+<tr>
+<td>Edits</td>
+<td>Preview, then apply</td>
+<td>The user sees the change before it happens</td>
+</tr>
+<tr>
+<td>Repeated requests</td>
+<td>Recognised and not applied twice</td>
+<td>Networks and models both retry</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="decision-two-start-with-reading">Decision two: start with reading</h2>
+<p>The first version had two tools: <code>list_trips</code> and <code>get_daily_itinerary</code>. Nothing else.</p>
+<p>That was enough to prove the hard parts, which are connection, sign-in, permissions and whether the model picks the right tool from plain English. A read-only bug is embarrassing. A write bug damages somebody's holiday plans.</p>
+<p>Creating draft trips came later, behind a feature flag and limited to a single pilot account. The off switch worked at two levels. With the flag off, the tool disappears from the list, and a direct call to it is rejected as well. Hiding a tool is presentation. Rejecting the call is the control.</p>
+<p>If you take one habit from this article, take that one. Anything the client can hide, the server must also refuse.</p>
+<h2 id="what-a-tutorial-gives-you-and-what-was-left-to-do">What a tutorial gives you, and what was left to do</h2>
+<p>If you want working code from an empty folder, start with <a href="https://developers.openai.com/plugins/build/app-quickstart">OpenAI's quickstart</a> or <a href="https://www.freecodecamp.org/news/how-to-build-your-own-mcp-server-and-publish-your-chatgpt-app/">freeCodeCamp's long walkthrough</a>. I am not going to do that job better. This is the distance between a demo that answers and something I would connect to real trips.</p>
+<div class="table-scroll" style="overflow-x:auto"><table class="table-ctm">
+<thead>
+<tr>
+<th>Question</th>
+<th>A demo can say</th>
+<th>What Sortie Connect needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who is asking?</td>
+<td>One test user</td>
+<td>A verified token on every call</td>
+</tr>
+<tr>
+<td>What if they disconnect?</td>
+<td>Not covered</td>
+<td>Tokens already issued are rejected</td>
+</tr>
+<tr>
+<td>What if the model edits the wrong thing?</td>
+<td>Try again</td>
+<td>Preview, approval, then apply</td>
+</tr>
+<tr>
+<td>What if the request arrives twice?</td>
+<td>Two records</td>
+<td>The second returns the first result</td>
+</tr>
+<tr>
+<td>How do I switch it off?</td>
+<td>Stop the server</td>
+<td>A flag hides the tool and the server refuses it</td>
+</tr>
+<tr>
+<td>How do I know it still works?</td>
+<td>Ask ChatGPT and look</td>
+<td>31 automated tests and one 51-stop trip</td>
+</tr>
+<tr>
+<td>Can I review what ships?</td>
+<td>It is all new code</td>
+<td>A clean branch with only this feature</td>
+</tr>
+</tbody>
+</table></div>
+<p>None of those rows is about MCP itself. They are ordinary product work, and they are the reason the tool code turned out to be the small part.</p>
+<h2 id="transport-check-the-spec-date-on-every-tutorial">Transport: check the spec date on every tutorial</h2>
+<p>The current MCP revision is dated 28 July 2026, and it changed how remote servers behave. Under the <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http">Streamable HTTP rules</a>, your server offers one endpoint that accepts POST. Protocol-level sessions and the separate GET stream have been removed, and the older HTTP+SSE transport is deprecated.</p>
+<p>Plenty of tutorials still show session IDs. Before copying one, look for the spec version it targets.</p>
+<p>Three server rules from that page are easy to miss:</p>
+<ul>
+<li>Validate the <code>Origin</code> header and return a 403 if it is present and wrong.</li>
+<li>Bind to <code>127.0.0.1</code> in local development, not every network interface.</li>
+<li>If you need to remember something between calls, return an explicit ID and check that it belongs to the caller each time it comes back.</li>
+</ul>
+<h2 id="sign-in-is-a-project-of-its-own">Sign-in is a project of its own</h2>
+<p>Sortie Connect uses the OAuth authorisation-code flow with PKCE, refresh tokens, a Connected apps screen where people can disconnect, and revocation that rejects tokens already issued. The last item matters. If disconnecting only stops future sign-ins, an existing token may keep working until it expires, and the user believes otherwise.</p>
+<p>The <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization">MCP authorisation spec</a> and <a href="https://developers.openai.com/apps-sdk/build/auth">OpenAI's authentication guide</a> between them ask for more than a login page:</p>
+<ul>
+<li>Metadata at <code>/.well-known/oauth-protected-resource</code>, so the client can find your authorisation server.</li>
+<li>S256 listed among your supported PKCE methods.</li>
+<li>A check on every request of the token's signature, issuer, expiry, audience and scopes.</li>
+<li>A 401 with a <code>WWW-Authenticate</code> header when that check fails.</li>
+<li>No accepting tokens that were issued for some other service.</li>
+</ul>
+<p>Client registration has moved too. Client ID Metadata Documents are now preferred, and dynamic client registration is marked as deprecated in the spec, though OpenAI still supports it.</p>
+<p>Unless you have a reason to write an authorisation server, use an identity provider that supports these pieces and test it early. I would spend the first day of any new MCP project on this, before designing a single tool.</p>
+<div class="img-full-ctm"><img src="/images/pexels/phone-showing-the-chatgpt-loading-screen-17560575.jpg" alt="Phone showing the ChatGPT loading screen" loading="lazy" decoding="async" width="1200" height="800" /></div>
+<h2 id="preview-approve-apply">Preview, approve, apply</h2>
+<p>Every edit in Sortie Connect runs in two steps. The first works out the change and describes it. The second applies it once the user agrees.</p>
+<p>The snippet below is illustrative, not Sortie's source. It uses the official TypeScript SDK and shows the shape of the pattern:</p>
+<div class="code-pen"><pre><code>server.registerTool('preview_move_stop', {
+  title: 'Preview moving a stop',
+  description: 'Shows what would change if a stop moved to another day. Saves nothing.',
+  inputSchema: {
+    tripId: z.string(),
+    stopId: z.string(),
+    toDay: z.number().int().min(1),
+  },
+  outputSchema: { previewId: z.string(), summary: z.string() },
+  annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+}, async (input) =&gt; {
+  const preview = await tripService.previewMove(user.id, input);
+  return {
+    structuredContent: preview,
+    content: [{ type: 'text', text: preview.summary }],
+  };
+});
+
+server.registerTool('apply_previewed_change', {
+  title: 'Apply a previewed change',
+  description: 'Saves a change the user has already seen and approved.',
+  inputSchema: { previewId: z.string(), requestId: z.string().uuid() },
+  outputSchema: { tripId: z.string(), alreadyApplied: z.boolean() },
+  annotations: {
+    readOnlyHint: false, destructiveHint: false,
+    idempotentHint: true, openWorldHint: false,
+  },
+}, async (input) =&gt; {
+  const result = await tripService.applyPreview(user.id, input);
+  return {
+    structuredContent: result,
+    content: [{ type: 'text', text: result.alreadyApplied ? 'Already saved.' : 'Change saved.' }],
+  };
+});
+</code></pre></div>
+<p>Look at what the service receives. <code>user.id</code> comes from the verified token, never from the model. The apply step takes a preview ID, so the model can't quietly substitute different details between approval and saving. And <code>requestId</code> lets the service recognise a repeat and return the first result.</p>
+<p>In real code, <code>applyPreview</code> must also confirm that the preview belongs to this user, hasn't expired and still matches the current trip. If the trip changed in the meantime, reject it and ask for a new preview.</p>
+<h3>Annotations describe, they don't protect</h3>
+<p>OpenAI wants <code>readOnlyHint</code>, <code>destructiveHint</code> and <code>openWorldHint</code> set explicitly on every tool. Moving a stop is reversible, so <code>destructiveHint</code> is false above. A tool that deletes or overwrites should say true.</p>
+<p>Treat these as labels for the client. The <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools">MCP tools spec</a> tells clients not to trust annotations from servers they don't already trust, and OpenAI says they don't replace authentication, validation or human confirmation. Assume a clever prompt will eventually try to skip your polite two-step process, and make sure the server holds up when it does.</p>
+<h2 id="testing-with-a-trip-that-looks-like-a-real-one">Testing with a trip that looks like a real one</h2>
+<p>Automated tests grew to 31. I also pushed one large plan through the whole path: 17 days, 5 bases and 51 stops. It came through and reopened correctly in the app.</p>
+<p>That kind of test finds different faults from a two-stop sample. Long input exposes truncation, ordering mistakes and partial saves. My suggested minimum set for any app with writes:</p>
+<ul>
+<li>☐ No token, expired token, revoked token and wrong-audience token are all rejected</li>
+<li>☐ User A can't read or edit user B's record by supplying its ID</li>
+<li>☐ A disabled tool is missing from the list and refused when called directly</li>
+<li>☐ The same apply request sent twice makes one change</li>
+<li>☐ A stale preview is refused</li>
+<li>☐ The largest realistic input saves completely or not at all</li>
+<li>☐ Errors tell the model what to fix, without leaking internals</li>
+<li>☐ Vague requests pick the right tool, and unrelated requests pick none</li>
+</ul>
+<p>For manual checks, OpenAI points to <a href="https://developers.openai.com/apps-sdk/build/mcp-server">MCP Inspector</a> first, then <a href="https://developers.openai.com/apps-sdk/deploy/connect-chatgpt">connecting your server inside ChatGPT</a> and trying direct, indirect and unsupported requests.</p>
+<h3>The branch with 56 unrelated files</h3>
+<p>My first working branch did what it should. It also carried unrelated changes in 56 files.</p>
+<p>I cut a clean branch holding only this feature. That is dull work, and it's the difference between a change you can review and one you have to trust. For code that lets an outside AI edit customer data, I want to be able to read every line that shipped. If AI tools write part of your code, unrelated edits are easy to pick up, so check the file list before you check the logic. The same discipline applies to <a href="/seo-checks-before-deploying-ai-code/">SEO checks on AI-written changes</a>.</p>
+<h2 id="getting-ready-for-openai-s-review">Getting ready for OpenAI's review</h2>
+<p>Verification and review are separate. OpenAI approved my business developer verification on 25 November 2026. That confirms who is submitting. It says nothing about whether a particular app passes.</p>
+<p>From the <a href="https://developers.openai.com/apps-sdk/deploy/submission">submission guide</a>, prepare these before you open the form:</p>
+<ul>
+<li>A stable public HTTPS address for the server, and proof that you control the domain.</li>
+<li>A demo account with realistic data that reviewers can use without signing up or passing a two-factor check they can't reach.</li>
+<li>Five test cases that should work and three that should not.</li>
+<li>A video walkthrough and release notes.</li>
+<li>A privacy policy covering what you collect, why, who receives it, how long you keep it and what users control.</li>
+</ul>
+<p>Two rules can shape the product itself. You can't sell digital goods or subscriptions inside the app, and descriptions can't mention pricing. If your plan relied on upgrading people in the chat, sort that out before you build. I look at the pricing side in <a href="/indie-app-pricing/">how to price an indie app</a>.</p>
+<h2 id="is-it-worth-building-one">Is it worth building one?</h2>
+<p>I would build one when three things are true: users already have data in your product, they ask questions about it in plain language, and the answer changes something they do next. Trip plans fit. A brochure site doesn't.</p>
+<p>It is not a shortcut to being recommended by ChatGPT. An app gives connected users a tool. Whether ChatGPT mentions your brand to strangers depends on other things, which I cover in <a href="/how-chatgpt-chooses-sources/">how ChatGPT chooses sources</a>. Your public pages still need to do their work, and <a href="/seo-for-web-apps/">SEO for web apps</a> covers what to index and what to hide.</p>
+<p>If the idea is still a guess, spend a fortnight on <a href="/validate-software-idea/">validating it</a> before you touch OAuth. And if you have the product but need help explaining and launching it, that is the work I do in <a href="/growth-marketing-consultant-for-saas-startups/">growth marketing for SaaS</a>.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Do I need the Apps SDK to build a ChatGPT app?</h3>
+<p>You need an MCP server that ChatGPT can reach. OpenAI's Apps SDK documentation explains its conventions and optional interface components, while the server itself can use the official MCP SDK in TypeScript or Python. A data-only tool needs no custom interface at all.</p>
+<h3>Can I use an API key instead of OAuth?</h3>
+<p>For a public listing, no. OpenAI's submission guide says public MCP servers can't rely on API keys or fixed bearer tokens. OAuth also gives each person their own access, which they can withdraw without affecting anybody else.</p>
+<h3>Will the same MCP server work with other AI assistants?</h3>
+<p>Much of it should, because MCP is an open protocol. Expect differences in sign-in support, confirmation screens, interface components and which spec version each client speaks. Keep your core tools standard and treat anything ChatGPT-specific as an extra layer.</p>
+<h3>How long does it take to build?</h3>
+<p>A read-only prototype against sample data is quick. The time goes into authentication, permission tests and review material, and it depends heavily on whether your app already has clean services to call. Estimate those three first and treat the tools as the small line item.</p>
+<h3>Is it safe to let ChatGPT edit user data?</h3>
+<p>It can be made reasonably safe, never risk free. Limit the scopes, verify the user on the server, show a preview, require approval, make repeats harmless and keep a record of changes. Leave out any action you couldn't undo or explain to a customer.</p>
+`;
+
+const faq = [
+  { q: "Do I need the Apps SDK to build a ChatGPT app?", a: "You need an MCP server that ChatGPT can reach. OpenAI's Apps SDK documentation explains its conventions and optional interface components, while the server itself can use the official MCP SDK in TypeScript or Python. A data-only tool needs no custom interface at all." },
+  { q: "Can I use an API key instead of OAuth?", a: "For a public listing, no. OpenAI's submission guide says public MCP servers can't rely on API keys or fixed bearer tokens. OAuth also gives each person their own access, which they can withdraw without affecting anybody else." },
+  { q: "Will the same MCP server work with other AI assistants?", a: "Much of it should, because MCP is an open protocol. Expect differences in sign-in support, confirmation screens, interface components and which spec version each client speaks. Keep your core tools standard and treat anything ChatGPT-specific as an extra layer." },
+  { q: "How long does it take to build?", a: "A read-only prototype against sample data is quick. The time goes into authentication, permission tests and review material, and it depends heavily on whether your app already has clean services to call. Estimate those three first and treat the tools as the small line item." },
+  { q: "Is it safe to let ChatGPT edit user data?", a: "It can be made reasonably safe, never risk free. Limit the scopes, verify the user on the server, show a preview, require approval, make repeats harmless and keep a record of changes. Leave out any action you couldn't undo or explain to a customer." }
+];
+---
+
+<EditorialLayout
+  published="2026-12-23"
+  locale="en-AU"
+  title={"Building a ChatGPT App With MCP: The Parts Tutorials Skip"}
+  metaTitle={"Building a ChatGPT App With MCP: What Tutorials Skip"}
+  description={"How I built Sortie Connect, a ChatGPT app on MCP: read-only first, OAuth with PKCE, preview before write, safe retries, tests and OpenAI verification."}
+  answer={"A ChatGPT app is a remote MCP server that exposes a few well-described tools over HTTPS, plus OAuth if it touches private data. The tool code is the small part. Most of the work in Sortie Connect went into sign-in, permission checks, a preview step before any edit, safe retries, disconnection and tests. Start with one or two read-only tools and add writes later."}
+  slug="building-a-chatgpt-app-with-mcp"
+  alternateSlug="crear-app-chatgpt-con-mcp"
+  image="/images/pexels/laptop-with-a-code-editor-open-on-a-34804008.jpg"
+  imageAlt={"Laptop with a code editor open on a desk by a plant"}
+  imageWidth={1200}
+  imageHeight={800}
+  sections={[
+    { href: "what-you-are-actually-building", label: "What you are actually building" },
+    { href: "decision-one-an-adapter-not-a-door-to-the-database", label: "Decision one: an adapter, not a door to the database" },
+    { href: "decision-two-start-with-reading", label: "Decision two: start with reading" },
+    { href: "what-a-tutorial-gives-you-and-what-was-left-to-do", label: "What a tutorial gives you, and what was left to do" },
+    { href: "transport-check-the-spec-date-on-every-tutorial", label: "Transport: check the spec date on every tutorial" },
+    { href: "sign-in-is-a-project-of-its-own", label: "Sign-in is a project of its own" },
+    { href: "preview-approve-apply", label: "Preview, approve, apply" },
+    { href: "testing-with-a-trip-that-looks-like-a-real-one", label: "Testing with a trip that looks like a real one" },
+    { href: "getting-ready-for-openai-s-review", label: "Getting ready for OpenAI's review" },
+    { href: "is-it-worth-building-one", label: "Is it worth building one?" },
+    { href: "faq", label: "FAQ" }
+  ]}
+  related={[
+    { href: "/sortie/", label: "Sortie" },
+    { href: "/seo-for-web-apps/", label: "SEO for Web Apps: What to Index and What to Hide" },
+    { href: "/validate-software-idea/", label: "How to validate a software idea before you build it" },
+    { href: "/seo-checks-before-deploying-ai-code/", label: "SEO Checks Before Deploying AI-Written Code" }
+  ]}
+  faq={faq}
+>
+  <Fragment slot="intro" set:html={intro} />
+  <Fragment set:html={body} />
+</EditorialLayout>
